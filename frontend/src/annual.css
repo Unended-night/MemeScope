@@ -1,0 +1,89 @@
+.annual-scope-controls{margin:12px 0}
+.annual-panel .annual-bias-warning{border:1px solid var(--border);border-left:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--warning);padding:12px 14px;font-size:12px;line-height:1.9}
+.annual-bias-warning strong{display:block;color:var(--warning)}
+.annual-scope-context{line-height:1.9;font-size:12px;color:var(--text)}
+.annual-denominators{margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.annual-denominators>summary{cursor:pointer;font-size:12px;color:var(--text);line-height:1.8}
+.annual-denominators ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;padding:0;margin:10px 0 0;list-style:none}
+.annual-denominators li{display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.annual-denominators li strong{color:var(--text)}
+.annual-denominators li span{color:var(--text)}
+.annual-denominators li small{color:var(--muted)}
+
+.annual-panel{margin:0 0 28px;min-width:0;max-width:100%;overflow:hidden}
+.annual-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}
+.annual-heading p{font-size:12px;color:var(--muted)}
+.annual-heading strong{color:var(--amber)}
+.annual-heading .button{flex-shrink:0}
+.annual-refresh{font-size:12px;color:var(--muted);line-height:1.8;margin:9px 0 14px}
+.annual-panel .notice{margin:12px 0;font-size:12px}
+.annual-note{font-size:12px;line-height:1.9;color:var(--muted);margin:10px 0}
+.annual-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:20px 0 12px}
+.annual-controls label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--text)}
+.annual-controls select,.annual-controls input{min-height:37px;padding:8px 10px;max-width:100%}
+.annual-search{flex:1;min-width:180px}
+.annual-selection-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--text);margin:14px 0 9px}
+.annual-selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:7px;max-height:142px;overflow:auto;padding:8px;border:1px solid var(--border);border-radius:9px;overscroll-behavior:contain}
+.annual-selector label{display:flex;align-items:flex-start;gap:7px;border:1px solid var(--border);border-radius:6px;padding:8px;background:var(--surface);font-size:12px;cursor:pointer;min-width:0}
+.annual-selector label:has(input:checked){border-color:var(--border);background:var(--surface)}
+.annual-selector input{margin-top:2px;accent-color:var(--text);flex-shrink:0}
+.annual-selector span{overflow-wrap:anywhere}
+.annual-selector small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.annual-chart-header{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin:20px 0 12px}
+.annual-chart-header span{color:var(--muted)}
+.annual-detail{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
+.annual-detail>summary{cursor:pointer;font-size:12px;color:var(--text);line-height:1.8}
+.annual-table-scroll{max-width:100%;max-height:355px;overflow:auto;border:1px solid var(--border);border-radius:8px;margin-top:12px;overscroll-behavior:contain}
+.annual-table{border-collapse:separate;border-spacing:0;min-width:1100px;width:100%;font-size:12px;text-align:right}
+.annual-table th,.annual-table td{padding:10px 11px;border-bottom:1px solid var(--border);white-space:nowrap}
+.annual-table th:first-child{position:sticky;left:0;z-index:1;text-align:left;min-width:155px;background:var(--surface)}
+.annual-table th{font-weight:500;color:var(--text)}
+.annual-table thead th{position:sticky;top:0;background:var(--surface);z-index:2}
+.annual-table thead th:first-child{z-index:3}
+.annual-table small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.annual-table tbody tr:last-child>*{border-bottom:0}
+.annual-table .text-link{font-size:12px;white-space:normal;max-width:190px;text-align:left}
+.annual-denominator{background:var(--surface);color:var(--text)}
+.annual-coverage{font-size:12px;color:var(--muted)}
+.annual-coverage.partial{color:var(--amber)}
+.annual-coverage.blocked{color:var(--warning)}
+.annual-coverage.visible_end{color:var(--success)}
+.annual-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:14px}
+.annual-examples>div{min-width:0}
+.annual-examples h3{font-size:13px;color:var(--text);margin-bottom:8px}
+.annual-examples .example-card{overflow-wrap:anywhere}
+.annual-examples .example-card>div{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}
+.annual-examples .example-card>small{display:block;color:var(--muted);font-size:12px;line-height:1.7}
+.annual-examples .example-card>a{display:inline-flex;gap:5px;margin-top:9px;color:var(--text);font-size:12px}
+.annual-counts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.annual-counts>div{font-size:12px}
+.annual-counts strong{font-size:20px}
+@media(max-width:760px){.annual-heading{align-items:flex-start}
+.annual-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.annual-controls label{flex:1 1 160px}
+.annual-chart-header{flex-direction:column;gap:6px}
+.annual-panel{padding:17px}
+.annual-selector{grid-template-columns:repeat(2,minmax(0,1fr))}
+.annual-controls>.button{width:100%;justify-content:center}
+.annual-counts strong{font-size:18px}
+.annual-heading p{font-size:12px}
+}@media(max-width:420px){.annual-heading{flex-direction:column}
+.annual-controls label{flex-basis:100%}
+.annual-examples{grid-template-columns:1fr}
+}
+
+.annual-panel{margin-top:36px;padding-top:28px;background:var(--panel);border-radius:10px}
+.annual-panel .annual-bias-warning{background:#fbf8f1;border:1px solid #e3d8bf;border-radius:6px;color:var(--warning);font-size:13px}
+.annual-bias-warning details{margin-top:8px}.annual-bias-warning summary{cursor:pointer;font-weight:600}
+.annual-denominators{background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;padding:14px 0}
+.annual-denominators li{border:0;border-bottom:1px solid var(--border);border-radius:0}
+.annual-selector label{background:var(--panel);font-size:13px;min-height:48px}
+.annual-selector label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.annual-selector input{accent-color:var(--accent);width:16px;height:16px}
+.annual-table{font-size:13px}.annual-table th:first-child{background:var(--panel)}
+.annual-table thead th,.annual-denominator,.annual-denominator th:first-child{background:var(--panel-light)}
+.annual-table tbody tr:hover td{background:var(--panel-light)}
+.annual-table small{font-size:12px}.annual-controls label,.annual-scope-context,.annual-note{font-size:13px}
+.annual-counts>div{border:0;border-bottom:1px solid var(--border);background:transparent;border-radius:0;padding:12px}
+.annual-table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){.annual-panel{padding:20px 14px}.annual-selection-meta{flex-wrap:wrap}.annual-counts{grid-template-columns:minmax(0,1fr)}.annual-search{min-width:0}}

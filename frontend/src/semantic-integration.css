@@ -1,0 +1,93 @@
+.semantic-integration,.semantic-status{min-width:0;max-width:100%;overflow-wrap:anywhere}
+
+.semantic-status{margin:12px 0;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:12px;line-height:1.85}
+
+.semantic-status p{margin:5px 0}
+.semantic-status code{white-space:normal;overflow-wrap:anywhere}
+
+.semantic-integration h3{margin:12px 0;color:var(--text);font-size:14px}
+.semantic-integration p{margin:8px 0;font-size:12px;line-height:1.9}
+
+.semantic-warning{padding:10px;border:1px solid var(--border);border-radius:8px;color:var(--warning);font-size:12px;line-height:1.9}
+
+.semantic-relation-item{margin:10px 0;border:1px solid var(--border);border-radius:9px;background:var(--surface);overflow-wrap:anywhere}
+
+.semantic-relation-item>summary,.semantic-original>summary{padding:11px;color:var(--text);line-height:1.8;cursor:pointer;font-size:12px}
+
+.semantic-relation-item>.semantic-review{border:0;border-top:1px solid var(--border);border-radius:0 0 9px 9px}
+
+.semantic-integration summary:focus-visible,.semantic-status summary:focus-visible,.semantic-atlas summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.semantic-original{min-width:0;max-width:100%;margin:14px 0;border:1px solid var(--border);border-radius:9px;overflow-wrap:anywhere}
+
+.semantic-original-content{padding:0 12px 12px}
+.semantic-original-content h3{font-size:13px;margin:12px 0 6px}
+.semantic-original-content p{white-space:pre-wrap;font-size:12px;line-height:1.9}
+
+.semantic-atlas{min-width:0;max-width:100%}
+.semantic-atlas .atlas-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px);align-items:start;gap:18px}
+
+.semantic-atlas .graph-panel,.semantic-atlas .selected-panel{min-width:0;max-width:100%}
+.semantic-atlas .selected-panel{position:static;padding:16px}
+
+.semantic-atlas .graph-toolbar{flex-wrap:wrap;gap:9px}
+.semantic-atlas .graph-toolbar select,.semantic-atlas .graph-search{min-width:0;max-width:100%}
+
+.semantic-atlas .graph-stage{position:relative;min-width:0;height:560px;overflow:hidden}
+.semantic-atlas .graph-legend{flex-wrap:wrap;gap:10px;padding:12px}
+
+.semantic-atlas .graph-legend label{display:flex;gap:6px;align-items:center;color:var(--text);font-size:12px}
+.semantic-atlas .graph-legend input{accent-color:var(--text)}
+
+.semantic-atlas .graph-access{display:flex;gap:9px;flex-wrap:wrap;padding:12px}
+.semantic-atlas .graph-access select{min-width:0;max-width:100%;flex:1 1 180px}
+
+.semantic-atlas .semantic-counts{display:flex;flex-wrap:wrap;gap:12px;color:var(--text);font-size:12px;margin:12px 0}
+
+.semantic-atlas .semantic-node-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.semantic-atlas .semantic-node-heading h2{font-size:21px;overflow-wrap:anywhere}
+
+.semantic-atlas .semantic-node-count{font-size:12px;color:var(--text);margin:10px 0}
+.semantic-atlas .semantic-node-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+
+.semantic-atlas .semantic-neighbors,.semantic-atlas .semantic-relation-list{margin:10px 0;padding:0;list-style:none}
+
+.semantic-atlas .semantic-neighbors>li,.semantic-atlas .semantic-relation-list>li{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:9px;overflow-wrap:anywhere}
+
+.semantic-atlas .semantic-neighbors button,.semantic-atlas .semantic-relation-list button{background:transparent;color:var(--accent);text-align:left;line-height:1.8;max-width:100%;overflow-wrap:anywhere;padding:5px}
+
+.semantic-atlas .semantic-neighbors p{font-size:12px;color:var(--muted);margin:4px 0}
+.semantic-atlas .semantic-list-panel{margin-top:16px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+
+.semantic-atlas .semantic-list-panel>summary{cursor:pointer;color:var(--text);font-size:13px}
+.semantic-atlas .semantic-list-panel>p{font-size:12px;color:var(--muted)}
+
+.semantic-atlas .semantic-relation-list{max-height:480px;overflow:auto;padding:4px}
+.semantic-atlas .semantic-relation-list:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@media(max-width:1100px){.semantic-atlas .atlas-layout{grid-template-columns:minmax(0,1fr)}
+.semantic-atlas .selected-panel{width:100%}
+.semantic-atlas .graph-stage{height:470px}
+}
+@media(max-width:600px){.semantic-atlas .graph-stage{height:420px}
+.semantic-atlas .graph-toolbar>*{max-width:100%}
+.semantic-atlas .graph-search{flex:1 1 100%}
+.semantic-atlas .semantic-node-actions{flex-direction:column}
+.semantic-status{padding:10px}
+.semantic-atlas .graph-stage-label{display:none}
+}
+
+.semantic-status{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0 0 14px;font-size:13px;color:var(--muted)}
+.semantic-status>p:first-child{font-weight:600;color:var(--text)}
+.semantic-status details{margin-top:8px}.semantic-status summary{cursor:pointer;color:var(--accent)}
+.semantic-atlas .semantic-counts{font-size:13px;gap:16px}
+.semantic-atlas .atlas-layout{grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.semantic-atlas .graph-stage{height:560px}
+.semantic-atlas .selected-panel{background:transparent;border:0;padding:0}
+.semantic-atlas .semantic-neighbors>li,.semantic-atlas .semantic-relation-list>li{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
+.semantic-atlas .semantic-list-panel{background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;padding:18px 0}
+.semantic-atlas .semantic-list-panel>summary{font-size:14px;color:var(--text)}
+.semantic-atlas .graph-legend label,.semantic-atlas .semantic-neighbors p{font-size:12px}
+.semantic-original,.semantic-relation-item{border-radius:6px;background:var(--panel)}
+@media(max-width:1100px){.semantic-atlas .atlas-layout{grid-template-columns:minmax(0,1fr)}.semantic-atlas .graph-stage{height:470px}.semantic-atlas .selected-panel{border-top:1px solid var(--border);padding-top:20px}}
+@media(max-width:600px){.semantic-atlas .graph-stage{height:420px}}

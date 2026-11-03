@@ -1,0 +1,520 @@
+"""SQLite records, provenance-preserving imports and scoped statistics."""
+from __future__ import annotations
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import sqlite3
+import threading
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+from ipaddress import ip_address
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+CATALOG_PATH = DATA / 'catalog.json'
+DB_PATH = DATA / 'memescope.sqlite3'
+# Concurrent sqlite3 row iteration amplifies GIL/materialization contention.
+# Share only this short read phase with annual._rows, never the aggregations.
+READ_MATERIALIZATION_LOCK = threading.RLock()
+PLATFORMS = {'bili': '哔哩哔哩', 'wb': '微博', 'xhs': '小红书', 'dy': '抖音', 'ks': '快手', 'tieba': '贴吧', 'zhihu': '知乎'}
+METHODOLOGY = ('统计仅表示已导入样本，不是全网热度。出现频率按可匹配词形统计，未必都是网络梗义；同名条目不累加。'
+               '热度=100×log(1+提及记录数)/log(1+本样本最高提及记录数)，不是平台官方指标。'
+               '时间曲线按发表日期汇总，缺失时间不插补；抓取时互动数为快照，不代表当时互动数。')
+
+
+def load_catalog():
+    return json.loads(CATALOG_PATH.read_text(encoding='utf-8'))
+
+
+def connect():
+    DATA.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(DB_PATH, timeout=30)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+def init_db():
+    with connect() as con:
+        con.executescript('''
+        PRAGMA journal_mode=WAL;
+        CREATE TABLE IF NOT EXISTS records (
+            id TEXT PRIMARY KEY, platform TEXT NOT NULL, kind TEXT NOT NULL,
+            source_id TEXT NOT NULL, post_id TEXT, parent_id TEXT,
+            text TEXT NOT NULL, context TEXT, url TEXT, published_at TEXT,
+            collected_at TEXT NOT NULL, likes INTEGER DEFAULT 0,
+            comments INTEGER DEFAULT 0, shares INTEGER DEFAULT 0, views INTEGER DEFAULT 0,
+            data_mode TEXT NOT NULL CHECK(data_mode IN ('real','demo')),
+            query TEXT, batch TEXT, metadata TEXT DEFAULT '{}');
+        CREATE INDEX IF NOT EXISTS record_mode ON records(data_mode);
+        CREATE INDEX IF NOT EXISTS record_post ON records(platform,post_id);
+        CREATE TABLE IF NOT EXISTS hits (
+            record_id TEXT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+            meme_id TEXT NOT NULL, term TEXT NOT NULL, start INTEGER NOT NULL, end INTEGER NOT NULL,
+            PRIMARY KEY(record_id,meme_id,start,end));
+        CREATE INDEX IF NOT EXISTS hit_meme ON hits(meme_id);
+        CREATE TABLE IF NOT EXISTS analysis_runs (
+            id TEXT PRIMARY KEY, created_at TEXT, engine TEXT, model TEXT,
+            prompt_version TEXT, input_hash TEXT, result TEXT);
+        ''')
+
+
+def alias_index(catalog=None):
+    catalog = catalog or load_catalog()
+    index = {}
+    # Keep the first, usually fuller, source entry for shared aliases.
+    for item in catalog:
+        for alias in item['aliases']:
+            index.setdefault(alias.casefold(), (alias, item))
+    return index
+
+
+def find_matches(text: str, catalog=None):
+    candidates = []
+    for folded, (alias, item) in alias_index(catalog).items():
+        pattern = re.escape(alias)
+        if re.fullmatch(r'[A-Za-z0-9 +]+', alias):
+            pattern = r'(?<![A-Za-z0-9])' + pattern + r'(?![A-Za-z0-9])'
+        for match in re.finditer(pattern, text, re.IGNORECASE):
+            candidates.append({'meme_id': item['id'], 'term': match.group(), 'start': match.start(), 'end': match.end(), 'item': item})
+    selected = []
+    for match in sorted(candidates, key=lambda x: (-(x['end'] - x['start']), x['start'], x['meme_id'])):
+        if not any(match['start'] < s['end'] and match['end'] > s['start'] for s in selected):
+            selected.append(match)
+    return sorted(selected, key=lambda x: x['start'])
+
+
+def integer(value):
+    if value is None or isinstance(value, bool):
+        return 0
+    s = str(value).replace(',', '').strip()
+    try:
+        multiplier = 100000000 if '亿' in s else 10000 if '万' in s or 'w' in s.lower() else 1
+        return max(0, int(float(re.sub(r'[^\d.+-]', '', s)) * multiplier))
+    except (ValueError, OverflowError):
+        return 0
+
+
+def timestamp(value):
+    if not value:
+        return None
+    s = str(value).strip()
+    try:
+        if re.fullmatch(r'\d{10,13}(?:\.\d+)?', s):
+            v = float(s)
+            if v > 1e11:
+                v /= 1000
+            return datetime.fromtimestamp(v, timezone.utc).isoformat()
+        if re.fullmatch(r'\d{8}', s):
+            return datetime.strptime(s, '%Y%m%d').replace(tzinfo=timezone.utc).isoformat()
+        dt = datetime.fromisoformat(s.replace('Z', '+00:00'))
+        return dt.isoformat()
+    except (ValueError, OverflowError, OSError):
+        return None
+
+
+def first(record, keys, default=None):
+    for key in keys:
+        if record.get(key) is not None and record.get(key) != '':
+            return record[key]
+    return default
+
+
+METRIC_KEYS = {
+    'likes': ('likes', 'liked_count', 'like_count', 'digg_count', 'voteup_count'),
+    'comments': ('comments', 'comment_count', 'comments_count', 'video_comment', 'answer_count', 'sub_comment_count'),
+    'shares': ('shares', 'share_count', 'shared_count', 'reposts_count'),
+    'views': ('views', 'video_play_count', 'view_count', 'play_count'),
+}
+PLATFORM_METRIC_KEYS = {
+    'bili': {'shares': ('video_share_count',)},
+    'wb': {'likes': ('comment_like_count',)},
+    'ks': {'views': ('viewd_count',)},
+    'tieba': {'comments': ('total_replay_num',)},
+}
+
+
+def engagement_metrics(raw, platform):
+    """Keep legacy zero defaults, but distinguish absent/unusable snapshots."""
+    values, missing = {}, []
+    for metric, keys in METRIC_KEYS.items():
+        value = first(raw, keys + PLATFORM_METRIC_KEYS.get(platform, {}).get(metric, ()))
+        usable = value is not None and not isinstance(value, bool)
+        if usable:
+            try:
+                numeric = re.sub(r'[^\d.+-]', '', str(value).replace(',', '').strip())
+                usable = math.isfinite(float(numeric))
+            except (ValueError, OverflowError):
+                usable = False
+        values[metric] = integer(value)
+        if not usable:
+            missing.append(metric)
+    return values, missing
+
+
+def sanitize_url(value):
+    """Retain a public HTTP(S) link, never userinfo, fragments or login keys."""
+    if not isinstance(value, str):
+        return ''
+    value = value.strip()
+    # Reject parser/browser disagreements rather than guessing a usable link.
+    if not value or re.search(r'[\x00-\x20\x7f\\]', value):
+        return ''
+    try:
+        parts = urlsplit(value)
+        host, port = parts.hostname, parts.port
+        if parts.scheme.lower() not in {'http', 'https'} or not host:
+            return ''
+        if ':' in host:
+            ip_address(host)
+            host = '[' + host + ']'
+        else:
+            host = host.encode('idna').decode('ascii')
+            labels = host.rstrip('.').split('.')
+            if len(host) > 253 or not all(re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?', label) for label in labels):
+                return ''
+        if port is not None:
+            host += ':' + str(port)
+        query = []
+        for key, val in parse_qsl(parts.query, keep_blank_values=True):
+            compact = re.sub(r'[^a-z0-9]', '', key.casefold())
+            sensitive = (re.search(r'token|cookie|password|passwd|apikey|authorization|authentication', compact)
+                         or compact in {'auth', 'oauth', 'pwd', 'pass', 'secret', 'clientsecret', 'secretkey', 'accesskey', 'apisecret', 'sessdata', 'sessionid'}
+                         or re.fullmatch(r'(?:auth|oauth)(?:key|code|ticket|secret|signature|sig)', compact))
+            if not sensitive:
+                query.append((key, val))
+        return urlunsplit((parts.scheme.lower(), host, parts.path, urlencode(query), ''))
+    except (ValueError, UnicodeError):
+        return ''
+
+
+def normalize(raw, platform, mode='real', batch='', kind_hint=''):
+    kind = 'comment' if ('comment_id' in raw or raw.get('kind') == 'comment' or kind_hint == 'comment') else 'post'
+    # These types share numeric ID spaces; arbitrary raw fields are not metadata.
+    content_type = str(first(raw, ['content_type'], '')).strip().casefold() if platform == 'zhihu' else ''
+    if content_type not in {'answer', 'article', 'zvideo'}:
+        content_type = ''
+    if kind == 'comment':
+        text = str(first(raw, ['text', 'content', 'comment_text', 'comment_content'], '')).strip()
+        source_id = first(raw, ['comment_id', 'id'])
+    else:
+        body_keys = ['content_text', 'text', 'content', 'desc', 'description'] if platform == 'zhihu' else ['text', 'desc', 'description', 'content', 'content_text']
+        parts = [str(first(raw, ['title', 'note_title'], '')).strip(), str(first(raw, body_keys, '')).strip()]
+        text = '\n'.join(dict.fromkeys(p for p in parts if p))
+        source_id = first(raw, ['source_id', 'note_id', 'video_id', 'aweme_id', 'content_id', 'thread_id', 'id'])
+    if not text:
+        return None
+    if len(text) > 100000:
+        text = text[:100000]
+    pub_raw = first(raw, ['published_at', 'create_time', 'publish_time', 'time', 'created_time', 'created_at', 'publish_date'])
+    published = timestamp(pub_raw)
+    post_id = str(first(raw, ['post_id', 'note_id', 'video_id', 'aweme_id', 'content_id', 'thread_id'], '') or '')
+    source_id = str(source_id or hashlib.sha256((platform + kind + str(pub_raw) + text + str(raw.get('user_id', ''))).encode()).hexdigest()[:24])
+    if kind == 'post' and not post_id:
+        post_id = source_id
+    parent_id = str(first(raw, ['parent_id', 'parent_comment_id'], '') or '')
+    # Weibo first-level comments can report rootid equal to their own ID.
+    # A root marker is not a self-parent; keep the post relationship instead.
+    if kind == 'comment' and parent_id == source_id:
+        parent_id = ''
+    if content_type:
+        source_id = content_type + ':' + source_id
+        post_id = content_type + ':' + post_id if post_id else ''
+        parent_id = content_type + ':' + parent_id if parent_id else ''
+    url = sanitize_url(first(raw, ['url', 'note_url', 'video_url', 'aweme_url', 'content_url', 'thread_url'], ''))
+    metrics, metrics_missing = engagement_metrics(raw, platform)
+    metadata = {'time_original': str(pub_raw or ''), 'time_missing': published is None,
+                'metrics_missing': metrics_missing, 'sample_source': '示例构造' if mode == 'demo' else 'MediaCrawler/用户导入'}
+    if content_type:
+        metadata['content_type'] = content_type
+    identity = f'{mode}:{platform}:{kind}:{source_id}'
+    # No username, avatar, cookies or raw user identifier enters the application dataset.
+    return {'id': hashlib.sha256(identity.encode()).hexdigest(), 'platform': platform, 'kind': kind,
+            'source_id': source_id, 'post_id': post_id, 'parent_id': parent_id,
+            'text': text, 'context': str(first(raw, ['context', 'parent_content', 'post_title'], '') or '')[:30000],
+            'url': url, 'published_at': published, 'collected_at': datetime.now(timezone.utc).isoformat(),
+            **metrics,
+            'data_mode': mode, 'query': str(first(raw, ['query', 'source_keyword'], '') or ''), 'batch': batch,
+            'metadata': json.dumps(metadata, ensure_ascii=False)}
+
+
+def unpack_records(data, hint=''):
+    if isinstance(data, list):
+        return [(r, hint) for r in data if isinstance(r, dict)]
+    if isinstance(data, dict):
+        out = []
+        for key in ['posts', 'comments', 'records', 'items', 'data', 'notes']:
+            if isinstance(data.get(key), (list, dict)):
+                out.extend(unpack_records(data[key], 'comment' if key == 'comments' else hint))
+        return out or [(data, hint)]
+    return []
+
+
+def parse_content(content, fmt):
+    if fmt == 'json':
+        return unpack_records(json.loads(content))
+    if fmt == 'jsonl':
+        return [pair for line in content.splitlines() if line.strip() for pair in unpack_records(json.loads(line))]
+    if fmt == 'csv':
+        return [(r, '') for r in csv.DictReader(io.StringIO(content.lstrip('\ufeff')))]
+    raise ValueError('仅支持JSON、JSONL、CSV')
+
+
+def import_records(pairs, platform, mode='real', batch=''):
+    if platform not in PLATFORMS or mode not in {'real', 'demo'}:
+        raise ValueError('不支持的平台或数据模式')
+    catalog = load_catalog()
+    counts = Counter()
+    warnings = []
+    with connect() as con:
+        for raw, hint in pairs:
+            rec = normalize(raw, platform, mode, batch, hint)
+            if rec is None:
+                counts['skipped'] += 1
+                continue
+            existing = con.execute('SELECT likes,comments,shares,views,metadata FROM records WHERE id=?', (rec['id'],)).fetchone()
+            if existing:
+                # Missing snapshots must not erase known counts (including true zero).
+                missing = set(json.loads(rec['metadata'])['metrics_missing'])
+                try:
+                    metadata = json.loads(existing['metadata'])
+                    if not isinstance(metadata, dict):
+                        metadata = {}
+                except (ValueError, TypeError):
+                    metadata = {}
+                previous_missing = set(metadata.get('metrics_missing', []))
+                metadata['metrics_missing'] = [key for key in METRIC_KEYS if key in previous_missing and key in missing]
+                snapshot = [existing[key] if key in missing else rec[key] for key in METRIC_KEYS]
+                con.execute('UPDATE records SET likes=?,comments=?,shares=?,views=?,collected_at=?,metadata=? WHERE id=?',
+                            (*snapshot, rec['collected_at'], json.dumps(metadata, ensure_ascii=False), rec['id']))
+                counts['skipped'] += 1
+                continue
+            cols = list(rec)
+            con.execute(f"INSERT INTO records ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})", [rec[k] for k in cols])
+            matches = find_matches(rec['text'], catalog)
+            for m in matches:
+                con.execute('INSERT OR IGNORE INTO hits VALUES (?,?,?,?,?)', (rec['id'], m['meme_id'], m['term'], m['start'], m['end']))
+            counts['imported_' + ('comments' if rec['kind'] == 'comment' else 'posts')] += 1
+            counts['matched_records'] += bool(matches)
+            if rec['published_at'] is None:
+                counts['missing_time'] += 1
+    if counts['missing_time']:
+        warnings.append(f"{counts['missing_time']}条记录缺少可解析发表时间，保留记录但不纳入时间曲线。")
+    if counts['skipped']:
+        warnings.append('重复源ID或空文本被跳过；不同源ID的相同文本不去重。')
+    return {k: counts[k] for k in ['imported_posts', 'imported_comments', 'matched_records', 'skipped']} | {'warnings': warnings}
+
+
+def crawler_batch(path):
+    """Recognize only data/crawler/<jobid>/output, including nested exports."""
+    try:
+        resolved = Path(path).resolve()
+    except (OSError, ValueError):
+        return ''
+    for folder in (resolved, *resolved.parents):
+        job = folder.parent
+        if (folder.name == 'output' and re.fullmatch(r'[a-f0-9]{32}', job.name)
+                and job.parent.name == 'crawler' and job.parent.parent.name == 'data'):
+            return job.name
+    return ''
+
+
+def import_directory(path, platform, query=''):
+    result = Counter()
+    warnings = []
+    batch = crawler_batch(path)
+    for file in sorted(Path(path).rglob('*')):
+        if file.is_file() and file.suffix.lower() in {'.json', '.jsonl', '.csv'}:
+            if file.stat().st_size > 30_000_000:
+                warnings.append(f'{file.name}过大，需分批导入。')
+                continue
+            try:
+                pairs = parse_content(file.read_text(encoding='utf-8-sig'), file.suffix.lower()[1:])
+                if 'comment' in file.name.lower():
+                    pairs = [(r, 'comment') for r, _ in pairs]
+                if query:
+                    pairs = [(r if first(r, ['query', 'source_keyword'], '') else {**r, 'query': query}, hint) for r, hint in pairs]
+                current = import_records(pairs, platform, batch=batch or crawler_batch(file.parent) or file.name)
+                for key in ['imported_posts', 'imported_comments', 'matched_records', 'skipped']:
+                    result[key] += current[key]
+                warnings.extend(current['warnings'])
+            except (ValueError, UnicodeError, OSError) as exc:
+                warnings.append(f'{file.name}: {str(exc)[:160]}')
+    return {key: result[key] for key in ['imported_posts', 'imported_comments', 'matched_records', 'skipped']} | {'warnings': warnings}
+
+
+STATISTICS_COLUMNS = 'id,platform,kind,published_at,likes,comments,shares'
+
+
+def _read_dataset(con, mode, statistics_only):
+    columns = STATISTICS_COLUMNS if statistics_only else '*'
+    records = {r['id']: dict(r) for r in con.execute(f'SELECT {columns} FROM records WHERE data_mode=?', (mode,))}
+    hits = [dict(h) for h in con.execute('SELECT h.* FROM hits h JOIN records r ON r.id=h.record_id WHERE r.data_mode=?', (mode,))]
+    return records, hits
+
+
+def dataset(mode='real', *, statistics_only=False):
+    # The default remains the full record shape for existing data callers.
+    with READ_MATERIALIZATION_LOCK, connect() as con:
+        # Both SELECTs must share one WAL read snapshot while the collector
+        # commits new records and hits. Otherwise hits can refer to a newer row.
+        con.execute('BEGIN')
+        return _read_dataset(con, mode, statistics_only)
+
+
+def _detail_snapshot(mode, wanted):
+    """Read all statistics, but materialize bodies only for the selected examples.
+
+    Examples and their saved parents use the same transaction as statistics.
+    No cross-request cache: later reads still see imported or updated records.
+    """
+    with READ_MATERIALIZATION_LOCK, connect() as con:
+        con.execute('BEGIN')
+        records, hits = _read_dataset(con, mode, True)
+        ids = list(dict.fromkeys(h['record_id'] for h in hits if h['meme_id'] in wanted))[:12]
+        if not ids:
+            return records, hits, []
+        placeholders = ','.join('?' for _ in ids)
+        by_id = {r['id']: dict(r) for r in con.execute(
+            f'SELECT * FROM records WHERE data_mode=? AND id IN ({placeholders})', (mode, *ids))}
+        selected = [by_id[rid] for rid in ids]
+        parent_clauses, parent_args = [], [mode]
+        for row in selected:
+            if not row['context'] and row['kind'] == 'comment':
+                parent_clauses.append("(platform=? AND ((kind='post' AND source_id=?) OR (kind='comment' AND source_id=?)))")
+                # A missing parent_id must not match a saved empty source ID.
+                parent_args.extend((row['platform'], row['post_id'], row['parent_id'] or None))
+        parents = []
+        if parent_clauses:
+            parents_by_id = {r['id']: dict(r) for r in con.execute(
+                'SELECT id,platform,kind,source_id,text FROM records WHERE data_mode=? AND ('
+                + ' OR '.join(parent_clauses) + ')', parent_args)}
+            # Preserve the original dataset order even if SQLite changes the plan
+            # for the selective parent query. Do not sort by source ID or time.
+            parents = [parents_by_id[rid] for rid in records if rid in parents_by_id]
+        examples = []
+        for row in selected:
+            context = row['context']
+            if not context and row['kind'] == 'comment':
+                context = '\n'.join(p['text'] for p in parents if p['platform'] == row['platform'] and
+                    ((p['kind'] == 'post' and p['source_id'] == row['post_id']) or
+                     (row['parent_id'] and p['kind'] == 'comment' and p['source_id'] == row['parent_id'])))[:10000]
+            examples.append({'text': row['text'], 'context': context, 'platform': PLATFORMS.get(row['platform'], row['platform']),
+                             'published_at': row['published_at'], 'url': row['url'], 'kind': row['kind'], 'data_mode': mode})
+    return records, hits, examples
+
+
+def canonical_ids(item, catalog):
+    aliases = {a.casefold() for a in item['aliases']}
+    ids = {m['id'] for m in catalog if aliases.intersection(a.casefold() for a in m['aliases'])}
+    return ids
+
+
+def compute_stats(catalog, records, hits, mode):
+    by_meme = defaultdict(list)
+    for hit in hits:
+        by_meme[hit['meme_id']].append(hit)
+    base = {}
+    for item in catalog:
+        item_hits = [h for mid in canonical_ids(item, catalog) for h in by_meme[mid]]
+        # distinct span, not per duplicate definition
+        spans = {(h['record_id'], h['start'], h['end']) for h in item_hits}
+        rows = [records[rid] for rid in {h['record_id'] for h in item_hits}]
+        dates = Counter(records[rid]['published_at'][:10] for rid, _, _ in spans if records[rid]['published_at'])
+        plats = Counter(PLATFORMS.get(r['platform'], r['platform']) for r in rows)
+        base[item['id']] = {'mentions': len(spans), 'matched_records': len(rows), 'posts': sum(r['kind'] == 'post' for r in rows),
+                            'interactions': sum(r['likes'] + r['comments'] + r['shares'] for r in rows),
+                            'heat_score': None, 'trend_pct': None,
+                            'series': [{'date': d, 'count': c} for d, c in sorted(dates.items())],
+                            'platforms': [{'name': n, 'count': c} for n, c in plats.items()],
+                            'data_mode': mode, 'coverage_start': min(dates) if dates else None,
+                            'coverage_end': max(dates) if dates else None}
+    largest = max((s['matched_records'] for s in base.values()), default=0)
+    for stats in base.values():
+        if stats['matched_records'] and largest:
+            stats['heat_score'] = round(100 * math.log1p(stats['matched_records']) / math.log1p(largest), 1)
+    return base
+
+
+def _catalog_with_stats(catalog, records, hits, mode):
+    stats = compute_stats(catalog, records, hits, mode)
+    return [dict(item, stats=stats[item['id']]) for item in catalog]
+
+
+def catalog_with_stats(mode='real'):
+    catalog = load_catalog()
+    records, hits = dataset(mode, statistics_only=True)
+    return _catalog_with_stats(catalog, records, hits, mode)
+
+
+def catalog_with_overview(mode='real'):
+    """Project both responses from one request-owned statistics snapshot."""
+    catalog = load_catalog()
+    records, hits = dataset(mode, statistics_only=True)
+    return (_catalog_with_stats(catalog, records, hits, mode),
+            _overview(catalog, records, hits, mode))
+
+
+def overview(mode):
+    catalog = load_catalog()
+    records, hits = dataset(mode, statistics_only=True)
+    return _overview(catalog, records, hits, mode)
+
+
+def _overview(catalog, records, hits, mode):
+    record_ids = {h['record_id'] for h in hits}
+    dates = Counter(records[h['record_id']]['published_at'][:10] for h in hits if records[h['record_id']]['published_at'])
+    platforms = Counter(PLATFORMS.get(r['platform'], r['platform']) for r in records.values())
+    by_id = {m['id']: m for m in catalog}
+    counts = Counter(h['meme_id'] for h in hits)
+    cats = Counter(by_id[h['meme_id']]['category'] for h in hits)
+    return {'data_mode': mode, 'total_mentions': len({(h['record_id'], h['start'], h['end']) for h in hits}),
+            'total_posts': sum(r['kind'] == 'post' for r in records.values()),
+            'total_comments': sum(r['kind'] == 'comment' for r in records.values()),
+            'coverage_start': min(dates) if dates else None, 'coverage_end': max(dates) if dates else None,
+            'series': [{'date': d, 'count': c} for d, c in sorted(dates.items())],
+            'platforms': [{'name': n, 'count': c} for n, c in platforms.items()],
+            'categories': [{'name': n, 'count': c} for n, c in cats.items()],
+            'top': [{'id': mid, 'name': by_id[mid]['name'], 'count': c} for mid, c in counts.most_common(12)],
+            'methodology': METHODOLOGY}
+
+
+def graph(mode):
+    from . import semantic_review
+    return semantic_review.build_graph(mode, catalog_path=CATALOG_PATH)
+
+
+def semantic_detail(mid, mode='real'):
+    if not any(item['id'] == mid for item in load_catalog()):
+        return None
+    return _semantic_detail(mid, mode)
+
+
+def _semantic_detail(mid, mode, *, include_relations=False):
+    """Project one checked, request-owned review snapshot for a known ID."""
+    from . import semantic_review
+    document, meta = semantic_review.load_review(catalog_path=CATALOG_PATH) if mode == 'real' else (None, {
+        'status': 'real_only', 'message': '演示模式不展示真实冻结语料的研读证据。'})
+    if document is not None:
+        meta['source_snapshot'] = document['source_snapshot']
+    result = {'relations': semantic_review.expanded_relations(document, mid)} if include_relations else {}
+    return {**result, 'review': semantic_review.expanded_word_review(document, mid) if document else None,
+            'review_meta': meta}
+
+
+def detail(mid, mode):
+    catalog = load_catalog()
+    original = next((m for m in catalog if m['id'] == mid), None)
+    if original is None:
+        return None
+    # Keep the whole catalog for the original heat normalization; only bodies
+    # are selected narrowly, not hits or statistical denominators.
+    records, hits, examples = _detail_snapshot(mode, canonical_ids(original, catalog))
+    stats = compute_stats(catalog, records, hits, mode)
+    item = dict(original, stats=stats[mid])
+    return {'meme': item, 'examples': examples, **_semantic_detail(mid, mode, include_relations=True)}

@@ -1,0 +1,39 @@
+# 本地环境、凭据与缓存；只提交无真实密钥的配置模板。
+.venv/
+.env*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.dsh-permission-recovery/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 依赖和构建产物由锁文件/构建命令恢复。
+frontend/node_modules/
+frontend/dist/
+external/
+
+# 仅保留应用必需的词表、来源审计和研读覆层。
+# 数据库、年度状态/原始响应、采集会话与浏览器配置全部留在本机。
+/data/*
+!/data/catalog.json
+!/data/catalog_audit.json
+!/data/semantic_review.json
+*.sqlite
+*.sqlite3*
+*.db
+*.zip
+
+# 历史实验、验收原始证据与个人研究草稿不进入源码仓库。
+/artifacts/
+/选题调研v3.docx
+/m126_public_index_*.md

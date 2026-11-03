@@ -1,0 +1,91 @@
+.semantic-review{box-sizing:border-box;min-width:0;max-width:100%;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+
+.semantic-review *{box-sizing:border-box}
+
+.semantic-review .sr-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+
+.semantic-review h3{margin:0;color:var(--text);font-size:15px;line-height:1.6}
+
+.semantic-review h4{margin:0 0 8px;color:var(--text);font-size:12px;line-height:1.7}
+
+.semantic-review p{margin:8px 0;line-height:1.85;font-size:inherit}
+
+.semantic-review .sr-summary{color:var(--text);font-size:13px}
+
+.semantic-review .sr-note{color:var(--text);font-size:12px}
+
+.semantic-review .sr-notice{padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:12px}
+
+.semantic-review .sr-badge{display:inline-block;max-width:100%;padding:3px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--accent);font-size:12px;line-height:1.7}
+
+.semantic-review .sr-badge-pending{border-color:var(--border);color:var(--warning);background:var(--surface)}
+
+.semantic-review .sr-badge-rejected{border-color:var(--border);color:var(--danger);background:var(--surface)}
+
+.semantic-review code{color:var(--text);font-size:12px;white-space:normal;overflow-wrap:anywhere}
+
+.semantic-review .sr-senses,.semantic-review .sr-list{margin:10px 0;padding-left:20px}
+
+.semantic-review .sr-senses>li,.semantic-review .sr-list>li{margin:8px 0;padding-left:3px}
+
+.semantic-review .sr-senses>li::marker{color:var(--text)}
+
+.semantic-review .sr-senses p{margin:3px 0}
+
+.semantic-review .sr-fold{margin-top:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);min-width:0}
+
+.semantic-review .sr-fold>summary{padding:9px 11px;color:var(--text);cursor:pointer;font-size:12px;line-height:1.8}
+
+.semantic-review .sr-fold>summary::marker{color:var(--text)}
+
+.semantic-review .sr-fold[open]>summary{border-bottom:1px solid var(--border)}
+
+.semantic-review .sr-fold-body{padding:2px 11px 11px;min-width:0}
+
+.semantic-review summary:focus-visible,.semantic-review a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+.semantic-review a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+.semantic-review a:hover{color:var(--accent)}
+
+.semantic-review .sr-evidence{padding:11px 0;border-bottom:1px solid var(--border);min-width:0}
+
+.semantic-review .sr-evidence:last-child{border-bottom:0;padding-bottom:0}
+
+.semantic-review .sr-evidence blockquote{margin:8px 0;padding:9px 12px;border-left:1px solid var(--border);background:var(--surface);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.9}
+
+.semantic-review .sr-facts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0}
+
+.semantic-review .sr-facts>div{min-width:0}
+
+.semantic-review dt{color:var(--text);font-size:12px}
+
+.semantic-review dd{margin:2px 0 0;color:var(--text);white-space:pre-wrap}
+
+.semantic-review .sr-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+
+.semantic-review .sr-sides>div{min-width:0;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+
+.semantic-review .sr-sides p{margin:3px 0}
+
+.semantic-review.sr-compact{padding:12px;font-size:12px}
+
+.semantic-review.sr-compact .sr-summary{font-size:12px}
+
+.semantic-review.sr-compact h3{font-size:14px}
+
+@media(max-width:600px){.semantic-review{padding:12px}
+.semantic-review .sr-sides{grid-template-columns:minmax(0,1fr)}
+.semantic-review .sr-header{align-items:flex-start}
+.semantic-review .sr-fold-body{padding-left:9px;padding-right:9px}
+}
+
+.semantic-review{font-size:14px;border:0;border-radius:0;background:transparent;padding:12px 0}
+.semantic-review h3{font-size:17px}.semantic-review h4{font-size:14px;margin-top:16px}
+.semantic-review .sr-summary{font-size:14px;color:var(--text)}
+.semantic-review .sr-note,.semantic-review .sr-notice{font-size:13px}
+.semantic-review .sr-fold{border:0;border-top:1px solid var(--border);border-radius:0;background:transparent}
+.semantic-review .sr-fold>summary{padding:12px 0;font-size:14px;color:var(--accent)}
+.semantic-review .sr-fold-body{padding:0 0 14px}.semantic-review .sr-evidence blockquote{font-size:14px;background:var(--panel-light);border-left:1px solid var(--input-border)}
+.semantic-review .sr-sides>div{background:var(--panel-light);border:0;border-radius:4px;padding:14px}
+.semantic-review.sr-compact{font-size:13px;padding:0}.semantic-review.sr-compact .sr-summary{font-size:13px}

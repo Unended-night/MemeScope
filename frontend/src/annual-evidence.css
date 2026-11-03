@@ -1,0 +1,32 @@
+.annual-monthly-evidence{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);min-width:0;max-width:100%}
+
+.annual-monthly-evidence h3{font-size:14px;color:var(--text);margin:0 0 10px}
+
+.annual-evidence-controls label{flex:1;min-width:180px;max-width:100%}
+
+.annual-evidence-controls select{width:100%;min-width:0}
+
+.annual-evidence-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:12px 0}
+
+.annual-evidence-counts>div{border:1px solid var(--border);border-radius:7px;padding:10px;min-width:0;overflow-wrap:anywhere}
+
+.annual-evidence-counts dt{font-size:12px;color:var(--muted);line-height:1.7}
+
+.annual-evidence-counts dd{margin:6px 0 0;color:var(--text);font-size:17px;font-weight:600}
+
+.annual-evidence-list{max-height:620px;max-height:min(620px,calc(70vh / var(--ui-scale)));overflow:auto;overscroll-behavior:contain;padding:4px 8px 4px 4px;border:1px solid var(--border);border-radius:8px}
+
+.annual-evidence-list .example-card{margin-bottom:10px;min-width:0;overflow-wrap:anywhere}
+
+.annual-evidence-list .example-card>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.annual-evidence-list .example-card>small{display:block;line-height:1.9;margin:5px 0}
+
+.annual-evidence-list:focus-visible,.annual-evidence-controls select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@media(max-width:600px){.annual-controls.annual-evidence-controls{display:flex;flex-direction:column;align-items:stretch}
+.annual-controls.annual-evidence-controls label{width:100%;flex:0 0 auto;min-width:0}
+.annual-evidence-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.annual-evidence-counts dd{font-size:15px}
+.annual-evidence-list{max-height:calc(60vh / var(--ui-scale));padding-right:4px}
+}

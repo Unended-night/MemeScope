@@ -1,0 +1,8 @@
+# Compatible runtime for the unchanged legacy start_requests spider.
+# Use with upstream requirements: pip install -r external/weibo-search/requirements.txt -c scripts/weibo_search_constraints.txt
+Scrapy==2.12.0
+w3lib==2.2.1
+Twisted==24.11.0
+pyOpenSSL==24.3.0
+cryptography==44.0.3
+service-identity==24.2.0
