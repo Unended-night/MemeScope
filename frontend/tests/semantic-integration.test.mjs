@@ -34,7 +34,7 @@ function mount(entry = 'Atlas.tsx', exportName = 'default', initialProps = {}, w
   const fetch = (url, options) => new Promise((resolve, reject) => requests.push({ url, options, resolve, reject }))
   const jsx = (type, props, key) => ({ type, props, key })
   const markers = new Proxy({}, { get: (_, key) => `marker-${String(key)}` })
-  const modules = { react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' }, 'react-dom': { createPortal: value => value }, 'lucide-react': markers, 'echarts/core': { use() {} }, 'echarts/charts': markers, 'echarts/components': markers, 'echarts/renderers': markers, three: {}, './semantic-review.css': {}, './semantic-integration.css': {}, './Annual': { default: 'annual' }, './useCatalogReads': { useCatalogReads: () => ({ waitingForAnnual: props.waitingForAnnual ?? false, catalog: { data: null, loading: false, error: '' }, overview: { data: null }, onAnnualUpdated() {}, onAnnualSettled() {} }) } }
+  const modules = { react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' }, 'react-dom': { createPortal: value => value }, 'lucide-react': markers, 'echarts/core': { use() {} }, 'echarts/charts': markers, 'echarts/components': markers, 'echarts/renderers': markers, three: {}, './semantic-review.css': {}, './CorpusEvidence': { CorpusEvidencePanel: 'corpus-evidence', CorpusWordEvidence: 'corpus-word-evidence', CorpusRelationCandidates: 'corpus-pair-evidence' }, './semantic-integration.css': {}, './Annual': { default: 'annual' }, './useCatalogReads': { useCatalogReads: () => ({ waitingForAnnual: props.waitingForAnnual ?? false, catalog: { data: null, loading: false, error: '' }, overview: { data: null }, onAnnualUpdated() {}, onAnnualSettled() {} }) } }
   function load(name) {
     const exports = {}
     new Function('require', 'exports', 'window', 'document', 'fetch', compiled[name])(dependency => { assert.ok(dependency in modules, dependency); return modules[dependency] }, exports, window, document, fetch)
@@ -296,6 +296,27 @@ test('analysis exposes imported context and submits it only after explicit actio
   h.query('select')[0].props.onChange({ target: { value: 'rules' } }); h.flush(); h.click('识别句子含义')
   assert.equal(h.requests.length, 1)
   assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '你真是人才', context: '朋友真诚夸奖修好的设备', mode: 'rules' }); h.unmount()
+})
+test('reviewed examples default off and the original analyze request is unchanged', () => {
+  const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })
+  const checkbox = h.query('input').find(node => node.props.type === 'checkbox')
+  assert.equal(checkbox.props.checked, false); assert.equal(checkbox.props.disabled, false)
+  h.click('识别句子含义'); assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '人才', mode: 'auto' }); h.unmount()
+})
+test('only explicit opt-in sends true and a valid empty reference result stays visibly empty', async () => {
+  const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })
+  h.query('input').find(node => node.props.type === 'checkbox').props.onChange({ target: { checked: true } }); h.flush()
+  h.click('识别句子含义'); assert.equal(JSON.parse(h.requests[0].options.body).use_reviewed_examples, true)
+  await h.resolve(0, { engine: 'llm', model: 'mock-only', warning: '测试渲染夹具', overall_label: 'normal', summary: '仅测试界面，不是真实模型结果', matches: [], request_id: 'mock', reviewed_examples: { enabled: true, snapshot_id: 'ev1-synthetic', status: 'empty', reviewer_kind: 'ai_semantic_reading', examples: [], methodology: '非人工金标', prompt_version: 'meaning-v1.1-reviewed' } })
+  assert.ok(h.query('summary').some(node => text(node).includes('本次携带旧AI研读参考 · 0 条')))
+  assert.ok(text(h.tree).includes('未补造例句')); h.unmount()
+})
+test('rule mode never sends a previously checked reference authorization', () => {
+  const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })
+  h.query('input').find(node => node.props.type === 'checkbox').props.onChange({ target: { checked: true } }); h.flush()
+  h.query('select')[0].props.onChange({ target: { value: 'rules' } }); h.flush()
+  assert.equal(h.query('input').find(node => node.props.type === 'checkbox').props.disabled, true)
+  h.click('识别句子含义'); assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '人才', mode: 'rules' }); h.unmount()
 })
 test('analysis replaces context with each selected input including a text-only one', () => {
   const h = mount('Analysis.tsx', 'default', { initialText: '甲', initialContext: '旧语境' })

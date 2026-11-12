@@ -134,6 +134,63 @@ def annual_monthly_examples(meme_id: str, month: str, cohort: Literal['all', 'ca
         raise HTTPException(422, str(exc)) from exc
 
 
+def _evidence_response(operation, **kwargs):
+    from . import evidence
+    try:
+        return JSONResponse(operation(**kwargs))
+    except evidence.EvidenceError as exc:
+        return JSONResponse({'status': 'unavailable', 'code': exc.code, 'message': exc.message, 'detail': exc.message}, status_code=exc.status_code)
+
+
+@app.get('/api/evidence')
+def corpus_evidence(platform: str = 'tieba', role: str = 'all', month: str = 'all', snapshot_id: str | None = None):
+    from . import evidence
+    return _evidence_response(evidence.summary, platform=platform, role=role, month=month, snapshot_id=snapshot_id)
+
+
+@app.get('/api/evidence/examples')
+def corpus_evidence_examples(meme_id: str, platform: str = 'tieba', role: str = 'all', month: str = 'all',
+                             limit: int = 6, snapshot_id: str | None = None):
+    from . import evidence
+    return _evidence_response(evidence.examples, meme_id=meme_id, platform=platform, role=role, month=month,
+                              limit=limit, snapshot_id=snapshot_id)
+
+
+@app.get('/api/evidence/cooccurrence')
+def corpus_evidence_cooccurrence(platform: str = 'tieba', role: str = 'all', month: str = 'all', limit: int = 20,
+                                 snapshot_id: str | None = None, left_id: str | None = None, right_id: str | None = None):
+    from . import evidence
+    return _evidence_response(evidence.cooccurrence, platform=platform, role=role, month=month, limit=limit,
+                              snapshot_id=snapshot_id, left_id=left_id, right_id=right_id)
+
+
+def _reviewed_product_response(operation, snapshot_id):
+    from . import evidence, reviewed_examples
+
+    def read_product():
+        # Preserve wrong-ID 409 / missing-source 503 before pilot-specific errors.
+        manifest, _ = evidence.require_snapshot(snapshot_id)
+        try:
+            return {**operation(manifest['snapshot_id']), 'snapshot_id': manifest['snapshot_id']}
+        except reviewed_examples.Unavailable as exc:
+            raise evidence.EvidenceError(503, 'reviewed_examples_unavailable',
+                                         '旧AI研读参考或待人工标注资料暂不可用；不会自动生成或冒充空结果。') from exc
+
+    return _evidence_response(read_product)
+
+
+@app.get('/api/evidence/pilot')
+def corpus_evidence_pilot(snapshot_id: str | None = None):
+    from . import reviewed_examples
+    return _reviewed_product_response(reviewed_examples.status, snapshot_id)
+
+
+@app.get('/api/evidence/review-template')
+def corpus_evidence_review_template(snapshot_id: str | None = None):
+    from . import reviewed_examples
+    return _reviewed_product_response(reviewed_examples.template, snapshot_id)
+
+
 @app.get('/api/graph')
 def graph(data_mode: Mode = 'real'):
     return store.graph(data_mode)
@@ -151,6 +208,7 @@ class AnalysisInput(BaseModel):
     text: str = Field(min_length=1, max_length=3000)
     context: str = Field(default='', max_length=10000)
     mode: Literal['auto', 'llm', 'rules'] = 'auto'
+    use_reviewed_examples: bool = False
 
 
 @app.post('/api/analyze')
@@ -158,8 +216,13 @@ async def analyze(body: AnalysisInput):
     if not body.text.strip():
         raise HTTPException(422, '请输入非空句子。')
     try:
+        if body.use_reviewed_examples:
+            return await semantics.analyze(body.text, body.context, body.mode, use_reviewed_examples=True)
         return await semantics.analyze(body.text, body.context, body.mode)
     except ValueError as exc:
+        from .reviewed_examples import Unavailable
+        if isinstance(exc, Unavailable):
+            raise HTTPException(503, '旧AI研读参考资料暂不可用；未调用模型、未回落到规则预览。') from exc
         raise HTTPException(409, str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(502, str(exc)) from exc

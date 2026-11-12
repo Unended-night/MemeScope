@@ -6,6 +6,7 @@ import type { DataMode, Meme, MemeDetail, Status } from './types'
 import { exportJson, number, safeUrl, useApi } from './api'
 import { Chart, COLORS, EmptyState, ErrorState, Loading, Modal, ModeBadge, SectionTitle, TextLink, chartBase } from './ui'
 import { EmbeddedWordReview, ReviewedRelations } from './SemanticReviewIntegration'
+import { CorpusEvidencePanel, CorpusWordEvidence } from './CorpusEvidence'
 
 interface Props { mode: DataMode; revision: number; status: Status | null; focusId: string | null; clearFocus: () => void; onAtlas: (id?: string) => void; onAnalyze: (text: string, context?: string) => void; onData: () => void }
 export default function CatalogPage({ mode, revision, status, focusId, clearFocus, onAtlas, onAnalyze, onData }: Props) {
@@ -45,6 +46,7 @@ export default function CatalogPage({ mode, revision, status, focusId, clearFocu
       <div className="panel ranking-panel"><SectionTitle title="语料提及排行" action={<Flame size={18} className="amber-text" />} />{waitingForAnnual ? <Loading text="等待年度样本首次读取完成" /> : hasStats && overview.data?.top.some(item => item.count > 0) ? <div className="ranking-list">{overview.data.top.filter(item => item.count > 0).slice(0, 5).map((item, index) => <button key={item.id} onClick={() => setSelected(item.id)}><span className={`rank rank-${index}`}>{String(index + 1).padStart(2, '0')}</span><span>{item.name}<span className="rank-bar"><i style={{ width: `${item.count / Math.max(overview.data!.top[0].count, 1) * 100}%` }} /></span></span><strong>{number(item.count)}<small>次</small></strong></button>)}</div> : <div className="waiting-ranking"><span className="tiny-dot" />暂无可排名的提及数据<p>导入后的真实命中将出现在这里</p></div>}<div className="panel-footnote">统计口径：当前{mode === 'real' ? '真实' : '演示'}数据集梗提及</div></div>
       <button className="atlas-promo" onClick={() => onAtlas()}><span className="promo-link"><GitBranch size={17} />查看有证据的词条关系<ArrowUpRight size={17} /></span></button>
     </aside></div>
+    <CorpusEvidencePanel mode={mode} onAnalyze={onAnalyze} />
     {mode === 'real' && <AnnualPanel revision={revision} onMeme={setSelected} onUpdated={onAnnualUpdated} onSettled={onAnnualSettled} />}
     {selected && <MemeDrawer id={selected} enabled={!waitingForAnnual} mode={mode} revision={revision} onClose={() => setSelected(null)} onAtlas={id => { setSelected(null); onAtlas(id) }} onAnalyze={(text, context) => { setSelected(null); onAnalyze(text, context) }} />}
   </>
@@ -68,6 +70,7 @@ export function MemeDrawer({ id, mode, revision, enabled = true, onClose, onAtla
       <div className="detail-badges"><span className="category-tag"><i />原分类：{meme.category}</span><ModeBadge mode={mode} /></div>
       <EmbeddedWordReview id={id} mode={mode} review={data?.review} meta={data?.review_meta} />
       <ReviewedRelations id={id} mode={mode} links={data?.relations} meta={data?.review_meta} />
+      <CorpusWordEvidence id={id} mode={mode} onAnalyze={onAnalyze} />
       <details className="semantic-original"><summary tabIndex={0}>待审原词表资料（保持原文；不是已核实结论）</summary><div className="semantic-original-content">
         <p>以下定义、别名、表达机制、使用边界及年代均为原表陈述。AI建议单独列出，不覆盖原文；未据此推断历史出处。</p>
         {meme.period && <p><Clock3 size={12} />原表年代：{meme.period}</p>}

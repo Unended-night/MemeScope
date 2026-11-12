@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { CatalogEvidence, ExternalEvidence, ReviewSupportStatus, SavedContext, SemanticRelation, SemanticRelationType, WordReview, WordSense } from './semantic-review-types'
 import './semantic-review.css'
+import { CorpusRelationCandidates } from './CorpusEvidence'
 
 export const SEMANTIC_RELATION_LABELS: Record<SemanticRelationType, string> = {
   duplicate_entry: '同词形资料', lexical_variant: '词形变体', shared_referent: '同一指称', near_meaning: '局部语义近似',
@@ -172,5 +173,6 @@ export function RelationEvidencePanel({ relation }: { relation: SemanticRelation
     <CatalogEvidenceList evidence={relatedCatalog} mismatched={catalog.length - relatedCatalog.length} />
     <Fold title={`冻结语境证据（${evidence.length} 条）`}><ContextCaution />{evidence.length ? evidence.map((item, index) => <SavedEvidence key={`${item.source_id}-${index}`} context={item} />) : <p className="sr-note">未附冻结语境正文。外部来源若有，则单独列示。</p>}</Fold>
     <ExternalEvidenceList evidence={external} />
+    {accepted && <CorpusRelationCandidates key={`${relation.source}-${relation.target}`} leftId={relation.source} rightId={relation.target} />}
   </section>
 }

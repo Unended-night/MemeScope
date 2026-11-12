@@ -12,6 +12,8 @@ SOURCE = ROOT / 'artifacts/tieba-year/repair-api28-20261106'
 
 @pytest.fixture
 def resolution(tmp_path, monkeypatch):
+    if not SOURCE.exists():
+        pytest.skip('私有历史事故夹具未随仓库分发；需要完整本地repair-api28-20261106材料。')
     spec = importlib.util.spec_from_file_location('missing_topic_resolution_test', SOURCE / 'resolve_source_stop.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

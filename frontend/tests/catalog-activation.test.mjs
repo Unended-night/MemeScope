@@ -42,6 +42,7 @@ function mount(initialMode = 'real') {
     './ui': { Loading: 'loading', EmptyState: 'empty', ErrorState: 'error', Chart: 'chart', ModeBadge: 'badge', SectionTitle: 'title', TextLink: 'textlink', Modal: 'modal', chartBase: {}, COLORS: ['violet'], RELATIONS: {} },
     './AnnualMonthlyEvidence': { default: 'monthly-evidence' }, './annual.css': {},
     './SemanticReviewIntegration': { EmbeddedWordReview: 'word-review', ReviewedRelations: 'reviewed-relations' },
+    './CorpusEvidence': { CorpusEvidencePanel: 'corpus-evidence', CorpusWordEvidence: 'corpus-word-evidence' },
   }
   function load(name) {
     const exports = {}
