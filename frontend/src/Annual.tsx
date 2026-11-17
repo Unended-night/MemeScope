@@ -20,6 +20,8 @@ export function useAnnualReport(revision: number, onUpdated?: () => void, scope:
   useEffect(() => {
     let alive = true
     let timer: number | undefined
+    let running = false
+    let lastDataRevision: string | null | undefined
     const controller = new AbortController()
     const refresh = async () => {
       setSnapshot(current => ({ scope, data: current.scope === scope ? current.data : null, error: current.scope === scope ? current.error : '', busy: true }))
@@ -27,11 +29,14 @@ export function useAnnualReport(revision: number, onUpdated?: () => void, scope:
         const next = await api<AnnualReport>(`/annual?cohort=${scope}`, { signal: controller.signal })
         if (!alive) return
         if (next.cohort?.scope !== scope) throw new Error('报告样本范围与请求不符，未显示该响应')
-        setSnapshot({ scope, data: next, error: '', busy: true }); onUpdated?.()
+        running = next.campaign.status === 'running'
+        const changed = next.data_revision === undefined || (next.data_revision !== null && next.data_revision !== lastDataRevision)
+        lastDataRevision = next.data_revision
+        setSnapshot({ scope, data: next, error: '', busy: true }); if (changed) onUpdated?.()
       } catch (cause) {
         if (alive) setSnapshot(current => ({ ...current, error: cause instanceof Error ? cause.message : '年度样本读取失败' }))
       } finally {
-        if (alive) { setSnapshot(current => ({ ...current, busy: false })); timer = window.setTimeout(refresh, 15000); onSettled?.() }
+        if (alive) { setSnapshot(current => ({ ...current, busy: false })); if (running) timer = window.setTimeout(refresh, 15000); onSettled?.() }
       }
     }
     void refresh()
@@ -86,8 +91,8 @@ export default function AnnualPanel({ revision, onMeme, onUpdated, onSettled }: 
       </div> : <div>此报告尚未提供采样质量字段；未把缺失统计当作0。</div>)}</details>
     </div>
     {!data ? error ? <ErrorState message={error} retry={() => setRetry(value => value + 1)} /> : <Loading text={`正在读取${SCOPES[scope]}和覆盖状态`} /> : <>
-      <div className="annual-refresh" role="status">请求结束15秒后自动更新 · {busy ? '正在更新' : '已同步'} · 最近读取 {new Date(data.generated_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（上海） · 任务：{STATUS[data.campaign.status] || data.campaign.status}</div>
-      {error && <div className="notice" role="alert">自动刷新失败，以下保留上次成功快照：{error}</div>}
+      <div className="annual-refresh" role="status">{data.campaign.status === 'running' ? '采集运行中，每15秒检查更新' : '采集未运行，不自动刷新；需要时点击“刷新样本”'} · {busy ? '正在读取' : '已显示快照'} · 统计快照生成 {new Date(data.generated_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（上海） · 任务：{STATUS[data.campaign.status] || data.campaign.status}</div>
+      {error && <div className="notice" role="alert">读取失败，以下保留上次成功快照：{error}</div>}
       {data.warning && <div className="notice">{data.warning}</div>}
       {!data.cohort.available && <div className="notice" role="status">尚无有效的当前任务 ID。{scope === 'campaign' ? '当前范围无样本，不会回退为全部年度真实样本。' : '仍可查看全部年度真实样本；切换为仅本任务时不会使用其他样本。'}</div>}
       <p className="annual-scope-context">当前统计范围：<strong>{SCOPES[scope]}</strong> · 全部年度真实样本 {number(data.cohort.all_sample_posts)} 帖（本任务已观察 {number(data.cohort.current_campaign_posts)} / 其他真实帖 {number(data.cohort.other_real_posts)}）。覆盖矩阵与主队列请求不随样本范围改变。</p>

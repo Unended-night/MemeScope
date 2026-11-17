@@ -13,7 +13,7 @@ const SUPPORT_LABELS: Record<ReviewSupportStatus, string> = {
   unresolved: '尚未消歧 / 依据不足', external_evidence_support: '外部来源支持（限所注主张）',
 }
 const STATUS_LABELS = {
-  accepted: 'AI复核接受', candidate: '候选 · 尚未通过复核', pending: '待核 · 尚未确定',
+  accepted: '已收录', candidate: '候选 · 尚未通过复核', pending: '待核 · 尚未确定',
   rejected: '已拒绝 · 不作为成立关系', downgraded: '已降级 · 不作为成立关系',
 }
 const hasText = (value?: string | null) => Boolean(value?.trim())
@@ -33,9 +33,6 @@ function SourceLink({ url, label }: { url?: string | null; label: string }) {
 function Fold({ title, children }: { title: string; children: ReactNode }) {
   // Explicit tabindex also lets the existing parent Modal focus trap discover summaries.
   return <details className="sr-fold"><summary tabIndex={0}>{title}</summary><div className="sr-fold-body">{children}</div></details>
-}
-function IdentityNote() {
-  return <p className="sr-note">AI逐义研读与逐边复核，不是人类专家审核；未测得语义准确率。</p>
 }
 function ContextCaution() {
   return <p className="sr-note">引用或元语言讨论不等于作者在攻击；不能仅凭词形推断作者意图。来源链接未作在线可用性核验。</p>
@@ -103,7 +100,7 @@ function WordDetails({ review }: { review: WordReview }) {
       {boundaries.length ? <ul className="sr-list">{boundaries.map((note, index) => <li key={index}>{note}</li>)}</ul> : <p className="sr-note">未提供边界说明；不表示此词没有歧义。</p>}
     </Fold>
     <Fold title={`原表修订建议（${corrections.length} 条，未改原表）`}>
-      <p className="sr-note">以下只是另列的AI修订建议及理由，不表示原词表已经修改。</p>
+      <p className="sr-note">以下建议供核对，不表示原词表已经修改。</p>
       {corrections.length ? corrections.map((item, index) => <article className="sr-evidence" key={`${item.field}-${index}`}>
         <h4>建议字段：{item.field}</h4><p>{item.proposal}</p><p className="sr-note">理由：{item.reason || '未提供修订理由。'}</p>
       </article>) : <p className="sr-note">未提供修订建议，不等于原表已获证实。</p>}
@@ -126,17 +123,19 @@ function WordDetails({ review }: { review: WordReview }) {
 export function WordReviewPanel({ review, compact = false }: { review: WordReview; compact?: boolean }) {
   const senses = review.senses ?? [], evidence = review.evidence_reviews ?? [], external = review.external_evidence ?? []
   const hasBody = evidence.some(item => item.context?.source_id === item.source_id && hasText(item.context?.excerpt)) || external.some(item => hasText(item.excerpt))
-  return <section className={`semantic-review${compact ? ' sr-compact' : ''}`} aria-label={`${review.id} 的AI逐义研读`}>
-    <div className="sr-header"><h3>逐义研读 <code>{review.id}</code></h3><span className="sr-badge">{review.support_status ? SUPPORT_LABELS[review.support_status] || '证据状态未识别' : '证据状态未提供'}</span></div>
-    <IdentityNote />
+  return <section className={`semantic-review${compact ? ' sr-compact' : ''}`} aria-label={`${review.id} 的词义与用法`}>
+    <div className="sr-header"><h3>词义与用法 <code>{review.id}</code></h3><span className="sr-badge">{review.support_status ? SUPPORT_LABELS[review.support_status] || '证据状态未识别' : '证据状态未提供'}</span></div>
     <p className="sr-summary">{review.reading_summary || '尚未提供研读摘要，不补写词义结论。'}</p>
-    <p className="sr-note">证据状态来自研读稿，只支持所注明的义项或主张，不代表整词全语境已核实；判读条数不等于语义频率或支持强度。</p>
-    {review.evidence_count != null && <p className="sr-note">摘要报告的证据记录数：{review.evidence_count}；本面板实际附逐源记录：{evidence.length}。计数不替代证据正文。</p>}
+    <Fold title="资料说明">
+      <p className="sr-note">只支持所注明的义项或主张，不代表整词全语境已核实；判读条数不等于语义频率或支持强度。</p>
+      <p className="sr-note">资料包含自动研读结果；未标注人工确认的记录不视为人工结论，尚无语义准确率。</p>
+      {review.evidence_count != null && <p className="sr-note">摘要报告的证据记录数：{review.evidence_count}；本面板实际附逐源记录：{evidence.length}。计数不替代证据正文。</p>}
+    </Fold>
     {!hasBody && <p className="sr-notice" role="note">本面板暂无可展示的已核实证据正文；这不表示其他记录不存在，也不据摘要状态补造证据。</p>}
     <h4>明确义项（{senses.length} 项）</h4>
     {senses.length ? <SenseList senses={compact ? senses.slice(0, 2) : senses} /> : <p className="sr-note">未提供分义项记录。</p>}
     {compact && senses.length > 2 && <Fold title={`展开其余 ${senses.length - 2} 个义项`}><SenseList senses={senses.slice(2)} start={3} /></Fold>}
-    {compact ? <Fold title="完整研读：边界、修订与逐源证据"><WordDetails review={review} /></Fold> : <WordDetails review={review} />}
+    {compact ? <Fold title="更多用法与来源"><WordDetails review={review} /></Fold> : <WordDetails review={review} />}
   </section>
 }
 
@@ -153,26 +152,27 @@ export function RelationEvidencePanel({ relation }: { relation: SemanticRelation
   return <section className="semantic-review" aria-label={`${relation.source} 与 ${relation.target} 的逐边证据`}>
     <div className="sr-header"><h3>{SEMANTIC_RELATION_LABELS[relation.type] || '未识别关系类型'}</h3><span className={`sr-badge${accepted ? '' : relation.status === 'rejected' ? ' sr-badge-rejected' : ' sr-badge-pending'}`}>{STATUS_LABELS[relation.status] || '状态未识别'}</span></div>
     {!accepted && <p className="sr-notice" role="note"><strong>不是已成立关系。</strong> 此条仅展示候选或处置记录，不应作为已接受的语义边。</p>}
-    <IdentityNote />
     {relation.type === 'construction_extension' && <p className="sr-notice" role="note">共时称呼构式只分析当前形式与称呼功能：核心称呼进入另一表达框架；不表示已核实历史先后或首创。</p>}
     {relation.type === 'evaluative_application' && <p className="sr-notice" role="note">语境评价套用方向：评价表达 → 被套用标签。只限已读具体语境中对该标签所称对象的评价，不是近义、因果或全称事实。</p>}
-    {relation.id && <p className="sr-note">关系记录：<code>{relation.id}</code></p>}
     <h4>具体主张</h4><p className="sr-summary">{relation.claim || '未提供主张。'}</p>
     <dl className="sr-sides">{sides.map(side => <div key={side.title}><dt>{side.title}</dt><dd><code>{side.id}</code>{side.key && <p>义项key：<code>{side.key}</code></p>}{side.label && <p>{side.label}</p>}{!side.key && !side.label && <p className="sr-note">{duplicate ? '未绑定义项；同词形资料不自动表示同义。' : '未提供限定义项；不能推断全语境关系。'}</p>}</dd></div>)}</dl>
-    <h4>判断理由</h4><p>{relation.rationale || '未提供关系理由。'}</p>
-    <Fold title="限定条件、反例与不能推出的结论"><p>{relation.counterexample_or_limit || '未提供反例或限制；不能据此扩大主张。'}</p><p className="sr-note">分类邻接、未消歧共现或图上距离不是这条语义关系的证明；成组引用不自动证明共同来源。</p></Fold>
-    <p className="sr-note">定性信心：{({ high: '高', medium: '中', low: '低' })[relation.confidence] || '未提供'}。高 / 中 / 低是AI定性判断，不是概率或准确率。</p>
-    <Fold title="AI逐边复核身份与决定">
-      {relation.cross_review ? <dl className="sr-facts"><div><dt>AI复核者标识（不是人类专家身份）</dt><dd>{relation.cross_review.reviewer || '未提供'}</dd></div><div><dt>记录中的复核决定</dt><dd>{relation.cross_review.decision || '未提供'}</dd></div><div><dt>复核理由</dt><dd>{relation.cross_review.reason || '未提供'}</dd></div></dl>
-        : <p className="sr-notice">未提供AI复核者、决定或理由记录；状态标签不能替代逐边复核记录。</p>}
-      <p className="sr-note">AI之间结论一致不等于独立人类验证；接受也只限于上面的具体主张与义项。</p>
-    </Fold>
+    <h4>依据与适用范围</h4><p>{relation.rationale || '未提供关系理由。'}</p>
+    {relation.cross_review && <p className="sr-note">补充说明：{relation.cross_review.reason || '未提供'}</p>}
+    <p>{relation.counterexample_or_limit || '未提供反例或限制；不能据此扩大主张。'}</p>
     {!hasBody && (hasCatalogQuotation
       ? <p className="sr-note">已附双端范围内的原表字段引用；未附自然语料或外部证据摘录，不能据原表引用补出语境结论。</p>
       : <p className="sr-notice" role="note">暂无可展示的已核实证据正文；不补造例句、链接或关系依据。</p>)}
-    <CatalogEvidenceList evidence={relatedCatalog} mismatched={catalog.length - relatedCatalog.length} />
-    <Fold title={`冻结语境证据（${evidence.length} 条）`}><ContextCaution />{evidence.length ? evidence.map((item, index) => <SavedEvidence key={`${item.source_id}-${index}`} context={item} />) : <p className="sr-note">未附冻结语境正文。外部来源若有，则单独列示。</p>}</Fold>
-    <ExternalEvidenceList evidence={external} />
+    <Fold title="依据与来源">
+      {relation.id && <p className="sr-note">关系记录：<code>{relation.id}</code></p>}
+      <p className="sr-note">定性信心：{({ high: '高', medium: '中', low: '低' })[relation.confidence] || '未提供'}。高 / 中 / 低是定性判断，不是概率或准确率。</p>
+      {relation.cross_review ? <dl className="sr-facts"><div><dt>记录来源</dt><dd>{relation.cross_review.reviewer || '未提供'}</dd></div><div><dt>记录决定</dt><dd>{relation.cross_review.decision || '未提供'}</dd></div></dl>
+        : <p className="sr-notice">未提供复核者、决定或理由记录；状态标签不能替代原始判断记录。</p>}
+      <p className="sr-note">记录包含自动研读结果，不代表独立人工验证；收录仅限上述主张与义项。</p>
+      <p className="sr-note">分类邻接、未消歧共现或图上距离不是这条语义关系的证明；成组引用不自动证明共同来源。</p>
+      <CatalogEvidenceList evidence={relatedCatalog} mismatched={catalog.length - relatedCatalog.length} />
+      <Fold title={`冻结语境证据（${evidence.length} 条）`}><ContextCaution />{evidence.length ? evidence.map((item, index) => <SavedEvidence key={`${item.source_id}-${index}`} context={item} />) : <p className="sr-note">未附冻结语境正文。外部来源若有，则单独列示。</p>}</Fold>
+      <ExternalEvidenceList evidence={external} />
+    </Fold>
     {accepted && <CorpusRelationCandidates key={`${relation.source}-${relation.target}`} leftId={relation.source} rightId={relation.target} />}
   </section>
 }

@@ -48,7 +48,7 @@ test('revision 1→2→3 surge keeps ONE initial request and queues exactly ONE 
   assert.equal(h.requests[0].url, '/api/memes?data_mode=real')
   assert.deepEqual([...h.timers.values()].map(t => t.delay), [20000], 'api timeout is unchanged')
   await h.resolve(0, { version: 'initial' })
-  assert.equal(h.requests.length, 2); assert.deepEqual(h.value, { data: null, loading: true, error: '' })
+  assert.equal(h.requests.length, 2); assert.deepEqual(h.value, { data: { version: 'initial' }, loading: true, error: '' })
   assert.equal(h.requests[0].options.signal.aborted, false)
   await h.resolve(1, { version: 'latest' })
   assert.equal(h.requests.length, 2); assert.deepEqual(h.value, { data: { version: 'latest' }, loading: false, error: '' })
@@ -67,12 +67,12 @@ test('more revisions during the queued refresh coalesce to one further request, 
   h.unmount()
 })
 
-test('same revision rerenders never refetch; settled revision change starts once and clears stale data', async () => {
+test('same revision rerenders never refetch; settled revision change retains last successful data', async () => {
   const h = mount('/overview?data_mode=real', 8)
   h.revise(8); h.render(); assert.equal(h.requests.length, 1)
   await h.resolve(0, { count: 4 }); h.revise(8); assert.equal(h.requests.length, 1)
   h.revise(9); assert.equal(h.requests.length, 2)
-  assert.deepEqual(h.value, { data: null, loading: true, error: '' })
+  assert.deepEqual(h.value, { data: { count: 4 }, loading: true, error: '' })
   assert.equal(h.requests[0].options.signal.aborted, false)
   await h.resolve(1, { count: 5 }); assert.equal(h.value.data.count, 5)
   h.unmount()
@@ -147,6 +147,17 @@ test('failed request still starts exactly one dirty refresh and allows recovery'
   await h.resolve(1, { value: null, count: 0 })
   assert.deepEqual(h.value, { data: { value: null, count: 0 }, loading: false, error: '' })
   assert.equal(h.requests.length, 2); h.unmount()
+})
+
+test('same-path refresh failure retains the last successful data and visible error', async () => {
+  const h = mount('/overview?data_mode=real')
+  const previous = { count: 4, heat_score: null }
+  await h.resolve(0, previous)
+  h.revise(1); assert.equal(h.value.data, previous); assert.equal(h.value.loading, true)
+  await h.resolve(1, { detail: 'REFRESH_FAILED' }, 503)
+  assert.deepEqual(h.value, { data: previous, loading: false, error: 'REFRESH_FAILED' })
+  h.render(); assert.equal(h.requests.length, 2, 'failure does not schedule automatic retries')
+  h.unmount()
 })
 
 test('clean failure stays visible without retry; manual settled revision clears error and retries once', async () => {

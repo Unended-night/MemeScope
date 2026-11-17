@@ -59,7 +59,7 @@ test('word summary, distinct senses, usage and scoped support are retained', () 
   assert.match(output, /literal测试普通义语用功能：正常指称/)
   assert.match(output, /quoted测试引用义语用功能：元语言讨论/)
   assert.match(output, /只支持所注明的义项或主张，不代表整词全语境已核实/)
-  assert.match(output, /不是人类专家审核；未测得语义准确率/)
+  assert.match(output, /自动研读结果；未标注人工确认的记录不视为人工结论/)
 })
 
 test('ordinary meaning boundaries and correction proposals are separate, folded, not applied', () => {
@@ -92,7 +92,7 @@ test('compact overview count is not mistaken for attached or verified evidence',
   assert.match(html, /<summary tabindex="0">展开其余 1 个义项/)
   assert.match(html, /<ol class="sr-senses" start="3">/)
   assert.match(text(html), /测试第三义项/)
-  assert.match(html, /<summary tabindex="0">完整研读：边界、修订与逐源证据/)
+  assert.match(html, /<summary tabindex="0">更多用法与来源/)
 })
 
 test('source ID with reading and reason never becomes an invented link', () => {
@@ -164,9 +164,9 @@ test('a URL without an excerpt cannot substitute for verified evidence', () => {
 
 test('accepted edge shows claim, both senses, rationale, limits and AI reviewer', () => {
   const html = edge(), output = text(html)
-  for (const expected of [/AI复核接受/, /仅在测试义项下局部相近/, /left-key/, /right-key/, /左侧测试义项/, /右侧测试义项/, /测试理由/, /不能推出两词同源或完全同义/, /AI fixture reviewer/, /只接受上述限定主张/]) assert.match(output, expected)
-  assert.match(output, /AI复核者标识（不是人类专家身份）/)
-  assert.match(output, /AI之间结论一致不等于独立人类验证/)
+  for (const expected of [/已收录/, /仅在测试义项下局部相近/, /left-key/, /right-key/, /左侧测试义项/, /右侧测试义项/, /测试理由/, /不能推出两词同源或完全同义/, /AI fixture reviewer/, /只接受上述限定主张/]) assert.match(output, expected)
+  assert.match(output, /记录来源/)
+  assert.match(output, /自动研读结果，不代表独立人工验证/)
   assert.doesNotMatch(output, /不是已成立关系。/)
 })
 
@@ -175,8 +175,8 @@ for (const status of ['candidate', 'pending', 'rejected', 'downgraded'] as Relat
     const html = edge({ status, cross_review: null }), output = text(html)
     assert.match(output, /不是已成立关系/)
     assert.match(output, /不应作为已接受的语义边/)
-    assert.match(output, /未提供AI复核者、决定或理由记录/)
-    assert.doesNotMatch(output, /AI复核接受/)
+    assert.match(output, /未提供复核者、决定或理由记录/)
+    assert.doesNotMatch(output, /已收录/)
     assert.ok(html.indexOf('不是已成立关系') < html.indexOf('<details'))
   })
 }
@@ -185,7 +185,7 @@ for (const confidence of ['high', 'medium', 'low'] as const) {
   test(`confidence ${confidence} stays qualitative, never a probability`, () => {
     const output = text(edge({ confidence }))
     assert.match(output, /定性信心：[高中低]/)
-    assert.match(output, /是AI定性判断，不是概率或准确率/)
+    assert.match(output, /是定性判断，不是概率或准确率/)
     assert.doesNotMatch(output, /\d+(?:\.\d+)?%/)
   })
 }
@@ -285,7 +285,7 @@ test('catalog evidence never upgrades a pending relation into an accepted semant
   const output = text(edge({ status: 'pending', evidence_details: [], catalog_evidence: catalogEvidence }))
   assert.match(output, /不是已成立关系/)
   assert.match(output, /原表字段引用/)
-  assert.doesNotMatch(output, /AI复核接受/)
+  assert.doesNotMatch(output, /已收录/)
 })
 
 test('catalog-only support label does not deny separately supplied external evidence', () => {
@@ -294,6 +294,24 @@ test('catalog-only support label does not deny separately supplied external evid
   assert.match(output, /测试外部来源/); assert.match(output, /只支持测试主张/)
   assert.match(output, /只支持所注明的义项或主张，不代表整词全语境已核实/)
   assert.doesNotMatch(output, /仅原词表材料/)
+})
+
+test('word presentation leads with meaning and keeps provenance in a closed disclosure', () => {
+  const html = word(), primary = text(html.split('<details')[0])
+  assert.match(primary, /词义与用法/)
+  assert.match(primary, /组件测试摘要/)
+  assert.doesNotMatch(primary, /AI逐义研读|人类专家审核|已人工复核/)
+  assert.match(html, /<summary tabindex="0">资料说明/)
+  assert.match(text(html), /未标注人工确认的记录不视为人工结论/)
+})
+
+test('relationship explanation integrates the decision reason and limits without a review-only section', () => {
+  const html = edge(), primary = text(html.split('<details')[0])
+  for (const expected of [/已收录/, /测试理由/, /只接受上述限定主张/, /不能推出两词同源或完全同义/]) assert.match(primary, expected)
+  assert.doesNotMatch(primary, /AI fixture reviewer|AI复核|已人工复核/)
+  assert.match(html, /<summary tabindex="0">依据与来源/)
+  assert.match(text(html), /AI fixture reviewer/)
+  assert.doesNotMatch(html, /<summary[^>]*>[^<]*复核身份/)
 })
 
 test('native closed details have accessible summaries; CSS is scoped and responsive', () => {

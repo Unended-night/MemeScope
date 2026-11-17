@@ -123,7 +123,12 @@ def legacy_overview(catalog, records, hits, mode):
 
 def legacy_response(mode, q='', category='', sort='heat'):
     catalog = store.load_catalog()
-    records, hits = store.dataset(mode)
+    with store.connect() as con:
+        con.execute('BEGIN')
+        records = {r['id']: dict(r) for r in con.execute(
+            'SELECT * FROM records INDEXED BY record_mode WHERE data_mode=?', (mode,))}
+        hits = [dict(h) for h in con.execute(
+            'SELECT h.* FROM hits h JOIN records r INDEXED BY record_mode ON r.id=h.record_id WHERE r.data_mode=?', (mode,))]
     all_items = legacy_catalog(catalog, records, hits, mode)
     overview = legacy_overview(catalog, records, hits, mode)
     items = all_items
@@ -216,7 +221,7 @@ def test_combined_materializes_once_and_shares_identity_outside_lock(client, mon
     assert calls == [(mode, True)]
     assert projections == ['catalog', 'overview']
     assert sum(sql == 'BEGIN' for sql in queries) == 1
-    assert sum(sql.startswith('SELECT ' + store.STATISTICS_COLUMNS + ' FROM records') for sql in queries) == 1
+    assert sum(sql.startswith('SELECT ' + store.STATISTICS_COLUMNS + ',rowid AS _rowid FROM records') for sql in queries) == 1
     assert sum(sql.startswith('SELECT h.') for sql in queries) == 1
     assert sum(sql.startswith('SELECT ') for sql in queries) == 2
 

@@ -15,6 +15,8 @@ from typing import Any
 from ipaddress import ip_address
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from .read_cache import ProjectionCache, database_sources, source_signature
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 CATALOG_PATH = DATA / 'catalog.json'
@@ -52,6 +54,8 @@ def init_db():
             data_mode TEXT NOT NULL CHECK(data_mode IN ('real','demo')),
             query TEXT, batch TEXT, metadata TEXT DEFAULT '{}');
         CREATE INDEX IF NOT EXISTS record_mode ON records(data_mode);
+        CREATE INDEX IF NOT EXISTS record_statistics ON records(
+            data_mode,id,platform,kind,published_at,likes,comments,shares);
         CREATE INDEX IF NOT EXISTS record_post ON records(platform,post_id);
         CREATE TABLE IF NOT EXISTS hits (
             record_id TEXT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
@@ -352,9 +356,27 @@ STATISTICS_COLUMNS = 'id,platform,kind,published_at,likes,comments,shares'
 
 
 def _read_dataset(con, mode, statistics_only):
-    columns = STATISTICS_COLUMNS if statistics_only else '*'
-    records = {r['id']: dict(r) for r in con.execute(f'SELECT {columns} FROM records WHERE data_mode=?', (mode,))}
-    hits = [dict(h) for h in con.execute('SELECT h.* FROM hits h JOIN records r ON r.id=h.record_id WHERE r.data_mode=?', (mode,))]
+    if statistics_only:
+        # Include SQLite's insertion identity, but never expose it. Without an
+        # SQL ORDER BY the covering index can serve this read without bodies,
+        # contexts or metadata; sorting here preserves the legacy row order.
+        rows = con.execute(f'SELECT {STATISTICS_COLUMNS},rowid AS _rowid FROM records WHERE data_mode=?', (mode,))
+        records = {}
+        for row in sorted(rows, key=lambda row: row['_rowid']):
+            record = dict(row)
+            record.pop('_rowid')
+            records[record['id']] = record
+    else:
+        records = {r['id']: dict(r) for r in con.execute(
+            'SELECT * FROM records WHERE data_mode=? ORDER BY rowid', (mode,))}
+    # A new covering index must not silently change the first twelve examples
+    # or tied overview entries. Freeze the former record/primary-key ordering.
+    rows = con.execute('SELECT h.*,r.rowid AS _rowid FROM hits h JOIN records r ON r.id=h.record_id WHERE r.data_mode=?', (mode,))
+    hits = []
+    for row in sorted(rows, key=lambda row: (row['_rowid'], row['meme_id'], row['start'], row['end'])):
+        hit = dict(row)
+        hit.pop('_rowid')
+        hits.append(hit)
     return records, hits
 
 
@@ -367,46 +389,80 @@ def dataset(mode='real', *, statistics_only=False):
         return _read_dataset(con, mode, statistics_only)
 
 
-def _detail_snapshot(mode, wanted):
-    """Read all statistics, but materialize bodies only for the selected examples.
+_DETAIL_STATISTICS_CACHE = ProjectionCache(maxsize=2)
 
-    Examples and their saved parents use the same transaction as statistics.
-    No cross-request cache: later reads still see imported or updated records.
-    """
-    with READ_MATERIALIZATION_LOCK, connect() as con:
-        con.execute('BEGIN')
+
+def _detail_cache_key(mode, catalog):
+    return (mode, json.dumps(catalog, ensure_ascii=False, sort_keys=True), dataset, _read_dataset, compute_stats)
+
+
+def _detail_plan(catalog, hits, stats):
+    # Retain only aggregate results and <=12 source IDs per alias group, not
+    # the raw records/hits. All definitions share this one versioned projection.
+    groups = {tuple(sorted(canonical_ids(item, catalog))) for item in catalog}
+    owners = defaultdict(list)
+    for group in groups:
+        for owner in group:
+            owners[owner].append(group)
+    examples = {group: [] for group in groups}
+    for hit in hits:
+        for group in owners[hit['meme_id']]:
+            selected = examples[group]
+            if len(selected) < 12 and hit['record_id'] not in selected:
+                selected.append(hit['record_id'])
+    return {'stats': stats, 'example_ids': examples}
+
+
+def _detail_projection(con, catalog, mode):
+    with READ_MATERIALIZATION_LOCK:
         records, hits = _read_dataset(con, mode, True)
-        ids = list(dict.fromkeys(h['record_id'] for h in hits if h['meme_id'] in wanted))[:12]
+    return _detail_plan(catalog, hits, compute_stats(catalog, records, hits, mode))
+
+
+def _detail_snapshot(mode, wanted, *, catalog):
+    """Reuse compact statistics; read selected bodies in their own WAL snapshot.
+
+    Anchor the transaction before choosing the cache version. If a writer
+    crosses that boundary, compute uncached from this transaction instead of
+    combining old statistics with new examples or retrying a moving database.
+    """
+    with connect() as con:
+        with READ_MATERIALIZATION_LOCK:
+            before = _statistics_signature()
+            con.execute('BEGIN')
+            con.execute('SELECT id FROM records LIMIT 1').fetchone()
+            after = _statistics_signature()
+        snapshot = before if before == after else None
+        projection = _DETAIL_STATISTICS_CACHE.get(_detail_cache_key(mode, catalog), lambda: snapshot,
+            lambda: _detail_projection(con, catalog, mode))
+        ids = projection['example_ids'][tuple(sorted(wanted))]
         if not ids:
-            return records, hits, []
-        placeholders = ','.join('?' for _ in ids)
-        by_id = {r['id']: dict(r) for r in con.execute(
-            f'SELECT * FROM records WHERE data_mode=? AND id IN ({placeholders})', (mode, *ids))}
-        selected = [by_id[rid] for rid in ids]
-        parent_clauses, parent_args = [], [mode]
-        for row in selected:
-            if not row['context'] and row['kind'] == 'comment':
-                parent_clauses.append("(platform=? AND ((kind='post' AND source_id=?) OR (kind='comment' AND source_id=?)))")
-                # A missing parent_id must not match a saved empty source ID.
-                parent_args.extend((row['platform'], row['post_id'], row['parent_id'] or None))
-        parents = []
-        if parent_clauses:
-            parents_by_id = {r['id']: dict(r) for r in con.execute(
-                'SELECT id,platform,kind,source_id,text FROM records WHERE data_mode=? AND ('
-                + ' OR '.join(parent_clauses) + ')', parent_args)}
-            # Preserve the original dataset order even if SQLite changes the plan
-            # for the selective parent query. Do not sort by source ID or time.
-            parents = [parents_by_id[rid] for rid in records if rid in parents_by_id]
-        examples = []
-        for row in selected:
-            context = row['context']
-            if not context and row['kind'] == 'comment':
-                context = '\n'.join(p['text'] for p in parents if p['platform'] == row['platform'] and
-                    ((p['kind'] == 'post' and p['source_id'] == row['post_id']) or
-                     (row['parent_id'] and p['kind'] == 'comment' and p['source_id'] == row['parent_id'])))[:10000]
-            examples.append({'text': row['text'], 'context': context, 'platform': PLATFORMS.get(row['platform'], row['platform']),
-                             'published_at': row['published_at'], 'url': row['url'], 'kind': row['kind'], 'data_mode': mode})
-    return records, hits, examples
+            return projection['stats'], []
+        with READ_MATERIALIZATION_LOCK:
+            placeholders = ','.join('?' for _ in ids)
+            by_id = {r['id']: dict(r) for r in con.execute(
+                f'SELECT * FROM records WHERE data_mode=? AND id IN ({placeholders})', (mode, *ids))}
+            selected = [by_id[rid] for rid in ids]
+            parent_clauses, parent_args = [], [mode]
+            for row in selected:
+                if not row['context'] and row['kind'] == 'comment':
+                    parent_clauses.append("(platform=? AND ((kind='post' AND source_id=?) OR (kind='comment' AND source_id=?)))")
+                    parent_args.extend((row['platform'], row['post_id'], row['parent_id'] or None))
+            parents = []
+            if parent_clauses:
+                parents = [dict(r) for r in con.execute(
+                    'SELECT id,platform,kind,source_id,text FROM records WHERE data_mode=? AND ('
+                    + ' OR '.join(parent_clauses) + ') ORDER BY rowid', parent_args)]
+            examples = []
+            for row in selected:
+                context = row['context']
+                if not context and row['kind'] == 'comment':
+                    context = '\n'.join(p['text'] for p in parents if p['platform'] == row['platform'] and
+                        ((p['kind'] == 'post' and p['source_id'] == row['post_id']) or
+                         (row['parent_id'] and p['kind'] == 'comment' and p['source_id'] == row['parent_id'])))[:10000]
+                examples.append({'text': row['text'], 'context': context, 'platform': PLATFORMS.get(row['platform'], row['platform']),
+                                 'published_at': row['published_at'], 'url': row['url'], 'kind': row['kind'], 'data_mode': mode})
+    return projection['stats'], examples
 
 
 def canonical_ids(item, catalog):
@@ -446,24 +502,47 @@ def _catalog_with_stats(catalog, records, hits, mode):
     return [dict(item, stats=stats[item['id']]) for item in catalog]
 
 
-def catalog_with_stats(mode='real'):
+_STATISTICS_CACHE = ProjectionCache(maxsize=6)
+
+
+def _statistics_signature():
+    # Catalog statistics use stored hits and catalog aliases, not annual state
+    # or the annual-only literal alias overlay.
+    return source_signature((*database_sources(DB_PATH), CATALOG_PATH),
+                            required=(DB_PATH, CATALOG_PATH))
+
+
+def _catalog_projection(mode, include_overview):
     catalog = load_catalog()
+    before = _statistics_signature()
     records, hits = dataset(mode, statistics_only=True)
-    return _catalog_with_stats(catalog, records, hits, mode)
+    after = _statistics_signature()
+    items = _catalog_with_stats(catalog, records, hits, mode)
+    if before is not None and before == after:
+        # The list has already read a coherent dataset: publish its compact
+        # detail plan for the same version rather than rereading on first click.
+        _DETAIL_STATISTICS_CACHE.get(_detail_cache_key(mode, catalog), lambda: before,
+            lambda: _detail_plan(catalog, hits, {item['id']: item['stats'] for item in items}))
+    return (items, _overview(catalog, records, hits, mode)) if include_overview else items
+
+
+def catalog_with_stats(mode='real'):
+    return _STATISTICS_CACHE.get(('catalog', mode, load_catalog, dataset), _statistics_signature,
+                                 lambda: _catalog_projection(mode, False))
 
 
 def catalog_with_overview(mode='real'):
-    """Project both responses from one request-owned statistics snapshot."""
-    catalog = load_catalog()
-    records, hits = dataset(mode, statistics_only=True)
-    return (_catalog_with_stats(catalog, records, hits, mode),
-            _overview(catalog, records, hits, mode))
+    """Cache only projections from a single transaction, not raw records/hits."""
+    return _STATISTICS_CACHE.get(('combined', mode, load_catalog, dataset), _statistics_signature,
+                                 lambda: _catalog_projection(mode, True))
 
 
 def overview(mode):
-    catalog = load_catalog()
-    records, hits = dataset(mode, statistics_only=True)
-    return _overview(catalog, records, hits, mode)
+    def project():
+        catalog = load_catalog()
+        records, hits = dataset(mode, statistics_only=True)
+        return _overview(catalog, records, hits, mode)
+    return _STATISTICS_CACHE.get(('overview', mode, load_catalog, dataset), _statistics_signature, project)
 
 
 def _overview(catalog, records, hits, mode):
@@ -512,9 +591,6 @@ def detail(mid, mode):
     original = next((m for m in catalog if m['id'] == mid), None)
     if original is None:
         return None
-    # Keep the whole catalog for the original heat normalization; only bodies
-    # are selected narrowly, not hits or statistical denominators.
-    records, hits, examples = _detail_snapshot(mode, canonical_ids(original, catalog))
-    stats = compute_stats(catalog, records, hits, mode)
+    stats, examples = _detail_snapshot(mode, canonical_ids(original, catalog), catalog=catalog)
     item = dict(original, stats=stats[mid])
     return {'meme': item, 'examples': examples, **_semantic_detail(mid, mode, include_relations=True)}

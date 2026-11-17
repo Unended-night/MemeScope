@@ -7,7 +7,7 @@ const files = ['api.ts', 'useCatalogReads.ts', 'Annual.tsx', 'Catalog.tsx']
 const sources = Object.fromEntries(await Promise.all(files.map(async name => [name, await fs.readFile(new URL(`../src/${name}`, import.meta.url), 'utf8')])))
 const compiled = Object.fromEntries(files.map(name => [name, ts.transpileModule(sources[name], { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText]))
 const nodes = node => node == null || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(nodes) : [node, ...nodes(node.props?.children)]
-const annualBody = (scope = 'all', marker = 'annual') => ({ cohort: { scope }, marker })
+const annualBody = (scope = 'all', marker = 'annual', status = 'running') => ({ cohort: { scope }, campaign: { status }, marker })
 const catalogBody = (marker, mode = 'real') => ({ marker, items: [], categories: [], total: 0, data_mode: mode, notes: [], overview: overviewBody(marker, mode) })
 const overviewBody = (marker, mode = 'real') => ({ marker, data_mode: mode, series: [], top: [], total_posts: 0, total_comments: 0, total_mentions: null, coverage_start: null, coverage_end: null, platforms: [], categories: [], methodology: '当前数据集字面命中' })
 const loadingState = { data: null, loading: true, error: '' }
@@ -104,6 +104,13 @@ function assertSnapshot(h, body) {
   assert.equal(h.reads.catalog.loading, false); assert.equal(h.reads.catalog.error, '')
 }
 
+function assertRefreshing(h, body) {
+  assert.equal(h.reads.catalog.data, body); assert.equal(h.reads.catalog.loading, true); assert.equal(h.reads.catalog.error, '')
+  assertProjection(h.reads)
+  assert.ok(!nodes(h.tree).some(n => n.props?.['aria-label'] === '词条加载中'))
+  assert.ok(nodes(h.tree).some(n => n.props?.role === 'status' && n.props?.className === 'notice'))
+}
+
 function assertLoading(h) {
   assert.deepEqual(h.reads.catalog, loadingState); assert.deepEqual(h.reads.overview, loadingState)
   assert.ok(nodes(h.tree).some(n => n.props?.['aria-label'] === '词条加载中'))
@@ -155,32 +162,30 @@ test('unbatched initial success notification stays gated until settlement and st
   h.unmount(); await h.resolve(0, annualBody())
 })
 
-test('first annual failure releases combined functionality and retains annual error and 15s retry', async () => {
+test('first annual failure releases combined functionality and retains annual error without blind polling', async () => {
   const h = mount(); await h.resolve(0, { detail: 'ANNUAL_UNAVAILABLE' }, 503)
   assert.equal(h.annual.error, 'ANNUAL_UNAVAILABLE'); assert.equal(h.annual.busy, false)
   assert.equal(h.reads.waitingForAnnual, false); assert.equal(h.dataRequests().length, 1)
-  assert.ok([...h.timers.values()].some(t => t.delay === 15000))
+  assert.ok(![...h.timers.values()].some(t => t.delay === 15000))
   const body = catalogBody('available'); await h.resolve(1, body)
   assertSnapshot(h, body); h.unmount()
 })
 
-test('repeated identical annual polls still refresh one combined snapshot each without re-arming the gate', async () => {
-  const h = mount(), report = annualBody()
-  let body = catalogBody('first')
+test('identical stable annual versions never refresh the combined snapshot or re-arm its gate', async () => {
+  const h = mount(), report = { ...annualBody(), data_revision: 'source-v1' }, body = catalogBody('first')
   await h.resolve(0, report); await h.resolve(1, body)
   const updated = h.reads.onAnnualUpdated, settled = h.reads.onAnnualSettled
   for (let poll = 1; poll <= 3; poll++) {
     await h.fire(15000)
-    assert.equal(h.requests[poll * 2].url, '/api/annual?cohort=all'); assert.equal(h.reads.waitingForAnnual, false)
-    assertSnapshot(h, body); assert.equal(h.dataRequests().length, poll)
+    assert.equal(h.requests[poll + 1].url, '/api/annual?cohort=all'); assert.equal(h.reads.waitingForAnnual, false)
+    assertSnapshot(h, body); assert.equal(h.dataRequests().length, 1)
     assert.equal(h.reads.onAnnualUpdated, updated); assert.equal(h.reads.onAnnualSettled, settled)
-    assert.ok(![...h.timers.values()].some(t => t.delay === 15000))
-    await h.resolve(poll * 2, report)
-    assert.equal(h.dataRequests().length, poll + 1); assert.equal(h.reads.waitingForAnnual, false); assertLoading(h)
-    body = catalogBody(`poll-${poll}`); body.overview.total_posts = poll
-    await h.resolve(poll * 2 + 1, body); assertSnapshot(h, body)
-    assert.equal(h.dataRequests().length, poll + 1)
+    await h.resolve(poll + 1, { ...report, generated_at: `read-${poll}`, campaign: { status: 'running', request_count: poll } })
+    assertSnapshot(h, body); assert.equal(h.dataRequests().length, 1)
   }
+  await h.fire(15000); await h.resolve(5, { ...report, data_revision: 'source-v2' })
+  assert.equal(h.dataRequests().length, 2); assertRefreshing(h, body)
+  const changed = catalogBody('changed'); await h.resolve(6, changed); assertSnapshot(h, changed)
   h.unmount()
 })
 
@@ -309,15 +314,15 @@ for (const kind of ['http', 'network', 'non-json', 'timeout']) test(`combined ${
   h.unmount()
 })
 
-test('explicit revisions preserve the existing one-in-flight/one-queued refresh and clear both consumers together', async () => {
+test('explicit revisions preserve one-in-flight/one-queued refresh and retain both consumers together', async () => {
   const h = mount('demo')
   h.update({ revision: 1 }); h.update({ revision: 2 }); h.update({ revision: 3 })
   assert.equal(h.requests.length, 1); assert.equal(h.requests[0].options.signal.aborted, false)
   assert.equal([...h.timers.values()].filter(t => t.delay === 20000).length, 1)
-  await h.resolve(0, catalogBody('old', 'demo')); assert.equal(h.requests.length, 2); assertLoading(h)
+  const old = catalogBody('old', 'demo'); await h.resolve(0, old); assert.equal(h.requests.length, 2); assertRefreshing(h, old)
   const latest = catalogBody('latest', 'demo'); await h.resolve(1, latest); assertSnapshot(h, latest)
   h.update({ revision: 3 }); h.flush(); assert.equal(h.requests.length, 2)
-  h.update({ revision: 4 }); assert.equal(h.requests.length, 3); assertLoading(h)
+  h.update({ revision: 4 }); assert.equal(h.requests.length, 3); assertRefreshing(h, latest)
   const refreshed = catalogBody('explicit', 'demo'); await h.resolve(2, refreshed); assertSnapshot(h, refreshed)
   h.unmount()
 })
@@ -329,7 +334,7 @@ test('open real gate keeps revision and annual refreshes without cancelling the 
   assert.equal(h.reads.onAnnualUpdated, updated); assert.equal(h.reads.waitingForAnnual, false)
   assert.equal(h.dataRequests().length, 1); assert.equal(h.requests[1].options.signal.aborted, false)
   await h.resolve(2, annualBody()); assert.equal(h.dataRequests().length, 1)
-  await h.resolve(1, catalogBody('superseded')); assert.equal(h.dataRequests().length, 2); assertLoading(h)
+  const superseded = catalogBody('superseded'); await h.resolve(1, superseded); assert.equal(h.dataRequests().length, 2); assertRefreshing(h, superseded)
   const body = catalogBody('revision-and-annual'); await h.resolve(3, body); assertSnapshot(h, body)
   assert.equal(h.requests.length, 4); h.unmount()
 })
@@ -364,7 +369,7 @@ test('failed annual poll keeps the last combined snapshot; next successful poll 
   assert.ok(h.annual.error); assertSnapshot(h, first); assert.equal(h.dataRequests().length, 1)
   assert.equal(h.reads.waitingForAnnual, false)
   await h.fire(15000); await h.resolve(3, report)
-  assert.equal(h.dataRequests().length, 2); assertLoading(h)
+  assert.equal(h.dataRequests().length, 2); assertRefreshing(h, first)
   const body = catalogBody('recovered-poll'); await h.resolve(4, body); assertSnapshot(h, body)
   h.unmount()
 })

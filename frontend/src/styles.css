@@ -399,8 +399,6 @@ svg{flex-shrink:0}
 .select-prompt h2{font-weight:450;font-size:24px;color:var(--text);line-height:1.7;margin-top:13px}
 .select-prompt p{font-size:12px;color:var(--muted);line-height:2;margin:18px 0 24px}
 .selection-instruction{display:flex;gap:10px;align-items:center;padding:11px 17px;color:var(--muted);font-size:12px;border:1px solid var(--border);border-radius:6px;width:100%;margin-top:9px;text-align:left;background:var(--surface)}
-.atlas-methodology{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--muted);line-height:1.8;padding:16px 3px;margin:1px 0 8px}
-.atlas-methodology svg{margin-top:2px;color:var(--muted)}
 .atlas-charts{display:grid;grid-template-columns:1fr 1fr;gap:19px}
 .atlas-charts .section-title{margin-bottom:10px}
 .atlas-charts .state{min-height:211px}
@@ -824,8 +822,6 @@ to{transform:translateX(0);opacity:1}
 .selected-panel>.button{font-size:12px;padding:10px}
 .selected-panel>.text-link{font-size:12px;white-space:normal;line-height:1.8}
 .atlas-charts{grid-template-columns:1fr;gap:16px}
-.atlas-methodology{font-size:12px;padding:13px 2px}
-.atlas-methodology svg{width:13px}
 .analysis-workbench{padding:20px 17px}
 .analysis-workbench .section-title{gap:8px;align-items:flex-start}
 .analysis-workbench .section-title h2{font-size:17px}

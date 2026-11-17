@@ -224,9 +224,9 @@ test('unmount aborts full review and late completion cannot render; revisions qu
   const count = h.renders.length; h.unmount(); assert.ok(h.requests[1].options.signal.aborted)
   await h.resolve(1, { review: word('a'), review_meta: meta }); assert.equal(h.renders.length, count)
 })
-test('review status discloses frozen window, source hash, AI identity and layout limitations', () => {
+test('review status consolidates source disclosure and retains frozen statistical boundaries', () => {
   const h = helperHarness(), result = h.helpers.ReviewStatus({ mode: 'real', meta }), output = text(result)
-  for (const expected of ['2025-10-29', '2026-10-28', 'Asia/Shanghai', '20', 'SHA256', '不是人类专家审核', '图距仅布局', '不是消歧语义频率', '未训练实时识别模型']) assert.ok(output.includes(expected), expected)
+  for (const expected of ['2025-10-29', '2026-10-28', 'Asia/Shanghai', '20', 'SHA256', '图距仅布局', '不是消歧语义频率', '未训练实时识别模型']) assert.ok(output.includes(expected), expected)
   assert.equal(nodes(result).find(item => item.type === 'summary').props.tabIndex, 0)
   assert.ok(text(h.helpers.ReviewStatus({ mode: 'real' })).includes('状态未知')); h.unmount()
 })
@@ -308,7 +308,7 @@ test('only explicit opt-in sends true and a valid empty reference result stays v
   h.query('input').find(node => node.props.type === 'checkbox').props.onChange({ target: { checked: true } }); h.flush()
   h.click('识别句子含义'); assert.equal(JSON.parse(h.requests[0].options.body).use_reviewed_examples, true)
   await h.resolve(0, { engine: 'llm', model: 'mock-only', warning: '测试渲染夹具', overall_label: 'normal', summary: '仅测试界面，不是真实模型结果', matches: [], request_id: 'mock', reviewed_examples: { enabled: true, snapshot_id: 'ev1-synthetic', status: 'empty', reviewer_kind: 'ai_semantic_reading', examples: [], methodology: '非人工金标', prompt_version: 'meaning-v1.1-reviewed' } })
-  assert.ok(h.query('summary').some(node => text(node).includes('本次携带旧AI研读参考 · 0 条')))
+  assert.ok(h.query('summary').some(node => text(node).includes('本次参考资料 · 0 条')))
   assert.ok(text(h.tree).includes('未补造例句')); h.unmount()
 })
 test('rule mode never sends a previously checked reference authorization', () => {

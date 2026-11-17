@@ -40,7 +40,7 @@ export function useApi<T>(path: string | null, revision = 0) {
       if (!active) return
       inFlight = true; dirty = false
       controller = new AbortController()
-      setSnapshot({ path, data: null, loading: true, error: '' })
+      setSnapshot(current => ({ path, data: current.path === path ? current.data : null, loading: true, error: '' }))
       api<T>(path, { signal: controller.signal })
         .then(data => { if (active) setSnapshot(current => ({ ...current, data })) })
         .catch(cause => { if (active) setSnapshot(current => ({ ...current, error: cause instanceof Error ? cause.message : '数据读取失败' })) })

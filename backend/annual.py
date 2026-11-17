@@ -10,7 +10,8 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import NamedTuple
 
 from . import store
-from .weibo_aliases import alias_evidence, effective_aliases
+from .read_cache import ProjectionCache, revision, source_signature
+from .weibo_aliases import ALIAS_EVIDENCE, alias_evidence, effective_aliases
 
 START, END = date(2025, 10, 26), date(2026, 10, 25)
 SHANGHAI = timezone(timedelta(hours=8), 'Asia/Shanghai')
@@ -379,7 +380,33 @@ def monthly_examples(meme_id, month, cohort='all'):
                 '字面命中不等于目标梗义，也不代表全微博总体频率。'}
 
 
+_REPORT_CACHE = ProjectionCache(maxsize=4)
+
+
+def _report_signature():
+    statistics = store._statistics_signature()
+    state = source_signature((STATE_PATH,))
+    if statistics is None or state is None:
+        return None
+    # State/cohort/exact alias evidence affect this report, but only DB/catalog
+    # affect catalog statistics. Keep the latter independently identifiable.
+    return (statistics, state, json.dumps(ALIAS_EVIDENCE, sort_keys=True, ensure_ascii=True),
+            START.isoformat(), END.isoformat())
+
+
+def _mark_revision(result, signature):
+    result['data_revision'] = revision('catalog-statistics-v1', signature[0]) if signature is not None else None
+
+
 def report(cohort='all'):
+    if cohort not in ('all', 'campaign'):
+        raise ValueError('Unknown annual sample cohort')
+    providers = (_rows, _state, store.load_catalog, _candidate_rows, _pattern, _spans, effective_aliases)
+    return _REPORT_CACHE.get((cohort, *providers), _report_signature,
+                             lambda: _build_report(cohort), mark_revision=_mark_revision)
+
+
+def _build_report(cohort='all'):
     if cohort not in ('all', 'campaign'):
         raise ValueError('Unknown annual sample cohort')
     catalog = store.load_catalog()

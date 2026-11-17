@@ -26,7 +26,7 @@ export interface AnnualSamplingQuality {
 export interface AnnualReport {
   start_date: string; end_date: string; time_zone: string; days: number; data_mode: 'real'; platform: 'wb'; catalog_count: number; unique_names: number; query_plan_available: boolean;
   cohort: AnnualCohort;
-  generated_at: string; dates: string[]; daily_sample_posts: (number | null)[]; months: AnnualMonth[];
+  generated_at: string; data_revision?: string | null; dates: string[]; daily_sample_posts: (number | null)[]; months: AnnualMonth[];
   summary: { sample_posts: number; matched_posts: number; occurrences: number; current_campaign_posts: number; other_real_posts: number; days_with_samples: number; months_with_samples: number; requested_keyword_months: number; visible_end_keyword_months: number; keyword_months: number; excluded: Record<string, number>; sampling_quality?: AnnualSamplingQuality };
   campaign: { campaign_id: string | null; status: string; updated_at: string | null; request_count: number; task_count: number; query_count: number | null; window_complete: false };
   coverage: { keyword: string; meme_ids: string[]; months: AnnualCoverageCell[] }[]; items: AnnualItem[]; warning: string | null; methodology: string;

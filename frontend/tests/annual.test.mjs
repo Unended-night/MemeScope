@@ -25,11 +25,11 @@ const makeReport = (count = 2, scope = 'all', available = true) => {
   }
 }
 
-function mount() {
+function mount(initialReport = makeReport()) {
   const state = [], effects = [], timers = new Map(), requests = [], downloads = [], renders = []
   let cursor = 0, dirty = false, tree, alive = true, timerId = 0, updates = 0
   const onUpdated = () => { updates++ }
-  let response = makeReport(), failure = '', deferred = false
+  let response = initialReport, failure = '', deferred = false
   const pending = []
   const hooks = {
     useState(initial) { const i = cursor++; if (!(i in state)) state[i] = typeof initial === 'function' ? initial() : initial; return [state[i], update => { const next = typeof update === 'function' ? update(state[i]) : update; if (!Object.is(next, state[i])) { state[i] = next; dirty = true } }] },
@@ -140,7 +140,8 @@ test('switch errors never fall back across scopes, but same-scope refresh errors
   assert.equal(selectedScope(h), 'campaign')
   assert.ok(!chartOf(h)); assert.ok(h.all.some(node => node.type === 'error' && node.props.message === '范围读取失败'))
   assert.doesNotMatch(text(h.tree), /保留上次成功快照|所选范围去重真实帖子/)
-  h.fail(''); h.setResponse(makeReport(4, 'campaign')); await h.tick(); await h.settle()
+  assert.equal(h.timers.size, 0, 'without a successful running status, no blind polling')
+  h.fail(''); h.setResponse(makeReport(4, 'campaign')); h.click('刷新样本'); await h.settle()
   assert.ok(chartOf(h)); assert.match(text(h.tree), /所选范围去重真实帖子4/)
   h.fail('本范围暂时离线'); await h.tick(); await h.settle()
   assert.match(text(h.tree), /保留上次成功快照：本范围暂时离线/)
@@ -373,6 +374,28 @@ test('old snapshots omit optional quality safely and empty scopes keep unknown p
   assert.match(text(quality), /无已入库样本（未知，不是零微博）/)
   assert.doesNotMatch(text(quality), /NaN|Infinity|0\.00%/)
   assert.deepEqual(chartOf(h).props.option.series[0].data, [null, null])
+  h.unmount()
+})
+
+for (const status of ['paused', 'completed', 'not_started', 'ready', 'interrupted', 'needs_verification']) test(`${status} annual report never schedules polling; explicit refresh still works`, async () => {
+  const report = makeReport(); report.campaign.status = status; report.data_revision = 'stable-source'
+  const h = mount(report); await h.settle()
+  assert.equal(h.requests.length, 1); assert.equal(h.timers.size, 0)
+  assert.match(text(h.tree), /采集未运行，不自动刷新/)
+  h.click('刷新样本'); await h.settle()
+  assert.equal(h.requests.length, 2); assert.equal(h.timers.size, 0); assert.ok(chartOf(h))
+  h.unmount()
+})
+
+test('running polling updates catalog only for stable source changes, not generation time or task progress', async () => {
+  const report = makeReport(); report.data_revision = 'source-1'
+  const h = mount(report); await h.settle(); assert.equal(h.updates, 1)
+  h.setResponse({ ...report, generated_at: '2026-11-14T20:00:00+08:00', campaign: { ...report.campaign, request_count: 99 } })
+  await h.tick(); assert.equal(h.updates, 1); assert.equal(h.requests.length, 2)
+  h.setResponse({ ...report, data_revision: null }); await h.tick(); assert.equal(h.updates, 1)
+  h.setResponse({ ...report, data_revision: 'source-2' }); await h.tick(); assert.equal(h.updates, 2)
+  h.setResponse({ ...report, data_revision: 'source-2', campaign: { ...report.campaign, status: 'paused' } })
+  await h.tick(); assert.equal(h.updates, 2); assert.equal(h.timers.size, 0)
   h.unmount()
 })
 

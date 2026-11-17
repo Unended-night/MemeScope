@@ -113,8 +113,8 @@ function PilotPanel({ snapshotId }: { snapshotId: string }) {
   return <details className="ce-pilot" onToggle={event => setOpen(event.currentTarget.open)}>
 <summary tabIndex={0}>候选标注与评测准备</summary>
 <ReadState loading={read.loading} error={read.error} retry={() => setRetry(n => n + 1)} />{read.data?.snapshot_id === snapshotId && !read.error && <>
-<p>已准备 {number(read.data.candidate_count)} 条待核候选，覆盖 {number(read.data.selected_definition_count)} 个原定义；可核验的旧AI研读参考 {number(read.data.eligible_reference_count)} 条。</p>
-<p className="ce-note">人工金标 {number(read.data.human_gold_count)} 条。没有独立人类金标时，准确率、F1等评测指标保持空值；AI研读不能冒充金标。线程和近重复按组划分，参考组不进入测试。</p>
+<p>已准备 {number(read.data.candidate_count)} 条待核候选，覆盖 {number(read.data.selected_definition_count)} 个原定义；可核验的参考记录 {number(read.data.eligible_reference_count)} 条。</p>
+<p className="ce-note">人工金标 {number(read.data.human_gold_count)} 条。没有独立人类金标时，准确率、F1等评测指标保持空值，参考记录不计为金标。线程和近重复按组划分，参考组不进入测试。</p>
 <button className="button secondary small-button" onClick={() => void download()}>
 <ArrowDownToLine size={14} />导出待审标注模板</button>{downloadError && <p className="ce-error" role="alert">{downloadError}</p>}</>}</details>
 }

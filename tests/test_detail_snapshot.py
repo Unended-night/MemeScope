@@ -11,6 +11,7 @@ import math
 import pytest
 
 from backend import semantic_review as sr, store
+from backend.read_cache import ProjectionCache
 from test_semantic_review import bundle  # Reuse the existing synthetic-only fixture.
 
 
@@ -43,6 +44,7 @@ def isolated_detail(bundle, tmp_path, monkeypatch):
     save()
     monkeypatch.setattr(store, 'DATA', tmp_path)
     monkeypatch.setattr(store, 'DB_PATH', tmp_path / 'detail.sqlite3')
+    monkeypatch.setattr(store, '_DETAIL_STATISTICS_CACHE', ProjectionCache(2))
     monkeypatch.setattr(store, 'CATALOG_PATH', catalog_path)
     monkeypatch.setattr(sr, 'CATALOG_PATH', catalog_path)
     monkeypatch.setattr(sr, 'REVIEW_PATH', review_path)
@@ -109,11 +111,17 @@ def legacy_semantic_detail(mid, mode):
 
 
 def legacy_detail(mid, mode):
-    items = store.catalog_with_stats(mode)
+    catalog = store.load_catalog()
+    with store.connect() as con:
+        con.execute('BEGIN')
+        records = {r['id']: dict(r) for r in con.execute(
+            'SELECT * FROM records INDEXED BY record_mode WHERE data_mode=?', (mode,))}
+        hits = [dict(h) for h in con.execute(
+            'SELECT h.* FROM hits h JOIN records r INDEXED BY record_mode ON r.id=h.record_id WHERE r.data_mode=?', (mode,))]
+    items = store._catalog_with_stats(catalog, records, hits, mode)
     item = next((m for m in items if m['id'] == mid), None)
     if item is None:
         return None
-    records, hits = store.dataset(mode)
     wanted = store.canonical_ids(item, items)
     ids = list(dict.fromkeys(h['record_id'] for h in hits if h['meme_id'] in wanted))
     examples = []
@@ -137,7 +145,8 @@ def legacy_detail(mid, mode):
 def test_detail_reads_one_projected_snapshot_and_matches_legacy(isolated_detail, monkeypatch, mode, mid):
     expected = legacy_detail(mid, mode)
     snapshot, connect, compute_stats = store._detail_snapshot, store.connect, store.compute_stats
-    calls, snapshots, queries, connections = [], [], [], []
+    read_dataset = store._read_dataset
+    calls, snapshots, queries, connections, datasets = [], [], [], [], []
 
     def observed_connect():
         con = connect()
@@ -145,20 +154,26 @@ def test_detail_reads_one_projected_snapshot_and_matches_legacy(isolated_detail,
         con.set_trace_callback(queries.append)
         return con
 
-    def observed_snapshot(requested, wanted):
+    def observed_snapshot(requested, wanted, *, catalog):
         calls.append((requested, wanted))
-        result = snapshot(requested, wanted)
+        result = snapshot(requested, wanted, catalog=catalog)
         snapshots.append(result)
+        return result
+
+    def observed_dataset(con, requested, statistics_only):
+        result = read_dataset(con, requested, statistics_only)
+        datasets.append(result)
         return result
 
     def observed_stats(catalog, records, hits, requested):
         assert len(catalog) == 150
-        assert records is snapshots[0][0] and hits is snapshots[0][1]
+        assert records is datasets[0][0] and hits is datasets[0][1]
         assert all(set(row) == set(store.STATISTICS_COLUMNS.split(',')) for row in records.values())
         return compute_stats(catalog, records, hits, requested)
 
     monkeypatch.setattr(store, 'connect', observed_connect)
     monkeypatch.setattr(store, '_detail_snapshot', observed_snapshot)
+    monkeypatch.setattr(store, '_read_dataset', observed_dataset)
     monkeypatch.setattr(store, 'dataset', lambda *a, **kw: pytest.fail('detail must not materialize the full dataset'))
     monkeypatch.setattr(store, 'compute_stats', observed_stats)
     monkeypatch.setattr(store, 'graph', lambda *a, **kw: pytest.fail('detail must not build a full graph'))
@@ -167,7 +182,7 @@ def test_detail_reads_one_projected_snapshot_and_matches_legacy(isolated_detail,
     assert calls == [(mode, wanted)]
     assert len(connections) == 1
     assert sum(sql == 'BEGIN' for sql in queries) == 1
-    assert sum(sql.startswith('SELECT ' + store.STATISTICS_COLUMNS + ' FROM records') for sql in queries) == 1
+    assert sum(sql.startswith('SELECT ' + store.STATISTICS_COLUMNS + ',rowid AS _rowid FROM records') for sql in queries) == 1
     body_queries = [sql for sql in queries if sql.startswith('SELECT * FROM records')]
     assert len(body_queries) == (1 if actual['examples'] else 0)
     assert all(' AND id IN (' in sql for sql in body_queries)

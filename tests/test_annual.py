@@ -142,6 +142,10 @@ def test_prefilter_cuts_regex_scans_without_changing_report(isolated, monkeypatc
     assert optimized['items'] == baseline['items']
     optimized.pop('generated_at')
     baseline.pop('generated_at')
+    # File-state revisions can be unavailable during a WAL checkpoint. They
+    # describe read stability, not the candidate-prefilter calculation.
+    optimized.pop('data_revision')
+    baseline.pop('data_revision')
     assert optimized == baseline
 
 
