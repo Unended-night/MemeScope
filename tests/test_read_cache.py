@@ -1,6 +1,7 @@
 """Projection cache regressions use TEMP files/SQLite only, no server lifecycle."""
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+import gc
 import json
 from pathlib import Path
 import sqlite3
@@ -37,7 +38,12 @@ def cache_sources(tmp_path, monkeypatch):
                 (mode, 'wb', 'post', mode, '绿茶', 'https://example.org/' + mode,
                  '2026-10-01', '2026-11-01', likes, mode, 'synthetic', '{}'))
             con.execute('INSERT INTO hits VALUES (?,?,?,?,?)', (mode, 'm001', '绿茶', 0, 2))
-    return catalog, state
+    # Keep one handle alive so GC of short-lived readers cannot checkpoint WAL
+    # and change source identity between assertions about cache reuse.
+    try:
+        yield catalog, state
+    finally:
+        con.close()
 
 
 def test_cache_hit_returns_independent_nested_projection_and_is_bounded(tmp_path):
@@ -157,6 +163,7 @@ def test_catalog_hit_modes_and_nested_mutation_isolation(cache_sources, monkeypa
     first[0][0]['aliases'].append('corruption')
     first[1]['top'].clear()
     assert store.catalog_with_overview('real') == pristine
+    gc.collect()
     demo = store.catalog_with_overview('demo')
     assert demo[0][0]['stats']['interactions'] == 20
     assert store.catalog_with_overview('real')[0][0]['stats']['interactions'] == 1
