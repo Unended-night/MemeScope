@@ -1,6 +1,6 @@
 # 部署说明
 
-MemeScope由FastAPI提供接口和构建后的前端页面。部署使用同一版本的源码、知识文件、业务数据库及证据资料。
+MemeScope由FastAPI提供接口和构建后的前端页面。常规安装使用主分支源码和 `v2026.11.17`数据包；数据包内已配齐数据库、知识文件及原句查询资料。
 
 ## 环境
 
@@ -16,7 +16,6 @@ MemeScope由FastAPI提供接口和构建后的前端页面。部署使用同一�
 ```powershell
 git clone https://github.com/Unended-night/MemeScope.git
 Set-Location MemeScope
-git checkout v2026.11.17
 ```
 
 ## 下载版本资料
@@ -30,7 +29,11 @@ git checkout v2026.11.17
 | [采集包](<https://github.com/Unended-night/MemeScope/releases/download/v2026.11.17/MemeScope-collection-v2026.11.17.zip>)（271 MiB） | 微博、贴吧及页面采集的任务进度、原始结果、响应、导入回执和覆盖报告。 |
 | [SHA256清单](<https://github.com/Unended-night/MemeScope/releases/download/v2026.11.17/SHA256SUMS.txt>) | 三个ZIP的SHA256。 |
 
-运行应用下载数据包；查看采集进度和原始采集记录时下载采集包；研读溯源或运行完整测试时一并下载研究包。将所需ZIP和SHA256清单保存到项目根目录，核对已下载文件的校验值：
+一般成员只需源码和数据包，即可运行系统、展示语料，并对已保存的文本和上下文做筛选、清洗与标注。数据包解压到项目根目录后即可使用。
+
+研究包和采集包为可选资料：研究包用于追溯词义、关系判断的研读依据及运行完整测试；采集包用于核对原始响应、查看采集进度和继续采集。当前数据包作为固定版本提供，可随兼容的界面更新继续使用。
+
+将所需ZIP和SHA256清单保存到项目根目录，核对已下载文件的校验值：
 
 ```powershell
 foreach ($line in Get-Content -LiteralPath .\SHA256SUMS.txt) {
