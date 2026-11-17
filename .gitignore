@@ -23,7 +23,7 @@ frontend/dist/
 external/
 
 # 仅保留应用必需的词表、来源审计和研读覆层。
-# 数据库、年度状态/原始响应、采集会话与浏览器配置全部留在本机。
+# 数据库和研究、采集资料通过 Release 附件分发；运行配置保存在本机。
 /data/*
 !/data/catalog.json
 !/data/catalog_audit.json
