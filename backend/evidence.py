@@ -150,6 +150,31 @@ def summary(platform='tieba', role='all', month='all', snapshot_id=None):
         raise EvidenceError(503, 'snapshot_invalid', '证据统计暂不可读。') from exc
 
 
+def trends(platform='tieba', role='all', snapshot_id=None):
+    """Read all monthly projections from one immutable snapshot connection."""
+    filters = _filters(platform, role, 'all')
+    manifest, database = require_snapshot(snapshot_id)
+    try:
+        with connect_snapshot(database) as con:
+            months = []
+            for month in manifest['window']['months']:
+                selected = _filters(platform, role, month['month'])
+                items = [json.loads(row['payload_json']) for row in con.execute(
+                    'SELECT payload_json FROM item_cube WHERE platform_filter=? AND role_filter=? AND month_filter=? ORDER BY ordinal',
+                    tuple(selected.values()))]
+                if len(items) != 150:
+                    raise EvidenceError(503, 'snapshot_invalid', '月度统计缺少词条，请检查数据包。')
+                months.append({**month, 'summary': _load_cube(con, selected), 'items': items})
+            annual_items = [json.loads(row['payload_json']) for row in con.execute(
+                'SELECT payload_json FROM item_cube WHERE platform_filter=? AND role_filter=? AND month_filter=? ORDER BY ordinal',
+                tuple(filters.values()))]
+            if len(annual_items) != 150:
+                raise EvidenceError(503, 'snapshot_invalid', '年度统计缺少词条，请检查数据包。')
+            return {**_base(manifest, filters), 'summary': _load_cube(con, filters), 'items': annual_items, 'months': months}
+    except (sqlite3.Error, ValueError, TypeError) as exc:
+        raise EvidenceError(503, 'snapshot_invalid', '月度统计暂不可读。') from exc
+
+
 def _definition(con, meme_id):
     row = con.execute('SELECT meme_id,name FROM definitions WHERE meme_id=?', (meme_id,)).fetchone()
     if row is None:

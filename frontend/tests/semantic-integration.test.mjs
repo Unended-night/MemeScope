@@ -34,7 +34,7 @@ function mount(entry = 'Atlas.tsx', exportName = 'default', initialProps = {}, w
   const fetch = (url, options) => new Promise((resolve, reject) => requests.push({ url, options, resolve, reject }))
   const jsx = (type, props, key) => ({ type, props, key })
   const markers = new Proxy({}, { get: (_, key) => `marker-${String(key)}` })
-  const modules = { react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' }, 'react-dom': { createPortal: value => value }, 'lucide-react': markers, 'echarts/core': { use() {} }, 'echarts/charts': markers, 'echarts/components': markers, 'echarts/renderers': markers, three: {}, './semantic-review.css': {}, './CorpusEvidence': { CorpusEvidencePanel: 'corpus-evidence', CorpusWordEvidence: 'corpus-word-evidence', CorpusRelationCandidates: 'corpus-pair-evidence' }, './semantic-integration.css': {}, './Annual': { default: 'annual' }, './useCatalogReads': { useCatalogReads: () => ({ waitingForAnnual: props.waitingForAnnual ?? false, catalog: { data: null, loading: false, error: '' }, overview: { data: null }, onAnnualUpdated() {}, onAnnualSettled() {} }) } }
+  const modules = { './Select': { default: 'select' }, './WorkspaceTabs': { default: 'workspace-tabs' }, './TiebaAnnual': { default: 'tieba-annual' }, './catalog-workspace.css': {}, react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' }, 'react-dom': { createPortal: value => value }, 'lucide-react': markers, 'echarts/core': { use() {} }, 'echarts/charts': markers, 'echarts/components': markers, 'echarts/renderers': markers, three: {}, './semantic-review.css': {}, './CorpusEvidence': { CorpusEvidencePanel: 'corpus-evidence', CorpusWordEvidence: 'corpus-word-evidence', CorpusRelationCandidates: 'corpus-pair-evidence' }, './semantic-integration.css': {}, './Annual': { default: 'annual' }, './useCatalogReads': { useCatalogReads: () => ({ waitingForAnnual: props.waitingForAnnual ?? false, catalog: { data: null, loading: false, error: '' }, overview: { data: null }, onAnnualUpdated() {}, onAnnualSettled() {} }) } }
   function load(name) {
     const exports = {}
     new Function('require', 'exports', 'window', 'document', 'fetch', compiled[name])(dependency => { assert.ok(dependency in modules, dependency); return modules[dependency] }, exports, window, document, fetch)
@@ -234,10 +234,17 @@ test('catalog detail uses its existing response, isolates original material and 
   const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a' }); await h.resolve(0, detail())
   assert.deepEqual(h.requests.map(request => request.url), ['/api/memes/a?data_mode=real'])
   assert.equal(h.find(h.helpers.EmbeddedWordReview).props.review.id, 'a'); assert.equal(h.find(h.helpers.ReviewedRelations).props.links[0].id, 'ab')
-  const original = h.query('details').find(item => text(item).includes('待审原词表资料'))
-  assert.ok(original); assert.equal(original.props.open, undefined); assert.ok(text(original).includes('旧表a')); assert.ok(text(original).includes('不覆盖原文'))
-  assert.ok(h.query('details').some(item => text(item).includes('不同于冻结研读样本')))
-  assert.ok(h.query('summary').every(item => item.props.tabIndex === 0)); h.unmount()
+  const panel = id => nodes(h.tree).find(item => item.props?.id === `word-detail-panel-${id}`)
+  assert.equal(panel('review').props.hidden, false)
+  assert.equal(panel('original').props.hidden, true)
+  assert.ok(text(panel('original')).includes('旧表a')); assert.ok(text(panel('original')).includes('原始工作表中保存的词条资料'))
+  const tabs = h.query('workspace-tabs')[0]
+  tabs.props.onChange('original'); h.flush()
+  assert.equal(panel('original').props.hidden, false); assert.equal(panel('review').props.hidden, true)
+  assert.equal(panel('stats').props.hidden, true)
+  tabs.props.onChange('examples'); h.flush()
+  assert.equal(h.find(h.modules['./CorpusEvidence'].CorpusWordEvidence).props.id, 'a')
+  assert.equal(h.requests.length, 1); h.unmount()
 })
 test('catalog wrong-id result is withheld; id switch cancels old detail', async () => {
   const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a' }); await h.resolve(0, detail('b'))
@@ -270,7 +277,7 @@ test('Catalog focus drawer participates in the annual-first gate', () => {
 test('gated drawer makes no detail GET, hides stale data and loads current ID after annual settles', async () => {
   const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a', enabled: false })
   assert.equal(h.requests.length, 0)
-  assert.match(text(h.tree), /优先读取年度样本/)
+  assert.match(text(h.tree), /正在加载词条资料/)
   assert.doesNotMatch(text(h.tree), /未找到此词条/)
   h.update({ id: 'b', enabled: true })
   assert.equal(h.requests.length, 1)
@@ -285,7 +292,7 @@ test('gated drawer makes no detail GET, hides stale data and loads current ID af
 test('catalog analysis forwards the saved context without an extra request', async () => {
   const calls = [], h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a', onAnalyze: (...args) => calls.push(args) })
   await h.resolve(0, detail('a', { examples: [{ text: '你真是人才', context: '朋友真诚夸奖修好的设备', platform: 'wb', data_mode: 'real' }] }))
-  const link = h.query(h.modules['./ui'].TextLink).find(item => text(item) === '用原识别器分析此句')
+  const link = h.query(h.modules['./ui'].TextLink).find(item => text(item) === '分析此句')
   link.props.onClick()
   assert.deepEqual(calls, [['你真是人才', '朋友真诚夸奖修好的设备']]); assert.equal(h.requests.length, 1); h.unmount()
 })

@@ -1,3 +1,4 @@
+import Select from './Select'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { api, number, safeUrl } from './api'
@@ -55,23 +56,23 @@ export default function AnnualMonthlyEvidence({ items, months, scope }: { items:
     }
   }
   const result = current.data
-  return <section className="annual-monthly-evidence" aria-label="指定月份真实例帖核查">
-    <h3>指定月份真实例帖核查</h3>
-    <p className="annual-note">独立读取提示：采集持续进行，本面板每次点击会读取新的独立快照，可能与主图数量不同，不是同一原子快照。切换选择不会自动请求，也不会改动主报告或其导出。</p>
+  return <section className="annual-monthly-evidence" aria-label="按月查找原句">
+    <h3>按月查找原句</h3>
+    <p className="annual-note">选择词条与月份，读取该范围最近保存的最多10条微博原文。</p>
     <div className="annual-controls annual-evidence-controls">
-      <label>月度核查释义<select aria-label="月度核查释义" value={memeId} onChange={event => setMemeId(event.target.value)}>{items.map(item => <option key={item.id} value={item.id}>{item.name} · 原表行{item.provenance.row} · {item.id}</option>)}</select></label>
-      <label>月度核查月份<select aria-label="月度核查月份" value={month} onChange={event => setMonth(event.target.value)}>{months.map(value => <option key={value.month} value={value.month}>{value.month}（{value.start_date} 至 {value.end_date}）</option>)}</select></label>
+      <label>月度核查释义<Select aria-label="月度核查释义" value={memeId} onChange={event => setMemeId(event.target.value)}>{items.map(item => <option key={item.id} value={item.id}>{item.name} · 原表行{item.provenance.row} · {item.id}</option>)}</Select></label>
+      <label>月度核查月份<Select aria-label="月度核查月份" value={month} onChange={event => setMonth(event.target.value)}>{months.map(value => <option key={value.month} value={value.month}>{value.month}（{value.start_date} 至 {value.end_date}）</option>)}</Select></label>
       <button className="button secondary small-button" onClick={() => void load()} disabled={current.busy || !selected || !selectedMonth}>读取该月例帖</button>
     </div>
-    <p className="annual-note">核查条件：{selected?.name || '未选择释义'} · 原表行{selected?.provenance.row ?? '未知'} · {memeId || '—'} · {month || '—'} · {SCOPES[scope]}。按正文词形核查，不按检索词元数据补计。</p>
+    <p className="annual-note">核查条件：{selected?.name || '未选择释义'} · 原表行{selected?.provenance.row ?? '未知'} · {memeId || '—'} · {month || '—'} · {SCOPES[scope]}。</p>
     <div role="region" aria-label="指定月份例帖读取结果" aria-busy={current.busy}>
       <p role="status" className="annual-note">{current.busy ? '正在读取该月独立快照…' : result ? `已读取 ${new Date(result.generated_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}（上海）` : '尚未读取；请点击“读取该月例帖”。'}</p>
-      {current.error && <p className="notice" role="alert">读取失败：{current.error}{result && '；以下保留同一释义、月份和范围的上次成功快照，并非本次结果。'}</p>}
+      {current.error && <p className="notice" role="alert">读取失败：{current.error}{result && '；正在显示上次成功读取的结果。'}</p>}
       {current.busy && result && <p className="annual-note">等待新结果期间保留同一选择的上次成功快照。</p>}
       {result && <>
         <p className="annual-note">结果条件：{result.name} · {result.meme_id} · 原表行{result.source_row ?? '未知'} · {result.start_date} 至 {result.end_date}（上海） · {SCOPES[result.cohort.scope]}</p>
         {result.warning && <p className="notice" role="note">{result.warning}</p>}
-        {!result.cohort.available && <p className="notice">当前任务标识不可核实；本任务范围不以全部样本替代。</p>}
+        {!result.cohort.available && <p className="notice">尚未关联采集任务。</p>}
         <dl className="annual-evidence-counts">
           <div><dt>该月所选范围样本分母 N</dt><dd>{number(result.sample_posts)}</dd></div>
           <div><dt>该月含词帖子数</dt><dd>{number(result.matched_posts)}</dd></div>
@@ -79,17 +80,17 @@ export default function AnnualMonthlyEvidence({ items, months, scope }: { items:
           <div><dt>该月每千样本帖含词帖数</dt><dd>{number(result.per_1000)}</dd></div>
           <div><dt>该月本任务 / 其他真实帖</dt><dd>{number(result.current_campaign_posts)} / {number(result.other_real_posts)}</dd></div>
         </dl>
-        <p className="annual-note">该次读取的全年度来源构成：全部 {number(result.cohort.all_sample_posts)} / 本任务 {number(result.cohort.current_campaign_posts)} / 其他 {number(result.cohort.other_real_posts)} 帖（不是该月分母）。</p>
-        {result.sample_posts === 0 ? <p className="notice">该月所选范围没有有效样本；“—”表示频率未知，不是微博零使用。</p> : result.matched_posts === 0 ? <p className="notice">该月有有效样本，但当前样本内未命中此词形（0）；不代表微博中不存在该词。</p> : null}
-        <p className="annual-note">展示 {result.examples.length} / 最多10条，按上海发表日、源ID降序；不是全部命中，也不是具有代表性的随机样本。字面命中不等于目标梗义。来源链接未进行在线可用性核验。</p>
+        <p className="annual-note">该次读取的全年度来源构成：全部 {number(result.cohort.all_sample_posts)} / 本任务 {number(result.cohort.current_campaign_posts)} / 其他 {number(result.cohort.other_real_posts)} 帖（年度合计）。</p>
+        {result.sample_posts === 0 ? <p className="notice">该月所选范围暂无样本。</p> : result.matched_posts === 0 ? <p className="notice">该月样本中未匹配到此词形。</p> : null}
+        <p className="annual-note">展示 {result.examples.length} / 最多10条，按发表日期从近到远排列。</p>
         {result.examples.length > 0 && <div className="annual-evidence-list" role="region" aria-label="该月真实例帖列表" tabIndex={0}>{result.examples.map(example => <article className="example-card" key={example.source_id}>
           <div><time>{example.published_date_shanghai}（上海）</time><span className="neutral-tag">{example.current_campaign ? '本任务已观察' : '其他真实样本'}</span></div>
           <p>{example.text}{example.text_truncated && '…（展示节选）'}</p>
           <small>帖子ID {example.source_id} · 实际检索词：{example.query || '未记录'} · 发表精度：{example.published_precision || '未记录'}</small>
-          <small>采集正文状态：{example.body_truncated === true ? '已识别为截断，保存的可见正文可能不完整' : example.body_truncated === false ? '未识别为截断，不保证媒体或被转发原文齐全' : '未知，不能推断全文完整'}。展示状态：{example.text_truncated ? '界面节选，最多700字符' : '未作展示节选'}。</small>
+          <small>采集正文状态：{example.body_truncated === true ? '已截断' : example.body_truncated === false ? '未检测到截断' : '未记录'}。展示状态：{example.text_truncated ? '界面节选，最多700字符' : '未作展示节选'}。</small>
           {safeUrl(example.url) ? <a href={safeUrl(example.url)} target="_blank" rel="noopener noreferrer">打开微博来源<ArrowUpRight size={13} /></a> : <small>无可验证来源链接</small>}
         </article>)}</div>}
-        <p className="annual-note">{result.methodology}</p>
+
       </>}
     </div>
   </section>

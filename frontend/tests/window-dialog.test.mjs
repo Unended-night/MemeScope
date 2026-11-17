@@ -62,7 +62,7 @@ function mount({ initial = null, initialJobStatus = 'completed', startJobStatus 
     },
   }
   const exports = {}
-  const require = name => name === 'react' ? hooks : name === 'react/jsx-runtime' ? { jsx, jsxs: jsx, Fragment: 'fragment' } : name === 'lucide-react' ? new Proxy({}, { get: (_, key) => `icon-${String(key)}` }) : name === './api' ? api : name === './ui' ? { Modal: 'modal', Loading: 'loading', ErrorState: 'error-state', Success: 'success', PLATFORMS: { wb: '微博', bili: 'B站', xhs: '小红书' } } : (() => { throw new Error(`Unexpected import ${name}`) })()
+  const require = name => name === './Select' ? { default: 'select' } : name === './WorkspaceTabs' ? { default: 'workspace-tabs' } : name === 'react' ? hooks : name === 'react/jsx-runtime' ? { jsx, jsxs: jsx, Fragment: 'fragment' } : name === 'lucide-react' ? new Proxy({}, { get: (_, key) => `icon-${String(key)}` }) : name === './api' ? api : name === './ui' ? { Modal: 'modal', Loading: 'loading', ErrorState: 'error-state', Success: 'success', PLATFORMS: { wb: '微博', bili: 'B站', xhs: '小红书' } } : (() => { throw new Error(`Unexpected import ${name}`) })()
   const fakeWindow = { setTimeout(fn, delay) { timers.set(++timerId, { fn, delay }); return timerId }, clearTimeout(id) { timers.delete(id) } }
   new Function('require', 'exports', 'window', 'Date', code)(require, exports, fakeWindow, FixedDate)
   function flush() {

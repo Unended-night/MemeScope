@@ -148,6 +148,12 @@ def corpus_evidence(platform: str = 'tieba', role: str = 'all', month: str = 'al
     return _evidence_response(evidence.summary, platform=platform, role=role, month=month, snapshot_id=snapshot_id)
 
 
+@app.get('/api/evidence/trends')
+def corpus_evidence_trends(platform: str = 'tieba', role: str = 'all', snapshot_id: str | None = None):
+    from . import evidence
+    return _evidence_response(evidence.trends, platform=platform, role=role, snapshot_id=snapshot_id)
+
+
 @app.get('/api/evidence/examples')
 def corpus_evidence_examples(meme_id: str, platform: str = 'tieba', role: str = 'all', month: str = 'all',
                              limit: int = 6, snapshot_id: str | None = None):

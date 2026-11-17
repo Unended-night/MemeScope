@@ -115,6 +115,36 @@ def test_date_boundaries_calendar_and_null_no_sample(snapshot):
     assert snapshot['manifest']['excluded']['tieba:unknown_or_inconsistent_publication'] == 1
 
 
+def test_monthly_trends_keep_platform_role_definition_and_snapshot_counts(snapshot, monkeypatch):
+    def no_source(*args, **kwargs):
+        raise AssertionError('Monthly trends must use the packaged snapshot')
+    monkeypatch.setattr(store, 'connect', no_source)
+    for platform, role in [('tieba', 'all'), ('tieba', 'post'), ('tieba', 'preview'), ('wb', 'all')]:
+        result = evidence.trends(platform=platform, role=role, snapshot_id=snapshot['id'])
+        assert result['snapshot_id'] == snapshot['id']
+        assert len(result['months']) == 13
+        assert len(result['items']) == 150
+        assert result['months'][0]['days'] == 6 and result['months'][-1]['days'] == 25
+        assert sum(month['summary']['denominator_records'] for month in result['months']) == result['summary']['denominator_records']
+        for month in result['months']:
+            expected = evidence.summary(platform=platform, role=role, month=month['month'])
+            assert month['summary'] == expected['summary']
+            assert month['items'] == expected['items']
+            if month['summary']['denominator_records'] == 0:
+                assert month['items'][0]['matched_records'] is None
+        assert result['items'][0]['matched_records'] == result['items'][2]['matched_records']
+
+
+def test_monthly_trends_endpoint_validates_scope_and_snapshot(snapshot):
+    client = TestClient(main.app)
+    response = client.get('/api/evidence/trends?platform=tieba&role=post')
+    assert response.status_code == 200
+    assert response.json()['summary']['denominator_records'] == 2
+    assert client.get('/api/evidence/trends?platform=bili').status_code == 422
+    assert client.get('/api/evidence/trends?role=invalid').status_code == 422
+    assert client.get('/api/evidence/trends?snapshot_id=ev1-' + '0' * 32).status_code == 409
+
+
 def test_original_text_sha_context_and_metrics(snapshot):
     result = evidence.examples('m001', platform='wb', snapshot_id=snapshot['id'])
     row = result['examples'][0]

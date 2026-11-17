@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { ArrowDownToLine, ArrowUpRight, BookOpen, ChevronDown, CircleHelp, Database, GitBranch, Menu, Orbit, SearchCheck, Settings2, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, CircleHelp, Database, GitBranch, Menu, Orbit, SearchCheck, Settings2, X } from 'lucide-react'
 import { useApi } from './api'
 import type { Page, Status } from './types'
 import CatalogPage from './Catalog'
@@ -36,15 +36,13 @@ export default function App() {
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
       <a className="brand" href="#catalog" onClick={() => navigate('catalog')} aria-label="MemeScope 首页"><span className="brand-symbol"><GitBranch size={23} /></span><span>Meme<span className="brand-light">Scope</span><small>梗语义观测站</small></span></a>
       <button className="icon-button mobile-close" aria-label="关闭菜单" onClick={() => setMobileOpen(false)}><X size={19} /></button>
-      <div className="workspace-label">本地语义研究 · 研究原型</div>
       <div className="nav-caption">工作台</div>
       <nav aria-label="主导航">{pages.map(({ id, label, sub, icon: Icon }) => <button key={id} className={`nav-item ${page === id ? 'active' : ''}`} onClick={() => navigate(id)} aria-label={`${label} ${sub}`} aria-current={page === id ? 'page' : undefined}><Icon size={17} /><span>{label}</span></button>)}</nav>
-      <div className="sidebar-note"><strong>词义 · 语境 · 证据</strong>保留原始资料，逐条核对用法。</div>
-      <div className="sidebar-bottom"><button onClick={() => setDialog('data')}><Database size={18} />数据与采集<ArrowDownToLine size={14} /></button><button onClick={() => setDialog('settings')}><Settings2 size={18} />模型设置<ChevronDown size={14} /></button><div className="workspace-person"><div>本地研究工作区<small>LOCAL WORKSPACE</small></div><span className={`connection-dot ${status.error ? 'offline' : ''}`} title={status.error ? 'API 未连接' : 'API 连接状态'} /></div></div>
+      <div className="sidebar-bottom"><button onClick={() => setDialog('data')}><Database size={18} />数据与采集</button><button onClick={() => setDialog('settings')}><Settings2 size={18} />模型设置</button></div>
     </aside>
     <main className="main-shell" id="main-content" tabIndex={-1}>
       <header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-menu" aria-label="打开导航菜单" onClick={() => setMobileOpen(true)}><Menu size={21} /></button><span>MemeScope</span><span className="breadcrumb-slash">/</span><strong>{selectedPage.label}</strong></div><div className="topbar-actions"><span className="api-status"><span className={`tiny-dot ${status.error ? 'offline' : ''}`} />{status.loading ? '连接中' : status.error ? 'API 未连接' : '本地 API 已连接'}</span><button className="icon-button" title="模型与 API 设置" aria-label="模型与 API 设置" onClick={() => setDialog('settings')}><Settings2 size={18} /></button></div></header>
-      <div className="page-content"><div className="page-top"><div className="page-top-left"><h1>{page === 'catalog' ? '梗词典' : page === 'atlas' ? '语义关系图谱' : '语境识别'}</h1><p>{page === 'catalog' ? '查询词义与原始资料，按已采集样本查看提及和年度变化。' : page === 'atlas' ? '从已接受的关系出发，对照逐义研读、原文证据与未决边界。' : '区分普通表达、无害用梗与有害使用，让判断回到上下文。'}</p></div><div className="page-top-tools"><button className="button secondary small-button" onClick={() => setDialog('data')}><Database size={15} />管理语料<ArrowUpRight size={14} /></button></div></div>
+      <div className="page-content"><div className="page-top"><div className="page-top-left"><h1>{page === 'catalog' ? '梗词典' : page === 'atlas' ? '语义关系图谱' : '语境识别'}</h1><p>{page === 'catalog' ? '查词义、比较年度变化，回到微博与贴吧的原句。' : page === 'atlas' ? '从已接受的关系出发，对照逐义研读、原文证据与未决边界。' : '区分普通表达、无害用梗与有害使用，让判断回到上下文。'}</p></div><div className="page-top-tools"><button className="button secondary small-button" onClick={() => setDialog('data')}><Database size={15} />管理语料<ArrowUpRight size={14} /></button></div></div>
       {page === 'catalog' && <CatalogPage mode="real" revision={revision} status={status.data} focusId={focusMeme} clearFocus={() => setFocusMeme(null)} onAtlas={viewAtlas} onAnalyze={analyze} onData={() => setDialog('data')} />}
       {page === 'atlas' && <Suspense fallback={<Loading text="正在加载语义图谱" />}><AtlasPage mode="real" revision={revision} focusId={focusMeme} onMeme={openMeme} onAnalyze={analyze} onData={() => setDialog('data')} /></Suspense>}
       {page === 'analysis' && <AnalysisPage initialText={analysisInput.text} initialContext={analysisInput.context} onMeme={openMeme} onSettings={() => setDialog('settings')} llmConfigured={Boolean(status.data?.llm_configured)} />}
