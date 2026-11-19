@@ -1,7 +1,7 @@
 import type { SemanticRelation, WordReview, ReviewMeta } from './semantic-review-types'
 
 export type DataMode = 'real' | 'demo'
-export type Page = 'catalog' | 'atlas' | 'analysis'
+export type Page = 'catalog' | 'atlas' | 'analysis' | 'annotations'
 export type Label = 'normal' | 'benign_meme' | 'harmful' | 'uncertain'
 export type Platform = 'bili' | 'wb' | 'xhs' | 'dy' | 'ks' | 'tieba' | 'zhihu'
 export interface Count { name: string; count: number }

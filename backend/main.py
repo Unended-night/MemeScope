@@ -408,6 +408,35 @@ def window_startup_review(cid: str, body: WindowResumeInput):
         raise HTTPException(409, str(exc)) from exc
 
 
+@app.get('/api/annotations')
+def annotation_counts():
+    with store.connect() as db:
+        columns = {r['name'] for r in db.execute('pragma table_info(records)')}
+        if not {'is_meme', 'is_malicious'} <= columns:
+            return {'total': db.execute('select count(*) from records').fetchone()[0], 'cells': [0]*4, 'terms': []}
+        groups = db.execute('select is_meme,is_malicious,count(*) from records group by is_meme,is_malicious').fetchall()
+        terms = db.execute("""
+            SELECT trim(query) AS term, count(*) AS samples,
+                   sum(is_meme = 0 AND is_malicious = 0) AS ordinary,
+                   sum(is_meme = 0 AND is_malicious = 1) AS ordinary_hostile,
+                   sum(is_meme = 1 AND is_malicious = 0) AS meme,
+                   sum(is_meme = 1 AND is_malicious = 1) AS meme_hostile
+            FROM records
+            WHERE is_meme IN (0, 1) AND is_malicious IN (0, 1) AND trim(query) <> ''
+            GROUP BY trim(query)
+            ORDER BY samples DESC, term ASC LIMIT 10
+        """).fetchall()
+    cells = [0]*4
+    total = 0
+    for meme, malicious, count in groups:
+        total += count
+        if meme in (0,1) and malicious in (0,1):
+            cells[2*meme + malicious] = count
+    return {'total': total, 'cells': cells,
+            'terms': [{'term': row['term'], 'samples': row['samples'], 'cells': list(row)[2:]}
+                      for row in terms]}
+
+
 FRONTEND = store.ROOT / 'frontend' / 'dist'
 
 
