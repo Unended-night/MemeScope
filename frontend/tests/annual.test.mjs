@@ -405,6 +405,9 @@ test('annual panel stays in the existing catalog and never uses demo mode', asyn
   const catalog = await fs.readFile(new URL('../src/Catalog.tsx', import.meta.url), 'utf8')
   const app = await fs.readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
   assert.match(catalog, /mode === 'real' && <AnnualPanel/)
-  assert.equal((app.match(/sub: '/g) || []).length, 3)
+  assert.deepEqual(
+    [...app.matchAll(/\{ id: '([^']+)', label:/g)].map(([, id]) => id),
+    ['catalog', 'atlas', 'annotations', 'analysis'],
+  )
   assert.doesNotMatch(source, /post\(|\/crawler\/.*(?:start|resume)/)
 })
