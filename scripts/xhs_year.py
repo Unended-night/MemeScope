@@ -22,6 +22,32 @@ ORIGINAL_CATALOG_SHA256 = '272abd447e3fc76042a8252ec088214ce058047e605b801802b6f
 RECEIPT_SCHEMA = 'memescope.xhs.qualified-receipt.v1'
 
 
+def response_diagnostic(status, headers, payload):
+    """Allowlisted refusal facts; never export free text, IDs, headers or tokens."""
+    names = {str(key).lower(): value for key, value in headers.items()}
+    code = payload.get('code') if isinstance(payload, dict) else None
+    code = code if type(code) is int and -(2 ** 31) <= code < 2 ** 31 else None
+    if status == 200 and isinstance(payload, dict) and payload.get('success') is True:
+        category = 'success'
+    elif status in {461, 471}:
+        category = 'verification_required'
+    elif status == 429:
+        category = 'rate_limited'
+    elif status == 401:
+        category = 'authentication_required'
+    elif status == 403 or code in {300011, 300012}:
+        category = 'access_restricted'
+    else:
+        category = 'unclassified_refusal'
+    retry = str(names.get('retry-after', ''))
+    retry_seconds = int(retry) if re.fullmatch(r'[0-9]{1,5}', retry) and int(retry) <= 86400 else None
+    return {'category': category, 'http_status': status, 'api_code': code,
+            'json_object': isinstance(payload, dict),
+            'verify_type_header_present': 'verifytype' in names,
+            'verify_id_header_present': 'verifyuuid' in names,
+            'retry_after_seconds': retry_seconds}
+
+
 def load_original_catalog(path=store.CATALOG_PATH):
     raw = Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != ORIGINAL_CATALOG_SHA256:

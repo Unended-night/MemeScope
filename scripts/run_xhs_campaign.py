@@ -152,7 +152,10 @@ class Campaign:
     def request_stop(self, reason, *, platform=True):
         gate = FOLDER / 'PLATFORM_STOP.json'
         if platform and not gate.exists():
-            atomic_json(gate, {'at': now(), 'run_id': self.run_id, 'reason': reason})
+            event = {'at': now(), 'run_id': self.run_id, 'reason': reason}
+            if self.state.get('last_refusal'):
+                event['diagnostic'] = self.state['last_refusal']
+            atomic_json(gate, event)
         if self.stop_reason is None or platform and self.stop_reason in {
                 'operator_pause', 'target_reached', 'visible_search_exhausted_or_limited'}:
             self.stop_reason = reason
@@ -375,12 +378,24 @@ class Campaign:
             last_started = None
             task_id = None
             last_response_sha256 = None
+            headers_ready_after_pacing = False
+
+            async def _pre_headers(self, url, params=None, payload=None):
+                # Rate waiting happens BEFORE the native timestamp/signature is
+                # produced. Slower global pacing must not age queued signatures.
+                await owner.pace(self)
+                headers = await super()._pre_headers(url, params=params, payload=payload)
+                self.headers_ready_after_pacing = True
+                return headers
 
             async def request(self, method, url, **kwargs):
                 parts = urlsplit(url)
                 if parts.scheme != 'https' or parts.netloc != 'edith.xiaohongshu.com' or (method, parts.path) not in ALLOWED:
                     raise Stop('unexpected_api_route')
-                await owner.pace(self)
+                if not self.headers_ready_after_pacing:
+                    raise Stop('request_missing_paced_native_headers')
+                self.headers_ready_after_pacing = False
+                owner.check_stop()
                 owner.active_requests += 1
                 if owner.active_requests > owner.args.concurrency:
                     raise Stop('concurrency_ceiling_violated')
@@ -399,6 +414,14 @@ class Campaign:
                     result = {'type': 'response_received', 'attempt': attempt, 'run_id': owner.run_id,
                               'at': now(), 'http_status': response.status_code, 'body_sha256': self.last_response_sha256,
                               'seconds': round(time.monotonic() - began, 3)}
+                    try:
+                        payload = response.json()
+                    except ValueError:
+                        payload = None
+                    if response.status_code != 200 or not isinstance(payload, dict) or payload.get('success') is not True:
+                        result['diagnostic'] = model.response_diagnostic(response.status_code, response.headers, payload)
+                        owner.state['last_refusal'] = {'attempt': attempt, 'at': result['at'], 'route': parts.path,
+                                                       'diagnostic': result['diagnostic']}
                     append_event(FOLDER / 'requests.jsonl', result)
                     owner.state['in_flight_requests'].pop(str(attempt))
                     owner.counts['api_responses'] += 1
@@ -407,10 +430,8 @@ class Campaign:
                         raise Stop('platform_http_' + str(response.status_code))
                     if response.status_code != 200:
                         raise Stop('unexpected_http_' + str(response.status_code))
-                    try:
-                        payload = response.json()
-                    except ValueError:
-                        raise Stop('non_json_response') from None
+                    if payload is None:
+                        raise Stop('non_json_response')
                     if not isinstance(payload, dict):
                         raise Stop('unexpected_response_shape')
                     code = payload.get('code')
@@ -518,7 +539,7 @@ def status():
     _, count = model.existing_sources(store.DB_PATH)
     return {k: data.get(k) for k in ('schema', 'status', 'run_id', 'pid', 'run_started_at', 'updated_at', 'last_progress_at',
             'last_api_response_at', 'target', 'concurrency', 'qualified_records', 'counts', 'stop_reason',
-            'run_added_records', 'run_elapsed_seconds', 'active_api_requests', 'last_error')} | {
+            'run_added_records', 'run_elapsed_seconds', 'active_api_requests', 'last_error', 'last_refusal')} | {
         'database_qualified_records': count, 'in_flight_requests': len(data['in_flight_requests']),
         'in_flight_pages': len(data['in_flight_pages']),
         'queries_by_status': dict(Counter(q['status'] for q in data['queries'])),
@@ -531,7 +552,7 @@ def main():
     parser.add_argument('--target', type=int, default=10000)
     parser.add_argument('--concurrency', type=int, default=5)
     parser.add_argument('--interval', type=float, default=5)
-    parser.add_argument('--global-interval', type=float, default=1)
+    parser.add_argument('--global-interval', type=float, default=5)
     parser.add_argument('--max-search-pages', type=int, default=200)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--status', action='store_true')
@@ -552,6 +573,8 @@ def main():
         catalog = model.load_original_catalog()
         print(json.dumps({'catalog_count': len(catalog), 'queries': len(model.keyword_plan(catalog)),
                           'window': model.WINDOW, 'target': args.target, 'concurrency': args.concurrency,
+                          'global_start_interval_seconds': args.global_interval,
+                          'per_worker_interval_seconds': args.interval,
                           'comments': False, 'window_complete': False}, ensure_ascii=True))
         return 0
     with singleton():

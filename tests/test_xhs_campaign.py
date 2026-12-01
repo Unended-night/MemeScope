@@ -94,6 +94,7 @@ class Response:
         self.status_code = status
         self.payload = payload
         self.content = json.dumps(payload).encode()
+        self.headers = {}
 
     def json(self):
         return self.payload
@@ -117,7 +118,8 @@ def offline_campaign(tmp_path, monkeypatch, catalog, db):
     monkeypatch.setattr(runner.inspect, 'getsourcefile', lambda func: str(source))
     env = types.SimpleNamespace(active=0, max_active=0, calls=[], status=None, fail_status=None,
                                 duplicate=False, stop_after_first=False, page_starts=[], closed=False,
-                                synchronize_first_searches=False, search_barrier=None, source_offset=0)
+                                synchronize_first_searches=False, search_barrier=None, source_offset=0,
+                                fail_payload=None, fail_headers=None, header_timing=[])
 
     class Page:
         url = 'https://www.xiaohongshu.com/explore'
@@ -173,6 +175,7 @@ def offline_campaign(tmp_path, monkeypatch, catalog, db):
             pass
 
         async def request(self, method, url, **kwargs):
+            env.header_timing.append(('request', id(kwargs['headers'])))
             env.calls.append((method, url))
             env.active += 1
             env.max_active = max(env.max_active, env.active)
@@ -188,7 +191,9 @@ def offline_campaign(tmp_path, monkeypatch, catalog, db):
             if url.endswith('/selfinfo'):
                 return Response({'success': True, 'data': {'result': {'success': True}}})
             if env.fail_status:
-                return Response({'success': False, 'data': {}}, env.fail_status)
+                response = Response(env.fail_payload or {'success': False, 'data': {}}, env.fail_status)
+                response.headers = env.fail_headers or {}
+                return response
             if url.endswith('/search/notes'):
                 query, page = payload['keyword'], payload['page']
                 env.page_starts.append((query, page))
@@ -209,15 +214,22 @@ def offline_campaign(tmp_path, monkeypatch, catalog, db):
         def __init__(self, *, headers, **kwargs):
             self.headers = headers
 
+        async def _pre_headers(self, uri, params=None, payload=None):
+            env.header_timing.append(('sign', id(self.headers)))
+            return self.headers
+
         async def get(self, uri, params):
-            return await self.request('GET', 'https://edith.xiaohongshu.com' + uri, headers=self.headers)
+            headers = await self._pre_headers(uri, params=params)
+            return await self.request('GET', 'https://edith.xiaohongshu.com' + uri, headers=headers)
 
         async def get_note_by_keyword(self, keyword, *, search_id, page, sort, note_type):
             self.headers['query'] = keyword
+            await self._pre_headers('/api/sns/web/v1/search/notes', payload={'keyword': keyword, 'page': page})
             return await self.request('POST', 'https://edith.xiaohongshu.com/api/sns/web/v1/search/notes',
                 data=json.dumps({'keyword': keyword, 'page': page}), headers=self.headers)
 
         async def get_note_by_id(self, ident, source, token):
+            await self._pre_headers('/api/sns/web/v1/feed', payload={'source_note_id': ident})
             data = await self.request('POST', 'https://edith.xiaohongshu.com/api/sns/web/v1/feed',
                                      data=json.dumps({'source_note_id': ident}), headers=self.headers)
             return data['items'][0]['note_card']
@@ -350,3 +362,64 @@ def test_changed_search_page_records_original_unread_tail_as_explicit_gap(offlin
     assert row['reason'] == 'unread_candidates_missing_on_rediscovery'
     assert row['missing_unread_ids'] == [f'{i:024x}' for i in (102, 103, 104)]
     assert state['counts']['unread_candidates_missing_on_rediscovery'] == 3
+
+
+def test_461_retains_safe_verification_diagnostic_not_tokens_or_body(offline_campaign):
+    env = offline_campaign
+    env.fail_status = 461
+    env.fail_headers = {'Verifytype': 'private-type', 'Verifyuuid': 'private-verification-id',
+                        'Set-Cookie': 'private-cookie', 'Retry-After': '60'}
+    env.fail_payload = {'code': 300011, 'success': False,
+                        'msg': '\u8bf7\u5b8c\u6210\u5b89\u5168\u9a8c\u8bc1 private-message',
+                        'data': {'token': 'private-body-token'}}
+    with runner.singleton():
+        campaign = runner.Campaign(env.args)
+        assert asyncio.run(campaign.run()) == 2
+    state = json.loads((runner.FOLDER / 'state.json').read_bytes())
+    diagnostic = state['last_refusal']['diagnostic']
+    assert diagnostic['category'] == 'verification_required'
+    assert diagnostic['api_code'] == 300011
+    assert diagnostic['verify_type_header_present'] is True
+    assert diagnostic['verify_id_header_present'] is True
+    assert diagnostic['retry_after_seconds'] == 60
+    gate = json.loads((runner.FOLDER / 'PLATFORM_STOP.json').read_bytes())
+    # Gate preserves the FIRST refusal; other requests can already be in flight.
+    assert gate['diagnostic']['diagnostic'] == diagnostic
+    assert gate['diagnostic']['attempt'] <= state['last_refusal']['attempt']
+    serialized = ''.join(p.read_text(encoding='utf-8') for p in runner.FOLDER.rglob('*.json*'))
+    for secret in ('private-type', 'private-verification-id', 'private-cookie',
+                   'private-message', 'private-body-token'):
+        assert secret not in serialized
+
+
+def test_successful_diagnostic_is_not_mislabeled_as_refusal():
+    diagnostic = model.response_diagnostic(200, {}, {'success': True, 'code': 0})
+    assert diagnostic['category'] == 'success'
+
+
+def test_cli_defaults_keep_five_workers_but_limit_global_request_rate(monkeypatch, catalog, capsys):
+    monkeypatch.setattr(sys, 'argv', ['run_xhs_campaign.py', '--plan'])
+    monkeypatch.setattr(model, 'load_original_catalog', lambda: catalog)
+    assert runner.main() == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan['concurrency'] == 5
+    assert plan['global_start_interval_seconds'] == 5
+
+
+def test_rate_wait_precedes_native_signing_so_queued_headers_do_not_age(offline_campaign, monkeypatch):
+    env = offline_campaign
+    original_pace = runner.Campaign.pace
+
+    async def pace(owner, client):
+        await original_pace(owner, client)
+        env.header_timing.append(('pace', id(client.headers)))
+
+    monkeypatch.setattr(runner.Campaign, 'pace', pace)
+    with runner.singleton():
+        campaign = runner.Campaign(env.args)
+        assert asyncio.run(campaign.run()) == 0
+    for identity in {identity for _, identity in env.header_timing}:
+        sequence = [kind for kind, ident in env.header_timing if ident == identity]
+        for index, kind in enumerate(sequence):
+            if kind == 'request':
+                assert sequence[index - 2:index] == ['pace', 'sign']
