@@ -27,7 +27,7 @@ def qualified_count(con):
         AND julianday(published_at)>=julianday(?) AND julianday(published_at)<julianday(?)
         AND EXISTS(SELECT 1 FROM hits h WHERE h.record_id=r.id)
         AND json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,
-                         '$.sample_source')='zhihu-year/native-main'
+                         '$.sample_source') IN ('zhihu-year/native-main', 'zhihu-year/native-filtered-search')
         AND json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,
                          '$.catalog_sha256')=?
         AND json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,
@@ -47,6 +47,12 @@ def snapshot_lines(path):
 
 
 def prepare(raw, catalog, *, batch, source_file, source_line, source_sha256):
+    method = raw.get('collection_method')
+    filtered = method == 'native-filtered-search-v1'
+    search_filter = {k: raw.get('search_' + k) for k in ('sort', 'type', 'time')} if filtered else None
+    if method is not None and (not filtered or search_filter['sort'] not in ('', 'upvoted_count', 'created_time')
+            or search_filter['type'] not in ('answer', 'article') or search_filter['time'] != 'a_year'):
+        return None, 'unsupported_native_search_filter'
     kind = raw.get('content_type')
     ident = str(raw.get('content_id') or '')
     if kind not in {'answer', 'article'} or not re.fullmatch(r'[0-9]+', ident):
@@ -87,13 +93,17 @@ def prepare(raw, catalog, *, batch, source_file, source_line, source_sha256):
             safe[key] = value
     rec = store.normalize(safe, 'zhihu', batch=batch)
     metadata = json.loads(rec['metadata'])
-    metadata.update(sample_source='zhihu-year/native-main', evidence_role='literal_candidate',
+    metadata.update(sample_source='zhihu-year/native-filtered-search' if filtered else 'zhihu-year/native-main',
+                    evidence_role='literal_candidate',
                     catalog_sha256=ORIGINAL_CATALOG_SHA256, time_source='created_time',
                     source_file=source_file, source_line=source_line,
                     source_line_sha256=source_sha256,
                     text_sha256=hashlib.sha256(rec['text'].encode()).hexdigest(),
                     collection_time_source='offline_import_time',
                     source_text_completeness='as_returned_by_native_search_not_independently_verified')
+    if filtered:
+        metadata['native_search_filter'] = search_filter
+        metadata['collection_entrypoint'] = 'scripts/run_zhihu_filtered.py'
     rec['metadata'] = json.dumps(metadata, ensure_ascii=False)
     hits = [h for item in catalog for h in store.find_matches(rec['text'], [item])]
     return (rec, hits), None
