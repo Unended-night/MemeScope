@@ -204,6 +204,48 @@ def test_worker_lock_rejects_overlap_and_releases_without_deleting_file(tmp_path
         assert (tmp_path / 'artifacts/zhihu-year/filtered-worker.lock').exists()
 
 
+def test_expanded_worker_continues_after_ten_thousand_and_stops_at_new_target():
+    state = {'task_index': 0, 'next_page': 1, 'database_qualified_records': 10000}
+    calls = []
+
+    async def fetch(task, page):
+        calls.append(page)
+        return [{'content_id': '123'}]
+
+    async def save(rows, task):
+        state['database_qualified_records'] = 100000
+
+    async def pause(seconds):
+        pass
+
+    result = asyncio.run(runner.collect_pages(runner.build_plan(CATALOG), state,
+        fetch=fetch, save=save, checkpoint=lambda: None,
+        stop=lambda: state['database_qualified_records'] >= runner.TARGET,
+        pause=pause, interval=3, max_pages=10))
+    assert runner.TARGET == 100000
+    assert calls == [1] and result == 'target_reached'
+    assert state['next_page'] == 2
+
+
+def test_resume_updates_old_target_without_resetting_cursor(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner, 'ROOT', tmp_path)
+    monkeypatch.setattr(runner, 'load_original_catalog', lambda: CATALOG)
+    monkeypatch.setattr(runner, 'recover_exports', lambda job, catalog:
+        {'database_qualified_records': 100000, 'target_reached': True})
+    job = tmp_path / 'data/crawler/zhihu-native-filtered-target-upgrade'
+    job.mkdir(parents=True)
+    runner.write_json(job / 'launch.json', {'query_plan': runner.build_plan(CATALOG),
+        'max_pages': 10, 'target_qualified_records': 10000})
+    runner.write_json(job / 'state.json', {'task_index': 4, 'next_page': 8,
+        'status': 'target_reached', 'database_qualified_records': 10000})
+    state = runner.run(job, resume=True)
+    manifest = json.loads((job / 'launch.json').read_text(encoding='utf-8'))
+    assert manifest['target_qualified_records'] == 100000
+    assert state['target_qualified_records'] == 100000
+    assert (state['task_index'], state['next_page']) == (4, 8)
+    assert state['status'] == 'target_reached'
+
+
 def test_filtered_import_rejects_unrecognized_filters():
     raw = {'content_type': 'answer', 'content_id': '123', 'question_id': '456',
            'content_text': '有偷感', 'title': '', 'source_keyword': '偷感',

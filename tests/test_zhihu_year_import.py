@@ -126,6 +126,38 @@ def test_transaction_rolls_back_on_local_failure(db, tmp_path, monkeypatch):
         assert con.execute('SELECT count(*) FROM records').fetchone()[0] == 0
 
 
+def test_target_accepts_one_hundred_thousand_and_continues_past_old_limit(db, tmp_path, monkeypatch):
+    path = tmp_path / 'expanded.jsonl'
+    path.write_text(json.dumps(raw()) + '\n', encoding='utf-8')
+    count_existing = importer.qualified_count
+    monkeypatch.setattr(importer, 'qualified_count', lambda con: 10000 + count_existing(con))
+    report = importer.import_files([path], db_path=db, catalog=CATALOG, target=100000)
+    assert report['inserted'] == 1
+    assert report['database_qualified_records'] == 10001
+    assert report['target_reached'] is False
+
+
+@pytest.mark.parametrize('target', [0, -1, 100001])
+def test_target_rejects_values_outside_authorized_range(db, target):
+    with pytest.raises(ValueError, match='target_must_be_1_to_100000'):
+        importer.import_files([], db_path=db, catalog=CATALOG, target=target)
+
+
+def test_expanded_default_and_competing_importers_stop_at_one_hundred_thousand(db, tmp_path, monkeypatch):
+    paths = [tmp_path / f'expanded-{i}.jsonl' for i in range(2)]
+    for i, path in enumerate(paths):
+        path.write_text(json.dumps(raw(content_id=str(i + 1))) + '\n', encoding='utf-8')
+    count_existing = importer.qualified_count
+    monkeypatch.setattr(importer, 'qualified_count', lambda con: 99999 + count_existing(con))
+    def run(path):
+        return importer.import_files([path], db_path=db, catalog=CATALOG)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        reports = list(pool.map(run, paths))
+    assert sum(report.get('inserted', 0) for report in reports) == 1
+    assert all(report['database_qualified_records'] == 100000 for report in reports)
+    assert all(report['target_reached'] is True for report in reports)
+
+
 def test_competing_offline_importers_observe_the_same_hard_cap(db, tmp_path):
     paths = [tmp_path / f'{i}.jsonl' for i in range(2)]
     for i, path in enumerate(paths):

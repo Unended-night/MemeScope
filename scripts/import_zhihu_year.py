@@ -20,6 +20,8 @@ sys.path.insert(0, str(ROOT))
 from backend import store
 from scripts.xhs_year import START, END, ORIGINAL_CATALOG_SHA256, load_original_catalog
 
+MAX_TARGET = 100_000
+
 
 def qualified_count(con):
     return con.execute("""SELECT count(*) FROM records r WHERE platform='zhihu'
@@ -109,9 +111,9 @@ def prepare(raw, catalog, *, batch, source_file, source_line, source_sha256):
     return (rec, hits), None
 
 
-def import_files(files, *, db_path, catalog, target=10000):
-    if not 1 <= target <= 10000:
-        raise ValueError('target_must_be_1_to_10000')
+def import_files(files, *, db_path, catalog, target=MAX_TARGET):
+    if not 1 <= target <= MAX_TARGET:
+        raise ValueError(f'target_must_be_1_to_{MAX_TARGET}')
     counts = Counter()
     con = sqlite3.connect(Path(db_path).resolve().as_uri() + '?mode=rw', uri=True, timeout=30)
     try:
@@ -171,7 +173,7 @@ def import_files(files, *, db_path, catalog, target=10000):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('jobs', nargs='+', type=Path, help='Owned native job directories below data/crawler')
-    parser.add_argument('--target', type=int, default=10000)
+    parser.add_argument('--target', type=int, default=MAX_TARGET)
     args = parser.parse_args()
     files = []
     for job in args.jobs:

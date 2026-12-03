@@ -3,7 +3,7 @@
 Native browser/session/login/request/signing/extraction implementations are reused,
 not replaced. Only the bounded search scheduling and private export metadata live
 here. Refusals are not retried by this outer scheduler. Offline import retains the
-original catalog, annual window, own-body matching, typed identity and 10000 cap.
+original catalog, annual window, own-body matching, typed identity and 100000 cap.
 """
 from __future__ import annotations
 
@@ -19,11 +19,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend import store
-from scripts.import_zhihu_year import import_files
+from scripts.import_zhihu_year import MAX_TARGET, import_files
 from scripts.xhs_year import ORIGINAL_CATALOG_SHA256, WINDOW, load_original_catalog
 
 NATIVE = ROOT / 'external/MediaCrawler'
-TARGET = 10000
+TARGET = MAX_TARGET
 
 
 def build_plan(catalog):
@@ -148,10 +148,12 @@ def run(job, *, interval=3, max_pages=10, resume=False):
                 'custom_request_signing_login_overrides': False}
             state = {'task_index': 0, 'next_page': 1}
         manifest['worker_pid'] = os.getpid()
+        manifest['target_qualified_records'] = TARGET
         manifest['interval_seconds'] = interval
         write_json(manifest_path, manifest)
         recovered = recover_exports(job, catalog)
         state.update(status='starting_native_session', worker_pid=os.getpid(),
+                     target_qualified_records=TARGET,
                      database_qualified_records=recovered['database_qualified_records'],
                      offline_import=recovered)
 
