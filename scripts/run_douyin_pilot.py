@@ -61,7 +61,7 @@ class RecoverableNetwork(Exception):
     """Only an observed browser transport failure, not guessed response text."""
 
 
-def project_response(payload, query, response_sha256):
+def project_response(payload, query, response_sha256, *, collection_method=year.METHOD):
     if not isinstance(payload, dict) or type(payload.get('status_code')) is not int:
         raise PlatformStop('unclassified_search_response')
     if payload['status_code'] != 0:
@@ -77,7 +77,7 @@ def project_response(payload, query, response_sha256):
         if not isinstance(ident, str) or not ident.isdigit() or not isinstance(desc, str) or type(stamp) is not int:
             continue
         rows.append(dict(aweme_id=ident, desc=desc, create_time=stamp,
-                         source_keyword=query, collection_method=year.METHOD,
+                         source_keyword=query, collection_method=collection_method,
                          response_sha256=response_sha256))
     return rows
 
@@ -101,7 +101,7 @@ def process_snapshot(job):
             return [norm(values[i]) for i in range(count.value)]
         finally:
             free(values)
-    ps = "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);[pscustomobject]@{processes=@(Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CreationDate,CommandLine);listeners=@(Get-NetTCPConnection -State Listen -LocalPort 9238 -ErrorAction SilentlyContinue | Select-Object OwningProcess,LocalAddress)}|ConvertTo-Json -Depth 4 -Compress"
+    ps = "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);[pscustomobject]@{processes=@(Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CreationDate,ExecutablePath,CommandLine);listeners=@(Get-NetTCPConnection -State Listen -LocalPort 9238 -ErrorAction SilentlyContinue | Select-Object OwningProcess,LocalAddress)}|ConvertTo-Json -Depth 4 -Compress"
     result = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', ps],
         stdin=subprocess.DEVNULL, capture_output=True, check=True,
         creationflags=subprocess.CREATE_NO_WINDOW, timeout=25)
@@ -114,16 +114,24 @@ def process_snapshot(job):
         processes.append(fact)
         if item['Name'] == 'chrome.exe' and not any(v.startswith('--type=') for v in args) and '--user-data-dir=' + norm(str(PROFILE)) in args:
             browsers.append(dict(fact, exact_profile_verified=True,
-                                 cdp_argument_verified='--remote-debugging-port=9238' in args))
+                cdp_argument_verified='--remote-debugging-port=9238' in args,
+                exact_executable_verified=norm(item.get('ExecutablePath') or '') ==
+                    norm('C:/Program Files/Google/Chrome/Application/chrome.exe'),
+                headed_mode_verified=not any(value.startswith('--headless') for value in args)))
         if item['Name'] in ('python.exe', 'pythonw.exe'):
-            if any(Path(v).name == 'run_douyin_pilot.py' for v in args):
+            runner_names = ('run_douyin_pilot.py', 'run_douyin_campaign.py')
+            matched = [name for name in runner_names if any(Path(v).name == name for v in args)]
+            if matched:
                 exact = any(v == '--job' and i + 1 < len(args) and args[i+1] == norm(str(job)) for i, v in enumerate(args))
                 workers.append(dict(fact, exact_job_verified=exact,
-                    exact_script_verified=norm(str(ROOT / 'scripts/run_douyin_pilot.py')) in args))
+                    exact_script_verified=len(matched) == 1 and
+                    norm(str(ROOT / 'scripts' / matched[0])) in args))
             if any(Path(v).name == 'douyin_year.py' or v == 'scripts.douyin_year' for v in args):
                 importers.append(fact)
     listeners = raw['listeners']
-    valid = len(browsers) == 1 and browsers[0]['cdp_argument_verified'] and bool(listeners) and all(
+    valid = (len(browsers) == 1 and browsers[0]['cdp_argument_verified']
+             and browsers[0]['exact_executable_verified'] and browsers[0]['headed_mode_verified']
+             and bool(listeners)) and all(
         x['OwningProcess'] == browsers[0]['pid'] and x['LocalAddress'] in ('127.0.0.1', '::1') for x in listeners)
     return dict(checked_at_utc=now().isoformat(), browsers=browsers, workers=workers,
                 importers=importers, listeners=listeners, browser_verified=bool(valid), processes=processes)
@@ -247,9 +255,17 @@ async def login_ok(page, context):
     return True
 
 
-async def browser_search(page, context, query):
-    """One normal website navigation; credentialed requests originate in Chrome."""
+async def browser_search(page, context, query, *, advance=False,
+                         expected_cursor=None, collection_method=year.METHOD):
+    """Observe one website-generated page after normal navigation or scrolling."""
+    if collection_method not in (year.METHOD, year.CAMPAIGN_METHOD):
+        raise ValueError('unsupported_browser_collection_method')
     await login_ok(page, context)
+    if advance:
+        current = urlparse(page.url)
+        from urllib.parse import unquote
+        if current.hostname != 'www.douyin.com' or unquote(current.path) != '/search/' + query:
+            raise PlatformStop('existing_search_page_does_not_match_resume_cursor')
     captured = asyncio.get_running_loop().create_future()
     tasks, failures = set(), []
     request_count = 0
@@ -266,7 +282,15 @@ async def browser_search(page, context, query):
             if captured.done() or request_count > 1:
                 await handle.abort()
             else:
-                await handle.continue_()
+                params = parse_qs(urlparse(request.url).query)
+                values = params.get('offset', params.get('cursor', []))
+                observed = int(values[0]) if len(values) == 1 and values[0].isdigit() else None
+                if expected_cursor is not None and observed != expected_cursor and not (
+                        expected_cursor == 0 and not advance and not values):
+                    captured.set_exception(PlatformStop('website_request_cursor_mismatch'))
+                    await handle.abort()
+                else:
+                    await handle.continue_()
         else:
             await handle.continue_()
     async def response_seen(response):
@@ -281,11 +305,15 @@ async def browser_search(page, context, query):
                 raise PlatformStop('unexpected_search_http_status')
             body = await response.body()
             sha = hashlib.sha256(body).hexdigest()
-            rows = project_response(json.loads(body), query, sha)
+            payload = json.loads(body)
+            rows = project_response(payload, query, sha, collection_method=collection_method)
+            more, cursor = payload.get('has_more'), payload.get('cursor')
             if not captured.done():
                 captured.set_result((rows, dict(http_status=response.status, api_status=0,
                     endpoint_path=urlparse(response.url).path, response_sha256=sha,
-                    own_caption_rows=len(rows), website_search_requests=request_count)))
+                    own_caption_rows=len(rows), website_search_requests=request_count,
+                    has_more=more if type(more) is int and more in (0, 1) else None,
+                    cursor=cursor if type(cursor) is int and cursor >= 0 else None)))
         except Exception as error:
             # Do not log private response bodies or credentialed request URLs.
             if not captured.done():
@@ -308,8 +336,13 @@ async def browser_search(page, context, query):
     try:
         navigation_error = None
         try:
-            await page.goto('https://www.douyin.com/search/' + quote(query, safe='') + '?type=video',
-                            wait_until='domcontentloaded', timeout=45000)
+            if advance:
+                viewport = await page.evaluate('() => ({width: innerWidth, height: innerHeight})')
+                await page.mouse.move(viewport['width'] * 0.5, viewport['height'] * 0.65)
+                await page.mouse.wheel(0, 2000)
+            else:
+                await page.goto('https://www.douyin.com/search/' + quote(query, safe='') + '?type=video',
+                                wait_until='domcontentloaded', timeout=45000)
         except Exception as error:
             navigation_error = type(error).__name__
         try:

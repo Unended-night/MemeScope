@@ -118,3 +118,22 @@ def test_validation_failure_cannot_commit_part_of_batch(db, tmp_path, monkeypatc
 def test_pilot_does_not_expand_unauthorized_quota(db, target):
     with pytest.raises(ValueError):
         year.import_files([], db_path=db, catalog=CATALOG, target=target)
+
+
+def test_formal_import_exceeds_pilot_cap_but_keeps_year_and_caption_rules(db, tmp_path):
+    path = tmp_path / 'formal.jsonl'
+    rows = [raw(aweme_id=str(800000 + i), collection_method='normal-browser-search-campaign-v1')
+            for i in range(105)]
+    rows += [raw(aweme_id='900001', create_time=1792944000,
+                 collection_method='normal-browser-search-campaign-v1'),
+             raw(aweme_id='900002', desc='ordinary caption', title='偷感',
+                 collection_method='normal-browser-search-campaign-v1')]
+    path.write_text(''.join(json.dumps(row) + '\n' for row in rows), encoding='utf-8')
+    result = year.import_files([path], db_path=db, catalog=CATALOG, target=None, campaign=True)
+    assert result['inserted'] == result['database_qualified_records'] == 105
+    assert result['outside_annual_window'] == result['own_caption_missing_query_alias'] == 1
+    assert year.import_files([path], db_path=db, catalog=CATALOG,
+                             target=None, campaign=True).get('inserted', 0) == 0
+    with sqlite3.connect(db) as con:
+        assert year.qualified_count(con, campaign=True) == 105
+        assert year.qualified_count(con) == 0

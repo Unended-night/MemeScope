@@ -23,25 +23,30 @@ from scripts.xhs_year import START, END, ORIGINAL_CATALOG_SHA256, load_original_
 MAX_TARGET = 100  # Bounded pilot, not an authorized 100,000-record campaign.
 METHOD = 'normal-browser-search-pilot-v1'
 SOURCE = 'douyin-year/normal-browser-search-pilot'
+CAMPAIGN_METHOD = 'normal-browser-search-campaign-v1'
+CAMPAIGN_SOURCE = 'douyin-year/normal-browser-search-campaign'
 
 
-def qualified_count(con):
+def qualified_count(con, *, campaign=False):
     return con.execute("""SELECT count(*) FROM records r WHERE platform='dy'
         AND kind='post' AND data_mode='real'
         AND julianday(published_at)>=julianday(?) AND julianday(published_at)<julianday(?)
         AND EXISTS(SELECT 1 FROM hits h WHERE h.record_id=r.id)
         AND json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,
-                         '$.sample_source')=?
+                         '$.sample_source') IN (?,?)
         AND json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,
                          '$.catalog_sha256')=?
         AND json_extract(CASE WHEN json_valid(metadata) THEN metadata ELSE '{}' END,
                          '$.time_source')='create_time'""",
-        (START.isoformat(), END.isoformat(), SOURCE, ORIGINAL_CATALOG_SHA256)).fetchone()[0]
+        (START.isoformat(), END.isoformat(), SOURCE,
+         CAMPAIGN_SOURCE if campaign else SOURCE, ORIGINAL_CATALOG_SHA256)).fetchone()[0]
 
 
-def prepare(raw, catalog, *, source_file, source_line, source_sha256):
-    if not isinstance(raw, dict) or raw.get('collection_method') != METHOD:
+def prepare(raw, catalog, *, source_file, source_line, source_sha256, campaign=False):
+    methods = (METHOD, CAMPAIGN_METHOD) if campaign else (METHOD,)
+    if not isinstance(raw, dict) or raw.get('collection_method') not in methods:
         return None, 'unsupported_collection_method'
+    is_formal = raw['collection_method'] == CAMPAIGN_METHOD
     ident, body, stamp = raw.get('aweme_id'), raw.get('desc'), raw.get('create_time')
     if not isinstance(ident, str) or not re.fullmatch(r'[0-9]{1,32}', ident):
         return None, 'invalid_video_identity'
@@ -68,9 +73,11 @@ def prepare(raw, catalog, *, source_file, source_line, source_sha256):
     safe = dict(source_id='video:' + ident, post_id='video:' + ident, desc=body,
                 create_time=stamp, source_keyword=query,
                 aweme_url='https://www.douyin.com/video/' + ident)
-    rec = store.normalize(safe, 'dy', batch='douyin-year-20251026-20261025-pilot')
+    batch = 'douyin-year-20251026-20261025-' + ('campaign' if is_formal else 'pilot')
+    rec = store.normalize(safe, 'dy', batch=batch)
     meta = json.loads(rec['metadata'])
-    meta.update(sample_source=SOURCE, evidence_role='literal_candidate',
+    meta.update(sample_source=CAMPAIGN_SOURCE if is_formal else SOURCE,
+                evidence_role='literal_candidate',
                 time_source='create_time', catalog_sha256=ORIGINAL_CATALOG_SHA256,
                 source_file=source_file, source_line=source_line,
                 source_line_sha256=source_sha256, response_sha256=raw['response_sha256'],
@@ -82,19 +89,23 @@ def prepare(raw, catalog, *, source_file, source_line, source_sha256):
     return (rec, hits), None
 
 
-def source_files(jobs):
+def source_files(jobs, *, campaign=False):
     files = []
     for job in jobs:
         job = Path(job).resolve()
-        if job.parent != (ROOT / 'data/crawler').resolve() or not job.name.startswith('douyin-browser-pilot-'):
-            raise ValueError('expected_owned_douyin_browser_pilot_job')
+        prefixes = ('douyin-browser-pilot-', 'douyin-browser-campaign-') if campaign else ('douyin-browser-pilot-',)
+        if job.parent != (ROOT / 'data/crawler').resolve() or not job.name.startswith(prefixes):
+            raise ValueError('expected_owned_douyin_browser_job')
         files.extend(sorted(job.glob('search_own_captions*.jsonl')))
         files.extend(sorted(job.glob('search-*.jsonl')))
     return files
 
 
-def import_files(files, *, db_path, catalog, target=MAX_TARGET):
-    if type(target) is not int or not 1 <= target <= MAX_TARGET:
+def import_files(files, *, db_path, catalog, target=MAX_TARGET, campaign=False):
+    if campaign:
+        if target is not None:
+            raise ValueError('formal_campaign_uses_finite_page_plan_not_pilot_record_cap')
+    elif type(target) is not int or not 1 <= target <= MAX_TARGET:
         raise ValueError('target_must_be_1_to_100')
     counts, pending = Counter(), []
     con = sqlite3.connect(Path(db_path).resolve().as_uri() + '?mode=rw', uri=True, timeout=30)
@@ -122,7 +133,8 @@ def import_files(files, *, db_path, catalog, target=MAX_TARGET):
                         counts['invalid_json'] += 1
                         continue
                     prepared, reason = prepare(raw, catalog, source_file=name,
-                        source_line=line_number, source_sha256=hashlib.sha256(line).hexdigest())
+                        source_line=line_number, source_sha256=hashlib.sha256(line).hexdigest(),
+                        campaign=campaign)
                     if reason:
                         counts[reason] += 1
                     else:
@@ -131,9 +143,9 @@ def import_files(files, *, db_path, catalog, target=MAX_TARGET):
         counts.pop('file_line', None)
         with con:
             con.execute('BEGIN IMMEDIATE')
-            total = qualified_count(con)
+            total = qualified_count(con, campaign=campaign)
             for rec, hits in pending:
-                if total >= target:
+                if target is not None and total >= target:
                     break
                 # Respect older untyped imports as well; never rewrite them.
                 ident = rec['source_id'].split(':', 1)[1]
@@ -149,8 +161,8 @@ def import_files(files, *, db_path, catalog, target=MAX_TARGET):
                                 (rec['id'], hit['meme_id'], hit['term'], hit['start'], hit['end']))
                 total += 1
                 counts['inserted'] += 1
-            counts['database_qualified_records'] = qualified_count(con)
-            counts['target_reached'] = counts['database_qualified_records'] >= target
+            counts['database_qualified_records'] = qualified_count(con, campaign=campaign)
+            counts['target_reached'] = target is not None and counts['database_qualified_records'] >= target
     finally:
         con.close()
     return dict(counts)
@@ -159,10 +171,12 @@ def import_files(files, *, db_path, catalog, target=MAX_TARGET):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('jobs', type=Path, nargs='+')
-    parser.add_argument('--target', type=int, default=MAX_TARGET)
+    parser.add_argument('--target', type=int)
+    parser.add_argument('--campaign', action='store_true', help='Explicit formal campaign; original pilot limits remain the default.')
     args = parser.parse_args()
-    result = import_files(source_files(args.jobs), db_path=store.DB_PATH,
-                          catalog=load_original_catalog(), target=args.target)
+    target = args.target if args.target is not None else (None if args.campaign else MAX_TARGET)
+    result = import_files(source_files(args.jobs, campaign=args.campaign), db_path=store.DB_PATH,
+                          catalog=load_original_catalog(), target=target, campaign=args.campaign)
     print(json.dumps(dict(result, network_requests_sent=0)))
 
 
