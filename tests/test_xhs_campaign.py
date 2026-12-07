@@ -5,6 +5,7 @@ import argparse
 import asyncio
 from copy import deepcopy
 from datetime import datetime, timezone
+import hashlib
 import importlib
 import json
 from pathlib import Path
@@ -423,3 +424,74 @@ def test_rate_wait_precedes_native_signing_so_queued_headers_do_not_age(offline_
         for index, kind in enumerate(sequence):
             if kind == 'request':
                 assert sequence[index - 2:index] == ['pace', 'sign']
+
+
+def make_review(env):
+    state_path = runner.FOLDER / 'state.json'
+    gate = runner.FOLDER / 'PLATFORM_STOP.json'
+    state_bytes = state_path.read_bytes()
+    state = json.loads(state_bytes)
+    gate_sha = hashlib.sha256(gate.read_bytes()).hexdigest()
+    state_sha = hashlib.sha256(state_bytes).hexdigest()
+    proof = {'status': 'bounded_access_check_passed_not_campaign_recovery',
+             'manual_site_search_and_note_confirmed': True, 'login_confirmed': True,
+             'detail_identity_verified': True, 'gate_unchanged': True, 'checkpoint_unchanged': True,
+             'gate_sha256': gate_sha, 'checkpoint_sha256': state_sha,
+             'finished_at': runner.now(),
+             'responses': [{'http_status': 200, 'success': True} for _ in range(3)]}
+    proof_path = runner.ROOT / 'access-probe.json'
+    proof_path.write_text(json.dumps(proof), encoding='utf-8')
+    review = {'schema': 'memescope.xhs.reviewed-resume.v1', 'created_at': runner.now(),
+              'authorization': 'user_explicit_resume_after_manual_site_check',
+              'previous_run_id': state['run_id'], 'checkpoint_sha256': state_sha,
+              'gate_sha256': gate_sha, 'target': env.args.target,
+              'proof_path': 'access-probe.json',
+              'proof_sha256': hashlib.sha256(proof_path.read_bytes()).hexdigest()}
+    folder = runner.FOLDER / 'reviews'
+    folder.mkdir(exist_ok=True)
+    path = folder / 'approved.json'
+    path.write_text(json.dumps(review), encoding='utf-8')
+    return path, gate.read_bytes()
+
+
+def test_explicit_review_resumes_without_deleting_gate_and_cannot_be_reused(offline_campaign, monkeypatch):
+    env = offline_campaign
+    env.fail_status = 461
+    with runner.singleton():
+        assert asyncio.run(runner.Campaign(env.args).run()) == 2
+    path, gate_bytes = make_review(env)
+    env.args.reviewed_resume = str(path)
+    env.args.global_interval = env.args.interval = 5
+    env.fail_status = None
+
+    async def offline_pace(owner, client):
+        owner.check_stop()
+        await asyncio.sleep(0)
+
+    monkeypatch.setattr(runner.Campaign, 'pace', offline_pace)
+    with runner.singleton():
+        assert asyncio.run(runner.Campaign(env.args).run()) == 0
+    assert model.existing_sources(env.db)[1] == env.args.target
+    assert (runner.FOLDER / 'PLATFORM_STOP.json').read_bytes() == gate_bytes
+    state = json.loads((runner.FOLDER / 'state.json').read_bytes())
+    assert len(state['manual_reviews']) == 1
+    with runner.singleton(), pytest.raises(runner.Stop):
+        runner.Campaign(env.args)
+
+
+def test_changed_checkpoint_or_new_refusal_cannot_reuse_old_review(offline_campaign):
+    env = offline_campaign
+    env.fail_status = 461
+    with runner.singleton():
+        assert asyncio.run(runner.Campaign(env.args).run()) == 2
+    path, _ = make_review(env)
+    env.args.reviewed_resume = str(path)
+    env.args.global_interval = env.args.interval = 5
+    state_path = runner.FOLDER / 'state.json'
+    changed = json.loads(state_path.read_bytes())
+    changed['stop_reason'] = 'platform_http_429'
+    runner.atomic_json(state_path, changed)
+    before = state_path.read_bytes()
+    with runner.singleton(), pytest.raises(runner.Stop):
+        runner.Campaign(env.args)
+    assert state_path.read_bytes() == before

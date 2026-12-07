@@ -117,52 +117,68 @@ def import_files(files, *, db_path, catalog, target=MAX_TARGET):
     counts = Counter()
     con = sqlite3.connect(Path(db_path).resolve().as_uri() + '?mode=rw', uri=True, timeout=30)
     try:
+        # Source validation can scan a large export. Do not block the live
+        # collector's writer while parsing, hashing, or matching old lines.
+        total = qualified_count(con)
+        pending = []
+        pending_ids = set()
+        for path in files:
+            if total + len(pending) >= target:
+                break
+            path = Path(path)
+            try:
+                source = path.resolve().relative_to(ROOT).as_posix()
+            except ValueError:
+                source = path.name  # Temporary fixtures need not be in repo.
+            for line_number, line in enumerate(snapshot_lines(path), 1):
+                if total + len(pending) >= target:
+                    break
+                if not line.endswith(b'\n'):
+                    counts['deferred_partial_line'] += 1
+                    continue
+                if not line.strip():
+                    continue
+                counts['raw_lines'] += 1
+                try:
+                    raw = json.loads(line)
+                except (ValueError, UnicodeError):
+                    counts['invalid_json'] += 1
+                    continue
+                if not isinstance(raw, dict):
+                    counts['invalid_json_object'] += 1
+                    continue
+                prepared, reason = prepare(raw, catalog, batch='zhihu-year-20251026-20261025',
+                    source_file=source, source_line=line_number,
+                    source_sha256=hashlib.sha256(line).hexdigest())
+                if reason:
+                    counts[reason] += 1
+                    continue
+                rec, hits = prepared
+                if rec['id'] in pending_ids or con.execute(
+                        'SELECT 1 FROM records WHERE id=?', (rec['id'],)).fetchone():
+                    counts['existing_source'] += 1
+                    continue
+                pending.append((rec, hits))
+                pending_ids.add(rec['id'])
         with con:
             con.execute('BEGIN IMMEDIATE')
+            # Another importer may have committed during validation. Recheck
+            # both the shared cap and each identity under the write lock.
             total = qualified_count(con)
-            for path in files:
+            for rec, hits in pending:
                 if total >= target:
                     break
-                path = Path(path)
-                try:
-                    source = path.resolve().relative_to(ROOT).as_posix()
-                except ValueError:
-                    source = path.name  # Temporary fixtures need not be in repo.
-                for line_number, line in enumerate(snapshot_lines(path), 1):
-                    if total >= target:
-                        break
-                    if not line.endswith(b'\n'):
-                        counts['deferred_partial_line'] += 1
-                        continue
-                    if not line.strip():
-                        continue
-                    counts['raw_lines'] += 1
-                    try:
-                        raw = json.loads(line)
-                    except (ValueError, UnicodeError):
-                        counts['invalid_json'] += 1
-                        continue
-                    if not isinstance(raw, dict):
-                        counts['invalid_json_object'] += 1
-                        continue
-                    prepared, reason = prepare(raw, catalog, batch='zhihu-year-20251026-20261025',
-                        source_file=source, source_line=line_number,
-                        source_sha256=hashlib.sha256(line).hexdigest())
-                    if reason:
-                        counts[reason] += 1
-                        continue
-                    rec, hits = prepared
-                    if con.execute('SELECT 1 FROM records WHERE id=?', (rec['id'],)).fetchone():
-                        counts['existing_source'] += 1
-                        continue
-                    cols = list(rec)
-                    con.execute(f"INSERT INTO records ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})",
-                                [rec[k] for k in cols])
-                    for hit in hits:
-                        con.execute('INSERT INTO hits VALUES (?,?,?,?,?)',
-                            (rec['id'], hit['meme_id'], hit['term'], hit['start'], hit['end']))
-                    total += 1
-                    counts['inserted'] += 1
+                if con.execute('SELECT 1 FROM records WHERE id=?', (rec['id'],)).fetchone():
+                    counts['existing_source'] += 1
+                    continue
+                cols = list(rec)
+                con.execute(f"INSERT INTO records ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})",
+                            [rec[k] for k in cols])
+                for hit in hits:
+                    con.execute('INSERT INTO hits VALUES (?,?,?,?,?)',
+                        (rec['id'], hit['meme_id'], hit['term'], hit['start'], hit['end']))
+                total += 1
+                counts['inserted'] += 1
             counts['database_qualified_records'] = qualified_count(con)
             counts['target_reached'] = counts['database_qualified_records'] >= target
     finally:

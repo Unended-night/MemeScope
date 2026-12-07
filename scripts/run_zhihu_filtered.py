@@ -2,7 +2,8 @@
 
 Native browser/session/login/request/signing/extraction implementations are reused,
 not replaced. Only the bounded search scheduling and private export metadata live
-here. Refusals are not retried by this outer scheduler. Offline import retains the
+here. Only transient transport failures receive capped-backoff recovery;
+refusals and unknown failures still propagate. Offline import retains the
 original catalog, annual window, own-body matching, typed identity and 100000 cap.
 """
 from __future__ import annotations
@@ -10,11 +11,13 @@ from __future__ import annotations
 import argparse
 import asyncio
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
 import sys
+
+import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -42,9 +45,19 @@ def build_plan(catalog):
             for kind in ('answer', 'article') for row in queries.values()]
 
 
+def transport_error_type(error):
+    """Unwrap native tenacity failures, never infer retryability from messages."""
+    if type(error).__module__ == 'tenacity' and type(error).__name__ == 'RetryError':
+        error = error.__cause__
+    if isinstance(error, (httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError)):
+        return type(error).__name__
+    return None
+
+
 async def collect_pages(plan, state, *, fetch, save, checkpoint, stop, pause,
                         interval, max_pages):
-    """Checkpoint only persisted pages; errors propagate without an outer retry."""
+    """Recover transport failures in place; only persisted pages advance."""
+    failures = 0
     while state['task_index'] < len(plan):
         if stop():
             return 'target_reached'
@@ -53,9 +66,29 @@ async def collect_pages(plan, state, *, fetch, save, checkpoint, stop, pause,
         await pause(interval)  # Empty/new queries must also respect the interval.
         if stop():
             return 'target_reached'
-        rows = await fetch(task, page)
+        try:
+            rows = await fetch(task, page)
+        except Exception as error:
+            error_type = transport_error_type(error)
+            if error_type is None:
+                raise
+            failures += 1
+            delay = min(15 * 2 ** min(failures - 1, 5), 300)
+            state.update(status='recovering_network', network_consecutive_failures=failures,
+                network_recovery_attempts=state.get('network_recovery_attempts', 0) + 1,
+                last_network_error_type=error_type, network_retry_delay_seconds=delay,
+                network_retry_at_utc=(datetime.now(timezone.utc) + timedelta(seconds=delay)).isoformat())
+            checkpoint()  # Preserve this task/page, not an imagined successful result.
+            await pause(delay)
+            continue
         if rows:
             await save(rows, task)
+        if failures:
+            state.update(status='collecting', network_consecutive_failures=0,
+                         network_recovered_at_utc=datetime.now(timezone.utc).isoformat())
+            state.pop('network_retry_at_utc', None)
+            state.pop('network_retry_delay_seconds', None)
+            failures = 0
         if not rows or page >= max_pages:
             state.update(task_index=state['task_index'] + 1, next_page=1)
         else:
@@ -150,8 +183,11 @@ def run(job, *, interval=3, max_pages=10, resume=False):
         manifest['worker_pid'] = os.getpid()
         manifest['target_qualified_records'] = TARGET
         manifest['interval_seconds'] = interval
+        manifest['transport_recovery'] = {'enabled': True, 'initial_delay_seconds': 15,
+                                          'max_delay_seconds': 300, 'refusals_retried': False}
         write_json(manifest_path, manifest)
         recovered = recover_exports(job, catalog)
+        state.pop('error_type', None)  # A previous exited session's error is not current.
         state.update(status='starting_native_session', worker_pid=os.getpid(),
                      target_qualified_records=TARGET,
                      database_qualified_records=recovered['database_qualified_records'],

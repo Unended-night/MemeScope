@@ -84,6 +84,78 @@ class SourceUnavailable(RuntimeError):
     pass
 
 
+def reviewed_resume(args, state_raw):
+    """One explicit, hash-bound recovery after manual site and API checks.
+
+    Historical stop evidence is never removed. This is NOT a timer/retry path;
+    a new refusal/checkpoint invalidates the old review and proof automatically.
+    """
+    path = Path(args.reviewed_resume).resolve()
+    if path.parent != (FOLDER / 'reviews').resolve():
+        raise Stop('review_requires_owned_reviews_directory')
+    raw = path.read_bytes()
+    approval = json.loads(raw)
+    state = json.loads(state_raw)
+    gate = FOLDER / 'PLATFORM_STOP.json'
+    gate_sha = hashlib.sha256(gate.read_bytes()).hexdigest()
+    state_sha = hashlib.sha256(state_raw).hexdigest()
+    interrupted_start = state.get('status') == 'starting'
+    prior_review = (state.get('manual_reviews') or [{}])[-1]
+    if interrupted_start:
+        latest = (state.get('runs') or [{}])[-1]
+        ledger = FOLDER / 'requests.jsonl'
+        if (state.get('stop_reason') is not None or state.get('active_api_requests') != 0
+                or state.get('in_flight_requests') or state.get('in_flight_pages')
+                or state.get('request_sequence') != state.get('counts', {}).get('api_attempts')
+                or latest.get('id') != state.get('run_id') or latest.get('finished_at')
+                or latest.get('pid') != state.get('pid')
+                or any(json.loads(line).get('run_id') == state.get('run_id')
+                       for line in ledger.read_text(encoding='utf-8').splitlines() if line.strip())
+                or prior_review.get('run_id') != state.get('run_id')
+                or prior_review.get('gate_sha256') != gate_sha):
+            raise Stop('interrupted_start_has_unconfirmed_work')
+    expected_proof_checkpoint = prior_review.get('checkpoint_sha256') if interrupted_start else state_sha
+    if (approval.get('schema') != 'memescope.xhs.reviewed-resume.v1'
+            or approval.get('authorization') != 'user_explicit_resume_after_manual_site_check'
+            or approval.get('previous_run_id') != state.get('run_id')
+            or approval.get('checkpoint_sha256') != state_sha
+            or approval.get('gate_sha256') != gate_sha or approval.get('target') != args.target
+            or (not interrupted_start and (state.get('status') != 'stopped_requires_review'
+                or state.get('stop_reason') != 'platform_http_461' or not state.get('finished_at')))
+            or args.global_interval < 5 or args.interval < 5):
+        raise Stop('review_does_not_bind_current_stop_and_safe_configuration')
+    proof_path = (ROOT / approval['proof_path']).resolve()
+    if not proof_path.is_relative_to(ROOT.resolve()):
+        raise Stop('review_proof_outside_workspace')
+    proof_raw = proof_path.read_bytes()
+    proof = json.loads(proof_raw)
+    responses = proof.get('responses', [])
+    try:
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(proof['finished_at'])).total_seconds()
+    except (ValueError, KeyError, TypeError):
+        raise Stop('review_proof_missing_aware_time') from None
+    if (hashlib.sha256(proof_raw).hexdigest() != approval.get('proof_sha256')
+            or proof.get('status') != 'bounded_access_check_passed_not_campaign_recovery'
+            or not all(proof.get(k) is True for k in ('manual_site_search_and_note_confirmed',
+                'login_confirmed', 'detail_identity_verified', 'gate_unchanged', 'checkpoint_unchanged'))
+            or proof.get('gate_sha256') != gate_sha or proof.get('checkpoint_sha256') != expected_proof_checkpoint
+            or (interrupted_start and (proof.get('checkpoint_sha256') != prior_review.get('checkpoint_sha256')
+                or proof.get('gate_sha256') != prior_review.get('gate_sha256')
+                or proof.get('status') != 'bounded_access_check_passed_not_campaign_recovery'))
+            or len(responses) != 3 or not all(r.get('http_status') == 200 and r.get('success') is True for r in responses)
+            or not 0 <= age <= 86400):
+        raise Stop('review_proof_invalid_or_stale')
+    digest = hashlib.sha256(raw).hexdigest()
+    claims = FOLDER / 'recovery-claims'
+    claims.mkdir(exist_ok=True)
+    claim = claims / (digest + '.json')
+    if claim.exists():
+        raise Stop('review_already_consumed')
+    return {'approval_sha256': digest, 'previous_run_id': state['run_id'],
+            'checkpoint_sha256': state_sha, 'gate_sha256': gate_sha,
+            'proof_sha256': approval['proof_sha256'], 'claimed_at': now()}, claim
+
+
 class Campaign:
     def __init__(self, args):
         self.args = args
@@ -101,11 +173,17 @@ class Campaign:
         self.started_mono = time.monotonic()
         self.started_count = self.total
         self.stop_reason = None
-        if (FOLDER.parent / 'PLATFORM_STOP.json').exists() or (FOLDER / 'PLATFORM_STOP.json').exists():
+        review = None
+        if (FOLDER.parent / 'PLATFORM_STOP.json').exists():
+            raise Stop('platform_stop_requires_manual_review')
+        has_gate = (FOLDER / 'PLATFORM_STOP.json').exists()
+        review_requested = bool(getattr(args, 'reviewed_resume', None))
+        if has_gate and not review_requested:
             raise Stop('platform_stop_requires_manual_review')
         if self.state_path.exists():
-            self.state = json.loads(self.state_path.read_bytes())
-            if not args.resume or self.state.get('status') != 'operator_paused':
+            state_raw = self.state_path.read_bytes()
+            self.state = json.loads(state_raw)
+            if not review_requested and (not args.resume or self.state.get('status') != 'operator_paused'):
                 raise Stop('existing_campaign_requires_explicit_reviewed_resume')
             if (self.state.get('schema') != SCHEMA or self.state.get('catalog_sha256') != model.ORIGINAL_CATALOG_SHA256
                     or self.state.get('window') != model.WINDOW or self.state.get('query_plan') != self.plan
@@ -113,6 +191,8 @@ class Campaign:
                 raise Stop('frozen_campaign_changed')
             if self.state.get('in_flight_requests'):
                 raise Stop('unconfirmed_api_request_requires_review')
+            if review_requested:
+                review, claim = reviewed_resume(args, state_raw)
             # Keep discovered unread identities (never security tokens). Search
             # rediscovery must reconcile them or explicitly report missing tails.
             for task in self.state['in_flight_pages'].values():
@@ -123,6 +203,8 @@ class Campaign:
             self.state['in_flight_pages'] = {}
             self.seen_pairs = {tuple(p) for p in self.state.get('seen_pairs', [])}
         else:
+            if review_requested:
+                raise Stop('review_requires_existing_campaign')
             self.state = {'schema': SCHEMA, 'created_at': now(), 'catalog_sha256': model.ORIGINAL_CATALOG_SHA256,
                           'catalog_definitions': 150, 'window': model.WINDOW, 'timezone': 'Asia/Shanghai',
                           'target': args.target, 'initial_qualified_records': self.total,
@@ -132,11 +214,17 @@ class Campaign:
                           'in_flight_pages': {}, 'in_flight_requests': {}, 'counts': {}, 'seen_pairs': [],
                           'headless': True, 'comments_enabled': False, 'media_enabled': False,
                           'window_complete': False, 'global_frequency': None, 'runs': []}
+        if review is not None:
+            with claim.open('x', encoding='utf-8') as handle:
+                json.dump({**review, 'run_id': self.run_id}, handle, ensure_ascii=True)
+                handle.flush()
+                os.fsync(handle.fileno())
+            self.state.setdefault('manual_reviews', []).append({**review, 'run_id': self.run_id})
         self.counts = Counter(self.state['counts'])
         self.state.update(status='starting', run_id=self.run_id, pid=os.getpid(),
                           concurrency=args.concurrency, per_worker_interval_seconds=args.interval,
                           global_start_interval_seconds=args.global_interval, max_search_pages=args.max_search_pages,
-                          run_started_at=now(), stop_reason=None)
+                          run_started_at=now(), stop_reason=None, current_platform_stop=None)
         self.state['runs'].append({'id': self.run_id, 'pid': os.getpid(), 'started_at': now()})
         self.receipts = FOLDER / 'receipts'
         self.receipts.mkdir(exist_ok=True)
@@ -151,11 +239,18 @@ class Campaign:
 
     def request_stop(self, reason, *, platform=True):
         gate = FOLDER / 'PLATFORM_STOP.json'
-        if platform and not gate.exists():
+        if platform and self.state.get('current_platform_stop') is None:
             event = {'at': now(), 'run_id': self.run_id, 'reason': reason}
             if self.state.get('last_refusal'):
                 event['diagnostic'] = self.state['last_refusal']
-            atomic_json(gate, event)
+            stops = FOLDER / 'stop-events'
+            stops.mkdir(exist_ok=True)
+            stop_path = stops / (self.run_id + '.json')
+            atomic_json(stop_path, event)
+            self.state['current_platform_stop'] = {'path': str(stop_path.relative_to(FOLDER)),
+                                                   'sha256': hashlib.sha256(stop_path.read_bytes()).hexdigest()}
+            if not gate.exists():
+                atomic_json(gate, event)
         if self.stop_reason is None or platform and self.stop_reason in {
                 'operator_pause', 'target_reached', 'visible_search_exhausted_or_limited'}:
             self.stop_reason = reason
@@ -539,7 +634,8 @@ def status():
     _, count = model.existing_sources(store.DB_PATH)
     return {k: data.get(k) for k in ('schema', 'status', 'run_id', 'pid', 'run_started_at', 'updated_at', 'last_progress_at',
             'last_api_response_at', 'target', 'concurrency', 'qualified_records', 'counts', 'stop_reason',
-            'run_added_records', 'run_elapsed_seconds', 'active_api_requests', 'last_error', 'last_refusal')} | {
+            'run_added_records', 'run_elapsed_seconds', 'active_api_requests', 'last_error', 'last_refusal',
+            'current_platform_stop', 'manual_reviews')} | {
         'database_qualified_records': count, 'in_flight_requests': len(data['in_flight_requests']),
         'in_flight_pages': len(data['in_flight_pages']),
         'queries_by_status': dict(Counter(q['status'] for q in data['queries'])),
@@ -555,6 +651,7 @@ def main():
     parser.add_argument('--global-interval', type=float, default=5)
     parser.add_argument('--max-search-pages', type=int, default=200)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--reviewed-resume', help='One-use approval file binding the current stop and successful manual/API review')
     parser.add_argument('--status', action='store_true')
     parser.add_argument('--pause', action='store_true')
     parser.add_argument('--plan', action='store_true')

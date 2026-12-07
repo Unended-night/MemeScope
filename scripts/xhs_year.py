@@ -144,6 +144,10 @@ def import_receipt(receipt, *, db_path, catalog, target=10000):
         raise ValueError('collected_at_requires_timezone')
     rec = store.normalize(raw, 'xhs', batch=receipt['batch'])
     rec['collected_at'] = receipt['collected_at']
+    from scripts import own_text_policy as policy
+    body_hits = policy.body_hits(rec['text'], catalog)
+    if not body_hits:
+        return 'excluded_by_own_body_policy'
     metadata = json.loads(rec['metadata'])
     metadata.update(sample_source='xhs-year/native-client', evidence_role='literal_candidate',
                     published_date_shanghai=receipt['published_date_shanghai'], published_precision='millisecond',
@@ -151,13 +155,16 @@ def import_receipt(receipt, *, db_path, catalog, target=10000):
                     catalog_sha256=ORIGINAL_CATALOG_SHA256, response_sha256=receipt['response_sha256'],
                     receipt_sha256=hashlib.sha256(json.dumps(receipt, sort_keys=True, ensure_ascii=False,
                                                            separators=(',', ':')).encode()).hexdigest(),
-                    literal_meme_ids=sorted({h['meme_id'] for h in receipt['hits']}))
+                    literal_meme_ids=sorted({h['meme_id'] for h in body_hits}))
+    metadata.update(policy.policy_metadata(rec['text'], body_hits))
     rec['metadata'] = json.dumps(metadata, ensure_ascii=False)
     con = sqlite3.connect(Path(db_path).resolve().as_uri() + '?mode=rw', uri=True, timeout=30)
     con.row_factory = sqlite3.Row
     try:
         with con:
             con.execute('BEGIN IMMEDIATE')
+            if policy.was_excluded(con, 'xhs', rec['source_id']):
+                return 'excluded_by_own_body_policy'
             existing = con.execute('SELECT platform,kind,source_id,data_mode,text FROM records WHERE id=?', (rec['id'],)).fetchone()
             if existing:
                 if tuple(existing) != ('xhs', 'post', raw['note_id'], 'real', rec['text']):
@@ -167,7 +174,7 @@ def import_receipt(receipt, *, db_path, catalog, target=10000):
                 return 'target_reached'
             cols = list(rec)
             con.execute(f"INSERT INTO records ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})", [rec[k] for k in cols])
-            for hit in receipt['hits']:
+            for hit in body_hits:
                 con.execute('INSERT INTO hits VALUES (?,?,?,?,?)', (rec['id'], hit['meme_id'], hit['term'], hit['start'], hit['end']))
         return 'inserted'
     finally:

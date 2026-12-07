@@ -7,6 +7,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
+import httpx
 import pytest
 
 from backend import store
@@ -99,6 +100,89 @@ def test_request_error_is_not_retried_by_outer_loop():
             save=noop, checkpoint=lambda: None, stop=lambda: False, pause=noop,
             interval=3, max_pages=10))
     assert calls == [1] and state == {'task_index': 0, 'next_page': 1}
+
+
+@pytest.mark.parametrize('wrapped', [False, True])
+def test_transport_timeout_recovers_same_page_without_exiting(wrapped):
+    state = {'task_index': 0, 'next_page': 2}
+    calls, saved, waits, snapshots = [], [], [], []
+
+    async def fetch(task, page):
+        calls.append(page)
+        if len(calls) <= 7:
+            error = httpx.ReadTimeout('fixture transport timeout')
+            if wrapped:
+                # Native tenacity raises RetryError from its final exception.
+                wrapper = type('RetryError', (Exception,), {'__module__': 'tenacity'})
+                raise wrapper('fixture native wrapper') from error
+            raise error
+        return [{'content_id': '123'}]
+
+    async def save(rows, task):
+        saved.extend(rows)
+
+    async def pause(seconds):
+        waits.append(seconds)
+
+    result = asyncio.run(runner.collect_pages(runner.build_plan(CATALOG)[:1], state,
+        fetch=fetch, save=save, checkpoint=lambda: snapshots.append(dict(state)),
+        stop=lambda: bool(saved), pause=pause, interval=3, max_pages=10))
+    assert result == 'target_reached' and calls == [2] * 8
+    assert saved == [{'content_id': '123'}] and state['next_page'] == 3
+    assert waits == [3, 15, 3, 30, 3, 60, 3, 120, 3, 240, 3, 300, 3, 300, 3]
+    assert all((s['task_index'], s['next_page']) == (0, 2) for s in snapshots[:-1])
+    assert all(s['status'] == 'recovering_network' for s in snapshots[:-1])
+    assert state['status'] == 'collecting' and state['network_recovery_attempts'] == 7
+    assert 'network_retry_at_utc' not in state
+
+
+@pytest.mark.parametrize('status', [401, 403, 429])
+@pytest.mark.parametrize('wrapped', [False, True])
+def test_http_refusals_never_enter_transport_recovery(status, wrapped):
+    state = {'task_index': 0, 'next_page': 1}
+    calls = []
+    request = httpx.Request('GET', 'https://fixture.invalid/')
+
+    async def fetch(task, page):
+        calls.append(page)
+        error = httpx.HTTPStatusError('fixture refusal', request=request,
+            response=httpx.Response(status, request=request))
+        if wrapped:
+            wrapper = type('RetryError', (Exception,), {'__module__': 'tenacity'})
+            raise wrapper('fixture native refusal') from error
+        raise error
+
+    async def noop(*args):
+        pass
+
+    with pytest.raises(Exception) as caught:
+        asyncio.run(runner.collect_pages(runner.build_plan(CATALOG), state,
+            fetch=fetch, save=noop, checkpoint=lambda: None, stop=lambda: False,
+            pause=noop, interval=3, max_pages=10))
+    assert runner.transport_error_type(caught.value) is None
+    assert calls == [1] and state == {'task_index': 0, 'next_page': 1}
+
+
+def test_target_reached_during_network_backoff_prevents_another_request():
+    state = {'task_index': 0, 'next_page': 1}
+    calls, reached = [], []
+
+    async def fetch(task, page):
+        calls.append(page)
+        raise httpx.ReadTimeout('fixture timeout')
+
+    async def pause(seconds):
+        if seconds > 3:
+            reached.append(True)
+
+    async def save(*args):
+        raise AssertionError('failed request cannot be saved')
+
+    result = asyncio.run(runner.collect_pages(runner.build_plan(CATALOG), state,
+        fetch=fetch, save=save, checkpoint=lambda: None, stop=lambda: bool(reached),
+        pause=pause, interval=3, max_pages=10))
+    assert result == 'target_reached' and calls == [1]
+    assert (state['task_index'], state['next_page']) == (0, 1)
 
 
 def test_filtered_import_has_truthful_provenance_and_shared_cap(tmp_path, monkeypatch):
@@ -237,13 +321,16 @@ def test_resume_updates_old_target_without_resetting_cursor(tmp_path, monkeypatc
     runner.write_json(job / 'launch.json', {'query_plan': runner.build_plan(CATALOG),
         'max_pages': 10, 'target_qualified_records': 10000})
     runner.write_json(job / 'state.json', {'task_index': 4, 'next_page': 8,
-        'status': 'target_reached', 'database_qualified_records': 10000})
+        'status': 'target_reached', 'database_qualified_records': 10000, 'error_type': 'RetryError'})
     state = runner.run(job, resume=True)
     manifest = json.loads((job / 'launch.json').read_text(encoding='utf-8'))
     assert manifest['target_qualified_records'] == 100000
     assert state['target_qualified_records'] == 100000
     assert (state['task_index'], state['next_page']) == (4, 8)
     assert state['status'] == 'target_reached'
+    assert 'error_type' not in state
+    assert manifest['transport_recovery']['enabled'] is True
+    assert manifest['transport_recovery']['refusals_retried'] is False
 
 
 def test_filtered_import_rejects_unrecognized_filters():

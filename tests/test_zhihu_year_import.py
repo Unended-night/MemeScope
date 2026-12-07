@@ -111,6 +111,63 @@ def test_completed_tail_is_imported_and_line_evidence_persisted(db, tmp_path):
     assert metadata['source_line_sha256'] == importer.hashlib.sha256(line).hexdigest()
 
 
+def test_validation_does_not_hold_database_write_lock(db, tmp_path, monkeypatch):
+    path = tmp_path / 'export.jsonl'
+    path.write_text(json.dumps(raw()) + '\n' + json.dumps(raw(content_id='999')) + '\n', encoding='utf-8')
+    original = importer.prepare
+    probes = []
+
+    def checking(raw_row, *args, **kwargs):
+        with sqlite3.connect(db, timeout=0) as other:
+            other.execute('BEGIN IMMEDIATE')
+            other.rollback()
+        probes.append(raw_row['content_id'])
+        return original(raw_row, *args, **kwargs)
+
+    monkeypatch.setattr(importer, 'prepare', checking)
+    report = importer.import_files([path], db_path=db, catalog=CATALOG)
+    assert probes == ['123', '999']
+    assert report['inserted'] == report['database_qualified_records'] == 2
+
+
+def test_cap_is_rechecked_after_concurrent_commit_during_validation(db, tmp_path, monkeypatch):
+    path = tmp_path / 'first.jsonl'
+    other_path = tmp_path / 'other.jsonl'
+    path.write_text(json.dumps(raw()) + '\n', encoding='utf-8')
+    other_path.write_text(json.dumps(raw(content_id='999')) + '\n', encoding='utf-8')
+    original = importer.prepare
+
+    def concurrent(raw_row, *args, **kwargs):
+        if raw_row['content_id'] == '123':
+            assert importer.import_files([other_path], db_path=db, catalog=CATALOG, target=1)['inserted'] == 1
+        return original(raw_row, *args, **kwargs)
+
+    monkeypatch.setattr(importer, 'prepare', concurrent)
+    report = importer.import_files([path], db_path=db, catalog=CATALOG, target=1)
+    assert report.get('inserted', 0) == 0
+    assert report['database_qualified_records'] == 1 and report['target_reached'] is True
+
+
+def test_write_failure_rolls_back_all_staged_records(db, tmp_path, monkeypatch):
+    path = tmp_path / 'export.jsonl'
+    path.write_text(json.dumps(raw()) + '\n' + json.dumps(raw(content_id='999')) + '\n', encoding='utf-8')
+    original = importer.prepare
+
+    def invalid_hit(raw_row, *args, **kwargs):
+        prepared, reason = original(raw_row, *args, **kwargs)
+        if raw_row['content_id'] == '999':
+            rec, hits = prepared
+            prepared = (rec, hits + [hits[0]])
+        return prepared, reason
+
+    monkeypatch.setattr(importer, 'prepare', invalid_hit)
+    with pytest.raises(sqlite3.IntegrityError):
+        importer.import_files([path], db_path=db, catalog=CATALOG)
+    with sqlite3.connect(db) as con:
+        assert con.execute('SELECT count(*) FROM records').fetchone()[0] == 0
+        assert con.execute('SELECT count(*) FROM hits').fetchone()[0] == 0
+
+
 def test_transaction_rolls_back_on_local_failure(db, tmp_path, monkeypatch):
     path = tmp_path / 'export.jsonl'
     path.write_text(json.dumps(raw()) + '\n' + json.dumps(raw(content_id='999')) + '\n', encoding='utf-8')

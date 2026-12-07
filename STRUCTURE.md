@@ -77,11 +77,11 @@ MemeScope/
 
 虚拟环境、依赖目录、缓存和前端构建结果在安装或运行时生成。
 
-版本数据由[GitHub Releases](<https://github.com/Unended-night/MemeScope/releases/tag/v2026.11.17>)提供。数据包恢复业务库、知识、证据与试点；研究包恢复研读及回归输入；采集包恢复平台任务和原始采集档案。包内使用上述相对路径，下载、校验和解压步骤见[部署说明](<DEPLOYMENT.md#下载版本资料>)。
+当前版本数据由[GitHub Releases](<https://github.com/Unended-night/MemeScope/releases/tag/v2026.12.07>)提供。数据包恢复当前业务库、知识及原有冻结证据与试点；历史研究包、采集包仍见部署说明，不包含本次新增平台的完整原始归档。包内使用上述相对路径，下载、校验和解压步骤见[部署说明](<DEPLOYMENT.md#下载版本资料>)。
 
 ## 业务数据库
 
-业务主库位于 `data/memescope.sqlite3`，一个SQLite文件包含以下四张表：
+业务主库位于 `data/memescope.sqlite3`，一个SQLite文件包含以下五张表：
 
 | 表 | 用途 |
 |---|---|
@@ -89,6 +89,7 @@ MemeScope/
 | `hits` | 与语料关联的词形命中及字符位置。 |
 | `analysis_runs` | 文本分析的输入SHA、模型与结果统计等审计信息。 |
 | `weibo_year_import_attempts` | 微博年度采集的导入尝试与记录。 |
+| `caption_policy_exclusions` | 小红书、快手正文策略的排除身份、文本SHA及规则版本，防止已排除记录重新导入。 |
 
 平台通过 `platform` 字段区分。词形命中通过记录ID与语料关联。以上表及其索引都保存在主库中。
 
