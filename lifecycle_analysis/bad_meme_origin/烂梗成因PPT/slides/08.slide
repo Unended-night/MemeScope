@@ -1,0 +1,44 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 12, background: '#1E4FA8' }} />
+
+    <Box style={{ position: 'absolute', top: 56, left: 56, right: 56, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 14, color: '#3D7BD9', letterSpacing: 1 }}>总结</Text>
+      <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230' }}>一句话结论</Text>
+      <Box style={{ width: 1168, height: 1, background: '#1E4FA8' }} />
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 160, left: 56, right: 56, padding: 24, background: '#E8EFF8', borderRadius: 8 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.5 }}>
+        烂梗从贴吧评论区冒出，由贴标签和玩谐音的词语变质而来；慢热快衰，但越恶意留得越久。
+      </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 270, left: 56, right: 56, height: 236, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, padding: 22, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>从哪</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>贴吧评论恶意率 37.9%，是微博主帖的 3 倍。</Text>
+      </Box>
+      <Box style={{ flex: 1, padding: 22, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>怎么来</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>贬损污名型恶意率 30.3%，约为事件二创型的 2 倍。</Text>
+      </Box>
+      <Box style={{ flex: 1, padding: 22, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>多久</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>起势 128 天、回落 19 天；高恶意组拖到 29.5 天。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 534, left: 56, right: 56, padding: 18, background: '#FBF1F3', borderRadius: 8, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#A31F34' }}>成立条件</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>
+        恶意率是平台非人工确认标签，非价值判断；微博评论仅 2 条；周期基于 7 日均与 10% 阈值；全部为群体统计，不判定单个词条。
+      </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 28, left: 56, right: 56, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 烂梗成因分析</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>08</Text>
+    </Box>
+  </Box>
+</Slide>

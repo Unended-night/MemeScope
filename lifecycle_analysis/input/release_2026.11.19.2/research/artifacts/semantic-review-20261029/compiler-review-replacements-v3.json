@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "replacements": [
+    {
+      "original": "review-a.json",
+      "original_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "derived": "parent-review-a-adjudicated-v3.json",
+      "derived_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63",
+      "audit": "parent-word-adjudication-v3.json",
+      "audit_sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66"
+    },
+    {
+      "original": "recovery-b121-135.json",
+      "original_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "derived": "parent-review-121-135-adjudicated-v3.json",
+      "derived_sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d",
+      "audit": "parent-word-adjudication-v3.json",
+      "audit_sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66"
+    },
+    {
+      "original": "recovery-b106-120.json",
+      "original_sha256": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+      "derived": "parent-review-106-120-adjudicated-v3.json",
+      "derived_sha256": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687",
+      "audit": "parent-word-adjudication-v3.json",
+      "audit_sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66"
+    }
+  ]
+}

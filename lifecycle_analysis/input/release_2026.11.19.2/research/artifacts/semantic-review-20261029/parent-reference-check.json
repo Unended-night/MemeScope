@@ -1,0 +1,56 @@
+{
+  "check": "preliminary_m055_m148_references",
+  "status": "passed",
+  "claimed_source_ids": [
+    "5227926994034028",
+    "5261049307594771",
+    "5326736336095850",
+    "5348908484267901"
+  ],
+  "actual_source_ids": [
+    "5227926994034028",
+    "5261049307594771",
+    "5326736336095850",
+    "5348908484267901"
+  ],
+  "sources": [
+    {
+      "source_id": "5227926994034028",
+      "url": "https://m.weibo.cn/detail/5227926994034028",
+      "excerpt": "恋爱脑全部都给我发配去挖野菜！#电影小倩#微博VC计划# L常炳禄工作室的微博视频 ​",
+      "frozen_body_sha256": "3cf90958a6b02936852361bbbe37535cc25ba6620423eaa5a9d647ca5f1ac2ed",
+      "frozen_body_chars": 43,
+      "excerpt_start": 0,
+      "excerpt_end": 43
+    },
+    {
+      "source_id": "5261049307594771",
+      "url": "https://m.weibo.cn/detail/5261049307594771",
+      "excerpt": "恋爱脑，就是小鸟也得去挖野菜！#动画  #安利  #细思极恐#微博VC计划# Lshcgffshyh的微博视频 ​",
+      "frozen_body_sha256": "cecf739a6c03b62b8fa9c4c5bf254ff2545d5f8890997d245066d42f554c56b9",
+      "frozen_body_chars": 57,
+      "excerpt_start": 0,
+      "excerpt_end": 57
+    },
+    {
+      "source_id": "5326736336095850",
+      "url": "https://m.weibo.cn/detail/5326736336095850",
+      "excerpt": "这慕容清峄挖野菜去吧恋爱脑程度神了 ​",
+      "frozen_body_sha256": "7de052ddf2bfffac6d7373c80a089c7023dc9c39b0778e4ccaf6f5ca7d18118b",
+      "frozen_body_chars": 19,
+      "excerpt_start": 0,
+      "excerpt_end": 19
+    },
+    {
+      "source_id": "5348908484267901",
+      "url": "https://m.weibo.cn/detail/5348908484267901",
+      "excerpt": "我说我想前夫 没说我想亡夫啊而且那是气话，因为我现在爱我老公得要治好恋爱脑只能全切呀我想和老公有以后想好好的，但是大眼一直在整我，我也想让我老公看到我的产出和老公漂亮的现场可是我一想到自己这样像被一个人评价的“挖野菜”我就想哭，我气得鼻子都酸了，我怕不被老公看见怕不被老公肯定所以这些都是气话啊啊啊",
+      "frozen_body_sha256": "474e6b0f3f35b71c237af40a45423cd0eae2a586ce0185faa1d1c70d42701f5f",
+      "frozen_body_chars": 149,
+      "excerpt_start": 0,
+      "excerpt_end": 149
+    }
+  ],
+  "semantic_accuracy_measured": false,
+  "note": "这里只验证4个手录ID确为对应定向结果；逐源语义判断另见既有父研读。"
+}

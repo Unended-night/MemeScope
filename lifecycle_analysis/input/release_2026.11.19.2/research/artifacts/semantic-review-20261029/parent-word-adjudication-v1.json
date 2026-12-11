@@ -1,0 +1,580 @@
+{
+  "stage": "word_adjudication_v1_not_published",
+  "reviewer_kind": "ai_semantic_reading",
+  "semantic_accuracy_measured": false,
+  "original_drafts_preserved": true,
+  "input_sha256": {
+    "review-a.json": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "recovery-b121-135.json": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+    "cross-a071-075-review.json": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+    "cross-relations-c.json": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d"
+  },
+  "output_sha256": {
+    "parent-review-a-adjudicated-v1.json": "8e2e8587bc2d043492168dbe01dd7cc715b3b84e7792f27e0060758d0d49ecdf",
+    "parent-review-121-135-adjudicated-v1.json": "3862f29f9bf66fb80a234bae0c2c0d64c2c41917484402ef1586daf32b810ea8"
+  },
+  "changes": [
+    {
+      "definition_id": "m071",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "before": {
+        "key": "network",
+        "meaning": "出其不意、坑人或不按常理行事者",
+        "usage_function": "责怪、玩笑或佩服"
+      },
+      "after": {
+        "key": "network",
+        "meaning": "你个老六可作带责怪色彩的网络称呼；被称呼者的具体行为不明。",
+        "usage_function": "可见情绪化称呼/揶揄功能，不能从本例认定坑人、偷袭、出其不意或佩服。"
+      },
+      "reason": "唯一正向例只有称呼与表情，原义项里的行为属性和佩服未获得对应场景支持。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C01"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m071",
+      "field_path": [
+        "proposed_corrections",
+        0
+      ],
+      "before": {
+        "field": "current_meaning",
+        "proposal": "补调侃坑人/出其不意者，保留排行和名次义区分。",
+        "reason": "本组明确第六男主与金铲铲排名读法。"
+      },
+      "after": {
+        "field": "current_meaning",
+        "proposal": "补可见的责怪/揶揄称呼功能，与排行和名次义区分；坑人、出其不意和偷袭属性保留待核。",
+        "reason": "你个老六一例不交代实际行为；另外三例是游戏名次或第六男主，不能反向给称呼例补行为。"
+      },
+      "reason": "使修订建议与A自己的具体行为不明边界一致。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C02"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "before": {
+        "key": "family",
+        "meaning": "原表称妈妈的替称，部分生活语境可作亲人称呼",
+        "usage_function": "亲昵/感叹，精确指称待核"
+      },
+      "after": {
+        "key": "family",
+        "meaning": "原表声称妈妈的替称；本组收拾行李、支持或呼唤句未明确实际关系。",
+        "usage_function": "亲属替称待核，不能由帮忙收行李推断家人或母亲。"
+      },
+      "reason": "帮助收拾行李也可能涉及朋友、同住者等；此处不选任何具体身份。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C03"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "senses",
+        2
+      ],
+      "before": {
+        "key": "network",
+        "meaning": "以冯冯/老冯代亲属称谓参与辱骂或感叹",
+        "usage_function": "攻击、情绪表达，替换机制待核"
+      },
+      "after": {
+        "key": "network",
+        "meaning": "冯冯进入我嘞个…的感叹形式或你…飞了的负面反应形式；具体指称及是否替换亲属称谓未决。",
+        "usage_function": "感叹、抱怨/咒骂；不确证亲属、妈妈替换或绕审核机制。"
+      },
+      "reason": "当前meaning直接断言代亲属，超出个别reason已经承认的指称不明。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C04"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "reading"
+      ],
+      "before": "网络义",
+      "after": "不足以判断",
+      "reason": "九字只有死冯冯的负面线索，可能是骂具体昵称，也可能是非常规表达；不足独立判断亲属替称网络义。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C05"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "supports_sense_keys"
+      ],
+      "before": [
+        "network"
+      ],
+      "after": [],
+      "reason": "不把可辨的负面语气自动升级成已识别的词义/称谓替换。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C06"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "reason"
+      ],
+      "before": "陪伴之旅死冯冯是咒骂构式，是否精确母亲不明。",
+      "after": "陪伴之旅死冯冯只有负面/咒骂表面线索，冯冯的所指及是否为人名或替称不明；不独立支持亲属替换义。",
+      "reason": "原判断依靠咒骂构式跨到词义；改为保留歧义。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C07"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        1,
+        "reason"
+      ],
+      "before": "我好舒服啊冯冯可能呼人，也可能妈妈替称。",
+      "after": "原文是我好酥服啊冯冯；可以是在呼唤对象，也可能是套语，身份和妈妈替称均未明。",
+      "reason": "A把原文酥服静默规范化成舒服；作为引文应保留字面，且不补人际关系。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C08"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        4,
+        "reason"
+      ],
+      "before": "老冯冯收拾行李像家人但未明确母亲，不能确定精确指称。",
+      "after": "我老冯冯给我收拾行李只说明帮忙收拾行李，未交代母亲、家人、朋友等具体关系。",
+      "reason": "去掉像家人的无证偏向，保留不足以判断标签。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C09"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        5,
+        "reason"
+      ],
+      "before": "噪声抱怨后你冯冯飞了，攻击亲属式表达，不认可其事实。",
+      "after": "噪声抱怨后你冯冯飞了是负面反应/咒骂式表达；可支持非常规表达功能，具体所指及是否亲属替换仍未明确，不当作真实伤害事实。",
+      "reason": "攻击语气不等于被攻击对象必为亲属。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C10"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "reading_summary"
+      ],
+      "before": "冯冯可能是姓名/亲昵称呼，也在你冯冯飞了和死冯冯中嵌入攻击，老冯冯帮收行李有亲人读法。是否每次代妈妈、具体形近替字历史和避审因果仍不足。",
+      "after": "冯冯可能是姓名或称呼；我嘞个冯冯吗可见感叹功能，噪声抱怨中的你冯冯飞了可见负面反应。死冯冯短句所指未明；帮收行李不证明亲属关系。妈妈替称、形近替字历史和避审因果仍待核。",
+      "reason": "将摘要的亲人倾向与来源未明分开。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C11"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reading"
+      ],
+      "before": "网络义",
+      "after": "不足以判断",
+      "reason": "成本价和低一点只能锁定报价话题，不能解释米且的分词/构字；完整冻结30字仍存在语义歧义。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C12"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "supports_sense_keys"
+      ],
+      "before": [
+        "network"
+      ],
+      "after": [],
+      "reason": "不得通过忽略且、补标点、改字或假设截断来将独立米=钱认作已证。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C13"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reason"
+      ],
+      "before": "跨读m004第六例：安卓游戏账号成本价低一点米且，成本价与低一点支持钱款/价位读法；尾部且字不影响最低限度释读，但非明确数字报价。",
+      "after": "跨读m004第六例的完整冻结30字有成本价低一点等价位线索，但尾部米且如何成词/切分未明；报价话题不足确认米独立表示钱或元。保留原字符，不删除且、不补标点或假定其他故事。",
+      "reason": "A称尾部且字不影响最低限度释读，恰好跳过了关键未决词界。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C14"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "support_status"
+      ],
+      "before": "saved_context_support",
+      "after": "unresolved",
+      "reason": "六条基础候选不支持货币义，唯一额外例仍关键词界未决。按A元数据对unresolved的定义，应降级，而非维持saved_context_support。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C15"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "reading_summary"
+      ],
+      "before": "米不仅大米，也有长度单位、姓名/地名构件。原包六例无钱义，但已在m004安卓账号售卖低一点米且中读到货币价位用法，可作有限跨包补证；直播避讳起源未核。",
+      "after": "基础候选见长度单位、食物名、姓名/地名构件、用户名及哈基米内部字串，没有独立米表示钱的明确用例。m004完整30字虽含成本价低一点，但尾部米且未能切分，不能作为货币义补证；直播避讳起源与年份亦未核。",
+      "reason": "移除已读到货币价位用法的肯定结论。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C16"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "before": {
+        "key": "network",
+        "meaning": "钱、元或交易价位的非正式代称",
+        "usage_function": "报价、交易、消费说明"
+      },
+      "after": {
+        "key": "network",
+        "meaning": "原表声称钱、元或交易价位的非正式代称；现有已读证据未确认米作为独立词承担该义。",
+        "usage_function": "货币义待核，不能只凭同帖价格词或其他钱字推断。"
+      },
+      "reason": "把原表目标义与本次已获证义项区分。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C17"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "proposed_corrections",
+        1,
+        "reason"
+      ],
+      "before": "仅报价使用不足证明首次创制动机。",
+      "after": "现有成本价线索尚不足确认独立米=钱，更不能证明直播避讳的首次动机、唯一成因或2022形成时间。",
+      "reason": "原理由仅报价使用暗含货币义已成立，应同步撤回前提。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C18"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "proposed_corrections",
+        0,
+        "proposal"
+      ],
+      "before": "补长度单位及专名等高频常规读法。",
+      "after": "补本样本出现的长度单位、食物名及专名构件等常规/词内读法；不由六条机械样本认定各义高频。",
+      "reason": "高频不是这组非代表性样本可以验证的义项频率。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C19"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m075",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "before": {
+        "key": "nickname",
+        "meaning": "小馒头等作为萌称或账户名称",
+        "usage_function": "亲昵称呼，具体对象依上下文"
+      },
+      "after": {
+        "key": "nickname",
+        "meaning": "本包明确见含馒头的账户标识；小馒头短句所指不明，萌称解释待核。",
+        "usage_function": "账户命名/标识与真实亲昵称呼分开；不能从用户名断定食品、钱款、身体部位或对象身份。"
+      },
+      "reason": "三条账号名能支持账户标识这一层，不足支持亲昵称呼功能；A原义项合并两者容易使同一key的支持范围虚增。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C20"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m012",
+      "field_path": [
+        "reading_summary"
+      ],
+      "before": "出生的正常诞生义占这批大部；交易帖出生周是出+生周切分，另一短句我能出生无法凭字面判畜生替写。辱骂义保留待核，不把攻击语境自动等同。",
+      "after": "主包按既有判读主要是正常诞生义，出生周有出+生周切分可能，我能出生短句仍无法判畜生替写。另读m018完整转发引文差点又成出生了可支持近音自贬标签；不证明真实性行为、对象年龄、首创或平台避审。",
+      "reason": "现摘要辱骂义保留待核与新增补例已获局部自嘲支持易混读，应明确主包和补例、对人辱骂和自贬之别；本次未重审其余六条原文。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C21"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m012",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reason"
+      ],
+      "before": "跨读m018第四例：想以性化方式看对象却看到宝宝牙而自责差点又成出生了，支持畜生近音自贬，不证明真实行为或年龄。",
+      "after": "跨读m018第四例完整96字：转发链中说话者先有321带枪出巡等性化措辞，看到宝宝牙后说我特么差点又成出生了。成出生在这里是自我负面标签，不是自然降生，可合理支持畜生近音自贬读法；不确认321的全部典故、对象实际年龄、真实行为或外层转发者认同。",
+      "reason": "保留A的窄义支持，同时将判断归于所引话语，不把转发外层作者、人物年龄或行为当事实。",
+      "proposal_reference": {
+        "file": "cross-a071-075-review.json",
+        "change_id": "C22"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m016",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "before": {
+        "key": "network",
+        "meaning": "出其不意、坑人或不按常理行事者",
+        "usage_function": "责怪、玩笑或佩服"
+      },
+      "after": {
+        "key": "network",
+        "meaning": "你个老六可作带责怪色彩的网络称呼；被称呼者的具体行为不明。",
+        "usage_function": "可见情绪化称呼/揶揄功能，不能从本例认定坑人、偷袭、出其不意或佩服。"
+      },
+      "reason": "m016同样仅见5227896286742863称呼，未展示坑人、偷袭或佩服场景；父审明确区分称呼功能和具体行为，不是沿重复边自动传播。",
+      "proposal_reference": {
+        "file": "cross-relations-c.json",
+        "proposal_number": 5,
+        "source_id": "5227896286742863"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m055",
+      "field_path": [
+        "evidence_reviews",
+        8,
+        "reason"
+      ],
+      "before": "害怕不被偶像看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。",
+      "after": "害怕不被文中所称老公看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。",
+      "reason": "所称老公的身份未知，不能直接写偶像。",
+      "proposal_reference": {
+        "file": "cross-relations-c.json",
+        "field": "m055.evidence_reviews[source_id=5348908484267901].reason",
+        "source_id": "5348908484267901"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m123",
+      "field_path": [
+        "reading_summary"
+      ],
+      "before": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中儿童学腔调和游戏特设语音是成组模仿的明确文字线索。",
+      "after": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中文中所称儿子学腔调和游戏特设语音是成组模仿的明确文字线索。",
+      "reason": "儿子是文本关系称呼，不足确定年龄。",
+      "proposal_reference": {
+        "file": "cross-relations-c.json",
+        "field": "m123.reading_summary",
+        "source_id": "5237040109323673"
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m073",
+      "field_path": [
+        "support_status"
+      ],
+      "before": "unresolved",
+      "after": "external_evidence_support",
+      "reason": "父审实际读取HTTP200原词条Chinese Definitions，明确记录游戏gg/defeat与扩展defeated；此状态仅指外部词典支持，不是本轮冻结微博语例或首创证明。",
+      "proposal_reference": {
+        "url": "https://en.wiktionary.org/w/index.php?title=%E5%AF%84&action=raw",
+        "access_date_shanghai": "2026-10-29",
+        "http_status": 200
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m073",
+      "field_path": [
+        "reading_summary"
+      ],
+      "before": "寄的失败/完蛋义由已fetch词典记录支持，但这组六条是寄生、寄送、寄托与账户名，没有独立寄了。GG应展开good game，词源链和2020节点仍不得确定。另补同帖芭比Q例，寄只出现在寄存中，明确拒绝以此证明近义。",
+      "after": "已实际读取的外部协作词典记录寄的游戏失败及扩展失败义；本轮主包六例为寄生、寄送、寄托或账户名，额外同帖芭比Q例的寄也只在寄存中，均不是独立寄了。外部记录不等于冻结微博例证或首创证据。GG应展开good game，完整词源链、2020形成时间仍待核；不据寄存与芭比Q同帖连近义。",
+      "reason": "明确区分外部词义记录、本轮微博语例和未核传播史。",
+      "proposal_reference": {
+        "url": "https://en.wiktionary.org/w/index.php?title=%E5%AF%84&action=raw",
+        "access_date_shanghai": "2026-10-29",
+        "http_status": 200
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    },
+    {
+      "definition_id": "m073",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "before": {
+        "key": "network",
+        "meaning": "失败、完蛋、没希望了",
+        "usage_function": "游戏/日常自嘲，主包无直接例"
+      },
+      "after": {
+        "key": "network",
+        "meaning": "外部词典记录游戏败北及扩展的失败义；原表另称完蛋、没希望，其具体使用范围仍待语境补证。",
+        "usage_function": "失败结果的非正式描述；本轮未有独立冻结微博用例，具体语气依上下文。"
+      },
+      "reason": "不把词典defeat/defeated扩为所有没希望、自嘲或首创场景。",
+      "proposal_reference": {
+        "url": "https://en.wiktionary.org/w/index.php?title=%E5%AF%84&action=raw",
+        "access_date_shanghai": "2026-10-29",
+        "http_status": 200
+      },
+      "adjudicator": "ai-parent",
+      "decision": "accepted",
+      "human_expert_validation": false
+    }
+  ],
+  "change_count": 28,
+  "limitations": [
+    "仅应用明确审定字段，尚未发布。",
+    "C较晚补读m074裁剪部分的时间记录见cross-relations-c.json；不追溯夸大早先覆盖。",
+    "不等于训练或实测识别器；关系仍须独立处置。"
+  ]
+}

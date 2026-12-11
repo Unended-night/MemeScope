@@ -1,0 +1,6 @@
+[17:14:56] 主库载入：253714 条记录，476635 行词形命中
+[17:16:05] 证据快照载入：111402 条记录
+[17:16:06] 语义研读证据载入：840 条有日期样本
+E:\MemeScope\lifecycle_analysis\time_span_audit\audit_time_span.py:374: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  ax.set_xlim(x.min() - pd.Timedelta(days=15), x.max() + pd.Timedelta(days=15))
+[17:16:08] 审查完成：CSV / PNG / 中文报告已写入 time_span_audit/

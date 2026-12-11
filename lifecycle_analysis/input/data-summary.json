@@ -1,0 +1,90 @@
+{
+  "schema": "memescope.release-data-summary.v1",
+  "tag": "v2026.12.07",
+  "snapshot_at_utc": "2026-12-07T13:33:24.848495+00:00",
+  "database": "data/memescope.sqlite3",
+  "records": 253714,
+  "records_with_literal_hits": 105902,
+  "records_without_literal_hits": 147812,
+  "hit_rows": 476635,
+  "platform_records": {
+    "ks": 733,
+    "tieba": 183353,
+    "wb": 40326,
+    "xhs": 452,
+    "zhihu": 28850
+  },
+  "platform_kind_records": [
+    {
+      "platform": "ks",
+      "kind": "post",
+      "records": 733
+    },
+    {
+      "platform": "tieba",
+      "kind": "comment",
+      "records": 175279
+    },
+    {
+      "platform": "tieba",
+      "kind": "post",
+      "records": 8074
+    },
+    {
+      "platform": "wb",
+      "kind": "comment",
+      "records": 2
+    },
+    {
+      "platform": "wb",
+      "kind": "post",
+      "records": 40324
+    },
+    {
+      "platform": "xhs",
+      "kind": "post",
+      "records": 452
+    },
+    {
+      "platform": "zhihu",
+      "kind": "post",
+      "records": 28850
+    }
+  ],
+  "table_rows": {
+    "records": 253714,
+    "hits": 476635,
+    "analysis_runs": 0,
+    "weibo_year_import_attempts": 6049,
+    "caption_policy_exclusions": 83
+  },
+  "data_mode": "real",
+  "demo_records": 0,
+  "annual_window_shanghai": {
+    "start_inclusive": "2025-10-26",
+    "end_inclusive": "2026-10-25"
+  },
+  "baseline": {
+    "tag": "v2026.11.19.2",
+    "archive_sha256": "d6d02a8743ee45a3747d85f5b29fc063e811615d0d1c94c7c13c913049354def",
+    "records": 223679,
+    "added_record_ids": 30035,
+    "removed_record_ids": 0,
+    "net_records": 30035
+  },
+  "collection_status": "paused_by_user",
+  "automatic_resume_allowed": false,
+  "record_identity_duplicate_groups": 0,
+  "empty_text_records": 0,
+  "out_of_window_or_missing_timestamp_records": 0,
+  "sqlite_integrity_check": "ok",
+  "sqlite_foreign_key_violations": 0,
+  "frozen_evidence_snapshot_id": "ev1-6ddffd31cc434d30b0945af3fee4bf9c",
+  "evidence_snapshot_rebuilt": false,
+  "limitations": [
+    "Literal matches are not human-confirmed meme usage or toxicity labels.",
+    "Unmatched discussion/context records are retained in the main database.",
+    "Frozen evidence/pilot files retain their older scope; new platform records are in the main database.",
+    "No browser profiles, login credentials, raw debug captures, or collector auto-start configuration are included."
+  ]
+}

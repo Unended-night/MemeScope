@@ -1,0 +1,20 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: '1280px', height: '14px', background: '#1E4FA8' }} />
+  <Box style={{ position: 'absolute', top: 120, left: 100, width: '1080px', height: '480px', flexDirection: 'column', justifyContent: 'center' }}>
+    <Text style={{ fontSize: 22, color: '#3D7BD9', letterSpacing: 2, marginBottom: 28 }}>一句话核心发现</Text>
+    <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.42 }}>
+      在 11 个完整月、145 个合格词条中，<br />
+      Meme 传播轨迹稳定呈现“两类”结构；<br />
+      采样校正没有推翻这一结构，<br />
+      但让逐词条的精确峰值月变得不可靠。
+    </Text>
+    <Box style={{ width: '120px', height: '4px', background: '#D9534F', marginTop: 34, marginBottom: 26 }} />
+    <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.5 }}>
+      先讲趋势 → 再讲两类 → 用稳健性证明 → 最后说明为什么不敢多分。
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 44, left: 100, width: '1080px', height: '30px', flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#4A5568' }}>MemeScope · 课堂展示 · 2026-12-09</Text>
+    <Text style={{ fontSize: 16, color: '#1E4FA8' }}>谢谢</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,17 @@
+{
+  "format": "compiler-postcompile-preservation-check-v1",
+  "success": true,
+  "semantic_accuracy_measured": false,
+  "production_validate_review": "passed after disk readback",
+  "definitions": 150,
+  "written_definition_fields_compared_exactly": 1243,
+  "original_main_readings_accounted_for": 917,
+  "top_level_supplementary_expanded_readings_accounted_for": 20,
+  "m116_shared_reading_retained": true,
+  "m117_explicit_primary_reading_selected": true,
+  "original_proposals_preserved": 23,
+  "unique_source_ids": 832,
+  "staging_sha256": "926addf7d42900d2c27ba15f99b705143de962f2343c2dd74cbec469b286d052",
+  "parent_m136_hash": "d4b51622b8e16b6f274e30986777b6cac6da06a54c5dd8595195d4548794a1c1",
+  "catalog_and_review_a_pins_unchanged": true
+}

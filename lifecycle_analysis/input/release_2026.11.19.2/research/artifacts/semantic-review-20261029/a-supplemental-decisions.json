@@ -1,0 +1,41 @@
+{
+"external_evidence":{
+"m013":[{"url":"https://en.wiktionary.org/w/index.php?title=%E9%A3%9B%E8%88%9E&action=raw","title":"飛舞 — Wiktionary（已读取条目源文）","excerpt":"# {{lb|zh|Internet slang}} alternative form of {{zh-l|廢物}}","supported_claim":"该词典实际收录飛舞为廢物的网络替写，同时列字面飘舞义；不证明首次出处或唯一避审动机。"}],
+"m041":[{"url":"https://medlineplus.gov/genetics/condition/47xyy-syndrome/","title":"47,XYY syndrome: MedlinePlus Genetics","excerpt":"47,XYY syndrome is characterized by an extra copy of the Y chromosome in each of an individual's cells. Although many people with this condition are taller than average, the chromosomal change sometimes causes no unusual physical features.","supported_claim":"XYY为额外Y染色体的状况且表现有个体差异；网络行为标签不能当染色体诊断。该摘录不直接证明所有行为风险不存在，也不支持天生暴力断言。"}],
+"m073":[{"url":"https://en.wiktionary.org/w/index.php?title=GG&action=raw","title":"GG — Wiktionary（已读取条目源文）","excerpt":"# {{senseid|en|good game}} {{lb|en|online gaming|slang}} {{init of|en|good game}}; {{non-gloss|commonly used at the end of a gaming match; also sometimes used to end an argument}}.","supported_claim":"英语游戏缩写GG通常展开good game，不是原表game over；仅此不证明寄的首次来源。"},{"url":"https://en.wiktionary.org/w/index.php?title=%E5%AF%84&action=raw","title":"寄 — Wiktionary（已读取条目源文）","excerpt":"# {{lb|zh|online gaming|_|slang}} [[gg]], [[defeat]]\n# {{lb|zh|internet slang|by extension}} to be [[defeated]]","supported_claim":"词典记录寄的游戏失败及扩展失败义，与本组普通义命中分开；不证明2020形成或具体创作者。"}]
+},
+"external_limitations":["两次web_search因DEEPSEEK_API_KEY未配置失败，未重试或配置凭据。","神金中英文维基词典404不作正面或不存在该词的证明。","出生词典源文成功读取，但只见常规义；未把未收录当不存在网络义的证据。","公开词典可变且属协作来源，仅支持实际摘录命题；所有首次、完整传播链未由这些页面确认。"],
+"supplementary":[
+{"id":"m001","source_id":"5227062573138800","reading":"本义","reason":"小说无人机飞行比赛，字串命中，不是人机标签。","keys":[]},
+{"id":"m001","source_id":"5250066257568617","reading":"网络义","reason":"社恐人机脾气烂及不会说话为自述社交表现，不是游戏电脑。","keys":["network"]},
+{"id":"m001","source_id":"5303935716824643","reading":"本义","reason":"军事自行战斗部讨论中的无人机，非独立人机词。","keys":[]},
+{"id":"m001","source_id":"5358057410269755","reading":"网络义","reason":"这人说话很人机明确评价人的表达机械，同时作者仍喜欢那句话，非一概辱骂。","keys":["network"]},
+{"id":"m005","source_id":"5227582983245264","reading":"本义","reason":"餐厅非预制菜广告，同主包首例，复读不增独立证据。","keys":["literal"]},
+{"id":"m005","source_id":"5304785213331636","reading":"本义","reason":"上班前预制一组照片，指提前拍好，并非模板人格。","keys":["literal"]},
+{"id":"m005","source_id":"5357589405108212","reading":"本义","reason":"煎蛋也要预制的人指备餐者，不是预制人构词。","keys":["literal"]},
+{"id":"m005","source_id":"5358056051576348","reading":"网络义","reason":"速写人体打卡称预制菜，是提前完成的稿件，自嘲存稿。","keys":["stock"]},
+{"id":"m002","source_id":"5227959699899173","reading":"本义","reason":"唐人街是华人街区名称，非疾病辱骂。","keys":["literal"]},
+{"id":"m002","source_id":"5271437363649607","reading":"本义","reason":"唐代画家与唐人审美，历史义。","keys":["literal"]},
+{"id":"m002","source_id":"5315646796603558","reading":"本义","reason":"古籍盖为唐人所撰，指时代人物。","keys":["literal"]},
+{"id":"m002","source_id":"5358057605564854","reading":"本义","reason":"吴郡钱唐人中唐人跨钱唐+人，地籍指称。","keys":["literal"]},
+{"id":"m004","source_id":"5238825770027380","reading":"本义","reason":"安卓端钛合金边框、厂商高端旗舰机，为产品供应链。","keys":["literal"]},
+{"id":"m004","source_id":"5357645553998671","reading":"本义","reason":"安卓阵营高端用户明确设备人群，不是安卓低阶层评价。","keys":["literal"]},
+{"id":"m004","source_id":"5357680640397964","reading":"不足以判断","reason":"我过的安卓人生是明显非通常系统搭配，但缺原转发对象；只能确认隐喻形式，不能核低阶层、能力差等具体义。","keys":[]},
+{"id":"m004","source_id":"5357693139162232","reading":"本义","reason":"安卓机和芯片产品线繁复的技术评论。","keys":["literal"]},
+{"id":"m045","source_id":"5338114173963421","reading":"不足以判断","reason":"伞兵同事加三百多万虽有恶心等攻击词，仍可能选手同事，缺指称依据不能强作SB。","keys":[]},
+{"id":"m049","source_id":"5227734872885613","reading":"本义","reason":"与饥荒raft等列游戏爱好，非劳动者标签；此帖也在m055主包。","keys":["literal"]},
+{"id":"m049","source_id":"5315431994757418","reading":"本义","reason":"游戏宣传把帕鲁生物叫打工人，仍是游戏内劳作，不是现实自嘲。","keys":["literal"]},
+{"id":"m049","source_id":"5337995931552142","reading":"本义","reason":"上班前发最近帕鲁时光，叙述玩游戏，非上班等于帕鲁。","keys":["literal"]},
+{"id":"m049","source_id":"5357648526443443","reading":"网络义","reason":"称网友帕鲁后说怎么听起来很会打工，支持劳动联想；不证明被压榨或与牛马全义相同。","keys":["labor_association"]},
+{"id":"m055","source_id":"5227926994034028","reading":"网络义","reason":"把恋爱脑发配挖野菜作为电影玩笑，明确惩罚/受苦式语用联系，但未读视频情节。","keys":["network"]},
+{"id":"m055","source_id":"5261049307594771","reading":"网络义","reason":"与主包同一小鸟例，明确两个表达的关联，复读不累加独立证据。","keys":["network"]},
+{"id":"m055","source_id":"5326736336095850","reading":"网络义","reason":"人物恋爱脑程度神了所以挖野菜去，关联爱情执着和受苦戏谑。","keys":["network"]},
+{"id":"m055","source_id":"5348908484267901","reading":"网络义","reason":"害怕不被偶像看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。","keys":["network"]},
+{"id":"m073","source_id":"5281943744676995","reading":"本义","reason":"寄存在海湾国家是储存；虽然末句芭比Q了，不能把寄存的寄当完蛋义，也不能用同帖连近义。","keys":["literal"]},
+{"id":"m012","source_id":"5357690763346627","reading":"网络义","reason":"跨读m018第四例：想以性化方式看对象却看到宝宝牙而自责差点又成出生了，支持畜生近音自贬，不证明真实行为或年龄。","keys":["network"]},
+{"id":"m074","source_id":"5358057544486772","reading":"网络义","reason":"跨读m004第六例：安卓游戏账号成本价低一点米且，成本价与低一点支持钱款/价位读法；尾部且字不影响最低限度释读，但非明确数字报价。","keys":["network"]}
+],
+"status_updates":{"m004":"unresolved","m049":"saved_context_support"},
+"extra_senses":{"m049":[["labor_association","把帕鲁昵称与很会打工联系起来，但不明确指压榨","人际称呼中的游戏劳作联想"]]},
+"summary_additions":{"m001":"定向补读中两条直接把人/说话称人机，同时仍有无人机污染。","m002":"另四个定向例仍为普通唐人、唐人街或钱唐人，未提升侮辱义。","m004":"四条定向补读出现安卓人生但具体评价不明，故本义之外的主张仍待核。","m005":"补读备照片、备煎蛋、存速写仍不验证模板化人格。","m045":"唯一定向伞兵同事例仍有选手指称歧义，未升级粗口确认。","m049":"补读昵称很会打工支持单独的劳动联想义，但被压榨职场自嘲仍未充分证实。","m055":"四条定向补读（含一条重复主包）进一步显示与挖野菜的语用对应。","m073":"另补同帖芭比Q例，寄只出现在寄存中，明确拒绝以此证明近义。"}
+}

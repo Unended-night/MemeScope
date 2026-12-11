@@ -1,0 +1,29 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "retrieval_date_shanghai": "2026-10-29",
+  "sources": [
+    {
+      "id": "wiktionary-green-tea",
+      "url": "https://en.wiktionary.org/wiki/綠茶#Chinese",
+      "fetched_url": "https://en.wiktionary.org/w/api.php?action=parse&page=%E7%B6%A0%E8%8C%B6&prop=wikitext&format=json",
+      "title": "Wiktionary 綠茶 — Chinese adjective",
+      "http_status": 200,
+      "excerpt": "pretty and innocent in appearance, but promiscuous, debauched, materialistic or cunning in nature",
+      "supported_claim": "该协作词典把綠茶的贬义形容用法解释为外表漂亮无辜而被指行为或用心不一；支持与白莲花在表里不一、无辜表象这一限定维度上比较。普通名词义另外列为green tea。",
+      "not_supported": "这是一种带有性别刻板印象的贬评释义，不证明被评价者真的有这些属性，也不证明女性的普遍特征、所有绿茶用法都攻击人、任何首创日期或避审动机。词典写作并非人类专家对此项目的审核。",
+      "inspection": "实际读取HTTP200的wikitext JSON；完整阅读Chinese noun与adjective部分。没有把Derived terms栏当历史起源证据。"
+    },
+    {
+      "id": "wiktionary-white-lotus",
+      "url": "https://en.wiktionary.org/wiki/白蓮花#Chinese",
+      "fetched_url": "https://en.wiktionary.org/w/api.php?action=parse&page=%E7%99%BD%E8%93%AE%E8%8A%B1&prop=wikitext&format=json",
+      "title": "Wiktionary 白蓮花 — Chinese noun",
+      "http_status": 200,
+      "excerpt": "one who appears sweet and innocent but is actually corrupt, cunning or deceitful",
+      "supported_claim": "协作词典区分纯真无害者的比喻和反讽称人义；反讽义包含表面甜美无辜、被指内在狡诈的对照，可支持与绿茶的受限语义重合。",
+      "not_supported": "不能据词典断言被评价者实际狡诈；不能把纯真义全部改成伪善。词典的especially of a female不是排他的性别条件；已读5358056617803777针对男性导购的语境仍须保留。未证明最初作品、日期或传播方向。",
+      "inspection": "实际读取HTTP200的wikitext JSON，并完整阅读两条Chinese noun义项。"
+    }
+  ],
+  "source_quality": "公开协作词典是可回查的词义参考，不是原始传播史档案；与已冻结实际用例互相校对，不作不可质疑的权威。"
+}

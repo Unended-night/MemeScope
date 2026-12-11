@@ -1,0 +1,110 @@
+{
+  "success": true,
+  "controlled_replacement_loader_passed": true,
+  "changes": 37,
+  "old_32_unchanged": true,
+  "v2_v3_equivalence": {
+    "parent-review-a-adjudicated-v3.json": {
+      "entire_json_equal_to_v2": true,
+      "only_crlf_to_lf_changed": true,
+      "v2_crlf": 6552,
+      "v3_crlf": 0,
+      "sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    "parent-review-121-135-adjudicated-v3.json": {
+      "entire_json_equal_to_v2": true,
+      "only_crlf_to_lf_changed": true,
+      "v2_crlf": 1516,
+      "v3_crlf": 0,
+      "sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d"
+    }
+  },
+  "current_resolution_variant": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+  "current_resolution_compatible_with_v3": false,
+  "m117_identity_map": [
+    {
+      "old_variant_id": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+      "new_variant_id": "reading-065023acbe28dc995953412d935fe81e40eb9720f98b646ea408aea8cf530fd5",
+      "field": "evidence_reviews",
+      "position": 5,
+      "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+      "raw_reading_and_evidence_unchanged": true
+    },
+    {
+      "old_variant_id": "reading-ce6fb03b8630657ccae9791dca60526187921403b031bc230407e1d5e71ab8ff",
+      "new_variant_id": "reading-f823dd1ab2c87139de9d33f783cbf688eea0d94ba01b8372c22e46fe94d461be",
+      "field": "top_level_supplementary_evidence_reviews",
+      "position": 3,
+      "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+      "raw_reading_and_evidence_unchanged": true
+    }
+  ],
+  "manifest": {
+    "path": "artifacts/semantic-review-20261029/compiler-review-replacements-v3.json",
+    "sha256": "dde662222bdd6a3e56d5f48bcf8e7285808375e0c24a12be8b3778864ff0546d",
+    "bytes": 1367
+  },
+  "review_input_hashes": {
+    "artifacts/semantic-review-20261029/compiler-review-replacements-v3.json": {
+      "sha256": "dde662222bdd6a3e56d5f48bcf8e7285808375e0c24a12be8b3778864ff0546d",
+      "bytes": 1367
+    },
+    "artifacts/semantic-review-20261029/review-a.json": {
+      "sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "bytes": 250219
+    },
+    "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json": {
+      "sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63",
+      "bytes": 245787
+    },
+    "artifacts/semantic-review-20261029/parent-word-adjudication-v3.json": {
+      "sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66",
+      "bytes": 36553
+    },
+    "artifacts/semantic-review-20261029/recovery-b121-135.json": {
+      "sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "bytes": 66129
+    },
+    "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v3.json": {
+      "sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d",
+      "bytes": 64625
+    },
+    "artifacts/semantic-review-20261029/recovery-b106-120.json": {
+      "sha256": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+      "bytes": 163847
+    },
+    "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json": {
+      "sha256": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687",
+      "bytes": 164156
+    },
+    "artifacts/semantic-review-20261029/cross-a071-075-review.json": {
+      "sha256": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+      "bytes": 100762
+    },
+    "artifacts/semantic-review-20261029/cross-relations-c.json": {
+      "sha256": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d",
+      "bytes": 190456
+    },
+    "artifacts/semantic-review-20261029/cross-c076-120-part3.json": {
+      "sha256": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd",
+      "bytes": 7842
+    },
+    "artifacts/semantic-review-20261029/recovery-b076-090.json": {
+      "sha256": "29736dad977a2d65b1fc2b4f909820068ad53ec12e61ff8c333aabdd2ec5c87b",
+      "bytes": 136562
+    },
+    "artifacts/semantic-review-20261029/recovery-c091-105.json": {
+      "sha256": "97fd0dc4bf77cd029f44bd6382b96d1fd984870dfeac25e1c11b0820e0ef6471",
+      "bytes": 212595
+    },
+    "artifacts/semantic-review-20261029/parent-b136-150-part1.json": {
+      "sha256": "d4b51622b8e16b6f274e30986777b6cac6da06a54c5dd8595195d4548794a1c1",
+      "bytes": 12468
+    },
+    "artifacts/semantic-review-20261029/recovery-b141-150.json": {
+      "sha256": "57c27129c7601bf02108b289b36965656e77bdcbc500b809120465c32c3dca92",
+      "bytes": 120307
+    }
+  },
+  "staging_written": false
+}

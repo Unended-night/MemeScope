@@ -1,0 +1,23 @@
+{
+  "reviewer_kind":"ai_cross_semantic_review",
+  "review_identity":"另一AI上下文交叉复读；不声称独立人类验证或测得准确率。",
+  "source_review":"artifacts/semantic-review-20261029/recovery-c091-105.json",
+  "source_review_sha256":"97fd0dc4bf77cd029f44bd6382b96d1fd984870dfeac25e1c11b0820e0ef6471",
+  "reviewed_definition_ids":["m091","m092","m093","m094","m095","m096","m097","m098","m099","m100","m101","m102","m103","m104","m105"],
+  "reviewed_fields":["reading_summary","senses","boundary_notes","proposed_corrections","support_status","external_evidence","relation_candidates","evidence_reviews[*].reading","evidence_reviews[*].reason","evidence_reviews[*].supports_sense_keys"],
+  "primary_review_range":"15条各6例，共90条；每条reason与sense key均逐一对照packet-m091-m105.json对应source_id的实际excerpt。",
+  "primary_context_instances_read":90,
+  "supplementary_unique_contexts_read":0,
+  "lossless_reading_note":"artifacts/semantic-review-20261029/a-cross-c076-120-reading-part2.md:7–426，逐条完整读取全部定义字段及绑定正文；1–4核输入名和哈希。5行长元数据返回截断，不宣称全文读过该元数据，不影响已逐项读90例。",
+  "findings":[],
+  "disposition":"未发现需改动现稿语义结论、证据归类或sense绑定的实质问题；保留原有未核历史与未解指称，不将无修订意见写成全网真值认证。",
+  "checked_limits":[
+    {"ids":["m091","m092"],"note":"公共同乐的普通成语与地位姿态戏拟分开；兽设造型与受众称谓分开，未猜未读图片或性偏好。"},
+    {"ids":["m093","m095"],"note":"老八动物昵称/未明称呼不能锁定主播；野生狗奶题名和赏味期比较不能补植物、长短或猎奇原片。unresolved符合实际证据范围。"},
+    {"ids":["m094"],"note":"烧心身体不适、荒诞语境复用和待核情绪义分开；m094-absurd-reuse描述语用复用而非已证词源或统一新词义，现稿已明确不等于破防。"},
+    {"ids":["m096","m097","m099","m101"],"note":"嘉豪标签化不扩写黑衣中学生性格；嘉欣、虾头和mj中的真名/昵称/简称不被套负面梗义。未补未知死亡、品牌、艺人身份或特效平台。"},
+    {"ids":["m098","m100","m102"],"note":"我的刀盾有明确脑内反复唱念和皮肤指认但不认证官方造型；给为普通语法或其他词内部字符；我超威仅作称呼分词/感叹功能窄判断，没有反推原口播、粗话或自我能力。"},
+    {"ids":["m103","m104","m105"],"note":"教师及雷霆梗清单未被当具体语义实例；真假问句不是传闻认证。雷霆负面修饰不等于coke来源；雨姐cos和形象比较不等于真人到场或母亲身份合并。"}
+  ],
+  "work_limits":"未修改任何被审稿、A稿及本人15词恢复稿；无外搜、原站/图片/视频读取、无新边。"
+}

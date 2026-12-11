@@ -1,0 +1,34 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>两类传播模式（k=2 基线）</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 22, height: '330px' }}>
+      <Box style={{ width: '700px', height: '330px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 10, flexDirection: 'column', justifyContent: 'center' }}>
+        <Image src="assets/cluster_k2.png" style={{ width: '100%', height: '300px', objectFit: 'contain' }} />
+      </Box>
+      <Box style={{ flex: 1, height: '330px', flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flex: 1, background: '#1E4FA8', borderRadius: 10, padding: 16, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>A 类 · 高持续：22 个</Text>
+          <Text style={{ fontSize: 19, color: '#E8EFF8', lineHeight: 1.45 }}>峰后水平明显更高，均值峰月 2026-06；代表“公主”“唐／唐人”。</Text>
+          <Text style={{ fontSize: 15, color: '#C9D9F2' }}>轮廓 0.5085 · CH 111.28 · DB 0.8197</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 10, padding: 16, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>B 类 · 低基线：123 个</Text>
+          <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.45 }}>峰后回落到较低水平，均值峰月同为 2026-06；代表“与民同乐”。</Text>
+          <Text style={{ fontSize: 15, color: '#4A5568' }}>多数词条属于这一类</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 432, width: '100%', height: '66px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 20px', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>两类的差别在哪里？</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.4 }}>主要在峰后水平，而不是峰值月份。因此把 k=2 解释为“早高峰型 / 晚高峰型”是不对的。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>06 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

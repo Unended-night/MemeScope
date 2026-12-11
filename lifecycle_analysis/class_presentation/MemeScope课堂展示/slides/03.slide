@@ -1,0 +1,49 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>数据与研究范围</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 20, height: '168px' }}>
+      <Box style={{ flex: 1, background: '#1E4FA8', borderRadius: 10, padding: 18, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 18, color: '#E8EFF8' }}>主库真实记录</Text>
+        <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>253,714</Text>
+        <Text style={{ fontSize: 16, color: '#C9D9F2' }}>条 · data_mode = real</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 10, padding: 18, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 18, color: '#4A5568' }}>有命中的词条</Text>
+        <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1 }}>149</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>个 · 合格聚类 145 个</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 10, padding: 18, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 18, color: '#4A5568' }}>主分析完整月</Text>
+        <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1 }}>11</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>个月 · 2025-11 至 2026-09</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 20, height: '220px', marginTop: 22 }}>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 20, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1E4FA8' }}>数据来源</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', lineHeight: 1.5 }}>
+          私有 Release 数据包 v2026.12.07，SHA256 校验通过；业务库 memescope.sqlite3 以只读方式访问。
+        </Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>476,635 行词形命中 · 观察窗 365 天</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 20, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1E4FA8' }}>时间字段与口径</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', lineHeight: 1.5 }}>
+          发帖时间 published_at / published_date_shanghai 按上海时间统一；collected_at 是入库时间，不是发帖时间。
+        </Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>排除“给 / 米 / 寄”等单字误命中</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 500, width: '100%', height: '52px', background: '#E8EFF8', borderRadius: 8, padding: '12px 20px' }}>
+      <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>边界：2024 年与 2025 年 1—9 月没有任何带时间戳记录，不能扩展为 2024—2026 三年分析。</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>03 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,103 @@
+{
+  "format": "compiler-reading-resolution-identity-remap-v1",
+  "authorized_by": "ai-parent",
+  "authorization": "Explicit parent approval in this session: preserve the original m117/5357867104472283 primary reading; change only select_variant_id because input path participates in its hash. No new semantic adjudication.",
+  "definition_id": "m117",
+  "source_id": "5357867104472283",
+  "original_resolution": "compiler-reading-resolution-parent.json",
+  "original_resolution_sha256": "127587a3210a220206aad711e0ae082a5a5b42821ebe069f21bd7acf59c5f454",
+  "derived_resolution": {
+    "path": "artifacts/semantic-review-20261029/compiler-reading-resolution-parent-final-v2.json",
+    "sha256": "2eef01df7672e85080e72ff9f6f975b00e633071adfae7b834030b1d235f601b",
+    "bytes": 415
+  },
+  "only_select_variant_id_changed": true,
+  "reviewer_and_reason_unchanged": true,
+  "entire_m117_definition_unchanged": true,
+  "variant_mappings": [
+    {
+      "old_variant_id": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+      "new_variant_id": "reading-065023acbe28dc995953412d935fe81e40eb9720f98b646ea408aea8cf530fd5",
+      "field": "evidence_reviews",
+      "position": 5,
+      "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+      "only_input_path_changed_before_rehash": true,
+      "old_input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+      "new_input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+      "original_reading": {
+        "source_id": "5357867104472283",
+        "reading": "引用讨论",
+        "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+        "supports_sense_keys": [
+          "m117-quotation"
+        ],
+        "source_binding": {
+          "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+          "source_id": "5357867104472283",
+          "url": "https://m.weibo.cn/detail/5357867104472283",
+          "published_at": "2026-10-25T03:22:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "frozen_body_chars": 142,
+          "excerpt_start": 0,
+          "excerpt_end": 142,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "matched_literal": "给我擦皮鞋"
+        }
+      }
+    },
+    {
+      "old_variant_id": "reading-ce6fb03b8630657ccae9791dca60526187921403b031bc230407e1d5e71ab8ff",
+      "new_variant_id": "reading-f823dd1ab2c87139de9d33f783cbf688eea0d94ba01b8372c22e46fe94d461be",
+      "field": "top_level_supplementary_evidence_reviews",
+      "position": 3,
+      "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+      "only_input_path_changed_before_rehash": true,
+      "old_input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+      "new_input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+      "original_reading": {
+        "source_id": "5357867104472283",
+        "definition_ids": [
+          "m116",
+          "m117"
+        ],
+        "reading": "引用讨论",
+        "reason": "同m117主包末例，文字明确游戏特殊剧情两句突然有语音并称玩梗，支持成组迁移引用；同源在补例重读不是第二份独立证据。",
+        "supports_sense_keys": [
+          "m116-quotation",
+          "m117-quotation"
+        ],
+        "core_relation_evidence": true,
+        "overlaps_primary": true,
+        "source_binding": {
+          "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+          "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+          "section": "m116 我要验牌 / also_matches m117",
+          "source_id": "5357867104472283",
+          "url": "https://m.weibo.cn/detail/5357867104472283",
+          "published_date_shanghai": "2026-10-25",
+          "date_precision_shown_in_reading": "day",
+          "excerpt_is_full_frozen_body": true,
+          "excerpt_chars": 142,
+          "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+          "same_source_primary_definition_ids": [
+            "m117"
+          ],
+          "primary_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+          "primary_frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d"
+        }
+      }
+    }
+  ],
+  "input_sha256": {
+    "compiler-parent-final-v2-preflight.json": "7ae426c73962c56f3912910be667ad0f797d095894257710f916fa1dbd8e483c",
+    "compiler-validation-parent-decisions-v1.json": "bf7ff79bfae685328afa604834f06eb6ff75bc8002c2d223696a48e9800c7a10",
+    "compiler-validation-parent-final-v2-old-resolution.json": "ac59701db9a0e0786006b127b510276b049d6ea891811b0c9bf16f21ea6c5ffb",
+    "recovery-b106-120.json": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+    "parent-review-106-120-adjudicated-v3.json": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687"
+  }
+}

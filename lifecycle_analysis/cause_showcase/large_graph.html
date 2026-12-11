@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemeScope 清洗数据知识图谱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf2ee;color:#17352c;font:15px system-ui,sans-serif}header{padding:23px 28px 8px}h1{margin:0;font-size:clamp(24px,4vw,38px)}p{line-height:1.55}a{color:#126456}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,23vw);gap:12px;margin:12px 24px 18px}.stage,aside{background:#fff;border:1px solid #d7e3db;border-radius:12px;overflow:hidden}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #e2ebe5}input,select,button{font:inherit;min-height:32px;border:1px solid #b9cec3;border-radius:6px;padding:4px 8px;background:#fff;color:inherit}button{cursor:pointer}canvas{display:block;width:100%;height:clamp(480px,73vh,960px);touch-action:none;cursor:grab;background:#fafcfb}canvas:active{cursor:grabbing}aside{padding:16px;max-height:calc(73vh + 65px);overflow:auto}aside h2{margin:0}.legend{padding:8px 12px;color:#4b645b;font-size:13px}.tag{display:inline-block;border-radius:5px;background:#e7f2eb;padding:2px 6px}li{margin:8px 0}footer{padding:0 28px 20px}@media(max-width:760px){main{grid-template-columns:1fr;margin:8px}header,footer{padding-inline:12px}}
+</style>
+<header>
+<h1>网络梗成因社区</h1>
+<p id="stats"></p>
+</header>
+<main>
+<section class="stage">
+<div class="controls">
+<label>词条 <input id="search" list="names" placeholder="搜飞舞、绿茶…" autocomplete="off"></label><datalist id="names"></datalist>
+<button id="find">定位</button>
+<label>节点 <select id="scope"><option value="all">全图</option><option value="risk">负面义项候选及邻居</option><option value="external">补录词及邻居</option></select></label>
+<label>关系 <select id="kind"><option value="">全部</option><option>出处</option><option>语义</option><option>补录</option><option>共现</option></select></label>
+<label>社区 <select id="community"><option value="">全部</option></select></label>
+<label>共现下限 <select id="threshold"><option selected>5</option><option>15</option><option>30</option><option>60</option></select></label>
+<button id="reset">重置视图</button>
+</div>
+<canvas id="map" aria-label="网络梗节点关系图"></canvas>
+<div class="legend">滚轮缩放 · 拖动平移 · 点击节点查看关系　｜　红圈：负面义项候选　绿线：公开出处　蓝线：包内语义　金线：补录关系　灰线：同帖共现</div>
+</section>
+<aside id="detail"><h2>词条详情</h2><p>点击节点查看释义和关系。可用“只看邻居”单独展示所选词条及其直接关联。</p><p>展示示例：先定位“绿茶”，再切换“语义”或“补录”，比较“白莲花”和“绿茶婊”的关系。</p></aside>
+</main>
+<footer><p>可明确追溯至影视片段、明星相关事件或网红内容的词条优先按出处分区。其余词条按主导成因弱标签和游戏传播路径分区。目录外补录节点跟随主要关联词条进入对应社区，同时保留其他连线。游戏主播的游戏玩法相关梗仍归游戏出圈。点击节点可查看原主导成因。连线来自清洗快照的同帖共现、包内语义或补录证据，位置由排版决定。</p>
+<p>字面歧义大的「给」「米」「寄」「man」「mj」停用原始共现边。有公开来源的特定义项可单独连边。首选近邻依次考虑公开出处、包内语义、外部对照和标准化共现。在公开出处关系中优先列最直接的人物、作品或原词。</p>
+<p><a href="逐梗首选近邻.csv">150 条词条的首选近邻</a> · <a href="清洗数据语义证据说明.html">语义证据与口径</a> · <a href="清洗语义候选证据.csv">候选证据表</a> · <a href="清洗库关联梗统计.csv">补录统计</a> · <a href="清洗库关联梗可复核记录.csv">主帖索引</a></p></footer>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+const {nodes,edges,panels}=JSON.parse(document.querySelector("#dataset").textContent);
+const communityNames=new Map(panels.map(panel=>[panel.group,panel.name]));
+const el=id=>document.getElementById(id);
+const map=el("map"), ctx=map.getContext("2d"), lookup=new Map(nodes.map(n=>[n.id,n]));
+const colors=["#a74a54","#467dac","#7f5ca4","#168576","#a77121","#637e3b","#437f8e","#6a7481","#b88726","#5b6490","#a04e84","#6c7431"];
+const fills=["#faeef0","#edf5fc","#f5effb","#e9f7f2","#fbf4e6","#f1f6e9","#ebf5f7","#eff2f5","#fbf4e5","#eeeffa","#faedf7","#f2f4e5"];
+const counts=type=>edges.filter(e=>e[2]===type).length;
+el("stats").textContent=`${nodes.filter(n=>!n.external).length} 个原目录词条 · ${nodes.filter(n=>n.external).length} 个补录节点 · ${counts("出处")} 条公开出处关系 · ${counts("共现")} 条共现`;
+const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;};
+nodes.forEach(n=>{
+  add(el("names"),"option",n.name+" · "+n.id);
+  for(const item of n.grouped||[]) add(el("names"),"option",item.name+" · "+item.id);
+});
+panels.forEach(panel=>{
+  const option=add(el("community"),"option",panel.name+" · "+panel.count);
+  option.value=panel.group;
+});
+let width=0,height=0,zoom=1,panX=0,panY=0,active=null,neighborsOnly=false,drawn=[],drag=null;
+const adjacent=(edge,id)=>edge[0]===id||edge[1]===id;
+const other=(edge,id)=>edge[0]===id?edge[1]:edge[0];
+const scale=()=>Math.min((width-32)/1658,(height-30)/1050)*zoom;
+const point=n=>[width/2+panX+(n.x-829)*scale(),height/2+panY+(n.y-525)*scale()];
+
+function draw(){
+  const type=el("kind").value, limit=+el("threshold").value, group=el("community").value;
+  const scope=el("scope").value;
+  let links=edges.filter(e=>(!type||e[2]===type)&&(e[2]!=="共现"||e[3]>=limit));
+  let ids=new Set(nodes.filter(n=>group===""||n.community===+group).map(n=>n.id));
+  if(scope!=="all"||neighborsOnly){
+    const seeds=new Set(neighborsOnly?[active]:nodes.filter(n=>scope==="risk"?n.candidate:n.external).map(n=>n.id));
+    const expanded=new Set(seeds);
+    for(const edge of links){
+      if(seeds.has(edge[0])) expanded.add(edge[1]);
+      if(seeds.has(edge[1])) expanded.add(edge[0]);
+    }
+    ids=new Set([...ids].filter(id=>expanded.has(id)));
+    if(neighborsOnly) links=links.filter(e=>adjacent(e,active));
+  }
+  links=links.filter(e=>ids.has(e[0])&&ids.has(e[1]));
+  drawn=nodes.filter(n=>ids.has(n.id));
+  const focus=new Set(links.filter(e=>adjacent(e,active)).map(e=>other(e,active)));
+  ctx.clearRect(0,0,width,height);
+  for(const panel of panels){
+    const [x,y]=point(panel);
+    const s=scale();
+    ctx.beginPath();ctx.arc(x,y,panel.radius*s,0,Math.PI*2);
+    ctx.fillStyle=fills[panel.group];ctx.fill();
+    ctx.strokeStyle=colors[panel.group]+"55";ctx.lineWidth=1;ctx.stroke();
+    ctx.font=`600 ${Math.max(11,Math.min(19,26*s))}px system-ui`;
+    ctx.fillStyle=colors[panel.group];
+    ctx.textAlign="center";
+    ctx.textBaseline="top";
+    ctx.fillText(panel.name+"  ·  "+panel.count,x,y-(panel.radius-22)*s);
+    ctx.textBaseline="alphabetic";
+    ctx.textAlign="start";
+  }
+  for(const [a,b,relation,weight] of links){
+    const [x1,y1]=point(lookup.get(a)),[x2,y2]=point(lookup.get(b));
+    const selected=a===active||b===active;
+    ctx.strokeStyle=relation==="出处"?"#197d66":relation==="语义"?"#297dca":relation==="补录"?"#b58018":"#8aa39a";
+    const cross=lookup.get(a).community!==lookup.get(b).community;
+    ctx.globalAlpha=selected?.86:active?.08:relation==="共现"?(cross?.10:.25):.60;
+    ctx.lineWidth=selected?2.4:relation==="共现"?Math.min(2.3,.45+Math.log1p(weight)/7):1.6;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  for(const n of drawn){
+    const [x,y]=point(n), selected=n.id===active;
+    ctx.globalAlpha=active&&!selected&&!focus.has(n.id)?.35:1;
+    ctx.beginPath();ctx.arc(x,y,selected?7:Math.max(2.5,Math.min(5,8*scale())),0,Math.PI*2);
+    ctx.fillStyle=n.external?"#d2a035":colors[n.community%colors.length];ctx.fill();
+    if(n.candidate||selected){ctx.strokeStyle=n.candidate?"#a92f48":"#142c25";ctx.lineWidth=2;ctx.stroke();}
+    ctx.font=`${selected?600:500} ${Math.max(8,Math.min(14,20*scale()))}px system-ui`;
+    ctx.textAlign="center";
+    let label=n.name;
+    while(label.length>1&&ctx.measureText(label+"…").width>70*scale()) label=label.slice(0,-1);
+    if(label!==n.name) label+="…";
+    ctx.fillStyle="#162d26";ctx.fillText(label,x,y+Math.max(11,Math.min(18,26*scale())));
+    ctx.textAlign="start";
+  }
+  ctx.globalAlpha=1;
+}
+function show(id,center=false){
+  active=id;const n=lookup.get(id), pane=el("detail");pane.replaceChildren();
+  add(pane,"h2",n.name);
+  add(pane,"p",(n.external?"目录外补录":n.id)+" · "+communityNames.get(n.community));
+  if(n.originalGroup) add(pane,"p","原主导成因："+n.originalGroup+"。");
+  if(n.game) add(pane,"p","游戏来路："+n.game+"。");
+  if(n.candidate) add(pane,"p","清洗语义候选");
+  add(pane,"p",n.description);
+  for(const item of n.grouped||[]){
+    const more=add(pane,"details","");
+    add(more,"summary","并列源记录："+item.name+" · "+item.id);
+    add(more,"p",item.description);
+  }
+  if(n.nearest){
+    const line=add(pane,"p","首选近邻 ");
+    const closest=add(line,"button",lookup.get(n.nearest).name);
+    closest.onclick=()=>show(n.nearest,true);
+  }else if(!n.external){add(pane,"p","暂无满足当前证据口径的首选近邻。");}
+  const button=add(pane,"button",neighborsOnly?"恢复当前范围":"只看邻居");
+  button.onclick=()=>{neighborsOnly=!neighborsOnly;show(id);};
+  if(center){zoom=2.3;panX=-(n.x-829)*scale();panY=-(n.y-525)*scale();}
+  const links=edges.filter(e=>adjacent(e,id)).sort((a,b)=>{
+    const order={出处:0,语义:1,补录:2,共现:3};
+    return order[a[2]]-order[b[2]]||(a[2]==="共现"?(b[6]||0)-(a[6]||0):0);
+  });
+  add(pane,"h3","直接关系（"+links.length+"）");
+  const list=add(pane,"ul","");
+  for(const edge of links){
+    const target=lookup.get(other(edge,id)), entry=add(list,"li","");
+    const link=add(entry,"button",target.name);
+    link.onclick=()=>show(target.id,true);
+    const support=edge[2]==="语义"?"":edge[3]>0
+      ?" · "+edge[3]+(edge[2]==="共现"?" 条同帖":" 条目标词命中")
+      :" · 据公开来源";
+    add(entry,"span"," "+edge[2]+support);
+    if(edge[2]!=="共现") add(entry,"div",edge[4]);
+    if(edge[5]){const source=add(entry,"a","公开依据");source.href=edge[5];}
+  }
+  draw();
+}
+function find(){
+  const q=el("search").value.trim();
+  if(!q) return;
+  const exact=n=>q===n.id||q===n.name||q===n.name+" · "+n.id;
+  const n=nodes.find(n=>exact(n)||(n.grouped||[]).some(exact))
+    ||nodes.find(n=>n.name.includes(q)||(n.grouped||[]).some(alt=>alt.name.includes(q)));
+  if(n){neighborsOnly=false;el("scope").value="all";el("community").value="";show(n.id,true);}
+}
+el("find").onclick=find;
+el("search").onkeydown=ev=>{if(ev.key==="Enter")find();};
+for(const id of ["scope","kind","threshold","community"]) el(id).onchange=()=>{neighborsOnly=false;draw();};
+el("reset").onclick=()=>{zoom=1;panX=panY=0;active=null;neighborsOnly=false;draw();};
+map.addEventListener("wheel",ev=>{
+  ev.preventDefault(); const old=zoom;
+  zoom=Math.min(8,Math.max(.35,zoom*Math.exp(-ev.deltaY*.0014)));
+  const x=ev.offsetX-width/2,y=ev.offsetY-height/2;
+  panX=x+(panX-x)*zoom/old;panY=y+(panY-y)*zoom/old;draw();
+},{passive:false});
+map.onpointerdown=ev=>{map.setPointerCapture(ev.pointerId);drag={x:ev.clientX,y:ev.clientY,px:panX,py:panY};};
+map.onpointermove=ev=>{if(drag){panX=drag.px+ev.clientX-drag.x;panY=drag.py+ev.clientY-drag.y;draw();}};
+map.onpointerup=ev=>{
+  if(drag&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)<5){
+    const rect=map.getBoundingClientRect();
+    let hit=null,best=12;
+    for(const n of drawn){const [x,y]=point(n), d=Math.hypot(x-ev.clientX+rect.left,y-ev.clientY+rect.top);
+      if(d<best){best=d;hit=n;}}
+    if(hit) show(hit.id);
+  }
+  drag=null;
+};
+map.onpointercancel=()=>{drag=null;};
+new ResizeObserver(()=>{
+  width=map.clientWidth;height=map.clientHeight;
+  const ratio=window.devicePixelRatio||1;
+  map.width=Math.round(width*ratio);map.height=Math.round(height*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);draw();
+}).observe(map);
+</script>
+</html>

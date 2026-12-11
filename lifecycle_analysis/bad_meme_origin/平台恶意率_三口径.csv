@@ -1,0 +1,5 @@
+﻿口径,类别,记录数,恶意数,恶意率,说明
+严格平台,贴吧（tieba）,183353,68649,0.3744,platform=tieba；is_meme 非空
+严格平台,微博（wb）,40326,5024,0.1246,platform=wb；is_meme 非空
+严格平台,B站（bilibili）,0,0,,标注库无 bilibili 平台记录，不能计算平台恶意率
+文本代理,B站相关文本,3163,1291,0.4082,text/context/url 含 b站、bilibili、哔哩哔哩、b23.tv，去重；非平台字段

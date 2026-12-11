@@ -1,0 +1,72 @@
+{
+  "published_at": "2026-10-29T18:32:25.802434+08:00",
+  "production_path": "data/semantic_review.json",
+  "production_sha256": "a8b7b4a61c8f2835797c5bd490a888da6b32650c950b89788f2d367ab22a2349",
+  "source_staging_sha256": "efa93c331c08a5135d182d529c970467f59548c55d8573421d72f314081cf8dc",
+  "allowed_mutations": [
+    "compiler_audit.staging_only: true -> false",
+    "add publication record"
+  ],
+  "all_research_contents_unchanged": true,
+  "catalog_and_three_archives_unchanged": true,
+  "collection_state_unchanged_and_paused": true,
+  "collection_state_sha256": "5ccb4271ce051230f389bac4b63701304f5af50df83e3ced77943c796f503cfb",
+  "word_support_statuses": {
+    "saved_context_support": 122,
+    "catalog_only": 17,
+    "unresolved": 10,
+    "external_evidence_support": 1
+  },
+  "relation_decisions": {
+    "accepted": 20,
+    "pending": 1,
+    "downgraded": 3
+  },
+  "loaded_nodes": 150,
+  "loaded_accepted_edges": 20,
+  "loaded_isolated_nodes": 115,
+  "m126_frozen_literal_posts": 0,
+  "review_reports_sha256": {
+    "cross-c076-120-part1.json": "0fd89d58614a27a94aac2cf459c95ca28900378c542615721627312698ff9989",
+    "cross-c076-120-part2.json": "11ec2c3731a3cab20e6557072be8d6760a8841bc40d4f3232b680a311c0479bc",
+    "cross-c076-120-part3.json": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd",
+    "parent-authorship-confirmation-v1.json": "61ee92380383ba5583942a9c308128b94f1c2087ca0f489d2645fc13c447dee3",
+    "cross-a071-075-review.json": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+    "cross-relations-c.json": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d",
+    "cross-duplicate-108-144.json": "3fd389dd857847c5f07f6f92f36cb050e2086e0a4fb792abe6b67ac90cac316e",
+    "parent-word-adjudication-v3.json": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66",
+    "recovery-b141-150-review-corrections.json": "04f16cc010be3c2c1f1f6e217bd5b10eafe0a541d0dbc63c3224b520cd182c31",
+    "cross-code-compiler-replacements-v2.json": "df44a8399e50b6b7c173b158cb0e9b4f584d527b80764e0b1234f39d6d75d3e1",
+    "compiler-parent-final-v2-checks.json": "196ba278effd0607a9d149ed44164f1230c1db23bbd2db81ada92fa9576931fe",
+    "compiler-validation-parent-final-v2.json": "e57135f77aba7d36dd02ea05126f50eda8f13f8078432d1bbdf59f4f32c0b3bf",
+    "cross-c076-120.json": "2f1f50f36517317ca22fa66965c728b19958bff698bc425b9bec61dcaa90d6cf",
+    "cross-final-artifact-v3.json": "bc0895fdcfc81b98847951fbbdb0a66ce59616a4c1d9451f1a7bd367cf9b4e3b",
+    "compiler-reading-resolution-parent-final-v2.json": "2eef01df7672e85080e72ff9f6f975b00e633071adfae7b834030b1d235f601b",
+    "compiler-reading-resolution-parent-final-v2-remap-audit.json": "6d6fb2ffa6735f5662e883581e72e5e232ea35ca3fc0870acf4834b71c46faea",
+    "cross-test-failures-20261029.json": "d93776584cc5af4bde467c3fff868b19be542d05c879b67add8176e1b68e009f",
+    "parent-pytest-full-postfix.txt": "c0c58edb431b5bf559bea031555d8921f8bfaf06d739cce9acd5708c66b64366"
+  },
+  "full_backend_suite": {
+    "passed": 1547,
+    "failed": 1,
+    "skipped": 1,
+    "subtests_passed": 43
+  },
+  "frontend_tests_passed": 183,
+  "frontend_typecheck_exit_code": 0,
+  "semantic_backend_plus_http_tests_passed": 248,
+  "semantic_backend_plus_http_subtests_passed": 43,
+  "known_test_issue": {
+    "test": "tests/test_windows_owned_worker.py::test_real_aggregate_job_cap_and_roomy_control[128-43]",
+    "status": "unresolved_independently_reproduced",
+    "observed_peak_job_committed_bytes": 151089152,
+    "configured_job_limit_bytes": 134217728,
+    "full_suite_passed": false,
+    "note": "Allocation refusal and cleanup assertions passed, but the OS raw peak exceeded the asserted limit. Cause remains unverified. No tolerance, skip, xfail, limit change or metric clipping was applied. Collection remains paused; publication does not authorize a collection restart."
+  },
+  "frontend_built": false,
+  "service_restarted": false,
+  "real_browser_acceptance_done": false,
+  "semantic_accuracy_measured": false,
+  "human_expert_validation": false
+}

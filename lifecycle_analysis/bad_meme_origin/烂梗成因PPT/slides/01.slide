@@ -1,0 +1,33 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    {/* 顶部主色实条 */}
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 12, background: '#1E4FA8' }} />
+    {/* 左侧深色色域 */}
+    <Box style={{ position: 'absolute', top: 12, left: 0, width: 430, height: 708, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 96, left: 56, width: 318, flexDirection: 'column', gap: 22 }}>
+      <Text style={{ fontSize: 15, color: '#B9CDEA', letterSpacing: 2 }}>MEMESCOPE · 数据研究</Text>
+      <Box style={{ width: 56, height: 3, background: '#FFC107' }} />
+      <Text style={{ fontSize: 18, color: '#D9E4F5', lineHeight: 1.6 }}>
+        150 个词条<br />22.4 万条标注记录<br />11 个月观察窗
+      </Text>
+    </Box>
+    {/* 右侧标题区 */}
+    <Box style={{ position: 'absolute', top: 150, left: 486, width: 740, flexDirection: 'column', gap: 26 }}>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.18 }}>
+        烂梗从哪里来、<br />怎么来、发酵多久
+      </Text>
+      <Text style={{ fontSize: 19, color: '#3D7BD9', lineHeight: 1.5 }}>
+        Where do bad memes come from, how do they spread, and how long do they last
+      </Text>
+      <Box style={{ width: 160, height: 1, background: '#D6DCE5' }} />
+      <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.6 }}>
+        基于平台标注与每日热度序列的成因与周期分析
+      </Text>
+    </Box>
+    {/* 底部信息条 */}
+    <Box style={{ position: 'absolute', bottom: 52, left: 486, width: 740, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>数据来源：MemeScope v2026.11.19.2 / v2026.12.07</Text>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>2026 年 12 月</Text>
+    </Box>
+  </Box>
+</Slide>

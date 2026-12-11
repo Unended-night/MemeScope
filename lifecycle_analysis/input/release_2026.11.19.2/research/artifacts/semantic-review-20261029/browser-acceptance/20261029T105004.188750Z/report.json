@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "started_at": "2026-10-29T10:50:04.188750+00:00",
+  "overall": "fail",
+  "checks": [
+    {
+      "name": "publication gate: real ready 150 nodes 20 edges exact frozen source",
+      "kind": "live-api",
+      "status": "fail",
+      "error": "expected 126 frozen literal-zero nodes, not current annual alias statistics",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 111, in check\n    observed = operation() or {}\n               ^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 703, in <lambda>\n    run.check('publication gate: real ready 150 nodes 20 edges exact frozen source', 'live-api', lambda: deployment_gate(run))\n                                                                                                         ^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 235, in deployment_gate\n    require(counts.count(0) == 126, 'expected 126 frozen literal-zero nodes, not current annual alias statistics')\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 74, in require\n    raise AssertionError(message)\nAssertionError: expected 126 frozen literal-zero nodes, not current annual alias statistics\n",
+      "elapsed_seconds": 0.638
+    }
+  ],
+  "screenshots": [],
+  "diagnostics": [],
+  "verification_boundaries": {
+    "live": "真实服务响应与DOM；无伪造响应。安全闸只阻止外域和未授权写请求。",
+    "fault_injection": "独立临时context注入404/503/网络失败/错ID/无WebGL，不是线上故障。",
+    "canvas_observation": "原生上下文及draw调用透传观察；不伪造WebGL、不证明硬件GPU。",
+    "not_certified": [
+      "canvas边的像素命中",
+      "外部链接在线可用性",
+      "语义准确率或人类审核",
+      "后台采集完整性",
+      "完整后端测试套件通过"
+    ],
+    "profiles": "仅browser.new_context临时无登录上下文，绝不使用采集persistent profile"
+  },
+  "startup_or_outer_error": {
+    "error": "expected 126 frozen literal-zero nodes, not current annual alias statistics",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 703, in main\n    run.check('publication gate: real ready 150 nodes 20 edges exact frozen source', 'live-api', lambda: deployment_gate(run))\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 111, in check\n    observed = operation() or {}\n               ^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 703, in <lambda>\n    run.check('publication gate: real ready 150 nodes 20 edges exact frozen source', 'live-api', lambda: deployment_gate(run))\n                                                                                                         ^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 235, in deployment_gate\n    require(counts.count(0) == 126, 'expected 126 frozen literal-zero nodes, not current annual alias statistics')\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 74, in require\n    raise AssertionError(message)\nAssertionError: expected 126 frozen literal-zero nodes, not current annual alias statistics\n"
+  },
+  "cleanup_errors": [],
+  "completed_at": "2026-10-29T10:50:04.828124+00:00",
+  "exit_code": 1
+}

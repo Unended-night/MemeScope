@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梗关系知识图谱</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px;max-width:1430px;background:#f3f6f5;color:#20302e;font:16px system-ui,sans-serif}h1,h2{margin:.4em 0}p{line-height:1.65}section,aside{background:white;padding:18px;border-radius:12px}main{display:grid;grid-template-columns:minmax(0,3fr) minmax(250px,1fr);gap:16px;margin:16px 0}canvas{width:100%;display:block;cursor:pointer}label{display:inline-block;margin:6px 12px 6px 0}select,input,button{font:inherit;padding:5px}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:left;border-bottom:1px solid #e2e9e5}li{margin:8px 0}small{color:#425954}.active{background:#eaf6ef}@media(max-width:830px){main{grid-template-columns:1fr}body{padding:14px}}
+</style>
+<h1>烂梗候选关系图谱 · 第二版</h1>
+<p id="intro"></p>
+<p>候选范围采用贬损污名与语义泛化滥用两类弱标签。它们描述可能让人反感的机制，仍需结合用法复核。<a href="烂梗关联词数据_第二版.csv">下载 6 条显性案例的关联词统计</a>。</p>
+<main>
+<section>
+<label>搜索词条 <input id="search" list="names" placeholder="例如：老六"></label><datalist id="names"></datalist>
+<label>社区 <select id="group"><option value="">全部</option></select></label>
+<label>范围 <select id="scope"><option value="candidate">烂梗候选</option><option value="explicit">显性标记</option><option value="all">全部对照词条</option></select></label>
+<label>共现至少 <select id="threshold"><option selected>5</option><option>10</option><option>20</option><option>50</option></select></label>
+<label><input id="games" type="checkbox">只看游戏传播相关</label>
+<canvas id="graph" width="930" aria-label="按共现社区排列的互动网络"></canvas>
+<small>点色区分社区，金色外圈表示游戏传播相关，红色外圈表示整理文本显性写过“烂梗”。点击节点查看词条、原始成因和同帖关系。</small>
+</section>
+<aside id="detail"><h2>词条详情</h2><p>点击节点或输入词名。</p></aside>
+</main>
+<section>
+<h2>哪一块的标记更集中？</h2>
+<p>以显性“烂梗”字样计数，并列出贬损污名弱标签作为独立参照。按词条 ID 计数，重复词形保留。分组是同帖共现社区，组间差异受样本量与标签规则影响。</p>
+<div id="summary"></div>
+<table><thead><tr><th>社区</th><th>核心词条</th><th>词条数</th><th>显性“烂梗”</th><th>贬损污名</th><th>游戏传播相关</th></tr></thead><tbody id="rows"></tbody></table>
+<p>共现指 2025-11 至 2026-09 在去重主帖里共同命中词形。同名资料重复边已排除，词形可能误命中。已有词典语义关系在详情里附复核状态。共现边用于检索同帖联系，无法据此推断来源、因果或新梗未来出现的概率。</p>
+</section>
+<script id="data" type="application/json">__GRAPH_DATA__</script>
+<script>
+const {nodes,edges,stats}=JSON.parse(document.querySelector("#data").textContent);
+const el=id=>document.getElementById(id);
+const block=g=>g<0?"无社区":"社区 "+g;
+const colors=["#538381","#4481a9","#855b9c","#29835c","#936a42","#5568ae","#976070","#36878b"];
+const byId=new Map(nodes.map(n=>[n.id,n]));
+const canvas=el("graph"), ctx=canvas.getContext("2d");
+canvas.height=Math.ceil(stats.length/3)*220;
+let selected=null, visible=[];
+const add=(parent,tag,text)=>{const child=document.createElement(tag);child.textContent=text;parent.append(child);return child;};
+const percent=(k,n)=>(100*k/n).toFixed(1)+"%";
+const format=(k,n)=>k+"/"+n+"（"+percent(k,n)+"）";
+el("intro").textContent=nodes.filter(n=>n.candidate).length+" 个烂梗候选 · "+nodes.filter(n=>n.explicit).length+" 个显性案例 · "+nodes.length+" 个词条可切换对照";
+for(const n of nodes) add(el("names"),"option",n.name+" · "+n.id);
+for(const s of stats){
+  const option=add(el("group"),"option",block(s.community));
+  option.value=s.community;
+  const row=add(el("rows"),"tr","");
+  const cell=add(row,"td","");
+  const button=add(cell,"button",block(s.community));
+  button.onclick=()=>{el("group").value=s.community;selected=null;draw();};
+  for(const value of [s.core,s.n,format(s.explicit,s.n),format(s.harm,s.n),s.game]) add(row,"td",value);
+}
+const eligible=stats.filter(s=>s.community>=0 && s.n>=10);
+const most=[...eligible].sort((a,b)=>b.explicit-a.explicit)[0];
+const rate=[...eligible].sort((a,b)=>b.explicit/b.n-a.explicit/a.n)[0];
+const harm=[...eligible].sort((a,b)=>b.harm/b.n-a.harm/a.n)[0];
+const ties=eligible.filter(s=>s.explicit===most.explicit).map(s=>block(s.community)+"（"+format(s.explicit,s.n)+"）");
+add(el("summary"),"p","在至少 10 个词条的社区中，显性标记最多的是"+ties.join("、")+"。显性标签占比最高为"+block(rate.community)+"（"+format(rate.explicit,rate.n)+"）。贬损污名占比最高为"+block(harm.community)+"（"+format(harm.harm,harm.n)+"）。全表仅 "+nodes.filter(n=>n.explicit).length+" 条显性案例。");
+
+function draw(){
+  const group=el("group").value, gameOnly=el("games").checked, threshold=Number(el("threshold").value);
+  const scope=el("scope").value;
+  visible=nodes.filter(n=>(group===""||n.group===Number(group))&&(!gameOnly||n.game)
+    &&(scope==="all"||(scope==="candidate"?n.candidate:n.explicit)));
+  if(!visible.some(n=>n.id===selected)) selected=null;
+  const ids=new Set(visible.map(n=>n.id));
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stats.forEach((s,i)=>{
+    ctx.fillStyle="#f1f5f3";
+    ctx.fillRect(i%3*310+3,Math.floor(i/3)*220+3,304,214);
+    ctx.fillStyle="#415b54"; ctx.font="14px system-ui";
+    ctx.fillText(block(s.community),i%3*310+14,Math.floor(i/3)*220+22);
+  });
+  const neighbors=new Set();
+  for(const [a,b,w] of edges){
+    if(w<threshold||!ids.has(a)||!ids.has(b)) continue;
+    const focus=selected===a||selected===b;
+    if(focus) neighbors.add(selected===a?b:a);
+    const first=byId.get(a), second=byId.get(b);
+    ctx.beginPath();ctx.moveTo(first.x,first.y);ctx.lineTo(second.x,second.y);
+    ctx.strokeStyle=focus?"#14766e":selected?"#d9e3de":"#a1b9b1";
+    ctx.lineWidth=focus?2:.65;ctx.stroke();
+  }
+  for(const n of visible){
+    ctx.beginPath();ctx.arc(n.x,n.y,n.id===selected?8:5,0,Math.PI*2);
+    ctx.fillStyle=colors[(n.group+colors.length)%colors.length];ctx.fill();
+    if(n.game||n.explicit){ctx.strokeStyle=n.explicit?"#ba293c":"#b58014";ctx.lineWidth=2;ctx.stroke();}
+    if(n.id===selected||n.explicit||neighbors.has(n.id)||visible.length<22){
+      ctx.font="12px system-ui";ctx.fillStyle="#192f29";ctx.fillText(n.name,n.x+7,n.y-7);
+    }
+  }
+}
+function choose(n){
+  if((el("scope").value==="candidate"&&!n.candidate)||(el("scope").value==="explicit"&&!n.explicit)) el("scope").value="all";
+  selected=n.id;
+  const panel=el("detail");panel.replaceChildren();
+  add(panel,"h2",n.name);
+  add(panel,"p",n.id+" · "+block(n.group)+" · "+n.cause);
+  if(n.explicit) add(panel,"p","整理文本显性出现“烂梗”。");
+  if(n.game) add(panel,"p",n.game.join("。")+"");
+  add(panel,"h3","人工成因原文");
+  add(panel,"p",n.evidence||"源表无文本。");
+  add(panel,"h3","最常同帖出现");
+  const list=add(panel,"ul","");
+  edges.filter(e=>e[0]===n.id||e[1]===n.id).sort((a,b)=>b[2]-a[2]).slice(0,8).forEach(e=>{
+    const other=byId.get(e[0]===n.id?e[1]:e[0]);
+    const item=add(list,"li","");
+    const button=add(item,"button",other.name+" · "+e[2]+" 帖");
+    button.onclick=()=>{el("group").value="";el("games").checked=false;choose(other);};
+    if(e[3]) add(item,"small"," "+e[3]+" / "+e[4]+" "+e[5]);
+  });
+  if(!list.children.length) add(list,"li","没有达到 5 帖的共现边。");
+  draw();
+}
+canvas.onclick=event=>{
+  const r=canvas.getBoundingClientRect(), x=(event.clientX-r.left)*canvas.width/r.width,
+    y=(event.clientY-r.top)*canvas.height/r.height;
+  const candidates=visible.map(n=>[Math.hypot(n.x-x,n.y-y),n]).sort((a,b)=>a[0]-b[0]);
+  if(candidates[0]?.[0]<14) choose(candidates[0][1]);
+};
+el("search").oninput=()=>{
+  const q=el("search").value.trim().toLowerCase();
+  const found=q&&nodes.find(n=>n.id===q||n.name.toLowerCase()===q||(n.name+" · "+n.id).toLowerCase()===q)
+    || q&&nodes.find(n=>n.name.toLowerCase().includes(q));
+  if(found){el("group").value="";el("games").checked=false;choose(found);}
+};
+for(const id of ["group","games","threshold","scope"]) el(id).onchange=draw;
+draw();
+</script>
+</html>

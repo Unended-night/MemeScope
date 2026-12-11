@@ -1,0 +1,62 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>为什么选择 k=2</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ height: '286px', width: '100%' }}>
+      <Table
+        style={{ width: '100%', height: '100%' }}
+        defaultTextStyle={{ fontSize: 18, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E5E7EB' }, right: { width: 1, color: '#E5E7EB' }, top: { width: 1, color: '#E5E7EB' }, bottom: { width: 1, color: '#E5E7EB' } } }}
+        cells={[
+          [
+            { text: 'k', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: '轮廓系数', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'Calinski-Harabasz', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'Davies-Bouldin', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: '最小簇规模', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+          ],
+          [
+            { text: '2', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#E8EFF8' } } },
+            { text: '0.5085', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#E8EFF8' } } },
+            { text: '111.28', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#E8EFF8' } } },
+            { text: '0.8197', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#E8EFF8' } } },
+            { text: '22', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#E8EFF8' } } },
+          ],
+          ['3', '0.3052', '103.81', '1.0172', '18'],
+          [
+            { text: '4', cellStyle: { background: { color: '#F7F9FC' } } },
+            { text: '0.3011', cellStyle: { background: { color: '#F7F9FC' } } },
+            { text: '97.99', cellStyle: { background: { color: '#F7F9FC' } } },
+            { text: '0.9982', cellStyle: { background: { color: '#F7F9FC' } } },
+            { text: '5（低于门槛）', textStyle: { color: '#D9534F', bold: true }, cellStyle: { background: { color: '#F7F9FC' } } },
+          ],
+          ['5', '0.2659', '87.08', '1.2060', '5'],
+        ]}
+      />
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 16, height: '104px', marginTop: 14 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>k=2 · ARI 0.82~0.85</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>成员只改变 4~5 / 145，跨三种校正口径都稳定。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F9ECEE', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#7C1428' }}>k=3 · ARI 0.17~0.19</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>成员改变 59~63 / 145，是最不稳定的切分。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#3D7BD9' }}>k=4 · ARI 0.41~0.53</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>成员改变 26~35 / 145，并产生 5 个词的小簇。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 508, width: '100%', height: '54px', background: '#E8EFF8', borderRadius: 8, padding: '10px 20px' }}>
+      <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>三项指标与稳定性一致选 k=2；k=3/4 在本数据中不可复现，不能当作稳定模式。</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>08 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

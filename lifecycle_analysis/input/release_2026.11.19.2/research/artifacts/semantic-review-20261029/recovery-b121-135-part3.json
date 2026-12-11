@@ -1,0 +1,508 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "definition_ids": [
+    "m131",
+    "m132",
+    "m133",
+    "m134",
+    "m135"
+  ],
+  "review_metadata": {
+    "scope": "恢复研读第三批；仅冻结材料。",
+    "primary_context_instances_read": 30,
+    "supplementary_context_instances_read": 3,
+    "supplementary_binding": {
+      "m133": [
+        "5293498611011649",
+        "5293545487336230"
+      ],
+      "m135": [
+        "5281943744676995"
+      ]
+    },
+    "source_limits": "补例由既有定向检索产生，不是代表性样本；引文的事实主张未独立核实。"
+  },
+  "definition_reviews": [
+    {
+      "id": "m131",
+      "reading_summary": "本组六例均把city放进中文正反问句，评价海滩照、共享单车转场、艺人或车辆造型；两条还借Citywalk拆词玩笑。它不要求对象真在城市，更非每例都真询问对方意见。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "英语city指城市",
+          "usage_function": "英语名词基础义，本包不以此独立实指"
+        },
+        {
+          "key": "network",
+          "meaning": "把city形容词化并套入不字正反问，戏谑评价时尚、洋气、都市感或风格",
+          "usage_function": "求评价、自夸、广告赞美、反讽和语言游戏"
+        }
+      ],
+      "boundary_notes": [
+        "海滩或骑车也可被这么问，不能当城市地理分类。",
+        "City不City不知道、反正Walk了是拆词双关，不直接否定时尚或确认徒步热潮词源。",
+        "保保熊、姐姐、长城及2024-07-01是表内历史说法，本包均未证。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "补充问句可为自答、反讽或拆词玩笑，不仅是认真询问时髦程度。",
+          "reason": "答案是city、city不知道反正walk了展示不同语用功能。"
+        },
+        {
+          "field": "period",
+          "proposal": "精确2024-07-01及原视频台词先标待核。",
+          "reason": "没有访问原视频或来源报道。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5238801708615205",
+          "reading": "网络义",
+          "reason": "问海滩照city不city，是照片风格评价，无需海滩属于城市。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5250040282745239",
+          "reading": "网络义",
+          "reason": "跨年骑共享单车转场被戏谑问city，评价活动氛围而非城市有无。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5304714860167797",
+          "reading": "网络义",
+          "reason": "city不知道但walk累了，拆Citywalk作玩笑，强调走累。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5304785968564017",
+          "reading": "网络义",
+          "reason": "City不知道反正Walk了同样拆词调侃，不能补造照片中的时尚特征。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5326887972766086",
+          "reading": "网络义",
+          "reason": "赵露思话题下自问自答city，正向风格评价；具体造型未展示。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5357992761624986",
+          "reading": "网络义",
+          "reason": "车辆造型与土味SUV对照，明确把City当好看、有设计感的赞语。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m132",
+      "reading_summary": "本包的内卷已用于KPI/减重压力、证明自己的消耗、市场同质竞争、参数竞赛和优绩焦虑。支持泛化评价用法，不意味着每例都符合严格收益递减模型，也不能凭广告断言产品真打破竞争。",
+      "senses": [
+        {
+          "key": "academic",
+          "meaning": "原表所指结构内部精细化而缺少相应发展收益的学术概念",
+          "usage_function": "理论分析，具体学术史待核"
+        },
+        {
+          "key": "competition",
+          "meaning": "对资源争夺、同质比较或不断加码的竞争状态的批评性称呼",
+          "usage_function": "职场、学习、市场压力评价"
+        },
+        {
+          "key": "broad_pressure",
+          "meaning": "较宽泛地把自我施压、证明自己或被比较裹挟的消耗称内卷",
+          "usage_function": "自省、心理表达或宣传修辞"
+        }
+      ],
+      "boundary_notes": [
+        "普通努力、提升能力或技术创新不因出现竞争即应被归内卷。",
+        "被说内卷不证明经济上实测收益/努力比下降，个体感受与宏观指标分开。",
+        "和内耗、焦虑或摸鱼并列不自动成近义或反义。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "将由格尔茨提出改为原表归因待学术史核查，区分术语提出、学者使用与网络传播。",
+          "reason": "本轮未读学术原文或历史资料；不能将单一人名归因当已证事实。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "保留过度/低效竞争核心，并注明语境可泛化为自我压力，勿定义一切内部竞争。",
+          "reason": "参数竞赛、市场差异化与情绪自省用法不完全同一。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "2020爆红及因滥用被视烂梗分列待核历史/评价，不作为词义必然属性。",
+          "reason": "本包提供晚期用法，无早期传播频次或价值共识证据。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226069487781615",
+          "reading": "网络义",
+          "reason": "KPI、减重卷到摆烂及反内卷情绪出口，指不断加码的压力叙事。",
+          "supports_sense_keys": [
+            "competition",
+            "broad_pressure"
+          ]
+        },
+        {
+          "source_id": "5261291629319136",
+          "reading": "网络义",
+          "reason": "劝不再证明或内卷、转向自我富养，泛指向外求认可的消耗；未给行业竞争事实。",
+          "supports_sense_keys": [
+            "broad_pressure"
+          ]
+        },
+        {
+          "source_id": "5293546829775444",
+          "reading": "网络义",
+          "reason": "差异化设计打破市场内卷为汽车宣传，指竞争同质化，并非已证产业成效。",
+          "supports_sense_keys": [
+            "competition"
+          ]
+        },
+        {
+          "source_id": "5315652890135707",
+          "reading": "网络义",
+          "reason": "能量密度内卷、参数内卷对照安全信任，明确批单维指标竞赛；广告数字真实性未核。",
+          "supports_sense_keys": [
+            "competition"
+          ]
+        },
+        {
+          "source_id": "5338123145843116",
+          "reading": "网络义",
+          "reason": "上学疲惫与优绩主义、内卷焦虑相联，是学习比较压力的自述，不能据性化玩笑判断心理诊断。",
+          "supports_sense_keys": [
+            "competition",
+            "broad_pressure"
+          ]
+        },
+        {
+          "source_id": "5358056282263240",
+          "reading": "网络义",
+          "reason": "文旅宣传借打破内卷、破局出圈夸传播差异化，属竞争评价修辞，非实测效率。",
+          "supports_sense_keys": [
+            "competition"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m133",
+      "reading_summary": "已见围绕蔡徐坤的梗名讨论、重复音节/歌词式二创、反梗话术反转和将其形象移作CP代号。本人是否每次攻击艺人、歌曲演出史是否准确都不可由命中直接推断；两条补例也只是篮球唱跳等混编或语录清单。",
+      "senses": [
+        {
+          "key": "quotation",
+          "meaning": "鸡你太美作为固定声音/字串被唱念、复制、改写或讨论",
+          "usage_function": "二创、情绪玩笑、元语言讨论"
+        },
+        {
+          "key": "cai_association",
+          "meaning": "以鸡你太美这一梗关联蔡徐坤或相关二创形象",
+          "usage_function": "艺人话题识别、恶搞或对恶搞的评议"
+        },
+        {
+          "key": "extended_mapping",
+          "meaning": "把该梗形象借给其他人、角色或CP成员作代号",
+          "usage_function": "圈内比喻和人物配对玩笑，所指依上下文"
+        }
+      ],
+      "boundary_notes": [
+        "提到梗不等于作者正在侮辱；反梗长文结尾也可能故意复梗反转。",
+        "篮球、唱跳rap、坤坤等清单只展示联想词群，不证明每个短语出自同一原片。",
+        "原表说泛讽过度包装流量明星，本包只明确一个艺人关联和含混的圈内映射，未证明广泛类别标签。",
+        "冻结宣传传记含很多年份/演出/榜单断言，均只是说话者陈述，不能升级为本审外源证实。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分开梗名讨论、唱念二创、艺人关联和迁移映射，不把全体用例都定为恶意攻击流量明星。",
+          "reason": "小说形象偏正面的讨论、音节拼贴和CP类比语用不同。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "SWIN-S歌词、节目表演、听错链、篮球剪辑及2019节点均需独立原始来源；本包仅表明有人如此叙述或混用。",
+          "reason": "未在本轮访问音乐/节目原片，粉丝传记与复制清单不足证完整史源。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226440820785466",
+          "reading": "引用讨论",
+          "reason": "人物传记明确蔡徐坤与鸡你太美恶搞相联，支持谈论对象；叙述中2019等年代及音乐成绩未独立核查。",
+          "supports_sense_keys": [
+            "cai_association",
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5271079298008345",
+          "reading": "引用讨论",
+          "reason": "评娱乐小说经常提梗但本人形象偏正面，区分符号提及与人物贬损，非作者直接骂艺人。",
+          "supports_sense_keys": [
+            "cai_association",
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5304779719054901",
+          "reading": "引用讨论",
+          "reason": "仅重复鸡你太美两次，支持固定音节复诵，缺对象不能判攻击或特定音乐史。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5326679439312589",
+          "reading": "引用讨论",
+          "reason": "先作反霸凌道德谴责，结尾却再次喊鸡你太美，可能反梗话术反转；不将整段当稳定作者立场。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5348832028394678",
+          "reading": "引用讨论",
+          "reason": "负能开场后大段音节变形、篮球鸡和无关词汇拼贴，是二创复制文本，不能逐句实义或同源。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5358056856358947",
+          "reading": "网络义",
+          "reason": "我家的91被比为鸡你太美跟奶龙谈恋爱，明确符号人物化/CP映射，实际成员身份缺失。",
+          "supports_sense_keys": [
+            "extended_mapping"
+          ]
+        },
+        {
+          "source_id": "5293498611011649",
+          "reading": "引用讨论",
+          "reason": "补例：拼车不齐的发泄后混编篮球唱跳rap、星座、鸡你太美等，属情绪化梗拼贴，不是原节目成组台词证据。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5293545487336230",
+          "reading": "引用讨论",
+          "reason": "补例：自称20条小黑子坤坤语录，鸡你太美在清单中被关联坤坤；清单并列不证明共同来源，也不接受其中坤哥同意二创的事实断言。",
+          "supports_sense_keys": [
+            "quotation",
+            "cai_association"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m134",
+      "reading_summary": "六条均为同一个生气颜文字加你个老六模板，周边只换日期/艺人标签。可识别调侃称呼，却没有任何偷袭、坑队友或阴险行为内容，不能把模板六次当六个不同语义场景。",
+      "senses": [
+        {
+          "key": "address",
+          "meaning": "以你个老六作带佯怒或调侃语气的称呼句式",
+          "usage_function": "玩笑埋怨、模板化评论"
+        },
+        {
+          "key": "specific_gamer",
+          "meaning": "原表声称称非常规行动、伏击或不配合的玩家",
+          "usage_function": "游戏评价；本包未直接证实"
+        }
+      ],
+      "boundary_notes": [
+        "颜文字可以是表演性生气，不证明实际愤怒或被称者阴险。",
+        "m016老六包含排名、角色排行等本义，本句式不能和其全义直接合并。",
+        "该包第六项日期排序看似不按源ID顺序，但依原包顺序读取/绑定，不自行丢弃或改序。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "保留调侃称呼构式，阴险等特征改为部分语境指控，不是命中即可认定。",
+          "reason": "本组六条没有被评行为，只有固定表情模板。"
+        },
+        {
+          "field": "original_meaning",
+          "proposal": "原表第六人游戏解释与整句你个老六称呼句法分开，并标来源待核。",
+          "reason": "六条并非游戏描述，不能验证具体FPS定位。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "CS:GO及主播首创、约2020扩散均待核。",
+          "reason": "模板复用只证明晚期使用，不证明历史方向。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227896286742863",
+          "reading": "网络义",
+          "reason": "生气颜文字加你个老六转发陈奕恒日期帖，为揶揄模板；被评行为未见。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5238736973202252",
+          "reading": "网络义",
+          "reason": "同一模板仅转发日期换成11.30，未出现偷袭或排名信息。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5249977053874658",
+          "reading": "网络义",
+          "reason": "微博之夜期待剧集话题旁套同一称呼模板，不是游戏战术解释。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5282343019610159",
+          "reading": "网络义",
+          "reason": "人物配对标签加同一模板，支持戏谑称呼，具体指哪一人不明。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5326653430437174",
+          "reading": "网络义",
+          "reason": "人物标签和制作人称号旁复用同句，不能从气脸推断其阴险。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5227940602447938",
+          "reading": "网络义",
+          "reason": "与首例近乎相同模板和10.29转发，source_id不同不等于新的意义情境。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m135",
+      "reading_summary": "本包完了与芭比Q并置及收益回吐语境直接支持要糟/完蛋的评价。Q/q两种写法在同一完了框架出现；举报话题的幸灾乐祸不证明指控事实。另补例有寄存和芭比Q，但寄只是普通储存义，绝不当两梗共现的近义证据。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "原表将BBQ展开为barbecue烧烤及其近音写法",
+          "usage_function": "食品/烧烤本义，此处来源说明待核"
+        },
+        {
+          "key": "network",
+          "meaning": "完了、要糟、事情可能失败或陷入麻烦",
+          "usage_function": "自嘲、担忧、起哄或幸灾乐祸"
+        }
+      ],
+      "boundary_notes": [
+        "短句能够辨识固定失败框架，不代表能知道具体失败事件或严重程度。",
+        "收益亏损风险与举报热搜都是发帖者评价，不验证财务结果或被指控者行为。",
+        "寄存普通义与芭比Q失败义同帖不支持寄=失败，也不支持共同来源。",
+        "已读A词典记录寄失败义，但那不足证芭比Q的源流，本次不扩引为该词外证。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "补要糟/可能出事的预期评价，不限于已经失败。",
+          "reason": "之前涨得多不然真要芭比Q了明确是假设的损失风险。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "无赖电音吃鸡、燃烧瓶场景、首段音频及2021–2022链条注明待核。",
+          "reason": "本轮未读取原视频或报道，完了同句不能独立证明首创事件。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227465773678677",
+          "reading": "网络义",
+          "reason": "完了芭比Q并置为失败感叹；视频未读，不推具体游戏场景。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5260834638399693",
+          "reading": "网络义",
+          "reason": "收益回吐一半但此前涨得多，不然真要芭比Q了，明确风险/要糟评价。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5282469695984040",
+          "reading": "网络义",
+          "reason": "在实名举报话题下笑称芭比q了，表达对他人出事的起哄；不确认指控。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5315544917218787",
+          "reading": "网络义",
+          "reason": "完了，芭比q了同位复述，明确完蛋义，小写不改变该功能。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5347888852633014",
+          "reading": "网络义",
+          "reason": "单独芭比q了符合固定完蛋感叹框架，但无对象，不能判断实际发生何事。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5358054574654245",
+          "reading": "网络义",
+          "reason": "出现这句话就是药芭比Q了，药在此似要的同音字，预判要出事；前句未给，具体事件不判。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5281943744676995",
+          "reading": "网络义",
+          "reason": "补例：指责货物滞留海湾运不回后说这下真要芭比Q了，支持困境预判；前文寄存只能是储存，不作为寄的网络义证据。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    }
+  ]
+}

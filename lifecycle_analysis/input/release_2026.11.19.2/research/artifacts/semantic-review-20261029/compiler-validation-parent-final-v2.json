@@ -1,0 +1,2946 @@
+{
+  "format": "semantic-review-compiler-validation-v1",
+  "success": true,
+  "semantic_accuracy_measured": false,
+  "database_access": false,
+  "network_access": false,
+  "published": false,
+  "input_hashes": {
+    "scripts/compile_semantic_review.py": {
+      "sha256": "17d6e47002ada09aeab38e06bf90b88897696859cef0ac27f037f00ec05ee11e",
+      "bytes": 63584
+    },
+    "backend/semantic_review.py": {
+      "sha256": "41d17fc9fd65fcacd8fad1a1617df80bc005dad14134b599b4bc6ec015b1f56c",
+      "bytes": 17221
+    },
+    "artifacts/semantic-review-20261029/manifest.json": {
+      "sha256": "aa0cf98891a4b4b44e2a434c36d2bb3fa494be4ee22ccfc1d04e3c1a4edbdf47",
+      "bytes": 3488
+    },
+    "artifacts/semantic-review-20261029/catalog-frozen.json": {
+      "sha256": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+      "bytes": 134163
+    },
+    "artifacts/semantic-review-20261029/baseline-backend-store.py": {
+      "sha256": "394be43354f28b5b45b839dbe31990e5eda0af9f3f5c6bd13aab5d5478eda80f",
+      "bytes": 24952
+    },
+    "artifacts/semantic-review-20261029/baseline-frontend-src-Atlas.tsx": {
+      "sha256": "57393531b6be04f7fa484e26ebb32a81519fc57f896a8bd6dbd3705067745b95",
+      "bytes": 18521
+    },
+    "artifacts/semantic-review-20261029/baseline-scripts-build_catalog.py": {
+      "sha256": "018db7fbf08b216a0f37d566364c8dfbb606dc543d2ddd6f05ea92c0b22d2bd9",
+      "bytes": 4764
+    },
+    "artifacts/semantic-review-20261029/legacy-graph.json": {
+      "sha256": "7835dc1406298e618ab04d2dfe69aafeedf7c744f2d84db3c83d2b986a72eef7",
+      "bytes": 156200
+    },
+    "artifacts/semantic-review-20261029/packet-m001-m015.json": {
+      "sha256": "b683ed6da9a79bc080cef87e3dcc047a8848eb5368e97c0ac2fc2a7e4f206c5c",
+      "bytes": 121748
+    },
+    "artifacts/semantic-review-20261029/packet-m016-m030.json": {
+      "sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f",
+      "bytes": 128966
+    },
+    "artifacts/semantic-review-20261029/packet-m031-m045.json": {
+      "sha256": "94b86771eba0c5b11e6821584181683c335e25445c7a225834783b9f2befeaee",
+      "bytes": 112387
+    },
+    "artifacts/semantic-review-20261029/packet-m046-m060.json": {
+      "sha256": "b7028b79c34fbf4ba0edeb04df592e790c2d5a878621a38b1d5b527951e61102",
+      "bytes": 119344
+    },
+    "artifacts/semantic-review-20261029/packet-m061-m075.json": {
+      "sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+      "bytes": 120676
+    },
+    "artifacts/semantic-review-20261029/packet-m076-m090.json": {
+      "sha256": "8356e0016809bc99f3f8f9a78f3af890305cf55a488213da278032ad85c51278",
+      "bytes": 130025
+    },
+    "artifacts/semantic-review-20261029/packet-m091-m105.json": {
+      "sha256": "284ef0e91402b7e2599a38a901dc914435e7ccae6590172b8ed5479fc1e24ae3",
+      "bytes": 113712
+    },
+    "artifacts/semantic-review-20261029/packet-m106-m120.json": {
+      "sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+      "bytes": 110627
+    },
+    "artifacts/semantic-review-20261029/packet-m121-m135.json": {
+      "sha256": "e2edb499eec68be6c7e5a83c96bf887ca2f6af700344674bcd24ebf96fa39a37",
+      "bytes": 106634
+    },
+    "artifacts/semantic-review-20261029/packet-m136-m150.json": {
+      "sha256": "baa00c8424f9ec0e5fe4ca7da900f24840ddd2e4571aeb8ff3cc202e2e4c7f48",
+      "bytes": 114390
+    },
+    "artifacts/semantic-review-20261029/definitions-index.md": {
+      "sha256": "27cfcb370239b14da22ac1f46f2aa0400094f51c1a1ca6dcd7e728e0cd77c266",
+      "bytes": 56200
+    },
+    "artifacts/semantic-review-20261029/packet-summary.json": {
+      "sha256": "228ae089f3f9c110099175fc3a23abea5c2e64a9ec2f72818eab49006750a450",
+      "bytes": 21689
+    },
+    "data/catalog.json": {
+      "sha256": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+      "bytes": 134163
+    },
+    "artifacts/semantic-review-20261029/parent-extra-contexts.json": {
+      "sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19",
+      "bytes": 62355
+    },
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip": {
+      "sha256": "5adfe9e963a66840d352034b537139db94c6b12a38b18c2df69fc818d2c38fd1",
+      "bytes": 22730852
+    },
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip!weibo-year/manifest.json": {
+      "sha256": "2a87e5e4c45fd82ad5e6ea915d8e1813db9af1159a98da3b8ddc3cf4cc8ce453",
+      "bytes": 8028
+    },
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip!weibo-year/annual-report.json": {
+      "sha256": "ec0e79e45fbb1728bdbb8062ec56d268bc25e3c555a4016be827763734e8cc96",
+      "bytes": 2490315
+    },
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip!weibo-year/posts.jsonl": {
+      "sha256": "afd2d63d9a529f5187b604d6e503ba299403fa57ce392277e472c280978f177a",
+      "bytes": 75098407
+    },
+    "artifacts/semantic-review-20261029/compiler-review-replacements-v3.json": {
+      "sha256": "dde662222bdd6a3e56d5f48bcf8e7285808375e0c24a12be8b3778864ff0546d",
+      "bytes": 1367
+    },
+    "artifacts/semantic-review-20261029/review-a.json": {
+      "sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "bytes": 250219
+    },
+    "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json": {
+      "sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63",
+      "bytes": 245787
+    },
+    "artifacts/semantic-review-20261029/parent-word-adjudication-v3.json": {
+      "sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66",
+      "bytes": 36553
+    },
+    "artifacts/semantic-review-20261029/recovery-b121-135.json": {
+      "sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "bytes": 66129
+    },
+    "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v3.json": {
+      "sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d",
+      "bytes": 64625
+    },
+    "artifacts/semantic-review-20261029/recovery-b106-120.json": {
+      "sha256": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+      "bytes": 163847
+    },
+    "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json": {
+      "sha256": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687",
+      "bytes": 164156
+    },
+    "artifacts/semantic-review-20261029/cross-a071-075-review.json": {
+      "sha256": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+      "bytes": 100762
+    },
+    "artifacts/semantic-review-20261029/cross-relations-c.json": {
+      "sha256": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d",
+      "bytes": 190456
+    },
+    "artifacts/semantic-review-20261029/cross-c076-120-part3.json": {
+      "sha256": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd",
+      "bytes": 7842
+    },
+    "artifacts/semantic-review-20261029/recovery-b076-090.json": {
+      "sha256": "29736dad977a2d65b1fc2b4f909820068ad53ec12e61ff8c333aabdd2ec5c87b",
+      "bytes": 136562
+    },
+    "artifacts/semantic-review-20261029/recovery-c091-105.json": {
+      "sha256": "97fd0dc4bf77cd029f44bd6382b96d1fd984870dfeac25e1c11b0820e0ef6471",
+      "bytes": 212595
+    },
+    "artifacts/semantic-review-20261029/parent-b136-150-part1.json": {
+      "sha256": "d4b51622b8e16b6f274e30986777b6cac6da06a54c5dd8595195d4548794a1c1",
+      "bytes": 12468
+    },
+    "artifacts/semantic-review-20261029/recovery-b141-150.json": {
+      "sha256": "57c27129c7601bf02108b289b36965656e77bdcbc500b809120465c32c3dca92",
+      "bytes": 120307
+    },
+    "artifacts/semantic-review-20261029/parent-relation-decisions-v1.json": {
+      "sha256": "4d157993496c744f0f00a7edbf7b3d8d06c7ebb5be48f0e5306214844d52d5a2",
+      "bytes": 111128
+    },
+    "artifacts/semantic-review-20261029/compiler-reading-resolution-parent-final-v2.json": {
+      "sha256": "2eef01df7672e85080e72ff9f6f975b00e633071adfae7b834030b1d235f601b",
+      "bytes": 415
+    },
+    "artifacts/semantic-review-20261029/parent-sources.json": {
+      "sha256": "830153fc242e7e0f02962906d7bd6376f19e0e3a755d7550639af4b09494e26c",
+      "bytes": 2431
+    },
+    "artifacts/semantic-review-20261029/parent-sources-green-white.json": {
+      "sha256": "7c3c023e66b5785d80d040e696de2066a88f3d7d604966e0bd0e6ae1f5184a26",
+      "bytes": 2426
+    },
+    "artifacts/semantic-review-20261029/parent-extra-reading.md": {
+      "sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+      "bytes": 35263
+    }
+  },
+  "conflicts": [
+    {
+      "definition_id": "m117",
+      "source_id": "5357867104472283",
+      "reason": "same source has different judgment/reason/keys or excerpt",
+      "readings": [
+        {
+          "source_id": "5357867104472283",
+          "reading": "引用讨论",
+          "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+          "supports_sense_keys": [
+            "m117-quotation"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5357867104472283",
+            "url": "https://m.weibo.cn/detail/5357867104472283",
+            "published_at": "2026-10-25T03:22:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "frozen_body_chars": 142,
+            "excerpt_start": 0,
+            "excerpt_end": 142,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "matched_literal": "给我擦皮鞋"
+          },
+          "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+          "compiler_variant_id": "reading-065023acbe28dc995953412d935fe81e40eb9720f98b646ea408aea8cf530fd5",
+          "compiler_provenance": [
+            {
+              "input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+              "field": "evidence_reviews",
+              "position": 5,
+              "original": {
+                "source_id": "5357867104472283",
+                "reading": "引用讨论",
+                "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+                "supports_sense_keys": [
+                  "m117-quotation"
+                ],
+                "source_binding": {
+                  "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "source_id": "5357867104472283",
+                  "url": "https://m.weibo.cn/detail/5357867104472283",
+                  "published_at": "2026-10-25T03:22:00+00:00",
+                  "published_date_shanghai": "2026-10-25",
+                  "published_precision": "minute",
+                  "sample_source": "weibo-year/date-search",
+                  "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                  "frozen_body_chars": 142,
+                  "excerpt_start": 0,
+                  "excerpt_end": 142,
+                  "excerpt_is_full_frozen_body": true,
+                  "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                  "matched_literal": "给我擦皮鞋"
+                }
+              },
+              "selected_candidate_bindings": [
+                {
+                  "definition_id": "m117",
+                  "owner_ids": [
+                    "m117"
+                  ],
+                  "role": "primary",
+                  "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+                  "context": {
+                    "source_id": "5357867104472283",
+                    "url": "https://m.weibo.cn/detail/5357867104472283",
+                    "published_at": "2026-10-25T03:22:00+00:00",
+                    "published_date_shanghai": "2026-10-25",
+                    "published_precision": "minute",
+                    "sample_source": "weibo-year/date-search",
+                    "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                    "frozen_body_chars": 142,
+                    "excerpt_start": 0,
+                    "excerpt_end": 142,
+                    "excerpt_is_full_frozen_body": true,
+                    "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                    "matched_literal": "给我擦皮鞋",
+                    "matched_start": 18,
+                    "matched_end": 23,
+                    "selection_is_semantic_judgement": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_id": "5357867104472283",
+          "definition_ids": [
+            "m116",
+            "m117"
+          ],
+          "reading": "引用讨论",
+          "reason": "同m117主包末例，文字明确游戏特殊剧情两句突然有语音并称玩梗，支持成组迁移引用；同源在补例重读不是第二份独立证据。",
+          "supports_sense_keys": [
+            "m117-quotation"
+          ],
+          "core_relation_evidence": true,
+          "overlaps_primary": true,
+          "source_binding": {
+            "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+            "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+            "section": "m116 我要验牌 / also_matches m117",
+            "source_id": "5357867104472283",
+            "url": "https://m.weibo.cn/detail/5357867104472283",
+            "published_date_shanghai": "2026-10-25",
+            "date_precision_shown_in_reading": "day",
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_chars": 142,
+            "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+            "same_source_primary_definition_ids": [
+              "m117"
+            ],
+            "primary_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "primary_frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d"
+          },
+          "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+          "compiler_variant_id": "reading-f823dd1ab2c87139de9d33f783cbf688eea0d94ba01b8372c22e46fe94d461be",
+          "compiler_provenance": [
+            {
+              "input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+              "field": "top_level_supplementary_evidence_reviews",
+              "position": 3,
+              "original": {
+                "source_id": "5357867104472283",
+                "definition_ids": [
+                  "m116",
+                  "m117"
+                ],
+                "reading": "引用讨论",
+                "reason": "同m117主包末例，文字明确游戏特殊剧情两句突然有语音并称玩梗，支持成组迁移引用；同源在补例重读不是第二份独立证据。",
+                "supports_sense_keys": [
+                  "m116-quotation",
+                  "m117-quotation"
+                ],
+                "core_relation_evidence": true,
+                "overlaps_primary": true,
+                "source_binding": {
+                  "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                  "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                  "section": "m116 我要验牌 / also_matches m117",
+                  "source_id": "5357867104472283",
+                  "url": "https://m.weibo.cn/detail/5357867104472283",
+                  "published_date_shanghai": "2026-10-25",
+                  "date_precision_shown_in_reading": "day",
+                  "excerpt_is_full_frozen_body": true,
+                  "excerpt_chars": 142,
+                  "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                  "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                  "same_source_primary_definition_ids": [
+                    "m117"
+                  ],
+                  "primary_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "primary_frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d"
+                }
+              },
+              "key_projection": "intersection with explicitly named definition senses",
+              "selected_candidate_bindings": [
+                {
+                  "definition_id": "m117",
+                  "owner_ids": [
+                    "m117"
+                  ],
+                  "role": "primary",
+                  "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+                  "context": {
+                    "source_id": "5357867104472283",
+                    "url": "https://m.weibo.cn/detail/5357867104472283",
+                    "published_at": "2026-10-25T03:22:00+00:00",
+                    "published_date_shanghai": "2026-10-25",
+                    "published_precision": "minute",
+                    "sample_source": "weibo-year/date-search",
+                    "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                    "frozen_body_chars": 142,
+                    "excerpt_start": 0,
+                    "excerpt_end": 142,
+                    "excerpt_is_full_frozen_body": true,
+                    "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                    "matched_literal": "给我擦皮鞋",
+                    "matched_start": 18,
+                    "matched_end": 23,
+                    "selection_is_semantic_judgement": false
+                  }
+                },
+                {
+                  "definition_id": "m116",
+                  "owner_ids": [
+                    "m116",
+                    "m117"
+                  ],
+                  "role": "supplementary",
+                  "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+                  "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19",
+                  "context": {
+                    "source_id": "5357867104472283",
+                    "url": "https://m.weibo.cn/detail/5357867104472283",
+                    "published_at": "2026-10-25T03:22:00+00:00",
+                    "published_date_shanghai": "2026-10-25",
+                    "published_precision": "minute",
+                    "sample_source": "weibo-year/date-search",
+                    "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                    "frozen_body_chars": 142,
+                    "excerpt_start": 0,
+                    "excerpt_end": 142,
+                    "excerpt_is_full_frozen_body": true,
+                    "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                    "matched_literal": "我要验牌",
+                    "matched_start": 4,
+                    "matched_end": 8,
+                    "selection_is_semantic_judgement": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Structural validation and frozen-source verification are not semantic accuracy measurements.",
+    "Judgments, senses, limits and corrections are copied, not independently semantically reviewed.",
+    "Source IDs count original posts, not independent authors or statistically independent evidence.",
+    "Mechanical and targeted contexts are not representative samples; literal counts are not sense counts.",
+    "Full frozen body does not mean full platform post; images/video and live external pages were not accessed.",
+    "External excerpts are supplied review material, not independently fetched or verified by this compiler.",
+    "Candidate proposals are audit-only. Only the explicit authority file can supply compiled edges.",
+    "No production file, service, database, catalog, packet or review draft is modified."
+  ],
+  "archive_verification": {
+    "all_source_ids_unique": true,
+    "posts_streamed": 68964,
+    "candidate_sources_verified": 832,
+    "original_body_hashes_and_slices_verified": true,
+    "original_metadata_verified": true,
+    "related_original_body_truncated_flags": {
+      "False": 771,
+      "None": 61
+    }
+  },
+  "frozen_counts": {
+    "definitions": 150,
+    "base_context_instances": 884,
+    "base_unique_sources": 800,
+    "supplementary_context_instances": 36,
+    "supplementary_unique_sources": 36,
+    "supplementary_sources_outside_base": 32,
+    "all_unique_sources": 832
+  },
+  "review_replacements": {
+    "manifest": "artifacts/semantic-review-20261029/compiler-review-replacements-v3.json",
+    "manifest_sha256": "dde662222bdd6a3e56d5f48bcf8e7285808375e0c24a12be8b3778864ff0546d",
+    "roles": [
+      {
+        "original": "review-a.json",
+        "original_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "derived": "parent-review-a-adjudicated-v3.json",
+        "derived_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63",
+        "audit": "parent-word-adjudication-v3.json",
+        "audit_sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66"
+      },
+      {
+        "original": "recovery-b121-135.json",
+        "original_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+        "derived": "parent-review-121-135-adjudicated-v3.json",
+        "derived_sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d",
+        "audit": "parent-word-adjudication-v3.json",
+        "audit_sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66"
+      },
+      {
+        "original": "recovery-b106-120.json",
+        "original_sha256": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+        "derived": "parent-review-106-120-adjudicated-v3.json",
+        "derived_sha256": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687",
+        "audit": "parent-word-adjudication-v3.json",
+        "audit_sha256": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66"
+      }
+    ],
+    "audits": {
+      "parent-word-adjudication-v3.json": {
+        "stage": "word_adjudication_v3_not_published",
+        "reviewer_kind": "ai_semantic_reading",
+        "semantic_accuracy_measured": false,
+        "original_drafts_preserved": true,
+        "input_sha256": {
+          "review-a.json": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+          "recovery-b121-135.json": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+          "cross-a071-075-review.json": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+          "cross-relations-c.json": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d",
+          "recovery-b106-120.json": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+          "cross-c076-120-part3.json": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd"
+        },
+        "output_sha256": {
+          "parent-review-a-adjudicated-v3.json": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63",
+          "parent-review-121-135-adjudicated-v3.json": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d",
+          "parent-review-106-120-adjudicated-v3.json": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687"
+        },
+        "changes": [
+          {
+            "definition_id": "m071",
+            "field_path": [
+              "senses",
+              1
+            ],
+            "before": {
+              "key": "network",
+              "meaning": "出其不意、坑人或不按常理行事者",
+              "usage_function": "责怪、玩笑或佩服"
+            },
+            "after": {
+              "key": "network",
+              "meaning": "你个老六可作带责怪色彩的网络称呼；被称呼者的具体行为不明。",
+              "usage_function": "可见情绪化称呼/揶揄功能，不能从本例认定坑人、偷袭、出其不意或佩服。"
+            },
+            "reason": "唯一正向例只有称呼与表情，原义项里的行为属性和佩服未获得对应场景支持。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C01"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m071",
+            "field_path": [
+              "proposed_corrections",
+              0
+            ],
+            "before": {
+              "field": "current_meaning",
+              "proposal": "补调侃坑人/出其不意者，保留排行和名次义区分。",
+              "reason": "本组明确第六男主与金铲铲排名读法。"
+            },
+            "after": {
+              "field": "current_meaning",
+              "proposal": "补可见的责怪/揶揄称呼功能，与排行和名次义区分；坑人、出其不意和偷袭属性保留待核。",
+              "reason": "你个老六一例不交代实际行为；另外三例是游戏名次或第六男主，不能反向给称呼例补行为。"
+            },
+            "reason": "使修订建议与A自己的具体行为不明边界一致。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C02"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "senses",
+              1
+            ],
+            "before": {
+              "key": "family",
+              "meaning": "原表称妈妈的替称，部分生活语境可作亲人称呼",
+              "usage_function": "亲昵/感叹，精确指称待核"
+            },
+            "after": {
+              "key": "family",
+              "meaning": "原表声称妈妈的替称；本组收拾行李、支持或呼唤句未明确实际关系。",
+              "usage_function": "亲属替称待核，不能由帮忙收行李推断家人或母亲。"
+            },
+            "reason": "帮助收拾行李也可能涉及朋友、同住者等；此处不选任何具体身份。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C03"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "senses",
+              2
+            ],
+            "before": {
+              "key": "network",
+              "meaning": "以冯冯/老冯代亲属称谓参与辱骂或感叹",
+              "usage_function": "攻击、情绪表达，替换机制待核"
+            },
+            "after": {
+              "key": "network",
+              "meaning": "冯冯进入我嘞个…的感叹形式或你…飞了的负面反应形式；具体指称及是否替换亲属称谓未决。",
+              "usage_function": "感叹、抱怨/咒骂；不确证亲属、妈妈替换或绕审核机制。"
+            },
+            "reason": "当前meaning直接断言代亲属，超出个别reason已经承认的指称不明。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C04"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "evidence_reviews",
+              0,
+              "reading"
+            ],
+            "before": "网络义",
+            "after": "不足以判断",
+            "reason": "九字只有死冯冯的负面线索，可能是骂具体昵称，也可能是非常规表达；不足独立判断亲属替称网络义。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C05"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "evidence_reviews",
+              0,
+              "supports_sense_keys"
+            ],
+            "before": [
+              "network"
+            ],
+            "after": [],
+            "reason": "不把可辨的负面语气自动升级成已识别的词义/称谓替换。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C06"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "evidence_reviews",
+              0,
+              "reason"
+            ],
+            "before": "陪伴之旅死冯冯是咒骂构式，是否精确母亲不明。",
+            "after": "陪伴之旅死冯冯只有负面/咒骂表面线索，冯冯的所指及是否为人名或替称不明；不独立支持亲属替换义。",
+            "reason": "原判断依靠咒骂构式跨到词义；改为保留歧义。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C07"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "evidence_reviews",
+              1,
+              "reason"
+            ],
+            "before": "我好舒服啊冯冯可能呼人，也可能妈妈替称。",
+            "after": "原文是我好酥服啊冯冯；可以是在呼唤对象，也可能是套语，身份和妈妈替称均未明。",
+            "reason": "A把原文酥服静默规范化成舒服；作为引文应保留字面，且不补人际关系。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C08"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "evidence_reviews",
+              4,
+              "reason"
+            ],
+            "before": "老冯冯收拾行李像家人但未明确母亲，不能确定精确指称。",
+            "after": "我老冯冯给我收拾行李只说明帮忙收拾行李，未交代母亲、家人、朋友等具体关系。",
+            "reason": "去掉像家人的无证偏向，保留不足以判断标签。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C09"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "evidence_reviews",
+              5,
+              "reason"
+            ],
+            "before": "噪声抱怨后你冯冯飞了，攻击亲属式表达，不认可其事实。",
+            "after": "噪声抱怨后你冯冯飞了是负面反应/咒骂式表达；可支持非常规表达功能，具体所指及是否亲属替换仍未明确，不当作真实伤害事实。",
+            "reason": "攻击语气不等于被攻击对象必为亲属。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C10"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m072",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "冯冯可能是姓名/亲昵称呼，也在你冯冯飞了和死冯冯中嵌入攻击，老冯冯帮收行李有亲人读法。是否每次代妈妈、具体形近替字历史和避审因果仍不足。",
+            "after": "冯冯可能是姓名或称呼；我嘞个冯冯吗可见感叹功能，噪声抱怨中的你冯冯飞了可见负面反应。死冯冯短句所指未明；帮收行李不证明亲属关系。妈妈替称、形近替字历史和避审因果仍待核。",
+            "reason": "将摘要的亲人倾向与来源未明分开。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C11"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "evidence_reviews",
+              6,
+              "reading"
+            ],
+            "before": "网络义",
+            "after": "不足以判断",
+            "reason": "成本价和低一点只能锁定报价话题，不能解释米且的分词/构字；完整冻结30字仍存在语义歧义。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C12"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "evidence_reviews",
+              6,
+              "supports_sense_keys"
+            ],
+            "before": [
+              "network"
+            ],
+            "after": [],
+            "reason": "不得通过忽略且、补标点、改字或假设截断来将独立米=钱认作已证。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C13"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "evidence_reviews",
+              6,
+              "reason"
+            ],
+            "before": "跨读m004第六例：安卓游戏账号成本价低一点米且，成本价与低一点支持钱款/价位读法；尾部且字不影响最低限度释读，但非明确数字报价。",
+            "after": "跨读m004第六例的完整冻结30字有成本价低一点等价位线索，但尾部米且如何成词/切分未明；报价话题不足确认米独立表示钱或元。保留原字符，不删除且、不补标点或假定其他故事。",
+            "reason": "A称尾部且字不影响最低限度释读，恰好跳过了关键未决词界。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C14"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "support_status"
+            ],
+            "before": "saved_context_support",
+            "after": "unresolved",
+            "reason": "六条基础候选不支持货币义，唯一额外例仍关键词界未决。按A元数据对unresolved的定义，应降级，而非维持saved_context_support。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C15"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "米不仅大米，也有长度单位、姓名/地名构件。原包六例无钱义，但已在m004安卓账号售卖低一点米且中读到货币价位用法，可作有限跨包补证；直播避讳起源未核。",
+            "after": "基础候选见长度单位、食物名、姓名/地名构件、用户名及哈基米内部字串，没有独立米表示钱的明确用例。m004完整30字虽含成本价低一点，但尾部米且未能切分，不能作为货币义补证；直播避讳起源与年份亦未核。",
+            "reason": "移除已读到货币价位用法的肯定结论。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C16"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "senses",
+              1
+            ],
+            "before": {
+              "key": "network",
+              "meaning": "钱、元或交易价位的非正式代称",
+              "usage_function": "报价、交易、消费说明"
+            },
+            "after": {
+              "key": "network",
+              "meaning": "原表声称钱、元或交易价位的非正式代称；现有已读证据未确认米作为独立词承担该义。",
+              "usage_function": "货币义待核，不能只凭同帖价格词或其他钱字推断。"
+            },
+            "reason": "把原表目标义与本次已获证义项区分。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C17"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "proposed_corrections",
+              1,
+              "reason"
+            ],
+            "before": "仅报价使用不足证明首次创制动机。",
+            "after": "现有成本价线索尚不足确认独立米=钱，更不能证明直播避讳的首次动机、唯一成因或2022形成时间。",
+            "reason": "原理由仅报价使用暗含货币义已成立，应同步撤回前提。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C18"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m074",
+            "field_path": [
+              "proposed_corrections",
+              0,
+              "proposal"
+            ],
+            "before": "补长度单位及专名等高频常规读法。",
+            "after": "补本样本出现的长度单位、食物名及专名构件等常规/词内读法；不由六条机械样本认定各义高频。",
+            "reason": "高频不是这组非代表性样本可以验证的义项频率。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C19"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m075",
+            "field_path": [
+              "senses",
+              1
+            ],
+            "before": {
+              "key": "nickname",
+              "meaning": "小馒头等作为萌称或账户名称",
+              "usage_function": "亲昵称呼，具体对象依上下文"
+            },
+            "after": {
+              "key": "nickname",
+              "meaning": "本包明确见含馒头的账户标识；小馒头短句所指不明，萌称解释待核。",
+              "usage_function": "账户命名/标识与真实亲昵称呼分开；不能从用户名断定食品、钱款、身体部位或对象身份。"
+            },
+            "reason": "三条账号名能支持账户标识这一层，不足支持亲昵称呼功能；A原义项合并两者容易使同一key的支持范围虚增。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C20"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m012",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "出生的正常诞生义占这批大部；交易帖出生周是出+生周切分，另一短句我能出生无法凭字面判畜生替写。辱骂义保留待核，不把攻击语境自动等同。",
+            "after": "主包按既有判读主要是正常诞生义，出生周有出+生周切分可能，我能出生短句仍无法判畜生替写。另读m018完整转发引文差点又成出生了可支持近音自贬标签；不证明真实性行为、对象年龄、首创或平台避审。",
+            "reason": "现摘要辱骂义保留待核与新增补例已获局部自嘲支持易混读，应明确主包和补例、对人辱骂和自贬之别；本次未重审其余六条原文。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C21"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m012",
+            "field_path": [
+              "evidence_reviews",
+              6,
+              "reason"
+            ],
+            "before": "跨读m018第四例：想以性化方式看对象却看到宝宝牙而自责差点又成出生了，支持畜生近音自贬，不证明真实行为或年龄。",
+            "after": "跨读m018第四例完整96字：转发链中说话者先有321带枪出巡等性化措辞，看到宝宝牙后说我特么差点又成出生了。成出生在这里是自我负面标签，不是自然降生，可合理支持畜生近音自贬读法；不确认321的全部典故、对象实际年龄、真实行为或外层转发者认同。",
+            "reason": "保留A的窄义支持，同时将判断归于所引话语，不把转发外层作者、人物年龄或行为当事实。",
+            "proposal_reference": {
+              "file": "cross-a071-075-review.json",
+              "change_id": "C22"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m016",
+            "field_path": [
+              "senses",
+              1
+            ],
+            "before": {
+              "key": "network",
+              "meaning": "出其不意、坑人或不按常理行事者",
+              "usage_function": "责怪、玩笑或佩服"
+            },
+            "after": {
+              "key": "network",
+              "meaning": "你个老六可作带责怪色彩的网络称呼；被称呼者的具体行为不明。",
+              "usage_function": "可见情绪化称呼/揶揄功能，不能从本例认定坑人、偷袭、出其不意或佩服。"
+            },
+            "reason": "m016同样仅见5227896286742863称呼，未展示坑人、偷袭或佩服场景；父审明确区分称呼功能和具体行为，不是沿重复边自动传播。",
+            "proposal_reference": {
+              "file": "cross-relations-c.json",
+              "proposal_number": 5,
+              "source_id": "5227896286742863"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m055",
+            "field_path": [
+              "evidence_reviews",
+              8,
+              "reason"
+            ],
+            "before": "害怕不被偶像看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。",
+            "after": "害怕不被文中所称老公看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。",
+            "reason": "所称老公的身份未知，不能直接写偶像。",
+            "proposal_reference": {
+              "file": "cross-relations-c.json",
+              "field": "m055.evidence_reviews[source_id=5348908484267901].reason",
+              "source_id": "5348908484267901"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m123",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中儿童学腔调和游戏特设语音是成组模仿的明确文字线索。",
+            "after": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中文中所称儿子学腔调和游戏特设语音是成组模仿的明确文字线索。",
+            "reason": "儿子是文本关系称呼，不足确定年龄。",
+            "proposal_reference": {
+              "file": "cross-relations-c.json",
+              "field": "m123.reading_summary",
+              "source_id": "5237040109323673"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m073",
+            "field_path": [
+              "support_status"
+            ],
+            "before": "unresolved",
+            "after": "external_evidence_support",
+            "reason": "父审实际读取HTTP200原词条Chinese Definitions，明确记录游戏gg/defeat与扩展defeated；此状态仅指外部词典支持，不是本轮冻结微博语例或首创证明。",
+            "proposal_reference": {
+              "url": "https://en.wiktionary.org/w/index.php?title=%E5%AF%84&action=raw",
+              "access_date_shanghai": "2026-10-29",
+              "http_status": 200
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m073",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "寄的失败/完蛋义由已fetch词典记录支持，但这组六条是寄生、寄送、寄托与账户名，没有独立寄了。GG应展开good game，词源链和2020节点仍不得确定。另补同帖芭比Q例，寄只出现在寄存中，明确拒绝以此证明近义。",
+            "after": "已实际读取的外部协作词典记录寄的游戏失败及扩展失败义；本轮主包六例为寄生、寄送、寄托或账户名，额外同帖芭比Q例的寄也只在寄存中，均不是独立寄了。外部记录不等于冻结微博例证或首创证据。GG应展开good game，完整词源链、2020形成时间仍待核；不据寄存与芭比Q同帖连近义。",
+            "reason": "明确区分外部词义记录、本轮微博语例和未核传播史。",
+            "proposal_reference": {
+              "url": "https://en.wiktionary.org/w/index.php?title=%E5%AF%84&action=raw",
+              "access_date_shanghai": "2026-10-29",
+              "http_status": 200
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m073",
+            "field_path": [
+              "senses",
+              1
+            ],
+            "before": {
+              "key": "network",
+              "meaning": "失败、完蛋、没希望了",
+              "usage_function": "游戏/日常自嘲，主包无直接例"
+            },
+            "after": {
+              "key": "network",
+              "meaning": "外部词典记录游戏败北及扩展的失败义；原表另称完蛋、没希望，其具体使用范围仍待语境补证。",
+              "usage_function": "失败结果的非正式描述；本轮未有独立冻结微博用例，具体语气依上下文。"
+            },
+            "reason": "不把词典defeat/defeated扩为所有没希望、自嘲或首创场景。",
+            "proposal_reference": {
+              "url": "https://en.wiktionary.org/w/index.php?title=%E5%AF%84&action=raw",
+              "access_date_shanghai": "2026-10-29",
+              "http_status": 200
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m033",
+            "field_path": [
+              "senses",
+              1,
+              "meaning"
+            ],
+            "before": "把维护企业、偶像或主队比作对子辈尽孝",
+            "after": "把维护企业、偶像或主队比作子辈向父辈尽孝",
+            "reason": "纠正代际方向笔误：尽孝的比喻主体是维护者，并非向子辈尽孝；不新增实际亲子关系判断。",
+            "proposal_reference": {
+              "file": "parent-a-final-summaries.md",
+              "review_scope": "父审已读全部75条现稿语义摘要；相关关系原文另读"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m031",
+            "field_path": [
+              "senses",
+              1,
+              "meaning"
+            ],
+            "before": "断言对方因被戳中/失败而情绪失控",
+            "after": "将对方反应归因为被刺激而不满或恼怒；具体原因与实际心理并未因此得到确认",
+            "reason": "5282676849772929明说我猜，不能把推测写成断言，更不能添加实际失败；与C关系#7限定一致。",
+            "proposal_reference": {
+              "file": "parent-a-final-summaries.md",
+              "review_scope": "父审已读全部75条现稿语义摘要；相关关系原文另读"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m031",
+            "field_path": [
+              "senses",
+              1,
+              "usage_function"
+            ],
+            "before": "讥讽反应或争论封堵",
+            "after": "讥讽对方反应；可被用作争论封堵，但不能只凭词形或本例断定这种意图",
+            "reason": "区分可有的语用功能和已观察意图，保留原有普通焦急边界。",
+            "proposal_reference": {
+              "file": "parent-a-final-summaries.md",
+              "review_scope": "父审已读全部75条现稿语义摘要；相关关系原文另读"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m068",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "与m023重复绿茶条及完全相同的六个候选。贬人表里不一的用法可见，但真实饮品/用户名应排除，网络标签不应只限定女性，2013后未独立核实。",
+            "after": "与m023重复绿茶条及相同六个候选。本组可见用绿茶贬称人的话语，但表面无辜、内在算计的完整反差不是该原文逐项展示；该反差子义另参考显式挂接的协作词典。真实饮品、用户名另辨，不能仅凭此例限定对象性别；2013后仍未独立核实。",
+            "reason": "C关系#9已确认原两微博不足独立构成反差脚本；避免重复条摘要再次把词典含义当现场事实。外证在最终decisions中显式挂接。",
+            "proposal_reference": {
+              "file": "parent-a-final-summaries.md",
+              "review_scope": "父审已读全部75条现稿语义摘要；相关关系原文另读"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m115",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。称公司已被颗秒是情绪化压倒比喻，不能断言现实攻击意图。",
+            "after": "颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。对SM表达不满时出现你老冯已被我颗秒的攻击性夸张句，老冯具体所指未明；不补为公司本身被击败，也不当真实伤害行动。",
+            "reason": "SM是被呼语点名的对象，但已被我颗秒的显式主语是你老冯。老冯究竟什么指代没有展开。摘要把整句改写成公司已被颗秒，将呼语对象等同于受事，超出正文。可以确认这是相关舞台抱怨中的攻击性夸张表达，不必补其具体被针对者，也不能将语言表达当真实伤害行为。 父审实读交叉报告及对应完整冻结正文后接受收窄，不改原始正文、义项key定义、reading归类或整体support_status。",
+            "proposal_reference": {
+              "file": "cross-c076-120-part3.json",
+              "finding_id": "cross-c3-m115-object",
+              "suggested_value": "颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。对SM表达不满时出现你老冯已被我颗秒的攻击性夸张句，老冯具体所指未明；不补为公司本身被击败，也不当真实伤害行动。",
+              "source_id": "5261281500071494",
+              "parent_actual_packet_read": "packet-m106-m120.json:1306–1321（完整32字）"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m115",
+            "field_path": [
+              "evidence_reviews",
+              1,
+              "reason"
+            ],
+            "before": "问合作舞台并向SM发不满，说已被我颗秒，把击败比喻用于情绪发泄，非提供现实伤害行动。",
+            "after": "在合作舞台话题下向SM表达不满，并说你老冯已被我颗秒；可见攻击性夸张的情绪表达，但老冯所指未展开，不能把SM呼语直接当作被颗秒的受事，也不据此认定真实伤害行动。",
+            "reason": "SM是被呼语点名的对象，但已被我颗秒的显式主语是你老冯。老冯究竟什么指代没有展开。摘要把整句改写成公司已被颗秒，将呼语对象等同于受事，超出正文。可以确认这是相关舞台抱怨中的攻击性夸张表达，不必补其具体被针对者，也不能将语言表达当真实伤害行为。 父审实读交叉报告及对应完整冻结正文后接受收窄，不改原始正文、义项key定义、reading归类或整体support_status。",
+            "proposal_reference": {
+              "file": "cross-c076-120-part3.json",
+              "finding_id": "cross-c3-m115-object",
+              "suggested_value": "在合作舞台话题下向SM表达不满，并说你老冯已被我颗秒；可见攻击性夸张的情绪表达，但老冯所指未展开，不能把SM呼语直接当作被颗秒的受事，也不据此认定真实伤害行动。",
+              "source_id": "5261281500071494",
+              "parent_actual_packet_read": "packet-m106-m120.json:1306–1321（完整32字）"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m119",
+            "field_path": [
+              "evidence_reviews",
+              4,
+              "supports_sense_keys"
+            ],
+            "before": [
+              "m119-song"
+            ],
+            "after": [],
+            "reason": "这条确实拟人化评议apt的传播，但零宣发、大爆、出圈和亲妈不管不只用于歌曲；正文没有听唱跳、音乐或歌名线索。原reason已承认具体作品身份未核，却仍将本例绑m119-song，相当于借另外帖子明确音乐义推定同一指称。建议保留引用讨论而暂不绑具体歌曲义；这是保守消歧建议，不断言此处一定不是该歌曲。 父审实读交叉报告及对应完整冻结正文后接受收窄，不改原始正文、义项key定义、reading归类或整体support_status。",
+            "proposal_reference": {
+              "file": "cross-c076-120-part3.json",
+              "finding_id": "cross-c3-m119-binding",
+              "suggested_value": [],
+              "source_id": "5338126013697169",
+              "parent_actual_packet_read": "packet-m106-m120.json:1918–1933（完整97字）"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m119",
+            "field_path": [
+              "evidence_reviews",
+              4,
+              "reason"
+            ],
+            "before": "把apt拟人说零宣发出圈、把自己养好，支持讨论娱乐作品传播的名称用法，但具体作品身份和宣发事实未核。",
+            "after": "把apt拟人化，说它零宣发、大爆、出圈和把自己养好；可见在评论传播表现，但apt具体所指未明。正文没有音乐/听唱跳线索，不能只因同拼写绑定为另帖APT歌曲；保留指称未决，也不据此核实宣传事实。",
+            "reason": "这条确实拟人化评议apt的传播，但零宣发、大爆、出圈和亲妈不管不只用于歌曲；正文没有听唱跳、音乐或歌名线索。原reason已承认具体作品身份未核，却仍将本例绑m119-song，相当于借另外帖子明确音乐义推定同一指称。建议保留引用讨论而暂不绑具体歌曲义；这是保守消歧建议，不断言此处一定不是该歌曲。 父审实读交叉报告及对应完整冻结正文后接受收窄，不改原始正文、义项key定义、reading归类或整体support_status。父审进一步不限定为娱乐对象，因为本句本身未确认该类别。",
+            "proposal_reference": {
+              "file": "cross-c076-120-part3.json",
+              "finding_id": "cross-c3-m119-binding",
+              "suggested_value": "把apt拟人说零宣发、大爆、出圈和把自己养好，能确认在评议某娱乐对象或现象的传播，但本句未给音乐/听唱跳线索，不能只因同拼写就绑定为其他帖的APT歌曲；保留指称未决，亦不核宣传事实。",
+              "source_id": "5338126013697169",
+              "parent_actual_packet_read": "packet-m106-m120.json:1918–1933（完整97字）"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          },
+          {
+            "definition_id": "m119",
+            "field_path": [
+              "reading_summary"
+            ],
+            "before": "本包明确说这首APT、反复APT唱段、每天听apt和跳APT，音乐/舞蹈对象是需要新增的独立义项。没有一例网络安全攻击上下文，不能从相同缩写断言音乐梗借自高级持续性威胁。两条粉圈短语中apt的所指不明。",
+            "after": "本包这首APT、反复APT唱段、每天听apt和跳APT提供音乐/舞蹈义依据。没有一例网络安全攻击上下文，不能由相同缩写断言音乐梗借自高级持续性威胁。另两条粉圈短语以及仅谈零宣发出圈的传播评论中，apt所指仍不足单独确认。",
+            "reason": "这条确实拟人化评议apt的传播，但零宣发、大爆、出圈和亲妈不管不只用于歌曲；正文没有听唱跳、音乐或歌名线索。原reason已承认具体作品身份未核，却仍将本例绑m119-song，相当于借另外帖子明确音乐义推定同一指称。建议保留引用讨论而暂不绑具体歌曲义；这是保守消歧建议，不断言此处一定不是该歌曲。 父审实读交叉报告及对应完整冻结正文后接受收窄，不改原始正文、义项key定义、reading归类或整体support_status。",
+            "proposal_reference": {
+              "file": "cross-c076-120-part3.json",
+              "finding_id": "cross-c3-m119-binding",
+              "suggested_value": "本包这首APT、反复APT唱段、每天听apt和跳APT提供音乐/舞蹈义依据。没有一例网络安全攻击上下文，不能由相同缩写断言音乐梗借自高级持续性威胁。另两条粉圈短语以及仅谈零宣发出圈的传播评论中，apt所指仍不足单独确认。",
+              "source_id": "5338126013697169",
+              "parent_actual_packet_read": "packet-m106-m120.json:1918–1933（完整97字）"
+            },
+            "adjudicator": "ai-parent",
+            "decision": "accepted",
+            "human_expert_validation": false
+          }
+        ],
+        "change_count": 37,
+        "limitations": [
+          "仅应用明确审定字段，尚未发布。",
+          "C较晚补读m074裁剪部分的时间记录见cross-relations-c.json；不追溯夸大早先覆盖。",
+          "不等于训练或实测识别器；关系仍须独立处置。"
+        ],
+        "previous_stage": {
+          "audit": "parent-word-adjudication-v2.json",
+          "sha256": "abf143acc44428cced8ba286f145d66f72f1b6039167e52ec29ecad7a07fc4e5",
+          "changes_carried_forward": 32
+        }
+      }
+    },
+    "change_count": 37,
+    "whole_object_reconstruction_verified": true,
+    "immutable_identity_and_proposals_verified": true
+  },
+  "resolved_reading_conflicts": [
+    {
+      "definition_id": "m117",
+      "source_id": "5357867104472283",
+      "reason": "same source has different judgment/reason/keys or excerpt",
+      "readings": [
+        {
+          "source_id": "5357867104472283",
+          "reading": "引用讨论",
+          "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+          "supports_sense_keys": [
+            "m117-quotation"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5357867104472283",
+            "url": "https://m.weibo.cn/detail/5357867104472283",
+            "published_at": "2026-10-25T03:22:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "frozen_body_chars": 142,
+            "excerpt_start": 0,
+            "excerpt_end": 142,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "matched_literal": "给我擦皮鞋"
+          },
+          "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+          "compiler_variant_id": "reading-065023acbe28dc995953412d935fe81e40eb9720f98b646ea408aea8cf530fd5",
+          "compiler_provenance": [
+            {
+              "input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+              "field": "evidence_reviews",
+              "position": 5,
+              "original": {
+                "source_id": "5357867104472283",
+                "reading": "引用讨论",
+                "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+                "supports_sense_keys": [
+                  "m117-quotation"
+                ],
+                "source_binding": {
+                  "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "source_id": "5357867104472283",
+                  "url": "https://m.weibo.cn/detail/5357867104472283",
+                  "published_at": "2026-10-25T03:22:00+00:00",
+                  "published_date_shanghai": "2026-10-25",
+                  "published_precision": "minute",
+                  "sample_source": "weibo-year/date-search",
+                  "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                  "frozen_body_chars": 142,
+                  "excerpt_start": 0,
+                  "excerpt_end": 142,
+                  "excerpt_is_full_frozen_body": true,
+                  "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                  "matched_literal": "给我擦皮鞋"
+                }
+              },
+              "selected_candidate_bindings": [
+                {
+                  "definition_id": "m117",
+                  "owner_ids": [
+                    "m117"
+                  ],
+                  "role": "primary",
+                  "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+                  "context": {
+                    "source_id": "5357867104472283",
+                    "url": "https://m.weibo.cn/detail/5357867104472283",
+                    "published_at": "2026-10-25T03:22:00+00:00",
+                    "published_date_shanghai": "2026-10-25",
+                    "published_precision": "minute",
+                    "sample_source": "weibo-year/date-search",
+                    "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                    "frozen_body_chars": 142,
+                    "excerpt_start": 0,
+                    "excerpt_end": 142,
+                    "excerpt_is_full_frozen_body": true,
+                    "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                    "matched_literal": "给我擦皮鞋",
+                    "matched_start": 18,
+                    "matched_end": 23,
+                    "selection_is_semantic_judgement": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_id": "5357867104472283",
+          "definition_ids": [
+            "m116",
+            "m117"
+          ],
+          "reading": "引用讨论",
+          "reason": "同m117主包末例，文字明确游戏特殊剧情两句突然有语音并称玩梗，支持成组迁移引用；同源在补例重读不是第二份独立证据。",
+          "supports_sense_keys": [
+            "m117-quotation"
+          ],
+          "core_relation_evidence": true,
+          "overlaps_primary": true,
+          "source_binding": {
+            "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+            "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+            "section": "m116 我要验牌 / also_matches m117",
+            "source_id": "5357867104472283",
+            "url": "https://m.weibo.cn/detail/5357867104472283",
+            "published_date_shanghai": "2026-10-25",
+            "date_precision_shown_in_reading": "day",
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_chars": 142,
+            "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+            "same_source_primary_definition_ids": [
+              "m117"
+            ],
+            "primary_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "primary_frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d"
+          },
+          "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+          "compiler_variant_id": "reading-f823dd1ab2c87139de9d33f783cbf688eea0d94ba01b8372c22e46fe94d461be",
+          "compiler_provenance": [
+            {
+              "input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+              "field": "top_level_supplementary_evidence_reviews",
+              "position": 3,
+              "original": {
+                "source_id": "5357867104472283",
+                "definition_ids": [
+                  "m116",
+                  "m117"
+                ],
+                "reading": "引用讨论",
+                "reason": "同m117主包末例，文字明确游戏特殊剧情两句突然有语音并称玩梗，支持成组迁移引用；同源在补例重读不是第二份独立证据。",
+                "supports_sense_keys": [
+                  "m116-quotation",
+                  "m117-quotation"
+                ],
+                "core_relation_evidence": true,
+                "overlaps_primary": true,
+                "source_binding": {
+                  "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                  "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                  "section": "m116 我要验牌 / also_matches m117",
+                  "source_id": "5357867104472283",
+                  "url": "https://m.weibo.cn/detail/5357867104472283",
+                  "published_date_shanghai": "2026-10-25",
+                  "date_precision_shown_in_reading": "day",
+                  "excerpt_is_full_frozen_body": true,
+                  "excerpt_chars": 142,
+                  "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                  "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                  "same_source_primary_definition_ids": [
+                    "m117"
+                  ],
+                  "primary_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "primary_frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d"
+                }
+              },
+              "key_projection": "intersection with explicitly named definition senses",
+              "selected_candidate_bindings": [
+                {
+                  "definition_id": "m117",
+                  "owner_ids": [
+                    "m117"
+                  ],
+                  "role": "primary",
+                  "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                  "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+                  "context": {
+                    "source_id": "5357867104472283",
+                    "url": "https://m.weibo.cn/detail/5357867104472283",
+                    "published_at": "2026-10-25T03:22:00+00:00",
+                    "published_date_shanghai": "2026-10-25",
+                    "published_precision": "minute",
+                    "sample_source": "weibo-year/date-search",
+                    "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                    "frozen_body_chars": 142,
+                    "excerpt_start": 0,
+                    "excerpt_end": 142,
+                    "excerpt_is_full_frozen_body": true,
+                    "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                    "matched_literal": "给我擦皮鞋",
+                    "matched_start": 18,
+                    "matched_end": 23,
+                    "selection_is_semantic_judgement": false
+                  }
+                },
+                {
+                  "definition_id": "m116",
+                  "owner_ids": [
+                    "m116",
+                    "m117"
+                  ],
+                  "role": "supplementary",
+                  "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+                  "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19",
+                  "context": {
+                    "source_id": "5357867104472283",
+                    "url": "https://m.weibo.cn/detail/5357867104472283",
+                    "published_at": "2026-10-25T03:22:00+00:00",
+                    "published_date_shanghai": "2026-10-25",
+                    "published_precision": "minute",
+                    "sample_source": "weibo-year/date-search",
+                    "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                    "frozen_body_chars": 142,
+                    "excerpt_start": 0,
+                    "excerpt_end": 142,
+                    "excerpt_is_full_frozen_body": true,
+                    "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                    "matched_literal": "我要验牌",
+                    "matched_start": 4,
+                    "matched_end": 8,
+                    "selection_is_semantic_judgement": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "resolution": {
+        "definition_id": "m117",
+        "source_id": "5357867104472283",
+        "select_variant_id": "reading-065023acbe28dc995953412d935fe81e40eb9720f98b646ea408aea8cf530fd5",
+        "reviewer": "ai-parent",
+        "reason": "两次研读对同一完整正文的引用性质判断相容；保留较完整主包判读，重复补读只作为审计，不增加词内独立证据。"
+      }
+    }
+  ],
+  "counts": {
+    "input_reading_rows": 929,
+    "input_evidence_reviews_rows": 917,
+    "input_top_level_supplementary_rows": 12,
+    "definitions": 150,
+    "expanded_reading_instances": 937,
+    "compiled_reading_instances": 936,
+    "unique_definition_source_pairs_including_pending": 936,
+    "base_definition_context_pairs_read": 884,
+    "additional_definition_context_pairs_read": 52,
+    "unique_read_source_ids": 832,
+    "read_sources_in_base": 800,
+    "read_sources_outside_base": 32,
+    "source_ids_with_multiple_excerpt_intervals": 8,
+    "unique_read_excerpt_ids": 840,
+    "exact_duplicate_reading_instances": 0,
+    "pending_source_conflicts": 0,
+    "resolved_source_conflicts": 1,
+    "candidate_proposals": 23,
+    "evidence_records": 998,
+    "accepted_relations": 20,
+    "compiled_relations": 24,
+    "relation_statuses": {
+      "accepted": 20,
+      "pending": 1,
+      "downgraded": 3
+    },
+    "reading_categories": {
+      "本义": 287,
+      "网络义": 372,
+      "引用讨论": 118,
+      "不足以判断": 159
+    }
+  },
+  "per_definition_counts": {
+    "m001": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m002": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m003": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m004": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m005": {
+      "base_contexts": 6,
+      "input_expanded_readings": 9,
+      "merged_readings": 9,
+      "unique_source_ids_including_pending": 9,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m006": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m007": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m008": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m009": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m010": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m011": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m012": {
+      "base_contexts": 6,
+      "input_expanded_readings": 7,
+      "merged_readings": 7,
+      "unique_source_ids_including_pending": 7,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m013": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m014": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m015": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m016": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m017": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m018": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m019": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m020": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m021": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m022": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m023": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m024": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m025": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m026": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m027": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m028": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m029": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m030": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m031": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m032": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m033": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m034": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m035": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m036": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m037": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m038": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m039": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m040": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m041": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m042": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m043": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m044": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m045": {
+      "base_contexts": 6,
+      "input_expanded_readings": 7,
+      "merged_readings": 7,
+      "unique_source_ids_including_pending": 7,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m046": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m047": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m048": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m049": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m050": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m051": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m052": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m053": {
+      "base_contexts": 3,
+      "input_expanded_readings": 3,
+      "merged_readings": 3,
+      "unique_source_ids_including_pending": 3,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 3
+    },
+    "m054": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m055": {
+      "base_contexts": 6,
+      "input_expanded_readings": 9,
+      "merged_readings": 9,
+      "unique_source_ids_including_pending": 9,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m056": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m057": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m058": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m059": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m060": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m061": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m062": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m063": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m064": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m065": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m066": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m067": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m068": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m069": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m070": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m071": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m072": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m073": {
+      "base_contexts": 6,
+      "input_expanded_readings": 7,
+      "merged_readings": 7,
+      "unique_source_ids_including_pending": 7,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m074": {
+      "base_contexts": 6,
+      "input_expanded_readings": 7,
+      "merged_readings": 7,
+      "unique_source_ids_including_pending": 7,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m075": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m076": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m077": {
+      "base_contexts": 4,
+      "input_expanded_readings": 4,
+      "merged_readings": 4,
+      "unique_source_ids_including_pending": 4,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 4
+    },
+    "m078": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m079": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m080": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m081": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m082": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m083": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m084": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m085": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m086": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m087": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m088": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m089": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m090": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m091": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m092": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m093": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m094": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m095": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m096": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m097": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m098": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m099": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m100": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m101": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m102": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m103": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m104": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m105": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m106": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m107": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m108": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m109": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m110": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m111": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m112": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m113": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m114": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m115": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m116": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m117": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 9,
+      "unique_source_ids_including_pending": 9,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 7
+    },
+    "m118": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m119": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m120": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m121": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m122": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m123": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m124": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m125": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m126": {
+      "base_contexts": 0,
+      "input_expanded_readings": 0,
+      "merged_readings": 0,
+      "unique_source_ids_including_pending": 0,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 0
+    },
+    "m127": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m128": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m129": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m130": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m131": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m132": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m133": {
+      "base_contexts": 6,
+      "input_expanded_readings": 8,
+      "merged_readings": 8,
+      "unique_source_ids_including_pending": 8,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m134": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m135": {
+      "base_contexts": 6,
+      "input_expanded_readings": 7,
+      "merged_readings": 7,
+      "unique_source_ids_including_pending": 7,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m136": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m137": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m138": {
+      "base_contexts": 1,
+      "input_expanded_readings": 1,
+      "merged_readings": 1,
+      "unique_source_ids_including_pending": 1,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 1
+    },
+    "m139": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m140": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m141": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m142": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m143": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m144": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m145": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m146": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m147": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m148": {
+      "base_contexts": 6,
+      "input_expanded_readings": 10,
+      "merged_readings": 10,
+      "unique_source_ids_including_pending": 10,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m149": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    },
+    "m150": {
+      "base_contexts": 6,
+      "input_expanded_readings": 6,
+      "merged_readings": 6,
+      "unique_source_ids_including_pending": 6,
+      "pending_source_conflicts": 0,
+      "primary_bound_instances": 6
+    }
+  },
+  "external_evidence_id_map": {
+    "parent-ext-gg": "ext-ecd678abad6fab32dbd40433a86e77d77ffdb54159ced63a57e26e09b98ac454",
+    "ext-ecd678abad6fab32dbd40433a86e77d77ffdb54159ced63a57e26e09b98ac454": "ext-ecd678abad6fab32dbd40433a86e77d77ffdb54159ced63a57e26e09b98ac454",
+    "parent-ext-openclaw": "ext-c879f4686949dcfb57f33a2a6830ddb95dbab34028b54d15ec916b17aadf2bfd",
+    "ext-c879f4686949dcfb57f33a2a6830ddb95dbab34028b54d15ec916b17aadf2bfd": "ext-c879f4686949dcfb57f33a2a6830ddb95dbab34028b54d15ec916b17aadf2bfd",
+    "wiktionary-green-tea": "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417",
+    "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417": "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417",
+    "wiktionary-white-lotus": "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2",
+    "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2": "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2",
+    "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e": "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e",
+    "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145": "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145",
+    "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c": "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+    "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e": "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+  },
+  "proposal_index": [
+    {
+      "id": "proposal-1a2952fdead78aa3ae6b48ed4f1764e7ccb2e7c80e1263d78d26a8f61dc3a22b",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m002",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-7fb4117306da252a36c8b3425b703329912e7bfff903148946b25ce8e37a8044",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m007",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-eb9e01b023994c03ded0b7f1086eb1d41fd2880aa9ea227acb2577c9f91c07a8",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m008",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-9dff347d1d6900a04edb7eb990a2e7e49bc74aa1f81260dcd0a28562c213608e",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m016",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-0fa38500cc63b3b9abc514ccb5992b58f4b467aa3251c6db737856511e469308",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m016",
+      "ordinal": 1,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-9d40da99db6461ad47ec28ed8c8f9c6026a689a043739cfb2f76890034039709",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m018",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-b53a96e29cf150818bab7455f1ac6d15f6cc53f301be1829ecbab24708bb063c",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m019",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-e535eed210265b8c624c97ed40865f567d7f40a94a85f1b55155c2fa81893a89",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m023",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-259484a9ff0fb7a70ba81253714c230386e94754ca7efd7acdf71a9cc278ff91",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m023",
+      "ordinal": 1,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-8e6c5b7d0111d239ecc09213dcccfb2e23d6e79b34471ff3973342f9b8da53c9",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m024",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-1f7f20b9c9c95455ca20bdcaea07d92a8b5243e92a2a80e7015a7f85410cc8d6",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m026",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-2c20a19ccc4b90c0000b3d8af25d70accf8dc495738fd62ac213890be09091d2",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m026",
+      "ordinal": 1,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-1f0142ebc3418a4a76b8ed5af1673243a2cd5ed7beec57226ec851544e4def57",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m028",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-31b897792297f052e0ecd167039d4b9cb7a8e05695cbc1efd6f6e8f0164f3005",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m029",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-d87001c22a233e9e956ccd3c8459a407f5f21404aa28817d244598cf04ca2e2d",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m045",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-484b841a9851ce8922342d8ac138c9d822aa3764bf3b570621a190164ae6f3b9",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m055",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-a40e70994cacf5cd4f04937dbf04269a7bc3b3af37aac71cb4e330669546633e",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "source_definition": "m066",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json",
+      "compiled_review_input_sha256": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63"
+    },
+    {
+      "id": "proposal-af83e05c063264a8d6cad490392982c9c1c89322345ba5869d84a337cc1b6456",
+      "input": "artifacts/semantic-review-20261029/recovery-b076-090.json",
+      "input_sha256": "29736dad977a2d65b1fc2b4f909820068ad53ec12e61ff8c333aabdd2ec5c87b",
+      "source_definition": "m083",
+      "ordinal": 0
+    },
+    {
+      "id": "proposal-4761b981182c17db45b31c6a2c3746c57c037767254c258526220c435616f1b1",
+      "input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+      "input_sha256": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+      "source_definition": "m116",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+      "compiled_review_input_sha256": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687"
+    },
+    {
+      "id": "proposal-cf67ef0d386fc594a86414434972d45fe417573cc46663615329842f98d26a69",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "input_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "source_definition": "m123",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v3.json",
+      "compiled_review_input_sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d"
+    },
+    {
+      "id": "proposal-dc111402d7850bdcc4b3d3ce501c2b87e1e081cc8989d1d2c9f68588ce00b551",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "input_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "source_definition": "m123",
+      "ordinal": 1,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v3.json",
+      "compiled_review_input_sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d"
+    },
+    {
+      "id": "proposal-1af6327ab6789b73e27124ea99d864c2bffa350fa5b0f99d40880309f60408cc",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "input_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "source_definition": "m124",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v3.json",
+      "compiled_review_input_sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d"
+    },
+    {
+      "id": "proposal-b4b5e43f9e3de89740d8776402af56643d46ba0672706cde92ee9223eee0394f",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "input_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "source_definition": "m129",
+      "ordinal": 0,
+      "compiled_review_input": "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v3.json",
+      "compiled_review_input_sha256": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d"
+    }
+  ],
+  "requires_parent_review": false,
+  "production_validate_review": "passed",
+  "output": {
+    "path": "artifacts/semantic-review-20261029/compiler-staging-parent-final-v2.json",
+    "sha256": "efa93c331c08a5135d182d529c970467f59548c55d8573421d72f314081cf8dc",
+    "bytes": 6703019
+  }
+}

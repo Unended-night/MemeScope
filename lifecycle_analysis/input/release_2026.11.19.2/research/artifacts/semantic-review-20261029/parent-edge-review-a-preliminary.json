@@ -1,0 +1,63 @@
+{
+  "format": "parent-preliminary-edge-review-v1",
+  "reviewer_kind": "ai_semantic_reading",
+  "stage": "preliminary_not_for_production",
+  "basis": {
+    "candidate_file": "a-relation-decisions.json",
+    "context_file": "a-context-reading.md",
+    "read_ranges_inclusive": [[124,143],[304,323],[344,383],[444,483],[504,523],[604,623],[1004,1023],[1115,1134]],
+    "read_definition_ids": ["m007","m016","m018","m019","m023","m024","m026","m031","m051","m057"],
+    "base_context_readings": 60,
+    "supplemental_basis": "parent-extra-reviews.json",
+    "limitation": "这里先核对候选的用例与论证；完整逐词研读稿及目标组稿尚待合并核对，不能将本文件中的potential_accept当作已发布接受决定。"
+  },
+  "decisions": [
+    {
+      "source":"m007","target":"m019","proposed_type":"near_meaning","decision":"revise",
+      "reason":"给我气红温了可支持恼怒型红温，但没有交代此前被嘲讽；两条破防帖子是发帖人调侃其他粉丝对情侣衣/CP的不满，不能倒推当事人此前遭嘲讽才恼怒。",
+      "revised_claim":"在用来评价不快、恼怒型反应时，红温与破防可局部近似；不适用于感动破防、普通发热或害羞脸红。",
+      "evidence_source_ids":["5358057237513431","5357686938145302","5357689627476303"],
+      "additional_limit":"他人被称破防是说话者的归因，不是对当事人心理状态的事实鉴定。"
+    },
+    {
+      "source":"m019","target":"m031","proposed_type":"near_meaning","decision":"revise",
+      "reason":"m031例句明确说我猜，描述对方圈套没得逞后拉黑，并未呈现辩论输赢；m019的粉圈调侃也不能概括成已证实的争论失败。",
+      "revised_claim":"在把他人的反应说成不满、急眼并加以调侃时，破防了与急了有局部意义及语用重合；不是所有焦急都等于破防。",
+      "evidence_source_ids":["5357689627476303","5282676849772929"],
+      "additional_limit":"保留作者猜测性质；普通赶作业、招聘焦虑和感动破防均为边界，不能因同属情绪词全连。"
+    },
+    {
+      "source":"m018","target":"m051","proposed_type":"near_meaning","decision":"potential_accept_with_limits",
+      "reason":"公主来的怎么这么美与小仙女来的/美人配鲜花具有相近赞美称呼功能；m018另一例让今天做快乐公主支持非固定皇族身份的受宠比喻。",
+      "evidence_source_ids":["5282680992171351","5357694498111670","5282675071911903"],
+      "additional_limit":"短帖未含配图，不能确定具体被称对象身份；仅认可亲昵称呼中的受限相似，不把皇族/神话身份、特权反讽或性别攻击并成同义。"
+    },
+    {
+      "source":"m023","target":"m024","proposed_type":"near_meaning","decision":"potential_accept_after_external_check",
+      "reason":"绿茶例只明确被坑，不单独展示表面装无辜；白莲花例明确指澄清避重就轻塑造自身无辜。因此另实际读取两词Wiktionary中文义项，均支持无辜表象与狡诈指控的对照，而不是把一个短例强解出全部特征。",
+      "evidence_source_ids":["5358057815280578","5358056617803777"],
+      "external_source_file":"parent-sources-green-white.json",
+      "revised_claim":"在指控一个人表面无辜、实则有算计的贬评语境中，绿茶与白莲花局部近似；关系操控、道德清白等侧重并不完全相同。",
+      "additional_limit":"这是评价者使用的标签，不证明评价对象真的伪善；保留白莲花纯真比喻和两词普通义，也不将性别刻板印象当客观事实。"
+    },
+    {
+      "source":"m026","target":"m057","proposed_type":"near_meaning","decision":"potential_accept_with_limits",
+      "reason":"巨婴例批评什么都问人、把基本操作依赖他人；妈宝男例用成年了心底没断奶评价不成熟依赖。只有依赖对象明确为母亲的成年男性场景才有交集，不能推出巨婴必然妈宝。",
+      "evidence_source_ids":["5357509310418525","5358055270126340"],
+      "additional_limit":"例句不是同一人；共同场景替换句是AI构造的分析工具，非冻结微博原句或实测可替换率。生活自理但让母亲决定婚恋，也不必是同一种不独立。"
+    },
+    {
+      "source":"m055","target":"m148","proposed_type":"near_meaning","decision":"revise_relation_type_or_withhold",
+      "reason":"定向4例确实把挖野菜套用于恋爱脑式关系投入者，但没有逐例叙述放弃工作、苦守多年且无回报。候选中的具体情节是构造，不能说这些真实例句逐项证明了它。",
+      "revised_claim":"已读帖子以挖野菜作为针对恋爱脑标签或过度投入关系者的回应式评价；表达形式和命题内容不同，不是直接词义等同。",
+      "evidence_source_ids":["5227926994034028","5261049307594771","5326736336095850","5348908484267901"],
+      "additional_limit":"需先审目标完整研读稿，并决定是否采用有明确必要条件的评价指向/套用关系类型；若无适配类型，应待核而非硬塞近义。王宝钏起源尚不由这些例句证明。"
+    },
+    {
+      "source":"m016","target":"m134","proposed_type":"derived_expression","decision":"revise_relation_type_or_withhold",
+      "reason":"实际首例直接有你个老六，支持完整句式含老六核心称呼和你个框架的共时构式分析，但未提供历史形成方向。",
+      "evidence_source_ids":["5227896286742863"],
+      "additional_limit":"若展示，宜明确单列构式扩展而非含糊的衍生来源；仍须查看m134全部研读。此例不证明具体游戏恶劣操作或某主播首创。"
+    }
+  ]
+}

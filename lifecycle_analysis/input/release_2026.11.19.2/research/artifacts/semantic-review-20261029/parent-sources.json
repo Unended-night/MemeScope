@@ -1,0 +1,37 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "sources": [
+    {
+      "id": "parent-ext-gg",
+      "url": "https://en.wiktionary.org/wiki/GG#English",
+      "retrieved_url": "https://en.wiktionary.org/w/api.php?action=parse&page=GG&prop=wikitext&section=3&format=json",
+      "title": "GG — Wiktionary, English / Interjection",
+      "access_date_shanghai": "2026-10-29",
+      "http_status": 200,
+      "source_kind": "collaborative_dictionary",
+      "excerpt_format": "mediawiki_source",
+      "excerpt": "{{senseid|en|good game}} {{lb|en|online gaming|slang}} {{init of|en|good game}}; {{non-gloss|commonly used at the end of a gaming match; also sometimes used to end an argument}}.",
+      "supported_claim": "GG的英语游戏感叹用法展开为good game；原资料GG(game over)应修正。",
+      "not_supported": "此页面不能独立证明汉语‘寄’的首创者、首创时间或完整演化链，也不意味着GG在所有领域只有这一展开。",
+      "storage_note": "保留已实际读到的短摘录和具体获取URL，不声称这是完整页面快照。"
+    },
+    {
+      "id": "parent-ext-openclaw",
+      "url": "https://openclaw.ai/",
+      "retrieved_url": "https://openclaw.ai/",
+      "title": "OpenClaw — Open-Source AI Assistant",
+      "access_date_shanghai": "2026-10-29",
+      "http_status": 200,
+      "source_kind": "official_product_site",
+      "excerpt_format": "rendered_text",
+      "excerpt": "Open source · Runs on your machine · Nobody's business model",
+      "supported_claim": "OpenClaw官方将产品介绍为开源、本机运行的AI助手；这属于产品义而非‘龙虾’的普通动物本义。",
+      "not_supported": "不据此证明中文‘养龙虾’的起源日期，更不能证明‘打工人像缺氧龙虾’的隐喻。产品营销所宣称的具体效能未由本研究测评。",
+      "storage_note": "只保存已实际读到的相关短摘录，原网页很长且获取结果部分截断；不声称完整通读或保存全部网页。"
+    }
+  ],
+  "retrieval_notes": [
+    "Wiktionary普通页面结果中相关中段被工具裁剪，故通过公开MediaWiki接口获取English小节正文；section=2实际为Symbol，不作为英文游戏义证据，section=3才为English。",
+    "Bing公开RSS请求‘帕鲁 打工人 新闻’返回HTTP200但条目与问题不相关，未采用任何返回摘要或链接作证据。"
+  ]
+}

@@ -1,0 +1,17 @@
+﻿指标,数值
+records,253714
+unique_record_id,253714
+unique_source_id,253714
+duplicate_identity_groups,0
+source_id_in_multiple_batches,0
+duplicate_text_groups,4392
+duplicate_text_rows,20604
+duplicate_text_max_rows,1107
+cross_batch_duplicate_text_groups,73
+cross_batch_duplicate_text_rows,714
+batch_count,22
+comment_records,175281
+comments_linked_to_post_by_post_id,131510
+comments_linked_to_post_by_parent_id,0
+post_like_records,78433
+records_with_hits,105902

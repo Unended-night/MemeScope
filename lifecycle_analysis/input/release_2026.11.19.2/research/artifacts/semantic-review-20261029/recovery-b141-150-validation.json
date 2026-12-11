@@ -1,0 +1,84 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "result": "passed",
+  "validation_kind": "structural_source_binding_not_semantic_accuracy",
+  "definition_ids": [
+    "m141",
+    "m142",
+    "m143",
+    "m144",
+    "m145",
+    "m146",
+    "m147",
+    "m148",
+    "m149",
+    "m150"
+  ],
+  "counts": {
+    "primary_context_instances": 60,
+    "primary_unique_source_ids": 60,
+    "primary_full_frozen_body_instances": 54,
+    "primary_excerpt_only_instances": 6,
+    "supplementary_context_instances": 4,
+    "supplementary_unique_source_ids": 4,
+    "supplementary_overlap_primary_source_ids": [],
+    "supplementary_unique_new_source_ids": [
+      "5227926994034028",
+      "5261049307594771",
+      "5326736336095850",
+      "5348908484267901"
+    ],
+    "supplementary_unique_new_source_ids_count": 4,
+    "all_unique_source_ids": 64,
+    "relation_candidates": 0,
+    "support_status_counts": {
+      "saved_context_support": 10
+    },
+    "definitions_with_network_extension_supported_only_by_supplementary": [
+      "m148"
+    ]
+  },
+  "checks": {
+    "exact_10_definitions_in_order": true,
+    "every_primary_candidate_has_source_id_reason_and_sense_keys": true,
+    "primary_context_order_and_ids_match_packet": true,
+    "all_readings_and_statuses_valid": true,
+    "all_sense_references_exist": true,
+    "full_body_excerpt_hashes_match_packet_when_full": true,
+    "all_excerpt_offsets_lengths_and_matched_literals_valid": true,
+    "supplementary_section_exactly_four_sources": true,
+    "supplementary_overlap_checked": true,
+    "all_relation_arrays_empty": true,
+    "m147_name_matches_original_packet": true,
+    "no_external_fetch_claimed_or_product_evidence_misapplied": true,
+    "input_hashes_unchanged_during_merge": true,
+    "final_json_roundtrip_equal": true
+  },
+  "status_by_definition": {
+    "m141": "saved_context_support",
+    "m142": "saved_context_support",
+    "m143": "saved_context_support",
+    "m144": "saved_context_support",
+    "m145": "saved_context_support",
+    "m146": "saved_context_support",
+    "m147": "saved_context_support",
+    "m148": "saved_context_support",
+    "m149": "saved_context_support",
+    "m150": "saved_context_support"
+  },
+  "source_sha256": {
+    "artifacts/semantic-review-20261029/packet-m136-m150.json": "baa00c8424f9ec0e5fe4ca7da900f24840ddd2e4571aeb8ff3cc202e2e4c7f48",
+    "artifacts/semantic-review-20261029/REVIEW_PROTOCOL.md": "acadfa36f5c095d3a0eacee63c1e716b7802b038a33fc189f1cc001dc95e9be0",
+    "artifacts/semantic-review-20261029/parent-extra-reading.md": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+    "artifacts/semantic-review-20261029/parent-extra-reviews.json": "35879ceb0684738209cab839ab567207b30acefdbd2f47281df1750771ecfae5",
+    "artifacts/semantic-review-20261029/recovery-b141-150-part1.json": "41b1c784a3df8327481c38d9724d1cf4216b417b777653868dfd0172dbda40cc",
+    "artifacts/semantic-review-20261029/recovery-b141-150-part2.json": "e74d5917bce7f2054f2939ef25f62f53deb48380c26ebbc4ebe6dd18009175e4"
+  },
+  "final_artifact": "artifacts/semantic-review-20261029/recovery-b141-150.json",
+  "final_sha256": "57c27129c7601bf02108b289b36965656e77bdcbc500b809120465c32c3dca92",
+  "limitations": [
+    "仅检验覆盖、格式、哈希及义项引用，不能证明AI语义结论正确率或原片起源。",
+    "唯一source_id统计限本10词及4补例，未替代全项目同名词或跨批次证据去重。",
+    "本脚本仅新建本前缀合稿/验证，不改父稿、源包或生产文件。"
+  ]
+}

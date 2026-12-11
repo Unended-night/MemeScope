@@ -1,0 +1,201 @@
+{
+  "format": "independent-test-failure-investigation-v1",
+  "review_date": "2026-10-29",
+  "addressee": "White",
+  "reviewer": "ai-independent-scoped-code-review",
+  "scope": "只读调查父审全套pytest中的四个离线HTTP candidate失败和一个Windows owned worker聚合内存峰值失败；只新增本报告，不修复文件或改变生产collector。",
+  "full_suite_passed": false,
+  "source_changes_made": false,
+  "production_collector_changed": false,
+  "live_collection_requests": 0,
+  "summary": "两类失败都能脱离语义测试、在独立Python进程复现。HTTP是当前实现明确的错误码/白名单不一致，非reload或异常类identity所需。Windows 128MiB组除初次隔离pytest失败外，原测试又连续三次在同一峰值断言失败；256MiB对照全部通过。硬限额读回、MemoryError退出码与清理通过，但这不能证明raw峰值越限只是无害波动或成功commit始终未越界。未查明Windows峰值记账底层机制，不建议直接放宽、夹截或删除安全断言。",
+  "parent_full_suite_observation": {
+    "reported_by": "parent agent",
+    "independently_reran_full_suite": false,
+    "failed": 5,
+    "passed": 1543,
+    "skipped": 1,
+    "subtests_passed": 43,
+    "parent_job": "pwsh-7878e5764b174938",
+    "parent_job_accessed_by_this_reviewer": false,
+    "windows_peak_job_committed_bytes": 150990848
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14 (main, Sep 1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": ".venv/Scripts/python.exe",
+    "python_executable_sha256": "2b83f3f84ea2f51132fa1aae73815be54126a799521de85ff6ea70627cde6da7",
+    "base_executable": "C:/Users/Weiyang/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe",
+    "test_environment": {"PYTHONDONTWRITEBYTECODE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+    "persistent_test_cache_disabled": true,
+    "temporary_files": "已有pytest测试使用系统临时目录；三轮直接调用原Windows测试使用TemporaryDirectory并由上下文清理。未新增源码或其他持久化交付文件。"
+  },
+  "input_files": {
+    "scripts/weibo_http_candidate.py": {"sha256": "9f3ad7339d3b8c644e72f95bc56c0be4b9b8f22deebc21745a6c1d63469c8869", "bytes": 6973},
+    "scripts/windows_owned_worker.py": {"sha256": "c142bc10566e00bb8350ab056871c782b9e6d0c8d9b431710d0719c6fe0f1e0b", "bytes": 15863},
+    "tests/test_weibo_http_candidate.py": {"sha256": "0ba5306101de68d57e0f04ef6bdd021908ffb7e4a7b0f57621141e02c86d8717", "bytes": 16740},
+    "tests/test_windows_owned_worker.py": {"sha256": "c2a7092d275756034ab622bf99022874b40634e4bb27ed0c797b54ebe33eafc3", "bytes": 11234}
+  },
+  "findings": [
+    {
+      "id": "CTF-01",
+      "status": "confirmed_current_implementation_defect_not_fixed",
+      "affected_parameter_cases": 4,
+      "title": "final_url诊断码被自身白名单重写",
+      "locations": [
+        {"path": "scripts/weibo_http_candidate.py", "start_line": 95, "end_line": 99},
+        {"path": "scripts/weibo_http_candidate.py", "start_line": 123, "end_line": 130},
+        {"path": "tests/test_weibo_http_candidate.py", "start_line": 211, "end_line": 221}
+      ],
+      "static_cause": "当前95-99行在final_url不是字符串或不等于intended_url时设置platform_reason='platform_scope_redirect_required'并抛CandidateError(platform_reason)。同一调用的123-130行捕获该CandidateError后，允许列表仍是invalid_http_status、unexpected_final_url、invalid_response_headers、response_body_must_be_bytes，不含platform_scope_redirect_required，所以本地错误被改写为candidate_request_failed。测试217行期待unexpected_final_url，因此四种参数确定失败。",
+      "reload_identity_assessment": {
+        "full_suite_order_required": false,
+        "fresh_process_target_reproduced": true,
+        "direct_fake_response_reproduction_imported_semantic_modules": false,
+        "caught_error_type_identical_to_subject_CandidateError_in_all_four_cases": true,
+        "conclusion": "不是必须由全套module reload或异常class identity泄漏才能解释的问题。静态控制流和无语义模块的新进程已充分解释。"
+      },
+      "isolation_pytest": {
+        "command": ".\\.venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_weibo_http_candidate.py::test_unexpected_final_url_disposes_without_echo",
+        "job_id": "pwsh-d06f5f3ae07b4e74",
+        "failed": 4,
+        "passed": 0,
+        "seconds": 0.34,
+        "exit_code": 1,
+        "expected": "unexpected_final_url",
+        "actual": "candidate_request_failed"
+      },
+      "additional_read_only_fake_response_checks": {
+        "case_labels": ["fragment", "page2", "secret_host", "not_string"],
+        "all_cases": {
+          "request_count": 1,
+          "body_calls": 0,
+          "dispose_calls": 1,
+          "secret_absent_from_error": true,
+          "same_exception_class": true,
+          "error": "candidate_request_failed",
+          "second_call_error": "request_intent_already_consumed"
+        },
+        "note": "仅实例化既有FakeRequest/FakeResponse，不发起网络请求；不输出秘密URL。原pytest失败输出含合成canary参数，不是真实登录凭据。"
+      },
+      "security_effect_observed": "诊断合同回归，不是本轮观察到的意外跳转放行：四种错误仍在取body前终止、准确dispose一次、消费一次性请求能力且不回显响应URL或canary。生产fresh_driver_factory仍无条件禁用。",
+      "minimal_fix_recommendation_not_applied": {
+        "preferred": "若现有candidate接口合同不变，最小修复是把99行局部抛出的错误恢复为CandidateError('unexpected_final_url')，保留严格相等检查、提前终止、finally dispose和异常白名单。该建议不需要改测试、放行新URL或改生产采集流程。",
+        "alternative_requires_explicit_contract_decision": "如果模块维护者确实要采用platform_scope_redirect_required，则必须显式同步局部错误白名单和此模块的测试/调用方合同；仅改变测试期待candidate_request_failed会掩盖诊断丢失。",
+        "do_not": ["不要扩大为接受任意CandidateError文本", "不要回显异常URL", "不要放宽canonical URL检查", "不要为本问题启用live factory或改变collector"],
+        "verification_after_authorized_fix": "独立重跑这四例与整个HTTP candidate测试模块，再跑父审全套；本轮没有修改代码或声称修复后通过。"
+      }
+    },
+    {
+      "id": "CTF-02",
+      "status": "reproducible_raw_peak_contract_failure_mechanism_unresolved",
+      "affected_parameter_cases": 1,
+      "title": "Windows原始Job峰值超限但分配拒绝和清理契约通过",
+      "locations": [
+        {"path": "tests/test_windows_owned_worker.py", "start_line": 191, "end_line": 203},
+        {"path": "tests/test_windows_owned_worker.py", "start_line": 23, "end_line": 31},
+        {"path": "scripts/windows_owned_worker.py", "start_line": 38, "end_line": 58},
+        {"path": "scripts/windows_owned_worker.py", "start_line": 82, "end_line": 86},
+        {"path": "scripts/windows_owned_worker.py", "start_line": 138, "end_line": 147},
+        {"path": "scripts/windows_owned_worker.py", "start_line": 184, "end_line": 195},
+        {"path": "scripts/windows_owned_worker.py", "start_line": 214, "end_line": 244}
+      ],
+      "static_observations": [
+        "测试父进程保留64MiB bytearray，再启动子进程尝试64MiB；单进程cap128MiB，Job cap分别128MiB与256MiB。严格组期待MemoryError退出43，对照期待成功退出99。",
+        "NativeJob先SetInformationJobObject(class 9)，flags=0x2300即KILL_ON_JOB_CLOSE、PROCESS_MEMORY、JOB_MEMORY；无BREAKAWAY。进程SUSPENDED创建并Assign后才Resume。",
+        "snapshot用QueryInformationJobObject(class 9)读取扩展限额结构，peak_job_committed_bytes直接来自SIZE_T PeakJobMemoryUsed，不是Python本地加总、取最大或语义模块计算。结构字段顺序与Microsoft文档相符。",
+        "用例的错误发生在最后202行raw峰值<=配置限额断言；前面的expected_exit、clean、forced_termination=False与单进程峰值断言均已经通过。",
+        "重复实验reports显示total_job_processes=5，不能把报告的实际Job进程数未经核对写成2。根/子Python启动链如何产生全部5个进程不在本次实验中作额外断言。"
+      ],
+      "isolated_pytest": {
+        "command": ".\\.venv\\Scripts\\python.exe -B -m pytest -q -s -p no:cacheprovider tests/test_windows_owned_worker.py::test_real_aggregate_job_cap_and_roomy_control",
+        "job_id": "pwsh-5e1d56aef56645c0",
+        "failed": 1,
+        "passed": 1,
+        "seconds": 0.78,
+        "exit_code": 1,
+        "strict_case": {"job_mib": 128, "expected_exit_observed": 43, "peak_job_committed_bytes": 150925312, "limit_bytes": 134217728, "failed_line": 202},
+        "roomy_control": {"job_mib": 256, "expected_exit_observed": 99, "peak_job_committed_bytes": 151040000, "peak_process_committed_bytes": 74948608, "limit_bytes": 268435456, "passed": true}
+      },
+      "three_additional_unchanged_test_invocations": {
+        "job_id": "pwsh-197f1a537bba4ff8",
+        "method": "在另一个Python进程中用独立模块名导入原测试，循环三轮依次调用未修改的128/256两参数函数，提供TemporaryDirectory作为tmp_path。捕获AssertionError的traceback中原测试frame，仅读取worker.report。未mock Windows API、未替换测试函数、未改任何阈值。",
+        "wrapper_exit_code": 0,
+        "wrapper_exit_code_means": "完成诊断并捕获预期失败，不表示测试全通过。",
+        "strict_results": [
+          {"repeat": 1, "status": "failed", "failed_line": 202, "root_exit_code": 43, "peak_job_committed_bytes": 150900736, "peak_process_committed_bytes": 74838016},
+          {"repeat": 2, "status": "failed", "failed_line": 202, "root_exit_code": 43, "peak_job_committed_bytes": 150945792, "peak_process_committed_bytes": 74842112},
+          {"repeat": 3, "status": "failed", "failed_line": 202, "root_exit_code": 43, "peak_job_committed_bytes": 151085056, "peak_process_committed_bytes": 75063296}
+        ],
+        "strict_common_report": {
+          "process_limit_bytes": 134217728,
+          "job_limit_bytes": 134217728,
+          "effective_process_limit_bytes": 134217728,
+          "effective_job_limit_bytes": 134217728,
+          "effective_limit_flags": 8960,
+          "assigned_before_resume": true,
+          "resumed": true,
+          "root_exited": true,
+          "root_exit_code": 43,
+          "cleanup_verified": true,
+          "active_job_processes": 0,
+          "total_job_processes": 5,
+          "forced_termination": false,
+          "timed_out": false,
+          "cleanup_error_present": false
+        },
+        "roomy_results": [
+          {"repeat": 1, "status": "passed", "root_exit_code": 99, "peak_job_committed_bytes": 151089152, "peak_process_committed_bytes": 75071488},
+          {"repeat": 2, "status": "passed", "root_exit_code": 99, "peak_job_committed_bytes": 151166976, "peak_process_committed_bytes": 75149312},
+          {"repeat": 3, "status": "passed", "root_exit_code": 99, "peak_job_committed_bytes": 150872064, "peak_process_committed_bytes": 74862592}
+        ],
+        "conclusion": "严格组本轮合计四次都在相同峰值断言失败，对照四次都通过。峰值字节有波动但失败不依赖全套模块顺序，不能用一次重跑成功或偶发flaky标签消除。"
+      },
+      "interpretation_and_uncertainty": {
+        "confirmed": "当前主机/解释器组合能稳定呈现raw PeakJobMemoryUsed约151MB大于配置128MiB，同时拒绝第二个64MiB分配并正常清理。生效限制读回并未被抬高或关闭。",
+        "plausible_but_not_proven": "Job峰值可能计入失败分配时的短暂记账/尝试量，或存在本Windows构建/启动链相关行为。这里只是解释假设，尚无足够证据断言OS失败commit记账顺序。",
+        "not_established": ["未证明这只是无害OS遥测差异", "未证明成功commit瞬时总量始终低于128MiB", "未证明保护失效或有进程逃出Job", "未证明其它Windows版本或base解释器同样失败", "未证明问题在此次语义接入之前已经存在"],
+        "why_not_reload": "首次128失败在仅收集本Windows目标的新进程即可重现，且失败是原始整数比较，不涉及跨模块异常类型匹配。"
+      },
+      "minimal_fix_recommendation_not_applied": {
+        "immediate": "保留失败记录和所有安全阈值；当前没有证据支持修改生产OwnedWorker配置，也不建议把202行简单放宽为limit+容差、截断raw峰值、skip/xfail或删除以求绿色。",
+        "smallest_next_diagnostic_change_if_authorized": "让失败断言携带完整worker.report以固定可诊断性；另在受限本地worker的定点分配前后记录成功分配量、分配失败结果/Windows错误码及独立的当前commit计量，区分实际成功commit越限与PeakJobMemoryUsed记账。保留128/256对照、单进程cap、配置读回与零残留进程契约。",
+        "conditional_test_contract_fix": "只有独立证据确认该raw峰值包含被拒绝的尝试量而非成功commit上界后，才可由owner批准把安全断言绑定到实际成功commit/失败分配与生效限额；raw峰值仍原样报告为遥测，不能假装它已满足<=cap。若确认成功commit越限，应修复或阻断该平台guard而非改测试期待。",
+        "current_disposition": "保持未解决，不授权放宽阈值或继续live采集。"
+      }
+    }
+  ],
+  "official_reference_review": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information",
+      "used_for": "确认JOBOBJECT_EXTENDED_LIMIT_INFORMATION结构及ProcessMemoryLimit、JobMemoryLimit、PeakProcessMemoryUsed、PeakJobMemoryUsed字段的含义和顺序。",
+      "limitation": "文档把PeakJobMemoryUsed定义为峰值内存用量，并未明确说明被拒绝分配是否会抬高该字段；不能把本轮推测伪称成Microsoft保证。"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information",
+      "used_for": "确认JOB_OBJECT_LIMIT_JOB_MEMORY=0x200的合同：试图提交导致Job-wide sum超限时失败；PROCESS_MEMORY=0x100、KILL_ON_JOB_CLOSE=0x2000。"
+    }
+  ],
+  "historical_attribution_limits": {
+    "git_history_available": false,
+    "observed": "在确认的workspace运行只读git status和git log都返回fatal: not a git repository。没有把退出1忽略或据此写成历史检查成功。",
+    "conclusion": "能证明两类失败不需要语义模块参与或全套运行顺序，不能凭这一点证明其首次引入时间。当前可见较早http-static-candidate审计也未提供本次HTTP candidate及Windows worker文件的基线hash，故不作为既有缺陷的历史凭证。"
+  },
+  "effect_on_semantic_review_claims": {
+    "scoped_semantic_tests_previously_verified": "155 passed, 43 subtests passed；这是两个语义测试文件的限定结论，不是全仓库通过。",
+    "full_suite_status": "父审5 failures仍有效。本次隔离调查没有应用修复，不能把它们从最终报告中删除或笼统写全套通过。",
+    "scope_boundary": "语义替换接口CCB-01的精确哈希复核结论与全套测试红灯分别报告；是否允许后续阶段由父审明确决定，本报告不发布、不部署、不启用采集。"
+  },
+  "jobs": [
+    {"id": "pwsh-d06f5f3ae07b4e74", "status": "completed", "exit_code": 1, "output_collected": true},
+    {"id": "pwsh-5e1d56aef56645c0", "status": "completed", "exit_code": 1, "output_collected": true},
+    {"id": "pwsh-197f1a537bba4ff8", "status": "completed", "exit_code": 0, "output_collected": true}
+  ],
+  "limitations": [
+    "本轮只运行两个定向pytest目标及离线/本地直接复核，未重跑全套。",
+    "未修改源码或测试，未修改任何生产collector、数据、服务、依赖或安全阈值；只新增本报告。",
+    "未测任何微博或本地应用线上接口；外部访问仅为两页Microsoft官方API文档。",
+    "Windows底层峰值记账机制仍未证实；本轮刻意不以环境波动名义消除未解失败。",
+    "所有结论绑定本报告记录的四个源码/测试文件hash和主机环境。"
+  ]
+}

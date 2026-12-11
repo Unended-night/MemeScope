@@ -1,0 +1,531 @@
+{
+  "format": "compiler-parent-decisions-validation-v1",
+  "success": true,
+  "staging_only": true,
+  "published": false,
+  "semantic_accuracy_measured": false,
+  "parent_decision_document_and_all_24_records_preserved": true,
+  "all_relation_refs_resolved_independently": true,
+  "all_150_definition_attachments_exact": true,
+  "source_selector_instances_checked": 21,
+  "relation_external_refs_checked": 2,
+  "original_proposal_ids_and_raw_objects_preserved": 23,
+  "authorized_word_changes_reconstructed_and_compiled_exactly": 32,
+  "saved_evidence_records_verified": 840,
+  "catalog_records_verified": 150,
+  "external_source_content_hashes_and_aliases_verified": 8,
+  "accepted_types": {
+    "duplicate_entry": 12,
+    "near_meaning": 5,
+    "construction_extension": 1,
+    "evaluative_application": 1,
+    "paired_quotation": 1
+  },
+  "counts": {
+    "input_reading_rows": 929,
+    "input_evidence_reviews_rows": 917,
+    "input_top_level_supplementary_rows": 12,
+    "definitions": 150,
+    "expanded_reading_instances": 937,
+    "compiled_reading_instances": 936,
+    "unique_definition_source_pairs_including_pending": 936,
+    "base_definition_context_pairs_read": 884,
+    "additional_definition_context_pairs_read": 52,
+    "unique_read_source_ids": 832,
+    "read_sources_in_base": 800,
+    "read_sources_outside_base": 32,
+    "source_ids_with_multiple_excerpt_intervals": 8,
+    "unique_read_excerpt_ids": 840,
+    "exact_duplicate_reading_instances": 0,
+    "pending_source_conflicts": 0,
+    "resolved_source_conflicts": 1,
+    "candidate_proposals": 23,
+    "evidence_records": 998,
+    "accepted_relations": 20,
+    "compiled_relations": 24,
+    "relation_statuses": {
+      "accepted": 20,
+      "pending": 1,
+      "downgraded": 3
+    },
+    "reading_categories": {
+      "本义": 287,
+      "网络义": 372,
+      "引用讨论": 118,
+      "不足以判断": 159
+    }
+  },
+  "relation_checks": [
+    {
+      "id": "rel-p01",
+      "source": "m002",
+      "target": "m124",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m002",
+        "catalog:m124"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p02",
+      "source": "m007",
+      "target": "m019",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-ec1ee8b4a0162d009ff692b4a3ef62199eec99bc2a8b4423307fa1c3c6bcd1cf",
+        "ctx-4700009f7217af26d677d9799c39aab6999751dd409089811d86b2422fab3af5",
+        "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+        "catalog:m007",
+        "catalog:m019"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p03",
+      "source": "m008",
+      "target": "m112",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m008",
+        "catalog:m112"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p04",
+      "source": "m016",
+      "target": "m071",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m016",
+        "catalog:m071"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p05",
+      "source": "m016",
+      "target": "m134",
+      "type": "construction_extension",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "address",
+      "evidence_ids": [
+        "ctx-a5ad5b7d0ab00ef18fef6745b7941f92aa257e6cb2db322f64f929212e8c06ef",
+        "catalog:m016",
+        "catalog:m134"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p06",
+      "source": "m018",
+      "target": "m051",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "affectionate",
+      "target_sense": "affectionate",
+      "evidence_ids": [
+        "ctx-13994b3ac6a0588b79e7ed052dad2206870c5aed14393756a019d6bd79090dac",
+        "ctx-9c4565d831367f1b43b2eb7e83e8b62088e77fe5ceec0831c4ae909f75164142",
+        "catalog:m018",
+        "catalog:m051"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p07",
+      "source": "m019",
+      "target": "m031",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+        "ctx-45a5158c0e84389187e4083e4dc6922ec449a340c0a18ba0308095d2c64932d9",
+        "ctx-0f0ecd18fe4dd49c4e9a0b6c2a98c2781eae281025c9f5ce8cc991ef3ae6fcd5",
+        "catalog:m019",
+        "catalog:m031"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p08",
+      "source": "m023",
+      "target": "m068",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m023",
+        "catalog:m068"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p09",
+      "source": "m023",
+      "target": "m024",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "catalog:m023",
+        "catalog:m024",
+        "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417",
+        "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p10",
+      "source": "m024",
+      "target": "m069",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m024",
+        "catalog:m069"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p11",
+      "source": "m026",
+      "target": "m087",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m026",
+        "catalog:m087"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p12",
+      "source": "m026",
+      "target": "m057",
+      "type": "near_meaning",
+      "status": "pending",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-72ef59f2d71f30c4ce8c7dc1e0903672d77972607a8361e1dbff632cbebcba00",
+        "ctx-dcc5cb32a65c54daa868247cd154d0f6c76db88fa5fb9af8e8c8580c68d6a64d",
+        "catalog:m026",
+        "catalog:m057"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p13",
+      "source": "m028",
+      "target": "m070",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m028",
+        "catalog:m070"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p14",
+      "source": "m029",
+      "target": "m067",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m029",
+        "catalog:m067"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p15",
+      "source": "m045",
+      "target": "m129",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m045",
+        "catalog:m129"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p16",
+      "source": "m148",
+      "target": "m055",
+      "type": "evaluative_application",
+      "status": "accepted",
+      "source_sense": "m148-romantic-sacrifice-label",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-677693b3a7363c0168a564f39e6b13d62dcfc2dabbbaf224ee02d754ba246e57",
+        "ctx-7abc98e0fbbf1929342f9abe8170f0459a7d7a64234461d409633b4d1831113d",
+        "ctx-05547b787c9c688ce532367d0fa869833ddc99ce54290cc39073a34cd310d0cc",
+        "ctx-b844a96b91fea1832a671ca655c87ef106c027160f77efc6f94af0d3298fd2ba",
+        "catalog:m148",
+        "catalog:m055"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p17",
+      "source": "m066",
+      "target": "m096",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m066",
+        "catalog:m096"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p18",
+      "source": "m083",
+      "target": "m084",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "m083-self-contradiction",
+      "target_sense": "m084-reversal",
+      "evidence_ids": [
+        "ctx-3815441bf499463cb1473ed6436967eb6ea46fea8c0221ee34da2224b12801d2",
+        "ctx-fbc3b43f7d7bb32483dd85831ab6b7ac94fa3e3b88d80463921349e72fc2a57c",
+        "catalog:m083",
+        "catalog:m084"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p19",
+      "source": "m116",
+      "target": "m117",
+      "type": "paired_quotation",
+      "status": "accepted",
+      "source_sense": "m116-quotation",
+      "target_sense": "m117-quotation",
+      "evidence_ids": [
+        "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+        "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+        "catalog:m116",
+        "catalog:m117"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p20",
+      "source": "m123",
+      "target": "m116",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m123",
+        "catalog:m116"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p21",
+      "source": "m123",
+      "target": "m117",
+      "type": "paired_quotation",
+      "status": "downgraded",
+      "source_sense": "quotation",
+      "target_sense": "m117-quotation",
+      "evidence_ids": [
+        "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+        "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+        "catalog:m123",
+        "catalog:m117"
+      ],
+      "canonical_relation_id": "rel-p19"
+    },
+    {
+      "id": "rel-p22",
+      "source": "m124",
+      "target": "m002",
+      "type": "duplicate_entry",
+      "status": "downgraded",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m124",
+        "catalog:m002"
+      ],
+      "canonical_relation_id": "rel-p01"
+    },
+    {
+      "id": "rel-p23",
+      "source": "m129",
+      "target": "m045",
+      "type": "duplicate_entry",
+      "status": "downgraded",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m129",
+        "catalog:m045"
+      ],
+      "canonical_relation_id": "rel-p15"
+    },
+    {
+      "id": "rel-p24",
+      "source": "m108",
+      "target": "m144",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m108",
+        "catalog:m144"
+      ],
+      "canonical_relation_id": null
+    }
+  ],
+  "attachment_checks": {
+    "m013": {
+      "name": "飞舞",
+      "explicit_requested_refs": [
+        "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e"
+      ],
+      "inline_ids": [
+        "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e"
+      ],
+      "compiled_external_evidence_ids": [
+        "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e"
+      ]
+    },
+    "m023": {
+      "name": "绿茶",
+      "explicit_requested_refs": [
+        "wiktionary-green-tea"
+      ],
+      "inline_ids": [],
+      "compiled_external_evidence_ids": [
+        "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417"
+      ]
+    },
+    "m024": {
+      "name": "白莲花",
+      "explicit_requested_refs": [
+        "wiktionary-white-lotus"
+      ],
+      "inline_ids": [],
+      "compiled_external_evidence_ids": [
+        "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2"
+      ]
+    },
+    "m041": {
+      "name": "超雄",
+      "explicit_requested_refs": [
+        "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145"
+      ],
+      "inline_ids": [
+        "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145"
+      ],
+      "compiled_external_evidence_ids": [
+        "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145"
+      ]
+    },
+    "m068": {
+      "name": "绿茶",
+      "explicit_requested_refs": [
+        "wiktionary-green-tea"
+      ],
+      "inline_ids": [],
+      "compiled_external_evidence_ids": [
+        "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417"
+      ]
+    },
+    "m069": {
+      "name": "白莲花",
+      "explicit_requested_refs": [
+        "wiktionary-white-lotus"
+      ],
+      "inline_ids": [],
+      "compiled_external_evidence_ids": [
+        "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2"
+      ]
+    },
+    "m073": {
+      "name": "寄",
+      "explicit_requested_refs": [
+        "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+        "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+      ],
+      "inline_ids": [
+        "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+        "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+      ],
+      "compiled_external_evidence_ids": [
+        "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+        "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+      ]
+    }
+  },
+  "decision_input_provenance_verified": {
+    "compiler-staging-derived-v1.json": "bc82f9c71628a0420ea261256f7f0483747edbdb86d1f904836eaa379449fbea",
+    "cross-relations-c.json": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d",
+    "cross-duplicate-108-144.json": "3fd389dd857847c5f07f6f92f36cb050e2086e0a4fb792abe6b67ac90cac316e",
+    "parent-duplicate-catalog-view.md": "4dc31f1d72908a1e0738a7b43508f6cc51a8ff19d97503564daeed363e4c03f0",
+    "parent-word-adjudication-v2.json": "abf143acc44428cced8ba286f145d66f72f1b6039167e52ec29ecad7a07fc4e5"
+  },
+  "tests": {
+    "run": 71,
+    "failures": 0,
+    "errors": 0,
+    "log": ".......................................................................\n----------------------------------------------------------------------\nRan 71 tests in 2.203s\n\nOK\n"
+  },
+  "file_sha256": {
+    "compiler-review-replacements-v2.json": "92fbbfdec46f3882f1b08a971c6bca1bd8ed1cdddf95e62563cb8a63dbfbe83a",
+    "compiler-staging-parent-decisions-v1.json": "7a3d2f13f5530fcc584068f3a232d2bde0b09092a8c6611a2d1c9260096245f5",
+    "compiler-validation-parent-decisions-v1.json": "bf7ff79bfae685328afa604834f06eb6ff75bc8002c2d223696a48e9800c7a10",
+    "parent-relation-decisions-v1.json": "4d157993496c744f0f00a7edbf7b3d8d06c7ebb5be48f0e5306214844d52d5a2",
+    "parent-word-adjudication-v2.json": "abf143acc44428cced8ba286f145d66f72f1b6039167e52ec29ecad7a07fc4e5"
+  },
+  "code_sha256": {
+    "scripts/compile_semantic_review.py": "17d6e47002ada09aeab38e06bf90b88897696859cef0ac27f037f00ec05ee11e",
+    "tests/test_compile_semantic_review.py": "092603496f45a4a77664e763b63b17f658b436f1795290ca539c0e1c75f6ee91",
+    "backend/semantic_review.py": "41d17fc9fd65fcacd8fad1a1617df80bc005dad14134b599b4bc6ec015b1f56c"
+  },
+  "limitations": [
+    "Mechanical binding/structure checks are not independent semantic certification.",
+    "20 accepted records reflect the explicit parent authority, not an accuracy measurement.",
+    "One relation remains pending; three downgraded records remain audit-only.",
+    "This staging is not publication permission; the ongoing cross-draft word review is not complete."
+  ]
+}

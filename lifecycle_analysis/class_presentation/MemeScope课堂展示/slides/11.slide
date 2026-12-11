@@ -1,0 +1,38 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>研究结论与局限</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 24, height: '380px' }}>
+      <Box style={{ flex: 1, height: '380px', background: '#E8EFF8', borderRadius: 10, padding: 22, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1E4FA8' }}>回答研究问题</Text>
+        <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>
+          1. 传播轨迹可以被归纳，但在本数据中只稳定支持两类。<br />
+          2. 采样偏差没有推翻总体趋势，但显著改变了逐词条的精确峰值月。<br />
+          3. k=2 的簇成员在三种校正口径下仅改变 4~5 个，结论可保留。
+        </Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>证据：轮廓 0.5085 · ARI 0.8232~0.8519</Text>
+      </Box>
+      <Box style={{ flex: 1, height: '380px', background: '#F9ECEE', borderRadius: 10, padding: 22, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#7C1428' }}>不能推断的内容</Text>
+        <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>
+          · 不能说某词诞生于首次观测月，也不能说消亡于窗口结束月。<br />
+          · 不能把窗口内的多峰当作二次传播证据。<br />
+          · 不能把每千样本提及率解释成全网热度。<br />
+          · 不能断言真实世界只有两种传播模式。
+        </Text>
+        <Text style={{ fontSize: 16, color: '#7C1428' }}>144/145 左截断 · 145/145 右截断</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 482, width: '100%', height: '82px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 20px', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>结论的成立条件</Text>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.4 }}>11 个完整月 · 145 个合格词条 · 每千样本提及率 · 已入库样本而非全网热度</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>11 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

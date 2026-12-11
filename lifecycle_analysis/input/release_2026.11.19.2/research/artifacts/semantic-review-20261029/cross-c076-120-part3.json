@@ -1,0 +1,55 @@
+{
+  "reviewer_kind":"ai_cross_semantic_review",
+  "review_identity":"另一AI上下文交叉复读，不是独立人类验证，不报告准确率。",
+  "source_review":"artifacts/semantic-review-20261029/recovery-b106-120.json",
+  "source_review_sha256":"af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+  "reviewed_definition_ids":["m106","m107","m108","m109","m110","m111","m112","m113","m114","m115","m116","m117","m118","m119","m120"],
+  "reviewed_fields":["reading_summary","senses","boundary_notes","proposed_corrections","support_status","external_evidence","relation_candidates","evidence_reviews[*].reading","evidence_reviews[*].reason","evidence_reviews[*].supports_sense_keys"],
+  "primary_context_instances_read":90,
+  "primary_review_range":"15条各6例全部与packet-m106-m120.json对应excerpt逐一对读，不以别名表或上下文记忆替代。",
+  "supplementary_unique_contexts_read":4,
+  "supplementary_definition_context_bindings_reviewed":8,
+  "supplementary_source_ids":["5237040109323673","5282568246920744","5303997150004706","5357867104472283"],
+  "supplementary_overlap_primary_source_ids":["5357867104472283"],
+  "supplementary_counting_note":"顶层4条补记录全部核对，新增唯一源仅3；末条与m117主包相同，遵守父审已定主包保留、补读审计的处置，不重列为问题。",
+  "actual_read_ranges":["a-cross-c076-120-reading-part3.md:7–426（全部定义字段、90条reason/keys及原文）","a-cross-c076-120-reading-part3.md:1–4（输入名与哈希）；5行长元数据被工具截断，不宣称完整读过该行","recovery-b106-120.json:3199–3318（全部补审字段）","parent-extra-reading.md:263–291（四补例原文）"],
+  "findings":[
+    {
+      "finding_id":"cross-c3-m115-object",
+      "definition_id":"m115",
+      "severity":"low",
+      "confidence":"high",
+      "kind":"受事概括比实际正文更确定",
+      "source_id":"5261281500071494",
+      "source_excerpt":"宁艺卓超话 ？？？SM你老冯已被我颗秒#宁艺卓合作舞台呢# ​",
+      "reason":"SM是被呼语点名的对象，但已被我颗秒的显式主语是你老冯。老冯究竟什么指代没有展开。摘要把整句改写成公司已被颗秒，将呼语对象等同于受事，超出正文。可以确认这是相关舞台抱怨中的攻击性夸张表达，不必补其具体被针对者，也不能将语言表达当真实伤害行为。",
+      "changes":[
+        {"field":"definition_reviews[id=m115].reading_summary","current_value":"颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。称公司已被颗秒是情绪化压倒比喻，不能断言现实攻击意图。","suggested_value":"颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。对SM表达不满时出现你老冯已被我颗秒的攻击性夸张句，老冯具体所指未明；不补为公司本身被击败，也不当真实伤害行动。"},
+        {"field":"definition_reviews[id=m115].evidence_reviews[source_id=5261281500071494].reason","current_value":"问合作舞台并向SM发不满，说已被我颗秒，把击败比喻用于情绪发泄，非提供现实伤害行动。","suggested_value":"在合作舞台话题下向SM表达不满，并说你老冯已被我颗秒；可见攻击性夸张的情绪表达，但老冯所指未展开，不能把SM呼语直接当作被颗秒的受事，也不据此认定真实伤害行动。"}
+      ],
+      "unchanged_fields":["evidence reading=网络义","supports_sense_keys=[m115-figurative-overwhelm]","support_status=saved_context_support"],
+      "impact":"仅收窄受事指认措辞，不否定该词有非游戏夸张用法，不新增边。"
+    },
+    {
+      "finding_id":"cross-c3-m119-binding",
+      "definition_id":"m119",
+      "severity":"medium",
+      "confidence":"medium",
+      "kind":"同形缩写的单例义项绑定过具体",
+      "source_id":"5338126013697169",
+      "source_excerpt":"//@高雅兔子品鉴中:apt在0宣发的情况下大爆了，又在后续亲妈不管不顾地情况下用所有人都没想到的方式出圈了，甚至到了26年还能整出不少新活 这个apt把自己养得很好，我们都要像apt一样爱自己",
+      "reason":"这条确实拟人化评议apt的传播，但零宣发、大爆、出圈和亲妈不管不只用于歌曲；正文没有听唱跳、音乐或歌名线索。原reason已承认具体作品身份未核，却仍将本例绑m119-song，相当于借另外帖子明确音乐义推定同一指称。建议保留引用讨论而暂不绑具体歌曲义；这是保守消歧建议，不断言此处一定不是该歌曲。",
+      "changes":[
+        {"field":"definition_reviews[id=m119].evidence_reviews[source_id=5338126013697169].supports_sense_keys","current_value":["m119-song"],"suggested_value":[]},
+        {"field":"definition_reviews[id=m119].evidence_reviews[source_id=5338126013697169].reason","current_value":"把apt拟人说零宣发出圈、把自己养好，支持讨论娱乐作品传播的名称用法，但具体作品身份和宣发事实未核。","suggested_value":"把apt拟人说零宣发、大爆、出圈和把自己养好，能确认在评议某娱乐对象或现象的传播，但本句未给音乐/听唱跳线索，不能只因同拼写就绑定为其他帖的APT歌曲；保留指称未决，亦不核宣传事实。"},
+        {"field":"definition_reviews[id=m119].reading_summary","current_value":"本包明确说这首APT、反复APT唱段、每天听apt和跳APT，音乐/舞蹈对象是需要新增的独立义项。没有一例网络安全攻击上下文，不能从相同缩写断言音乐梗借自高级持续性威胁。两条粉圈短语中apt的所指不明。","suggested_value":"本包这首APT、反复APT唱段、每天听apt和跳APT提供音乐/舞蹈义依据。没有一例网络安全攻击上下文，不能由相同缩写断言音乐梗借自高级持续性威胁。另两条粉圈短语以及仅谈零宣发出圈的传播评论中，apt所指仍不足单独确认。"}
+      ],
+      "unchanged_fields":["evidence reading=引用讨论","m119-song sense保留","support_status=saved_context_support"],
+      "impact":"移除一条过具体的source→sense支持；其他这首/听/跳三个主例仍支持歌曲义，整体状态不变，没有关系需删除。"
+    }
+  ],
+  "reviewed_without_requested_changes":["m106","m107","m108","m109","m110","m111","m112","m113","m114","m116","m117","m118","m120"],
+  "checked_limits":["牛来、皇马超新星/盒马超盒算均按词界排除；未借普通语境证原口号。","中国人能飞有明确游戏接话与群体替换句，但旅行定位未脑补飞行项目。","阿玛特拉斯的捂眼动作未由文字补出，高雅人士舞蹈标签未一概判低俗。","m116/m117只在明确学腔调和游戏两句特别配音的叙述中保留成组引用；不确认电影、演员、首创年份或互为同义。","胖猫关键词广告没有被当社会事件证据，大胃袋的猫食量也不与胖猫直接近义。"],
+  "authorship_confirmation":{"confirmed_by":"本A会话，实际写作者本人确认","artifact":"artifacts/semantic-review-20261029/recovery-b121-135.json","proposal_pairs":[["m123","m116"],["m124","m002"],["m129","m045"]],"actual_author":"ai-A-original-proposal","note":"恢复15词及这3项提案确由本会话分批手写并编译，不是C会话；文件名前缀b不表示作者B。此为实际创作记录确认，不是本轮自审其语义内容。"},
+  "work_limits":"本轮只新增交叉复核记录；未修改被审稿、A稿、本人恢复稿或父稿；无网络/媒体访问，无新关系。"
+}

@@ -1,0 +1,14 @@
+[
+  {"definition_id":"m001","contains_any":["说话","回复","模板","聊天"],"max_contexts":4,"purpose":"核查机械言行义，排除游戏电脑和技术术语"},
+  {"definition_id":"m005","contains_any":["人","人生","生活","模板","说话"],"max_contexts":4,"purpose":"核查人的模板化义，不能只取预制菜字面命中"},
+  {"definition_id":"m002","contains_any":["唐完了","唐氏","你真唐","太唐","唐人"],"max_contexts":4,"purpose":"寻找限定义项证据，同时注意唐人也可能正常指称"},
+  {"definition_id":"m004","contains_any":["安卓人","苹果人","高端","低端","阶层"],"max_contexts":4,"purpose":"核查阶层评价与对该标签的讨论，排除单纯系统和游戏服区"},
+  {"definition_id":"m045","contains_any":["傻","辱骂","谐音","你个","是个","兵种"],"max_contexts":4,"purpose":"核查粗口替代或元语言讨论，电竞选手不是粗口证据"},
+  {"definition_id":"m049","contains_any":["老板","上班","打工","牛马","职场"],"max_contexts":4,"purpose":"核查劳动处境自嘲，游戏内劳作仍需区分"},
+  {"definition_id":"m028","also_matches_definition_ids":["m049"],"max_contexts":4,"purpose":"查看牛马与帕鲁同帖的实际指称；同帖本身不证明近义"},
+  {"definition_id":"m083","also_matches_definition_ids":["m084"],"max_contexts":4,"purpose":"核查先拒后接受是否属于自我打脸，保留普通字面反例"},
+  {"definition_id":"m055","also_matches_definition_ids":["m148"],"max_contexts":4,"purpose":"核查挖野菜与恋爱过度牺牲的具体对应关系"},
+  {"definition_id":"m073","also_matches_definition_ids":["m135"],"max_contexts":4,"purpose":"查看失败表达的局部可替换性；不推导共同来源"},
+  {"definition_id":"m133","also_matches_definition_ids":["m139"],"max_contexts":4,"purpose":"核查引用或二创语境，不用同帖替代节目来源核验"},
+  {"definition_id":"m116","also_matches_definition_ids":["m117"],"max_contexts":4,"purpose":"核查成组引用，影片和人物仍需独立来源"}
+]

@@ -1,0 +1,447 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "definition_ids": [
+    "m126",
+    "m127",
+    "m128",
+    "m129",
+    "m130"
+  ],
+  "review_metadata": {
+    "scope": "恢复研读第二批；m126确为0候选，未虚构空缺用例。",
+    "primary_context_instances_read": 24,
+    "supplementary_context_instances_read": 0,
+    "sampling_limit": "数量是机械候选实例，不代表网络义出现率；无证不等于语言中不存在。"
+  },
+  "definition_reviews": [
+    {
+      "id": "m126",
+      "reading_summary": "本包冻结字面命中0、candidate_contexts空。仅能分析原表把宫斗剧情泛化为现实心机的主张，不能认定整句换我我也宫斗已在职场/校园普遍使用，也无法验证约2022形成。",
+      "senses": [
+        {
+          "key": "literal_frame",
+          "meaning": "换我我也表示置身同一条件时愿作相同行为；宫斗指宫廷争斗叙事",
+          "usage_function": "对剧情/处境的假设认同，构词解释非实证用例"
+        },
+        {
+          "key": "network",
+          "meaning": "原表声称用宫斗话术调侃现实社交中的心机应对",
+          "usage_function": "认同、自嘲、戏谑；当前未证"
+        }
+      ],
+      "boundary_notes": [
+        "0候选不意味着该表达不存在，只表示当前冻结别名检索没有可读实例。",
+        "不得拿别处只有宫斗二字的正文冒充整句例证。",
+        "换我我也的认同可能仍针对古装剧情，不能从短语字面直接跳到职场泛化。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "区分宫斗一词的基础义与换我我也宫斗整句的假设认同框架。",
+          "reason": "原表只定义中心名词，不能代替整句释义。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "将职场、校园、社交泛化全部保留为待核提案。",
+          "reason": "本包没有任何语境，不能认证适用域。"
+        },
+        {
+          "field": "period",
+          "proposal": "约2022标为原表未核时间。",
+          "reason": "无实际例句或源流资料。"
+        }
+      ],
+      "evidence_reviews": [],
+      "support_status": "unresolved",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m127",
+      "reading_summary": "奶茶饮用本义之外，本包确有免单营销标签、情侣内容标题、对季节浪漫消费的批评和第一碗狗粮的玩笑对照。证据支持季节消费仪式/关怀符号被引用讨论，不证明首创红包金额、从情侣扩展的先后或必为烂梗。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "秋季喝的第一杯奶茶",
+          "usage_function": "饮品与时序描述"
+        },
+        {
+          "key": "ritual",
+          "meaning": "把秋天首杯奶茶作为关心、浪漫或被惦记的季节性符号",
+          "usage_function": "亲密仪式、玩笑与价值评议"
+        },
+        {
+          "key": "marketing",
+          "meaning": "作为固定活动名/营销话题使用的秋季奶茶表达",
+          "usage_function": "推广、内容标签、吸引注意"
+        },
+        {
+          "key": "content_title",
+          "meaning": "将固定表达用作视频等内容标题",
+          "usage_function": "内容命名/引述；不证明实际赠饮或商业投放"
+        }
+      ],
+      "boundary_notes": [
+        "单独带热门标签不证明正文谈情侣送奶茶，更不能证明作者实际收到了饮品。",
+        "被指廉价或过度营销是说话者评价，不把消费价格决定浪漫价值当客观定义。",
+        "与奶茶相关的胖/恋爱脑标签不可凭话题共现连边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "period",
+          "proposal": "2020-09-01与机制中的秋分前后不一致，均先标待核，不编造精确首次日期。",
+          "reason": "表内时间粒度及节点矛盾，晚期候选无法裁定。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "52元红包、首次热搜及传播先后需原始资料；烂梗评价与语义说明分离。",
+          "reason": "当前支持营销与浪漫符号被使用/批评，不支持整条历史叙事。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227863550200448",
+          "reading": "引用讨论",
+          "reason": "固定话题与淘宝闪购奶茶免单并列，支持营销标签，不证明实际第一杯饮用。",
+          "supports_sense_keys": [
+            "marketing"
+          ]
+        },
+        {
+          "source_id": "5260731547390217",
+          "reading": "引用讨论",
+          "reason": "列为双人vlog标题，关联CP内容，但标题本身不证明送奶茶情节。",
+          "supports_sense_keys": [
+            "content_title"
+          ]
+        },
+        {
+          "source_id": "5281780850494396",
+          "reading": "引用讨论",
+          "reason": "绘本推广末尾附与主体无关的奶茶标签；仅记录话题标签使用，不凭此确定具体投放动机或赠饮仪式。",
+          "supports_sense_keys": [
+            "marketing"
+          ]
+        },
+        {
+          "source_id": "5313441109642085",
+          "reading": "本义",
+          "reason": "秋天的第一杯奶茶12345只是用户名，正文调侃萌物。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5338098997139117",
+          "reading": "网络义",
+          "reason": "没喝首杯奶茶却吃首碗狗粮，借季节期待对照围观情侣甜蜜，兼有食品字面双关。",
+          "supports_sense_keys": [
+            "ritual",
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5358031598523057",
+          "reading": "引用讨论",
+          "reason": "将奶茶列为国产浪漫并嫌便宜，直接评议这一浪漫消费符号，而非单记饮食。",
+          "supports_sense_keys": [
+            "ritual"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m128",
+      "reading_summary": "已见猪妞小课堂的夹子音套话模仿、猪妞表情包称名、萌称与账户名；没有明确把任意会玩梗者都叫猪妞的例子。AI生成荷兰猪、翅膀、火鸡面等具体角色源流未由正文确认。",
+      "senses": [
+        {
+          "key": "affectionate",
+          "meaning": "以猪妞/小猪妞亲昵地称某人或萌物",
+          "usage_function": "亲近、萌化称呼，具体对象依语境"
+        },
+        {
+          "key": "meme_character",
+          "meaning": "猪妞作为表情包形象或小课堂套话的名称",
+          "usage_function": "引用、模仿、粉丝喜爱"
+        },
+        {
+          "key": "generic_person",
+          "meaning": "原表声称泛指脑洞大、会玩梗的抽象达人",
+          "usage_function": "人物风格标签；本包未证"
+        }
+      ],
+      "boundary_notes": [
+        "称萌不等于证明AI制作、荷兰猪物种或特定创作者。",
+        "本包首例是梗列表，只支持各个被举例表达出现，不证明它们同源或互相衍生。",
+        "小猪妞未必女性、真人或幼猪，缺图不硬判。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "优先分开亲昵称呼、特定表情包/套话称名，抽象达人泛称保持待核。",
+          "reason": "没有任何明确行为描述可支持一概会玩梗的人标签。"
+        },
+        {
+          "field": "period",
+          "proposal": "约2025年11月不能作为所有猪妞梗首次出现；冻结元数据2025-10-29已有猪妞小课堂模仿记录。",
+          "reason": "source 5227028635717958日期已读；它仅给该套话不晚于此时的记录，不证明同一AI角色首创日期。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "AI荷兰猪、翅膀、仙女下凡、火鸡面等细节逐项待核。",
+          "reason": "六例正文未给相应图像或生产来源，不以原表补图。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227028635717958",
+          "reading": "引用讨论",
+          "reason": "家长列孩子常模仿猪妞小课堂并说明夹子音，确有套话引用；多个梗并列不代表同源。",
+          "supports_sense_keys": [
+            "meme_character"
+          ]
+        },
+        {
+          "source_id": "5250066248896415",
+          "reading": "网络义",
+          "reason": "新年朋友@名单中猪妞榜为亲昵社交分组，未描述脑洞/AI角色。",
+          "supports_sense_keys": [
+            "affectionate"
+          ]
+        },
+        {
+          "source_id": "5282675493702267",
+          "reading": "不足以判断",
+          "reason": "仅我家小猪妞，可见亲昵措辞但对象可能人、宠物或角色，不能定具体扩展。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5304786102521706",
+          "reading": "引用讨论",
+          "reason": "明确最喜欢的猪妞表情包、支持制图原创，支持图像名称；未见原图不判AI或物种。",
+          "supports_sense_keys": [
+            "meme_character"
+          ]
+        },
+        {
+          "source_id": "5338106662491407",
+          "reading": "网络义",
+          "reason": "好可爱、喜欢猪妞、圆咕隆咚的狗构成萌物称呼，文本所用物种也不统一，不能锁荷兰猪。",
+          "supports_sense_keys": [
+            "affectionate"
+          ]
+        },
+        {
+          "source_id": "5358057031734028",
+          "reading": "本义",
+          "reason": "东北猪妞饲养员为转发用户名，结尾另一话题与其词义无关。",
+          "supports_sense_keys": []
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m129",
+      "reading_summary": "六条与A组m045候选相同，已按本包独立复读：五条是电竞选手名称/相关话题，一条是蒲公英种子的伞状飞行比喻，没有明确粗口替写。不能因表内把别名说成侮辱就污名化正常使用。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "空降兵兵种及借伞下降/飘飞的常规形象比喻",
+          "usage_function": "军事或文学描写"
+        },
+        {
+          "key": "player",
+          "meaning": "电竞选手伞兵/Paraboy的网名",
+          "usage_function": "人物、赛事、粉丝话题"
+        },
+        {
+          "key": "network",
+          "meaning": "原表声称作为SB/傻逼的语音或首字母关联替写",
+          "usage_function": "侮辱替称；本包未证"
+        }
+      ],
+      "boundary_notes": [
+        "蒲公英小伞兵是中性/浪漫比喻，不是所有比喻都为网络粗口。",
+        "电竞选手名字可出现在攻击帖子，但仍需证明被用作粗口而非专名。",
+        "疾病/兵种等来源风险与一次用例是否有害要分开。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "增加选手专名和正常比喻排除项，粗口义列待核分支。",
+          "reason": "全部六例均可按正常指称理解。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "不把规避敏感词认作唯一已证动机；多方批评需具体报道。",
+          "reason": "没有原帖在解释创制动机，也未在本轮访问外部报道。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227956169346894",
+          "reading": "本义",
+          "reason": "伞兵paraboy超话附日期，选手专名。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5261271524967850",
+          "reading": "本义",
+          "reason": "蒲公英的小伞兵将空中旅行，是种子飘飞的文学比喻。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5282680955732639",
+          "reading": "本义",
+          "reason": "伞兵廿四驭风行为人物生日式话题，未见粗口句法；与同包选手话题一致。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5304785579806172",
+          "reading": "本义",
+          "reason": "JDG伞兵联赛淘汰破2900及恭喜，赛事战绩和选手名。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5338119643861234",
+          "reading": "本义",
+          "reason": "paraboy超话夸乖、呆萌，仍为选手指称。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5358057817380023",
+          "reading": "本义",
+          "reason": "paraboy超话和日期名，正常粉丝记录。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": [
+        {
+          "target_id": "m045",
+          "type": "duplicate_entry",
+          "source_sense": "network",
+          "target_sense": "network",
+          "claim": "m129与m045重复记载伞兵的粗口替写主张。",
+          "rationale": "名称和原表当前义一致，且同包六源完全重叠；只说明资料重复，不能用重复提升粗口义证据。",
+          "catalog_basis": [
+            "m129.name: 伞兵",
+            "m129.current_meaning: 被部分网友用作\"傻逼\"的谐音替代，带有侮辱性和贬义，因污名化军人兵种已被多方批评。",
+            "m129.mechanism: 部分网民为规避敏感词，用\"伞兵\"代替\"傻逼\"，属于侮辱性谐音替代词，因污名化军人兵种而引发争议和批评。",
+            "m045.name: 伞兵",
+            "m045.current_meaning: 特定网络语境中借“SB”缩写替代粗口“傻逼”以规避审查；因严重污名化军人荣誉，经专项整治后已大幅减少，但仍有零星变体遗留。",
+            "m045.mechanism: 借拼音首字母缩写“SB”的巧合，将受人尊敬的军事兵种名称异化为粗口替代词。"
+          ],
+          "source_ids": [],
+          "external_urls": [],
+          "counterexample_or_limit": "候选语境支持选手/文学比喻，不支持该粗口义；不自动合并所有专名、本义和侮辱义。",
+          "confidence": "high",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "m130",
+      "reading_summary": "两例奥利给直接与加油互释，支持鼓励义；两例实际上是人物奥利+介词给跨词命中，一例用户名，一例所指不明。样本没有标题写法奥里给本身，不能仅靠alias表确认所有变写同源。",
+      "senses": [
+        {
+          "key": "network",
+          "meaning": "奥利给作为加油、给力的鼓励表达",
+          "usage_function": "自勉、祝愿、打气"
+        },
+        {
+          "key": "name_boundary",
+          "meaning": "人物名奥利与给字偶然相邻形成奥利给字串",
+          "usage_function": "普通人物叙事，不是独立表达"
+        }
+      ],
+      "boundary_notes": [
+        "奥利给淑元发微信应切为奥利/给淑元，不是喊加油。",
+        "本轮实际见奥利给拼写；奥里给、奥力给的使用和形式关系不可只凭表内别名证明。",
+        "不得从末尾给字连到m100给的gay/口头禅义。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "name",
+          "proposal": "显示实际样本写法奥利给，奥里给作为原表变写待核并保留原记录。",
+          "reason": "六个候选均由奥利给别名命中，没有奥里给正文例。"
+        },
+        {
+          "field": "original_meaning",
+          "proposal": "给力哦倒装与拳皇音译分为互相竞争的待核来源说法，不能合并为确定原义。",
+          "reason": "本轮只证明鼓励用法，没有对应原语音、游戏原片或主播首创资料。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "黄春生传播、主流媒体引用和2019节点标明未外核。",
+          "reason": "加油例不能反推特定传播者及起始年份。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227852230295928",
+          "reading": "不足以判断",
+          "reason": "牛牛奥利给迷你小黄油短句对象不明，可能游戏话题或玩笑，不能确定鼓励。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5250014001497456",
+          "reading": "网络义",
+          "reason": "怀孕生娃带娃后自勉明年继续加油奥利给，直接支持鼓励义。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5271358470883089",
+          "reading": "网络义",
+          "reason": "加油加油转发回应奥利给，为同一鼓励功能的显式呼应。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5293496179363904",
+          "reading": "本义",
+          "reason": "小方奥利给是用户名，正文讨论收藏检索，并非喊口号。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5326882193020794",
+          "reading": "本义",
+          "reason": "奥利给淑元送奖杯/颁奖后解释奥利安抚淑元，确认奥利是人名，给为动作介词/动词。",
+          "supports_sense_keys": [
+            "name_boundary"
+          ]
+        },
+        {
+          "source_id": "5358056672332008",
+          "reading": "本义",
+          "reason": "奥利给他发微信与后文奥利离开照应，为人名+给，不是鼓励词。",
+          "supports_sense_keys": [
+            "name_boundary"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    }
+  ]
+}

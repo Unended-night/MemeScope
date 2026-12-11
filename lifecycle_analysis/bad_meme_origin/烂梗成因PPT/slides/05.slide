@@ -1,0 +1,35 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    <Box style={{ position: 'absolute', top: 36, left: 56, right: 56, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 14, color: '#3D7BD9', letterSpacing: 1 }}>03 · 怎么出现</Text>
+      <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>贴标签和玩谐音的词最容易变质</Text>
+      <Box style={{ width: 1168, height: 1, background: '#1E4FA8' }} />
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 130, left: 56, width: 570, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>词表自带分类 · 恶意率</Text>
+      <Box style={{ height: 356, padding: 6, border: '1px solid #D6DCE5', borderRadius: 8 }}>
+        <Image src="assets/chart_category.png" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 130, right: 56, width: 570, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>成因机制 · 加权恶意率</Text>
+      <Box style={{ height: 356, padding: 6, border: '1px solid #D6DCE5', borderRadius: 8 }}>
+        <Image src="assets/chart_mechanism.png" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 522, left: 56, right: 56, height: 96, padding: 16, background: '#E8EFF8', borderRadius: 8, flexDirection: 'column', justifyContent: 'center', gap: 6 }}>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.45 }}>
+        身份与群体标签（26.3%）、谐音与缩写（26.2%）恶意率最高；<span style={{ fontWeight: 'bold', color: '#C0392B' }}>贬损污名型 30.3%</span> 约为事件二创型 15.4% 的 2 倍。
+      </Text>
+      <Text style={{ fontSize: 16, color: '#4A5568' }}>骂人型靠攻击语义变质，事件型靠爆发复读传播——两条不同路径。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 632, left: 56, right: 56, height: 44, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 烂梗成因分析</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>05</Text>
+    </Box>
+  </Box>
+</Slide>

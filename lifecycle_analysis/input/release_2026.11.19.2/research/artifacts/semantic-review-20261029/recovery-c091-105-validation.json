@@ -1,0 +1,273 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "result": "passed",
+  "validation_kind": "structural_source_binding_not_semantic_accuracy",
+  "definition_ids": [
+    "m091",
+    "m092",
+    "m093",
+    "m094",
+    "m095",
+    "m096",
+    "m097",
+    "m098",
+    "m099",
+    "m100",
+    "m101",
+    "m102",
+    "m103",
+    "m104",
+    "m105"
+  ],
+  "counts": {
+    "primary_context_instances": 90,
+    "primary_unique_source_ids": 90,
+    "primary_full_frozen_body_instances": 76,
+    "primary_excerpt_only_instances": 14,
+    "supplementary_context_instances": 0,
+    "supplementary_unique_source_ids": 0,
+    "all_unique_source_ids": 90,
+    "within_packet_duplicate_source_ids": {},
+    "relation_candidates": 0,
+    "support_status_counts": {
+      "saved_context_support": 9,
+      "unresolved": 2,
+      "catalog_only": 4
+    },
+    "reading_counts": {
+      "本义": 26,
+      "引用讨论": 10,
+      "不足以判断": 37,
+      "网络义": 17
+    }
+  },
+  "by_definition": {
+    "m091": {
+      "name": "与民同乐",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 4,
+      "excerpt_only_instances": 2,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "本义": 2,
+        "引用讨论": 1,
+        "不足以判断": 1,
+        "网络义": 2
+      }
+    },
+    "m092": {
+      "name": "福瑞",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 6,
+      "excerpt_only_instances": 0,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "不足以判断": 4,
+        "网络义": 2
+      }
+    },
+    "m093": {
+      "name": "老八",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 6,
+      "excerpt_only_instances": 0,
+      "support_status": "unresolved",
+      "reading_counts": {
+        "本义": 1,
+        "不足以判断": 5
+      }
+    },
+    "m094": {
+      "name": "烧心",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 5,
+      "excerpt_only_instances": 1,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "本义": 3,
+        "不足以判断": 1,
+        "引用讨论": 1,
+        "网络义": 1
+      }
+    },
+    "m095": {
+      "name": "野生狗奶",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 5,
+      "excerpt_only_instances": 1,
+      "support_status": "unresolved",
+      "reading_counts": {
+        "引用讨论": 2,
+        "不足以判断": 4
+      }
+    },
+    "m096": {
+      "name": "嘉豪",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 6,
+      "excerpt_only_instances": 0,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "不足以判断": 4,
+        "网络义": 1,
+        "引用讨论": 1
+      }
+    },
+    "m097": {
+      "name": "嘉欣",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 6,
+      "excerpt_only_instances": 0,
+      "support_status": "catalog_only",
+      "reading_counts": {
+        "本义": 4,
+        "不足以判断": 2
+      }
+    },
+    "m098": {
+      "name": "我的刀盾",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 6,
+      "excerpt_only_instances": 0,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "引用讨论": 3,
+        "网络义": 1,
+        "不足以判断": 2
+      }
+    },
+    "m099": {
+      "name": "虾头",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 4,
+      "excerpt_only_instances": 2,
+      "support_status": "catalog_only",
+      "reading_counts": {
+        "本义": 6
+      }
+    },
+    "m100": {
+      "name": "给",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 3,
+      "excerpt_only_instances": 3,
+      "support_status": "catalog_only",
+      "reading_counts": {
+        "本义": 4,
+        "不足以判断": 2
+      }
+    },
+    "m101": {
+      "name": "mj",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 6,
+      "excerpt_only_instances": 0,
+      "support_status": "catalog_only",
+      "reading_counts": {
+        "不足以判断": 3,
+        "本义": 3
+      }
+    },
+    "m102": {
+      "name": "我超威",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 6,
+      "excerpt_only_instances": 0,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "本义": 1,
+        "网络义": 2,
+        "不足以判断": 3
+      }
+    },
+    "m103": {
+      "name": "尊嘟假嘟",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 4,
+      "excerpt_only_instances": 2,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "引用讨论": 1,
+        "网络义": 4,
+        "不足以判断": 1
+      }
+    },
+    "m104": {
+      "name": "雷霆",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 4,
+      "excerpt_only_instances": 2,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "本义": 1,
+        "引用讨论": 1,
+        "不足以判断": 2,
+        "网络义": 2
+      }
+    },
+    "m105": {
+      "name": "雨姐",
+      "primary_instances": 6,
+      "full_frozen_body_instances": 5,
+      "excerpt_only_instances": 1,
+      "support_status": "saved_context_support",
+      "reading_counts": {
+        "网络义": 2,
+        "不足以判断": 3,
+        "本义": 1
+      }
+    }
+  },
+  "checks": {
+    "exact_15_ids_in_packet_and_part_order": true,
+    "all_90_candidates_have_individual_reasons": true,
+    "every_primary_source_id_matches_packet_in_order": true,
+    "all_readings_statuses_and_sense_references_valid": true,
+    "all_original_definitions_preserved_in_bindings": true,
+    "all_source_urls_timestamps_and_precision_bound": true,
+    "shanghai_dates_and_corpus_window_checked": true,
+    "76_full_frozen_body_hashes_match": true,
+    "90_excerpt_hashes_lengths_offsets_and_literal_matches_checked": true,
+    "case_preserved_literal_alias_comparison_checked": true,
+    "read_range_manifest_covers_all_2089_packet_lines": true,
+    "supplementary_arrays_empty": true,
+    "relation_arrays_empty": true,
+    "no_external_evidence_claimed": true,
+    "saved_context_support_has_at_least_one_supported_network_reading": true,
+    "all_input_hashes_unchanged": true,
+    "final_json_roundtrip_equal": true
+  },
+  "status_by_definition": {
+    "m091": "saved_context_support",
+    "m092": "saved_context_support",
+    "m093": "unresolved",
+    "m094": "saved_context_support",
+    "m095": "unresolved",
+    "m096": "saved_context_support",
+    "m097": "catalog_only",
+    "m098": "saved_context_support",
+    "m099": "catalog_only",
+    "m100": "catalog_only",
+    "m101": "catalog_only",
+    "m102": "saved_context_support",
+    "m103": "saved_context_support",
+    "m104": "saved_context_support",
+    "m105": "saved_context_support"
+  },
+  "source_sha256": {
+    "artifacts/semantic-review-20261029/packet-m091-m105.json": "284ef0e91402b7e2599a38a901dc914435e7ccae6590172b8ed5479fc1e24ae3",
+    "artifacts/semantic-review-20261029/REVIEW_PROTOCOL.md": "acadfa36f5c095d3a0eacee63c1e716b7802b038a33fc189f1cc001dc95e9be0",
+    "artifacts/semantic-review-20261029/recovery-c091-105-part1.json": "9d68dc2466de4c0cad2e740bd440d43d84b630c25342505375a4c5f5e6ade911",
+    "artifacts/semantic-review-20261029/recovery-c091-105-part2.json": "c36b6d1b66ffb2bdacd6814ad66a3ced9393f5b479d7ed53d5acde0589e9a932",
+    "artifacts/semantic-review-20261029/recovery-c091-105-part3.json": "3537e1568f28ef89a4d38fdad06ac27d4285791b10594e656029a3e985bbd7dd",
+    "artifacts/semantic-review-20261029/recovery-c091-105-merge-check.py": "3c2827c082a36b3e13e6bc7aa73e3e2ff01c9687e2135966201b652722b71609"
+  },
+  "final_artifact": "artifacts/semantic-review-20261029/recovery-c091-105.json",
+  "final_sha256": "97fd0dc4bf77cd029f44bd6382b96d1fd984870dfeac25e1c11b0820e0ef6471",
+  "limitations": [
+    "机械检查验证覆盖和绑定，不证明AI语义判断准确率；阅读区间清单是本agent实际阅读记录，非机器代读证明。",
+    "14条部分摘录只绑定已显示部分的哈希与原包冻结正文哈希，不声称已读取未显示部分。",
+    "90唯一源仅为本批计数，跨批次重复源另需全项目去重。",
+    "输出用独占新建，不修改任何输入或已有成果。"
+  ]
+}

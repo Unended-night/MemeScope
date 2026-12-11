@@ -1,0 +1,29 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>整体传播趋势：先升后降</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ width: '100%', height: '300px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 10, flexDirection: 'column', justifyContent: 'center' }}>
+      <Image src="assets/overall_trend.png" style={{ width: '100%', height: '275px', objectFit: 'contain' }} />
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 20, height: '118px', marginTop: 14 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 14, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1E4FA8' }}>峰值一致</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.4 }}>四种口径的聚合曲线都在 2026-06 达峰，总体形态稳健。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 14, flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#D9534F' }}>绝对量有偏</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.4 }}>原始计数在 2026-08 抬升，校正后未同步，说明采样结构影响该月读数。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 512, width: '100%', height: '56px', background: '#E8EFF8', borderRadius: 8, padding: '11px 20px' }}>
+      <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>判断：趋势可以说“先升后降、中段达峰”；不宜把某月绝对量直接解释成“更热”。</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>05 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

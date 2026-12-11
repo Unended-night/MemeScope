@@ -1,0 +1,965 @@
+{
+  "format": "compiler-parent-final-v2-independent-checks",
+  "success": true,
+  "staging_only": true,
+  "published": false,
+  "semantic_accuracy_measured": false,
+  "controlled_three_role_replacement_verified": true,
+  "patch_checks": [
+    {
+      "definition_id": "m071",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m071",
+      "field_path": [
+        "proposed_corrections",
+        0
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "senses",
+        2
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "reading"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "supports_sense_keys"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        1,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        4,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "evidence_reviews",
+        5,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m072",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reading"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "supports_sense_keys"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "support_status"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "proposed_corrections",
+        1,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m074",
+      "field_path": [
+        "proposed_corrections",
+        0,
+        "proposal"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m075",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m012",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m012",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m016",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m055",
+      "field_path": [
+        "evidence_reviews",
+        8,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m073",
+      "field_path": [
+        "support_status"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m073",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m073",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m033",
+      "field_path": [
+        "senses",
+        1,
+        "meaning"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m031",
+      "field_path": [
+        "senses",
+        1,
+        "meaning"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m031",
+      "field_path": [
+        "senses",
+        1,
+        "usage_function"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m068",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m123",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m115",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m115",
+      "field_path": [
+        "evidence_reviews",
+        1,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m119",
+      "field_path": [
+        "evidence_reviews",
+        4,
+        "supports_sense_keys"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m119",
+      "field_path": [
+        "evidence_reviews",
+        4,
+        "reason"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    },
+    {
+      "definition_id": "m119",
+      "field_path": [
+        "reading_summary"
+      ],
+      "original_before_matches": true,
+      "compiled_after_matches": true
+    }
+  ],
+  "prior_32_changes_preserved": true,
+  "v2_v3_byte_equivalence": {
+    "parent-review-a-adjudicated-v3.json": {
+      "whole_json_identical": true,
+      "only_crlf_to_lf_changed": true
+    },
+    "parent-review-121-135-adjudicated-v3.json": {
+      "whole_json_identical": true,
+      "only_crlf_to_lf_changed": true
+    }
+  },
+  "targeted_m115_m119_checks": {
+    "m115": {
+      "source_id": "5261281500071494",
+      "reading": "网络义",
+      "supports_sense_keys": [
+        "m115-figurative-overwhelm"
+      ],
+      "reason": "在合作舞台话题下向SM表达不满，并说你老冯已被我颗秒；可见攻击性夸张的情绪表达，但老冯所指未展开，不能把SM呼语直接当作被颗秒的受事，也不据此认定真实伤害行动。",
+      "reading_summary": "颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。对SM表达不满时出现你老冯已被我颗秒的攻击性夸张句，老冯具体所指未明；不补为公司本身被击败，也不当真实伤害行动。",
+      "unchanged_support_status": "saved_context_support",
+      "evidence_id": "ctx-9f9120f67595d26c2360525f2e8d5c248dc90876af10a29834acdb45fb96eb6e"
+    },
+    "m119": {
+      "source_id": "5338126013697169",
+      "reading": "引用讨论",
+      "supports_sense_keys": [],
+      "reason": "把apt拟人化，说它零宣发、大爆、出圈和把自己养好；可见在评论传播表现，但apt具体所指未明。正文没有音乐/听唱跳线索，不能只因同拼写绑定为另帖APT歌曲；保留指称未决，也不据此核实宣传事实。",
+      "reading_summary": "本包这首APT、反复APT唱段、每天听apt和跳APT提供音乐/舞蹈义依据。没有一例网络安全攻击上下文，不能由相同缩写断言音乐梗借自高级持续性威胁。另两条粉圈短语以及仅谈零宣发出圈的传播评论中，apt所指仍不足单独确认。",
+      "unchanged_support_status": "saved_context_support",
+      "evidence_id": "ctx-4dceb93e2a178bf22aac4b09ddb79fd6133199db5f72c5d35557c956d34f300e"
+    }
+  },
+  "changed_final_reading_rows": [
+    [
+      "m115",
+      "5261281500071494"
+    ],
+    [
+      "m119",
+      "5338126013697169"
+    ]
+  ],
+  "m117_resolution_identity_rebind": {
+    "old_variant_id": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+    "new_variant_id": "reading-065023acbe28dc995953412d935fe81e40eb9720f98b646ea408aea8cf530fd5",
+    "field": "evidence_reviews",
+    "position": 5,
+    "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+    "raw_reading_and_evidence_unchanged": true
+  },
+  "all_24_decisions_unchanged": true,
+  "all_23_original_proposals_preserved": true,
+  "all_150_final_attachments_exact": true,
+  "attachment_checks": {
+    "m013": {
+      "name": "飞舞",
+      "requested_refs": [
+        "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e"
+      ],
+      "inline_ids": [
+        "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e"
+      ],
+      "compiled_ids": [
+        "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e"
+      ]
+    },
+    "m023": {
+      "name": "绿茶",
+      "requested_refs": [
+        "wiktionary-green-tea"
+      ],
+      "inline_ids": [],
+      "compiled_ids": [
+        "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417"
+      ]
+    },
+    "m024": {
+      "name": "白莲花",
+      "requested_refs": [
+        "wiktionary-white-lotus"
+      ],
+      "inline_ids": [],
+      "compiled_ids": [
+        "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2"
+      ]
+    },
+    "m041": {
+      "name": "超雄",
+      "requested_refs": [
+        "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145"
+      ],
+      "inline_ids": [
+        "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145"
+      ],
+      "compiled_ids": [
+        "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145"
+      ]
+    },
+    "m068": {
+      "name": "绿茶",
+      "requested_refs": [
+        "wiktionary-green-tea"
+      ],
+      "inline_ids": [],
+      "compiled_ids": [
+        "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417"
+      ]
+    },
+    "m069": {
+      "name": "白莲花",
+      "requested_refs": [
+        "wiktionary-white-lotus"
+      ],
+      "inline_ids": [],
+      "compiled_ids": [
+        "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2"
+      ]
+    },
+    "m073": {
+      "name": "寄",
+      "requested_refs": [
+        "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+        "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+      ],
+      "inline_ids": [
+        "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+        "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+      ],
+      "compiled_ids": [
+        "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+        "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+      ]
+    }
+  },
+  "relation_checks": [
+    {
+      "id": "rel-p01",
+      "source": "m002",
+      "target": "m124",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m002",
+        "catalog:m124"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p02",
+      "source": "m007",
+      "target": "m019",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-ec1ee8b4a0162d009ff692b4a3ef62199eec99bc2a8b4423307fa1c3c6bcd1cf",
+        "ctx-4700009f7217af26d677d9799c39aab6999751dd409089811d86b2422fab3af5",
+        "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+        "catalog:m007",
+        "catalog:m019"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p03",
+      "source": "m008",
+      "target": "m112",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m008",
+        "catalog:m112"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p04",
+      "source": "m016",
+      "target": "m071",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m016",
+        "catalog:m071"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p05",
+      "source": "m016",
+      "target": "m134",
+      "type": "construction_extension",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "address",
+      "evidence_ids": [
+        "ctx-a5ad5b7d0ab00ef18fef6745b7941f92aa257e6cb2db322f64f929212e8c06ef",
+        "catalog:m016",
+        "catalog:m134"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p06",
+      "source": "m018",
+      "target": "m051",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "affectionate",
+      "target_sense": "affectionate",
+      "evidence_ids": [
+        "ctx-13994b3ac6a0588b79e7ed052dad2206870c5aed14393756a019d6bd79090dac",
+        "ctx-9c4565d831367f1b43b2eb7e83e8b62088e77fe5ceec0831c4ae909f75164142",
+        "catalog:m018",
+        "catalog:m051"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p07",
+      "source": "m019",
+      "target": "m031",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+        "ctx-45a5158c0e84389187e4083e4dc6922ec449a340c0a18ba0308095d2c64932d9",
+        "ctx-0f0ecd18fe4dd49c4e9a0b6c2a98c2781eae281025c9f5ce8cc991ef3ae6fcd5",
+        "catalog:m019",
+        "catalog:m031"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p08",
+      "source": "m023",
+      "target": "m068",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m023",
+        "catalog:m068"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p09",
+      "source": "m023",
+      "target": "m024",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "catalog:m023",
+        "catalog:m024",
+        "ext-aa5b6d0cd4a4d0dc60f1b0599774b7bc56a3120c3cad5256eb1abdafb34b4417",
+        "ext-f9d8394b92bef65ab1dbdfb5f4edeeb016ad990cb175b4950011e45883b740f2"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p10",
+      "source": "m024",
+      "target": "m069",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m024",
+        "catalog:m069"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p11",
+      "source": "m026",
+      "target": "m087",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m026",
+        "catalog:m087"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p12",
+      "source": "m026",
+      "target": "m057",
+      "type": "near_meaning",
+      "status": "pending",
+      "source_sense": "network",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-72ef59f2d71f30c4ce8c7dc1e0903672d77972607a8361e1dbff632cbebcba00",
+        "ctx-dcc5cb32a65c54daa868247cd154d0f6c76db88fa5fb9af8e8c8580c68d6a64d",
+        "catalog:m026",
+        "catalog:m057"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p13",
+      "source": "m028",
+      "target": "m070",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m028",
+        "catalog:m070"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p14",
+      "source": "m029",
+      "target": "m067",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m029",
+        "catalog:m067"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p15",
+      "source": "m045",
+      "target": "m129",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m045",
+        "catalog:m129"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p16",
+      "source": "m148",
+      "target": "m055",
+      "type": "evaluative_application",
+      "status": "accepted",
+      "source_sense": "m148-romantic-sacrifice-label",
+      "target_sense": "network",
+      "evidence_ids": [
+        "ctx-677693b3a7363c0168a564f39e6b13d62dcfc2dabbbaf224ee02d754ba246e57",
+        "ctx-7abc98e0fbbf1929342f9abe8170f0459a7d7a64234461d409633b4d1831113d",
+        "ctx-05547b787c9c688ce532367d0fa869833ddc99ce54290cc39073a34cd310d0cc",
+        "ctx-b844a96b91fea1832a671ca655c87ef106c027160f77efc6f94af0d3298fd2ba",
+        "catalog:m148",
+        "catalog:m055"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p17",
+      "source": "m066",
+      "target": "m096",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m066",
+        "catalog:m096"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p18",
+      "source": "m083",
+      "target": "m084",
+      "type": "near_meaning",
+      "status": "accepted",
+      "source_sense": "m083-self-contradiction",
+      "target_sense": "m084-reversal",
+      "evidence_ids": [
+        "ctx-3815441bf499463cb1473ed6436967eb6ea46fea8c0221ee34da2224b12801d2",
+        "ctx-fbc3b43f7d7bb32483dd85831ab6b7ac94fa3e3b88d80463921349e72fc2a57c",
+        "catalog:m083",
+        "catalog:m084"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p19",
+      "source": "m116",
+      "target": "m117",
+      "type": "paired_quotation",
+      "status": "accepted",
+      "source_sense": "m116-quotation",
+      "target_sense": "m117-quotation",
+      "evidence_ids": [
+        "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+        "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+        "catalog:m116",
+        "catalog:m117"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p20",
+      "source": "m123",
+      "target": "m116",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m123",
+        "catalog:m116"
+      ],
+      "canonical_relation_id": null
+    },
+    {
+      "id": "rel-p21",
+      "source": "m123",
+      "target": "m117",
+      "type": "paired_quotation",
+      "status": "downgraded",
+      "source_sense": "quotation",
+      "target_sense": "m117-quotation",
+      "evidence_ids": [
+        "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+        "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+        "catalog:m123",
+        "catalog:m117"
+      ],
+      "canonical_relation_id": "rel-p19"
+    },
+    {
+      "id": "rel-p22",
+      "source": "m124",
+      "target": "m002",
+      "type": "duplicate_entry",
+      "status": "downgraded",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m124",
+        "catalog:m002"
+      ],
+      "canonical_relation_id": "rel-p01"
+    },
+    {
+      "id": "rel-p23",
+      "source": "m129",
+      "target": "m045",
+      "type": "duplicate_entry",
+      "status": "downgraded",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m129",
+        "catalog:m045"
+      ],
+      "canonical_relation_id": "rel-p15"
+    },
+    {
+      "id": "rel-p24",
+      "source": "m108",
+      "target": "m144",
+      "type": "duplicate_entry",
+      "status": "accepted",
+      "source_sense": null,
+      "target_sense": null,
+      "evidence_ids": [
+        "catalog:m108",
+        "catalog:m144"
+      ],
+      "canonical_relation_id": null
+    }
+  ],
+  "source_selector_instances": 21,
+  "relation_external_refs": 2,
+  "archive_posts_independently_streamed": 68964,
+  "archive_sources_verified": 832,
+  "saved_excerpts_verified": 840,
+  "catalog_records_verified": 150,
+  "external_content_ids_verified": 8,
+  "all_input_sha256_reverified": {
+    "scripts/compile_semantic_review.py": "17d6e47002ada09aeab38e06bf90b88897696859cef0ac27f037f00ec05ee11e",
+    "backend/semantic_review.py": "41d17fc9fd65fcacd8fad1a1617df80bc005dad14134b599b4bc6ec015b1f56c",
+    "artifacts/semantic-review-20261029/manifest.json": "aa0cf98891a4b4b44e2a434c36d2bb3fa494be4ee22ccfc1d04e3c1a4edbdf47",
+    "artifacts/semantic-review-20261029/catalog-frozen.json": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+    "artifacts/semantic-review-20261029/baseline-backend-store.py": "394be43354f28b5b45b839dbe31990e5eda0af9f3f5c6bd13aab5d5478eda80f",
+    "artifacts/semantic-review-20261029/baseline-frontend-src-Atlas.tsx": "57393531b6be04f7fa484e26ebb32a81519fc57f896a8bd6dbd3705067745b95",
+    "artifacts/semantic-review-20261029/baseline-scripts-build_catalog.py": "018db7fbf08b216a0f37d566364c8dfbb606dc543d2ddd6f05ea92c0b22d2bd9",
+    "artifacts/semantic-review-20261029/legacy-graph.json": "7835dc1406298e618ab04d2dfe69aafeedf7c744f2d84db3c83d2b986a72eef7",
+    "artifacts/semantic-review-20261029/packet-m001-m015.json": "b683ed6da9a79bc080cef87e3dcc047a8848eb5368e97c0ac2fc2a7e4f206c5c",
+    "artifacts/semantic-review-20261029/packet-m016-m030.json": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f",
+    "artifacts/semantic-review-20261029/packet-m031-m045.json": "94b86771eba0c5b11e6821584181683c335e25445c7a225834783b9f2befeaee",
+    "artifacts/semantic-review-20261029/packet-m046-m060.json": "b7028b79c34fbf4ba0edeb04df592e790c2d5a878621a38b1d5b527951e61102",
+    "artifacts/semantic-review-20261029/packet-m061-m075.json": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+    "artifacts/semantic-review-20261029/packet-m076-m090.json": "8356e0016809bc99f3f8f9a78f3af890305cf55a488213da278032ad85c51278",
+    "artifacts/semantic-review-20261029/packet-m091-m105.json": "284ef0e91402b7e2599a38a901dc914435e7ccae6590172b8ed5479fc1e24ae3",
+    "artifacts/semantic-review-20261029/packet-m106-m120.json": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+    "artifacts/semantic-review-20261029/packet-m121-m135.json": "e2edb499eec68be6c7e5a83c96bf887ca2f6af700344674bcd24ebf96fa39a37",
+    "artifacts/semantic-review-20261029/packet-m136-m150.json": "baa00c8424f9ec0e5fe4ca7da900f24840ddd2e4571aeb8ff3cc202e2e4c7f48",
+    "artifacts/semantic-review-20261029/definitions-index.md": "27cfcb370239b14da22ac1f46f2aa0400094f51c1a1ca6dcd7e728e0cd77c266",
+    "artifacts/semantic-review-20261029/packet-summary.json": "228ae089f3f9c110099175fc3a23abea5c2e64a9ec2f72818eab49006750a450",
+    "data/catalog.json": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+    "artifacts/semantic-review-20261029/parent-extra-contexts.json": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19",
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip": "5adfe9e963a66840d352034b537139db94c6b12a38b18c2df69fc818d2c38fd1",
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip!weibo-year/manifest.json": "2a87e5e4c45fd82ad5e6ea915d8e1813db9af1159a98da3b8ddc3cf4cc8ce453",
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip!weibo-year/annual-report.json": "ec0e79e45fbb1728bdbb8062ec56d268bc25e3c555a4016be827763734e8cc96",
+    "artifacts/weibo-year/20261027-164323-weibo-year.zip!weibo-year/posts.jsonl": "afd2d63d9a529f5187b604d6e503ba299403fa57ce392277e472c280978f177a",
+    "artifacts/semantic-review-20261029/compiler-review-replacements-v3.json": "dde662222bdd6a3e56d5f48bcf8e7285808375e0c24a12be8b3778864ff0546d",
+    "artifacts/semantic-review-20261029/review-a.json": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v3.json": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63",
+    "artifacts/semantic-review-20261029/parent-word-adjudication-v3.json": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66",
+    "artifacts/semantic-review-20261029/recovery-b121-135.json": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+    "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v3.json": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d",
+    "artifacts/semantic-review-20261029/recovery-b106-120.json": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+    "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687",
+    "artifacts/semantic-review-20261029/cross-a071-075-review.json": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+    "artifacts/semantic-review-20261029/cross-relations-c.json": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d",
+    "artifacts/semantic-review-20261029/cross-c076-120-part3.json": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd",
+    "artifacts/semantic-review-20261029/recovery-b076-090.json": "29736dad977a2d65b1fc2b4f909820068ad53ec12e61ff8c333aabdd2ec5c87b",
+    "artifacts/semantic-review-20261029/recovery-c091-105.json": "97fd0dc4bf77cd029f44bd6382b96d1fd984870dfeac25e1c11b0820e0ef6471",
+    "artifacts/semantic-review-20261029/parent-b136-150-part1.json": "d4b51622b8e16b6f274e30986777b6cac6da06a54c5dd8595195d4548794a1c1",
+    "artifacts/semantic-review-20261029/recovery-b141-150.json": "57c27129c7601bf02108b289b36965656e77bdcbc500b809120465c32c3dca92",
+    "artifacts/semantic-review-20261029/parent-relation-decisions-v1.json": "4d157993496c744f0f00a7edbf7b3d8d06c7ebb5be48f0e5306214844d52d5a2",
+    "artifacts/semantic-review-20261029/compiler-reading-resolution-parent-final-v2.json": "2eef01df7672e85080e72ff9f6f975b00e633071adfae7b834030b1d235f601b",
+    "artifacts/semantic-review-20261029/parent-sources.json": "830153fc242e7e0f02962906d7bd6376f19e0e3a755d7550639af4b09494e26c",
+    "artifacts/semantic-review-20261029/parent-sources-green-white.json": "7c3c023e66b5785d80d040e696de2066a88f3d7d604966e0bd0e6ae1f5184a26",
+    "artifacts/semantic-review-20261029/parent-extra-reading.md": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435"
+  },
+  "counts": {
+    "input_reading_rows": 929,
+    "input_evidence_reviews_rows": 917,
+    "input_top_level_supplementary_rows": 12,
+    "definitions": 150,
+    "expanded_reading_instances": 937,
+    "compiled_reading_instances": 936,
+    "unique_definition_source_pairs_including_pending": 936,
+    "base_definition_context_pairs_read": 884,
+    "additional_definition_context_pairs_read": 52,
+    "unique_read_source_ids": 832,
+    "read_sources_in_base": 800,
+    "read_sources_outside_base": 32,
+    "source_ids_with_multiple_excerpt_intervals": 8,
+    "unique_read_excerpt_ids": 840,
+    "exact_duplicate_reading_instances": 0,
+    "pending_source_conflicts": 0,
+    "resolved_source_conflicts": 1,
+    "candidate_proposals": 23,
+    "evidence_records": 998,
+    "accepted_relations": 20,
+    "compiled_relations": 24,
+    "relation_statuses": {
+      "accepted": 20,
+      "pending": 1,
+      "downgraded": 3
+    },
+    "reading_categories": {
+      "本义": 287,
+      "网络义": 372,
+      "引用讨论": 118,
+      "不足以判断": 159
+    }
+  },
+  "accepted_types": {
+    "duplicate_entry": 12,
+    "near_meaning": 5,
+    "construction_extension": 1,
+    "evaluative_application": 1,
+    "paired_quotation": 1
+  },
+  "tests": {
+    "run": 71,
+    "failures": 0,
+    "errors": 0,
+    "log": ".......................................................................\n----------------------------------------------------------------------\nRan 71 tests in 6.125s\n\nOK\n"
+  },
+  "file_sha256": {
+    "compiler-review-replacements-v3.json": "dde662222bdd6a3e56d5f48bcf8e7285808375e0c24a12be8b3778864ff0546d",
+    "compiler-staging-parent-final-v2.json": "efa93c331c08a5135d182d529c970467f59548c55d8573421d72f314081cf8dc",
+    "compiler-validation-parent-final-v2.json": "e57135f77aba7d36dd02ea05126f50eda8f13f8078432d1bbdf59f4f32c0b3bf",
+    "parent-word-adjudication-v3.json": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66",
+    "parent-relation-decisions-v1.json": "4d157993496c744f0f00a7edbf7b3d8d06c7ebb5be48f0e5306214844d52d5a2",
+    "compiler-reading-resolution-parent-final-v2.json": "2eef01df7672e85080e72ff9f6f975b00e633071adfae7b834030b1d235f601b",
+    "compiler-reading-resolution-parent-final-v2-remap-audit.json": "6d6fb2ffa6735f5662e883581e72e5e232ea35ca3fc0870acf4834b71c46faea"
+  },
+  "checker_sha256": "e30c21516fbf86a7f76593f85e7098d8d2e1208a20d75aa2f8d0357ef207d47a",
+  "limitations": [
+    "Mechanical verification is not a new semantic adjudication or accuracy measurement.",
+    "The original parent decisions and explicit external attachments were not modified.",
+    "No production write, publication authorization, service start, or restart was performed."
+  ]
+}

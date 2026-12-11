@@ -1,0 +1,3316 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "definition_ids": [
+    "m106",
+    "m107",
+    "m108",
+    "m109",
+    "m110",
+    "m111",
+    "m112",
+    "m113",
+    "m114",
+    "m115",
+    "m116",
+    "m117",
+    "m118",
+    "m119",
+    "m120"
+  ],
+  "review_metadata": {
+    "scope": "m106-m120 only; original definitions and each supplied primary excerpt actually read, plus only m116/m117 supplementary section",
+    "review_date_shanghai": "2026-10-29",
+    "source_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+    "source_packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+    "review_protocol": "artifacts/semantic-review-20261029/REVIEW_PROTOCOL.md",
+    "review_protocol_sha256": "acadfa36f5c095d3a0eacee63c1e716b7802b038a33fc189f1cc001dc95e9be0",
+    "part_files": [
+      "artifacts/semantic-review-20261029/recovery-b106-120-part1.json",
+      "artifacts/semantic-review-20261029/recovery-b106-120-part2.json",
+      "artifacts/semantic-review-20261029/recovery-b106-120-part3.json"
+    ],
+    "input_sha256": {
+      "artifacts/semantic-review-20261029/packet-m106-m120.json": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+      "artifacts/semantic-review-20261029/REVIEW_PROTOCOL.md": "acadfa36f5c095d3a0eacee63c1e716b7802b038a33fc189f1cc001dc95e9be0",
+      "artifacts/semantic-review-20261029/parent-extra-reading.md": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+      "artifacts/semantic-review-20261029/parent-extra-reviews.json": "35879ceb0684738209cab839ab567207b30acefdbd2f47281df1750771ecfae5",
+      "artifacts/semantic-review-20261029/recovery-b106-120-part1.json": "a1aae7d0a82b2e2e03e93d52da8eccf7d31536210cb5fca10056bcdb9dc8f56a",
+      "artifacts/semantic-review-20261029/recovery-b106-120-part2.json": "208015ddd1b9b0fa47944a6244446e3456609b36770312e08ebdd8f64bf0b9f8",
+      "artifacts/semantic-review-20261029/recovery-b106-120-part3.json": "1110a3d31f09a95df02a594f65d3524dc52cf6583d651d734294f00162af4ce5"
+    },
+    "counts": {
+      "primary_context_instances": 90,
+      "primary_unique_source_ids": 90,
+      "primary_full_frozen_body_instances": 80,
+      "primary_excerpt_only_instances": 10,
+      "supplementary_context_instances": 4,
+      "supplementary_unique_source_ids": 4,
+      "supplementary_overlap_primary_source_ids": [
+        "5357867104472283"
+      ],
+      "supplementary_unique_new_source_ids": [
+        "5237040109323673",
+        "5282568246920744",
+        "5303997150004706"
+      ],
+      "supplementary_unique_new_source_ids_count": 3,
+      "all_unique_source_ids": 93,
+      "relation_candidates": 1,
+      "support_status_counts": {
+        "saved_context_support": 12,
+        "unresolved": 1,
+        "catalog_only": 2
+      }
+    },
+    "corpus_unique_real_posts": 68964,
+    "corpus_window_shanghai": [
+      "2025-10-26",
+      "2026-10-25"
+    ],
+    "observation_snapshot": "2026-10-27T16:43:17.983773+08:00",
+    "limits": [
+      "AI实际语义研读；不是人类独立审核，不声称已测得准确率。",
+      "每词至多6个日期/源ID顺序的分位候选，非随机或语义代表性样本；机械命中数不是语义频率。",
+      "实际阅读所给片段，不声称阅读未展示的原长帖；完整冻结正文也可能平台截断。",
+      "没有外部检索、打开原URL、看图片/视频/声音，史源、人物和年代不明者保留待核。",
+      "90包内阅读实例/90唯一源；补例4条但1条与主包同源，新增独立源仅3，合计93唯一源。",
+      "父agent的相关理由和候选已读取，AI答案一致不等于独立人类验证；本稿关系仍为candidate。",
+      "saved_context_support只证明至少一个相关网络扩展获得片段支持；不保证原表每一义项或史源，也不验证所述事件事实。",
+      "m111只证角色/玩家代指，未证原表语音二创；m118未证事件义；m107登场呼喊与所指未明。",
+      "成组引用两核心源均明确文本线索；相同游戏帖在补读与主包之间只算一次独立证据。"
+    ]
+  },
+  "definition_reviews": [
+    {
+      "id": "m106",
+      "reading_summary": "中国人能飞在游戏接话和续火花改写中构成夸张、非字面的接梗；出行愿望、旅行定位或演唱会话题也可能按具体飞行场景理解。原表所谓无严谨原意不应抹去这些可解释用法，具体原视频和2026源流仍待核。",
+      "senses": [
+        {
+          "key": "m106-literal-flight",
+          "meaning": "按字面说中国人能够飞行，或希望自己能飞行；是否借助交通/运动器械依语境。",
+          "usage_function": "陈述或假设飞行能力、表达赶路愿望；不自动判为固定梗。"
+        },
+        {
+          "key": "m106-playful-retort",
+          "meaning": "把中国人能飞当作夸张、突兀的接话口号，或依句式改说某群体也飞。",
+          "usage_function": "利用飞的共同字面把话题接到不合常规对象上，制造荒诞或轻松气氛；具体来源待核。"
+        }
+      ],
+      "boundary_notes": [
+        "仅有旅行地点不证明滑翔伞或任何实际飞行项目，未看媒体。",
+        "话题华晨宇这是真的中国人能飞只说明关联演出话题，不足复原表演或原梗出处。",
+        "原表短视频台词、鬼畜传播与2026未获独立源流证明；不因同为魔性口号向别词连边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分列夸张接话/句式套用与按场景理解的飞行愿望，删除无严谨原意的全称判断。",
+          "reason": "游戏里问能飞精灵而答中国人能飞、续火花改写可具体解释；路上希望能飞也有明确情境。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5326782980951870",
+          "reading": "网络义",
+          "reason": "对幻兽帕鲁里没有能飞精灵的抱怨答中国人能飞，切换精灵/人作为突兀接话，支持玩笑功能。",
+          "supports_sense_keys": [
+            "m106-playful-retort"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5326782980951870",
+            "url": "https://m.weibo.cn/detail/5326782980951870",
+            "published_at": "2026-07-31T08:44:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "fe0afe970845d2e1e1fd171f47a701b0f17b5794afd64e97dfe86ee9bb5f591c",
+            "frozen_body_chars": 35,
+            "excerpt_start": 0,
+            "excerpt_end": 35,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "fe0afe970845d2e1e1fd171f47a701b0f17b5794afd64e97dfe86ee9bb5f591c",
+            "matched_literal": "中国人能飞"
+          }
+        },
+        {
+          "source_id": "5326891579088619",
+          "reading": "网络义",
+          "reason": "续火花之后接中国人能飞、楼擦女也飞，对原句作群体替换和递进，显示句式套用而非飞行报告。",
+          "supports_sense_keys": [
+            "m106-playful-retort"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5326891579088619",
+            "url": "https://m.weibo.cn/detail/5326891579088619",
+            "published_at": "2026-07-31T15:56:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "95a6a30473e7f8c4670e1c69b30074d51d5c6e1a1d57c56ec8a2aee4ae98d066",
+            "frozen_body_chars": 424,
+            "excerpt_start": 0,
+            "excerpt_end": 424,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "95a6a30473e7f8c4670e1c69b30074d51d5c6e1a1d57c56ec8a2aee4ae98d066",
+            "matched_literal": "中国人能飞"
+          }
+        },
+        {
+          "source_id": "5338116368107270",
+          "reading": "本义",
+          "reason": "反复赶路遇红灯后说能飞就好了，是摆脱道路耗时的假设愿望；可以兼有玩梗，但本句不独证来源。",
+          "supports_sense_keys": [
+            "m106-literal-flight"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338116368107270",
+            "url": "https://m.weibo.cn/detail/5338116368107270",
+            "published_at": "2026-08-31T15:19:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "8cd3adb038df4ece0b405bdfff59af5a2dfb026ef2f32657c9b73c49048ce601",
+            "frozen_body_chars": 52,
+            "excerpt_start": 0,
+            "excerpt_end": 52,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "8cd3adb038df4ece0b405bdfff59af5a2dfb026ef2f32657c9b73c49048ce601",
+            "matched_literal": "中国人能飞"
+          }
+        },
+        {
+          "source_id": "5348984162097030",
+          "reading": "不足以判断",
+          "reason": "仅中国人能飞加右书名号，可能标题或独立口号，缺被指内容，不能复原功能。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5348984162097030",
+            "url": "https://m.weibo.cn/detail/5348984162097030",
+            "published_at": "2026-09-30T15:04:00+00:00",
+            "published_date_shanghai": "2026-09-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7cf00e932123bfdf16c536e94eedc96213164fc6c8d76e744ebdfb870a6192dc",
+            "frozen_body_chars": 8,
+            "excerpt_start": 0,
+            "excerpt_end": 8,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "7cf00e932123bfdf16c536e94eedc96213164fc6c8d76e744ebdfb870a6192dc",
+            "matched_literal": "中国人能飞"
+          }
+        },
+        {
+          "source_id": "5358025873558089",
+          "reading": "引用讨论",
+          "reason": "只在演唱会话题名中含该句，正文是歌词，无法确认具体飞行表演或台词模仿。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358025873558089",
+            "url": "https://m.weibo.cn/detail/5358025873558089",
+            "published_at": "2026-10-25T13:52:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "19a0c2c336dd3a58103e555845f2a921656ab492e2343bcbde71d4ca3bb237ea",
+            "frozen_body_chars": 88,
+            "excerpt_start": 0,
+            "excerpt_end": 88,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "19a0c2c336dd3a58103e555845f2a921656ab492e2343bcbde71d4ca3bb237ea",
+            "matched_literal": "中国人能飞"
+          }
+        },
+        {
+          "source_id": "5358057609759294",
+          "reading": "不足以判断",
+          "reason": "短句加土耳其费特希耶定位，可能旅行体验或口号，未给动作且不看配图，保留待核。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057609759294",
+            "url": "https://m.weibo.cn/detail/5358057609759294",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "e8ae15f5cdab4c40136f8bca56fd074d35f63a9922d36562108e2991628dbc31",
+            "frozen_body_chars": 18,
+            "excerpt_start": 0,
+            "excerpt_end": 18,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "e8ae15f5cdab4c40136f8bca56fd074d35f63a9922d36562108e2991628dbc31",
+            "matched_literal": "中国人能飞"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m106",
+          "name": "中国人能飞",
+          "aliases": [
+            "中国人能飞"
+          ],
+          "category": "事件与人物",
+          "mechanism": "短视频魔性台词，鬼畜剪辑传播",
+          "period": "2026",
+          "original_meaning": "视频原台词",
+          "current_meaning": "抽象整活梗，无严谨原意，魔性洗脑口号，夸张搞笑",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 108
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m107",
+      "reading_summary": "六例没有清楚的独立登场口号。朵牛来袭、很牛来的、骑着牛来、 生了个牛来均应检查词界；另两例像作品名或代称，但对象不明。不能据这些字串证明原表空耳或登场义。",
+      "senses": [
+        {
+          "key": "m107-call-pending",
+          "meaning": "原表所说以牛来作登场/出场时喊的搞笑口头禅；本包未确证。",
+          "usage_function": "拟作出场烘托，原台词、空耳对象和具体用法均待核。"
+        },
+        {
+          "key": "m107-title-pending",
+          "meaning": "牛来在书名号和票房话语中作为作品/内容名称或代称出现，所指待核。",
+          "usage_function": "命名或回指某作品，不等于独立登场呼喊。"
+        },
+        {
+          "key": "m107-composition",
+          "meaning": "牛与后续来的普通句法相邻字串，如骑着牛来；不必组成词项。",
+          "usage_function": "表达来、产生等动作或口语句尾结构，防止机械截词。"
+        }
+      ],
+      "boundary_notes": [
+        "很牛来的里牛是厉害评价、来的是句尾表达，不能把其中两字另立为本梗。",
+        "朵牛、牛来那个票房的具体指称未知，不猜特定电影或人物。",
+        "2024及原视频空耳没有可核原台词；本包全网覆盖不足，不宣称此梗不存在。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "登场口头禅标待核，同时记录作品名/代称和跨词误命中。",
+          "reason": "六例没有清楚的登场喊话，作品称呼也没有原台词说明。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "原视频空耳补注原语句与出处均未提供，不强判谐音关系。",
+          "reason": "仅有原表概述不能说明听成牛来的究竟是什么。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5238823694114181",
+          "reading": "不足以判断",
+          "reason": "命中朵牛来袭中间两字，应先按朵牛/来袭分析；朵牛所指待核，未见独立牛来口号。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5238823694114181",
+            "url": "https://m.weibo.cn/detail/5238823694114181",
+            "published_at": "2025-11-30T15:26:00+00:00",
+            "published_date_shanghai": "2025-11-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "0b08c48a855f67228409f20903a17abe46deb44dccc3ef6bba5548e6c5e54e6f",
+            "frozen_body_chars": 110,
+            "excerpt_start": 0,
+            "excerpt_end": 110,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "0b08c48a855f67228409f20903a17abe46deb44dccc3ef6bba5548e6c5e54e6f",
+            "matched_literal": "牛来"
+          }
+        },
+        {
+          "source_id": "5282135113730003",
+          "reading": "本义",
+          "reason": "自夸配bgm很牛来的，后又说是神来的，平行句法显示牛/来的，不是出场呼喊。",
+          "supports_sense_keys": [
+            "m107-composition"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5282135113730003",
+            "url": "https://m.weibo.cn/detail/5282135113730003",
+            "published_at": "2026-03-30T03:50:00+00:00",
+            "published_date_shanghai": "2026-03-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7882fcf29193791650755dc84a7ac5b8aaa68a9cb3e6f706ad828c82de4baa92",
+            "frozen_body_chars": 93,
+            "excerpt_start": 0,
+            "excerpt_end": 93,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "7882fcf29193791650755dc84a7ac5b8aaa68a9cb3e6f706ad828c82de4baa92",
+            "matched_literal": "牛来"
+          }
+        },
+        {
+          "source_id": "5282633804153270",
+          "reading": "本义",
+          "reason": "农村孩子骑着牛来偷偷听课，牛是坐骑、来是移动动词，字串跨句法成分。",
+          "supports_sense_keys": [
+            "m107-composition"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5282633804153270",
+            "url": "https://m.weibo.cn/detail/5282633804153270",
+            "published_at": "2026-03-31T12:51:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "cb95a452fc830400861026b0d48ce3d1b52347e2cbccadaeafbd17b2417b2034",
+            "frozen_body_chars": 73,
+            "excerpt_start": 0,
+            "excerpt_end": 73,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "cb95a452fc830400861026b0d48ce3d1b52347e2cbccadaeafbd17b2417b2034",
+            "matched_literal": "牛来"
+          }
+        },
+        {
+          "source_id": "5338124076975212",
+          "reading": "引用讨论",
+          "reason": "从八仙到牛来再到目不转睛，三者均用书名号，支持标题式命名，未说明牛来的作品或台词。",
+          "supports_sense_keys": [
+            "m107-title-pending"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338124076975212",
+            "url": "https://m.weibo.cn/detail/5338124076975212",
+            "published_at": "2026-08-31T15:50:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "63a27a5fa75712def626bb931cdb79ba38b54dd9834f9964f8c46e4b1bc4c13e",
+            "frozen_body_chars": 35,
+            "excerpt_start": 0,
+            "excerpt_end": 35,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "63a27a5fa75712def626bb931cdb79ba38b54dd9834f9964f8c46e4b1bc4c13e",
+            "matched_literal": "牛来"
+          }
+        },
+        {
+          "source_id": "5338125620740876",
+          "reading": "不足以判断",
+          "reason": "生了个牛来可拆作生出一头牛的结果结构，也可能带比喻；缺前文，不认作固定牛来喊词。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338125620740876",
+            "url": "https://m.weibo.cn/detail/5338125620740876",
+            "published_at": "2026-08-31T15:56:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "af6c06de34bc2fc7dc380189191c2b3dc1bbd82bb649fea031c07733e7babd48",
+            "frozen_body_chars": 24,
+            "excerpt_start": 0,
+            "excerpt_end": 24,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "af6c06de34bc2fc7dc380189191c2b3dc1bbd82bb649fea031c07733e7babd48",
+            "matched_literal": "牛来"
+          }
+        },
+        {
+          "source_id": "5357689800753865",
+          "reading": "不足以判断",
+          "reason": "牛来那个票房以牛来回指被比较的作品/对象，但没有片名展开，无法将其归为出场口号。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5357689800753865",
+            "url": "https://m.weibo.cn/detail/5357689800753865",
+            "published_at": "2026-10-24T15:37:00+00:00",
+            "published_date_shanghai": "2026-10-24",
+            "published_precision": "minute",
+            "sample_source": "weibo-search/native FEEDS",
+            "frozen_body_sha256": "a34ba1a41e146a4a189a76b0519a391d8c9538014f4fece273ddee2673b67f4f",
+            "frozen_body_chars": 324,
+            "excerpt_start": 55,
+            "excerpt_end": 324,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "c3d8678b415053f8538d992db6883d350b0b703efd620348ff41846497265bcc",
+            "matched_literal": "牛来"
+          }
+        }
+      ],
+      "support_status": "unresolved",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m107",
+          "name": "牛来",
+          "aliases": [
+            "牛来"
+          ],
+          "category": "谐音与缩写",
+          "mechanism": "抽象短视频口播空耳",
+          "period": "2024",
+          "original_meaning": "原视频台词空耳",
+          "current_meaning": "抽象口头禅，登场、出场时喊，烘托搞笑氛围",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 109
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m108",
+      "reading_summary": "傻福可用作对被认为愚蠢者的贬称，也常在不善交际、付出受挫时自嘲；傻人有傻福中的福气普通义不同。原表人物昵称缺对象，另有同名条目也不在本范围擅连。",
+      "senses": [
+        {
+          "key": "m108-dumb-luck",
+          "meaning": "傻人所得的意外好运，常处于傻人有傻福俗语。",
+          "usage_function": "解释侥幸或安慰、逗趣，不是在骂某人为傻福。"
+        },
+        {
+          "key": "m108-fool-label",
+          "meaning": "把人称作傻、笨或做了不明智事情的人的口语标签。",
+          "usage_function": "可贬斥别人，也可自嘲笨拙、过分投入或受骗，不自动认定攻击意图。"
+        },
+        {
+          "key": "m108-nickname-pending",
+          "meaning": "原表人物昵称所指不明，待核。",
+          "usage_function": "若是专名须凭人物上下文确认，不能反推所有用例来自同一人物。"
+        }
+      ],
+      "boundary_notes": [
+        "不得从傻福自行补出另一粗口的谐音、首创者或原人物。",
+        "用户名@傻福骂我先给钱不是本帖独立用词。",
+        "原表同名记录只作资料提示，未读对方稿不提duplicate_entry候选；2023待核。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分开贬称/自嘲和俗语好运义，不一律写骂人用语。",
+          "reason": "两例明确指自己笨拙或不明智，另有一例句法含混、一例为获奖好运，不能统统判为攻击别人。"
+        },
+        {
+          "field": "original_meaning",
+          "proposal": "人物昵称标具体指称待核。",
+          "reason": "原表未给人物名，候选无独立指认。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227937620296078",
+          "reading": "本义",
+          "reason": "猜时间获奖金后说傻人有傻福，福指侥幸好运，不是称人为傻福。",
+          "supports_sense_keys": [
+            "m108-dumb-luck"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227937620296078",
+            "url": "https://m.weibo.cn/detail/5227937620296078",
+            "published_at": "2025-10-31T14:28:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "b0c72128c04a323d6270fa44b927a0f1e59ee976cf160d2f2ec5ba5e329cc1ed",
+            "frozen_body_chars": 606,
+            "excerpt_start": 203,
+            "excerpt_end": 606,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "ad3a9a5a092540e3fa20b1d7b432a9106a5c9adec28385e96240b94265bd75ee",
+            "matched_literal": "傻福"
+          }
+        },
+        {
+          "source_id": "5238830262914834",
+          "reading": "网络义",
+          "reason": "抱怨打游戏再碰到傻福并许银行卡多钱的愿，傻福指被嫌弃的玩家，非福气。",
+          "supports_sense_keys": [
+            "m108-fool-label"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5238830262914834",
+            "url": "https://m.weibo.cn/detail/5238830262914834",
+            "published_at": "2025-11-30T15:52:00+00:00",
+            "published_date_shanghai": "2025-11-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "f2124332ff0f37e695ed9c23dbb0f8a7c5fae7cc091cbd3df06e9ad1a65c3cae",
+            "frozen_body_chars": 20,
+            "excerpt_start": 0,
+            "excerpt_end": 20,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "f2124332ff0f37e695ed9c23dbb0f8a7c5fae7cc091cbd3df06e9ad1a65c3cae",
+            "matched_literal": "傻福"
+          }
+        },
+        {
+          "source_id": "5271443933234773",
+          "reading": "网络义",
+          "reason": "把付出真心却受伤归为自己当傻福，自责投入不智，是自嘲而非对外骂人。",
+          "supports_sense_keys": [
+            "m108-fool-label"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5271443933234773",
+            "url": "https://m.weibo.cn/detail/5271443933234773",
+            "published_at": "2026-02-28T15:47:00+00:00",
+            "published_date_shanghai": "2026-02-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "470408e59961078a07fb952954b736518a2a0ac3b6beedb53e6cf860491d7a16",
+            "frozen_body_chars": 34,
+            "excerpt_start": 0,
+            "excerpt_end": 34,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "470408e59961078a07fb952954b736518a2a0ac3b6beedb53e6cf860491d7a16",
+            "matched_literal": "傻福"
+          }
+        },
+        {
+          "source_id": "5293548918542203",
+          "reading": "不足以判断",
+          "reason": "心疼他的高富帅人生很像傻福，可能是自嘲心疼不明智，也可能在描述人物设定，句法和所指不够明确，不强归贬称或特定昵称。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5293548918542203",
+            "url": "https://m.weibo.cn/detail/5293548918542203",
+            "published_at": "2026-04-30T15:44:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "b394af7aa0c808410a8fbbcec22abc3834dd7b4ab0f4a56e7a842c898a984fa6",
+            "frozen_body_chars": 46,
+            "excerpt_start": 0,
+            "excerpt_end": 46,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "b394af7aa0c808410a8fbbcec22abc3834dd7b4ab0f4a56e7a842c898a984fa6",
+            "matched_literal": "傻福"
+          }
+        },
+        {
+          "source_id": "5326868367809847",
+          "reading": "不足以判断",
+          "reason": "仅转发账号@傻福骂我先给钱含词，正文喜欢和刻板印象未展开本词语义。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5326868367809847",
+            "url": "https://m.weibo.cn/detail/5326868367809847",
+            "published_at": "2026-07-31T14:24:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "a647ce6396d8276bb516f5129fade0a2022cadd4187a007de65940fa22029f61",
+            "frozen_body_chars": 47,
+            "excerpt_start": 0,
+            "excerpt_end": 47,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "a647ce6396d8276bb516f5129fade0a2022cadd4187a007de65940fa22029f61",
+            "matched_literal": "傻福"
+          }
+        },
+        {
+          "source_id": "5358055028164710",
+          "reading": "网络义",
+          "reason": "签售见到摊主不知道说什么，称自己像个傻福，具体指社交笨拙的自嘲。",
+          "supports_sense_keys": [
+            "m108-fool-label"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358055028164710",
+            "url": "https://m.weibo.cn/detail/5358055028164710",
+            "published_at": "2026-10-25T15:48:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "57b767394f14f026f8f50ec506373aef1fb6cce6275df834778cc404f7ab880d",
+            "frozen_body_chars": 386,
+            "excerpt_start": 0,
+            "excerpt_end": 386,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "57b767394f14f026f8f50ec506373aef1fb6cce6275df834778cc404f7ab880d",
+            "matched_literal": "傻福"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m108",
+          "name": "傻福",
+          "aliases": [
+            "傻福"
+          ],
+          "category": "网络亚文化",
+          "mechanism": "骂人用语",
+          "period": "2023",
+          "original_meaning": "人物昵称",
+          "current_meaning": "骂人用语",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 110
+          },
+          "editor": "",
+          "notes": [
+            "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "m109",
+      "reading_summary": "奥力给/奥利给的独立出现配加油手势、愉快等支持打气或欢呼。三例仅DYG奥力给超话名；没有老八相关或所谓低俗引申的清楚实例。来源人名、首创和年代不能从现用反推。",
+      "senses": [
+        {
+          "key": "m109-cheer",
+          "meaning": "表达加油、提振劲头或正向欢呼的感叹语。",
+          "usage_function": "鼓励、自我打气、表示高兴或赞许；奥力给和奥利给均在此类位置出现。"
+        },
+        {
+          "key": "m109-lowbrow-pending",
+          "meaning": "原表称老八二创后的低俗引申义，但未给具体所指，本包待核。",
+          "usage_function": "不得只因词形就判为低俗；具体指称和表达作用未明。"
+        }
+      ],
+      "boundary_notes": [
+        "三个超话名出现只证明社群名称包含词形，不算本帖正文独立喊加油。",
+        "本稿只记录同一条目下两种写法的类似用法，不制造两个节点间lexical_variant边。",
+        "双叶湖雷哥首创、冬泳怪鸽推广、给力哦倒读及2016/2019均为原表未核源流。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "mechanism",
+          "proposal": "将首创、传播人物及年代逐项标为原表来源待核。",
+          "reason": "现有六例都不叙述这段来源史。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "打气/正向欢呼作为获支持义；低俗引申因所指不清单列待核。",
+          "reason": "加油手势和愉快提供积极语境，未见所谓低俗义对象。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227492665460986",
+          "reading": "引用讨论",
+          "reason": "奥力给只在DYG超话名，正文买人是引援诉求，不能当独立加油用词。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227492665460986",
+            "url": "https://m.weibo.cn/detail/5227492665460986",
+            "published_at": "2025-10-30T09:00:00+00:00",
+            "published_date_shanghai": "2025-10-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "895ea09bfdacf6689a8601a6225f36093cfaab913faa9abebe0c570df07cc47e",
+            "frozen_body_chars": 22,
+            "excerpt_start": 0,
+            "excerpt_end": 22,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "895ea09bfdacf6689a8601a6225f36093cfaab913faa9abebe0c570df07cc47e",
+            "matched_literal": "奥力给"
+          }
+        },
+        {
+          "source_id": "5238811178042187",
+          "reading": "网络义",
+          "reason": "Dec.后接奥力给和屈臂鼓劲表情，像为新月份打气，没有低俗所指。",
+          "supports_sense_keys": [
+            "m109-cheer"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5238811178042187",
+            "url": "https://m.weibo.cn/detail/5238811178042187",
+            "published_at": "2025-11-30T14:36:00+00:00",
+            "published_date_shanghai": "2025-11-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "d5ea3ebc948542d04736903a9013216b72b14b8871e79603f33581dec9ffa866",
+            "frozen_body_chars": 15,
+            "excerpt_start": 0,
+            "excerpt_end": 15,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "d5ea3ebc948542d04736903a9013216b72b14b8871e79603f33581dec9ffa866",
+            "matched_literal": "奥力给"
+          }
+        },
+        {
+          "source_id": "5261273374916657",
+          "reading": "引用讨论",
+          "reason": "超话名含词，实际正文问茶话会与赛后互动区别，未用奥力给表达评价。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5261273374916657",
+            "url": "https://m.weibo.cn/detail/5261273374916657",
+            "published_at": "2026-01-31T14:13:00+00:00",
+            "published_date_shanghai": "2026-01-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "290603743d5161960a2b312fd01c254b37112aba1856d423028fe7dead8276ac",
+            "frozen_body_chars": 71,
+            "excerpt_start": 0,
+            "excerpt_end": 71,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "290603743d5161960a2b312fd01c254b37112aba1856d423028fe7dead8276ac",
+            "matched_literal": "奥力给"
+          }
+        },
+        {
+          "source_id": "5293459776735396",
+          "reading": "网络义",
+          "reason": "极氪话题后单独奥利给是简短支持/鼓劲表达，具体支持事件不明，不补低俗解释。",
+          "supports_sense_keys": [
+            "m109-cheer"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5293459776735396",
+            "url": "https://m.weibo.cn/detail/5293459776735396",
+            "published_at": "2026-04-30T09:50:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "2c56315c85a7f5f6c134f2db967ec974fc0f30379c80cf6083f1d2a0d5a8a2f1",
+            "frozen_body_chars": 8,
+            "excerpt_start": 0,
+            "excerpt_end": 8,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "2c56315c85a7f5f6c134f2db967ec974fc0f30379c80cf6083f1d2a0d5a8a2f1",
+            "matched_literal": "奥利给"
+          }
+        },
+        {
+          "source_id": "5326884069966316",
+          "reading": "网络义",
+          "reason": "奥利给与愉快并列，显示正向欢呼心情，不是指某个具体人物或物品。",
+          "supports_sense_keys": [
+            "m109-cheer"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5326884069966316",
+            "url": "https://m.weibo.cn/detail/5326884069966316",
+            "published_at": "2026-07-31T15:26:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "11b9a81238f7f6d46b51112a1b53c920c40f948d6a3e316df6ba3089ce20f654",
+            "frozen_body_chars": 12,
+            "excerpt_start": 0,
+            "excerpt_end": 12,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "11b9a81238f7f6d46b51112a1b53c920c40f948d6a3e316df6ba3089ce20f654",
+            "matched_literal": "奥利给"
+          }
+        },
+        {
+          "source_id": "5358057271592550",
+          "reading": "引用讨论",
+          "reason": "奥力给仍仅超话名；大屏太帅评价不能直接转嫁为本词的独立语义。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057271592550",
+            "url": "https://m.weibo.cn/detail/5358057271592550",
+            "published_at": "2026-10-25T15:57:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "da667f92d219929ead8b02fd01f0f69edb1864ee71ac2707beb8ae9dfe64cba4",
+            "frozen_body_chars": 44,
+            "excerpt_start": 0,
+            "excerpt_end": 44,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "da667f92d219929ead8b02fd01f0f69edb1864ee71ac2707beb8ae9dfe64cba4",
+            "matched_literal": "奥力给"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m109",
+          "name": "奥力给",
+          "aliases": [
+            "奥力给",
+            "奥利给"
+          ],
+          "category": "网络亚文化",
+          "mechanism": "双叶湖雷哥首创，冬泳怪鸽视频带爆全网",
+          "period": "2016 起源，2019 大火",
+          "original_meaning": "给力哦，倒读，加油打气",
+          "current_meaning": "感叹词，加油、厉害；老八二创后衍生低俗引申义",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 111
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m110",
+      "reading_summary": "只有徐哥愿替员工处理考核的叙述把man当中文程度评价，强调担当而不单是外貌。其余为英语普通词、Man姐角色称呼、Magic Man名称、艾man平台代称及Man Utd缩写，不能并归男人味梗。",
+      "senses": [
+        {
+          "key": "m110-english-noun",
+          "meaning": "英语man可指成年男性，也可在给定英语句中泛指人。",
+          "usage_function": "英语普通名词；须按整句而非中文梗解释。"
+        },
+        {
+          "key": "m110-masculine-evaluation",
+          "meaning": "在很/多man等中文句式中，评价某人有被说话人视为男子气概的气质或担当。",
+          "usage_function": "赞许形象或行为；是说话人的性别化评价，不意味着勇敢担当只属于男性。"
+        },
+        {
+          "key": "m110-name-component",
+          "meaning": "Man/man可作为角色、作品/品牌称呼或缩写的一部分。",
+          "usage_function": "识别专名而非把每个字母序列翻译为男人味；具体各专名不互相等同。"
+        }
+      ],
+      "boundary_notes": [
+        "Man姐明确为角色称呼，不能因为角色霸气就把名字当形容词。",
+        "Magic Man在音乐相关文案中作名称，具体作品/人格定位不额外猜定。",
+        "Man Utd中Man为Manchester的缩写成分，不是man男人。",
+        "原表2024和短视频传播不能说明这种中英夹用始于该年，源流待核。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "除外貌帅气外，包含被评价为有担当的行为；与英语普通名词和名称/缩写分开。",
+          "reason": "唯一明确程度用法夸主管主动承担工作问题，而非描述身材或外貌。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227947297348586",
+          "reading": "本义",
+          "reason": "报道说明佘诗曼饰演的Man姐离开SNK，Man属于剧中角色称呼，非形容男性魅力。",
+          "supports_sense_keys": [
+            "m110-name-component"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227947297348586",
+            "url": "https://m.weibo.cn/detail/5227947297348586",
+            "published_at": "2025-10-31T15:07:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "db873e3a4c7f123bea5eab01c0b4a96293af200bd5021f28292ec27aa9cbe87c",
+            "frozen_body_chars": 701,
+            "excerpt_start": 0,
+            "excerpt_end": 600,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "9969886519dc72bd9798db235757fb0cb3be3e38d28b8497d9ad5c4817e21010",
+            "matched_literal": "Man"
+          }
+        },
+        {
+          "source_id": "5250064870016582",
+          "reading": "不足以判断",
+          "reason": "艾man和tie吧、百du并列为签到积分渠道，是平台名称的混写部分，非独立英文man；具体平台未展开。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5250064870016582",
+            "url": "https://m.weibo.cn/detail/5250064870016582",
+            "published_at": "2025-12-31T15:54:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "8d6192c1ea01903d53856aa6050d1b9d27fd818370d98e6f955d4fa01d26b4e6",
+            "frozen_body_chars": 128,
+            "excerpt_start": 0,
+            "excerpt_end": 128,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "8d6192c1ea01903d53856aa6050d1b9d27fd818370d98e6f955d4fa01d26b4e6",
+            "matched_literal": "man"
+          }
+        },
+        {
+          "source_id": "5271446881306118",
+          "reading": "本义",
+          "reason": "A poet is a man who...及中文诗人是这样的人，英语名词在此泛指人，不是中文程度赞语。",
+          "supports_sense_keys": [
+            "m110-english-noun"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5271446881306118",
+            "url": "https://m.weibo.cn/detail/5271446881306118",
+            "published_at": "2026-02-28T15:58:00+00:00",
+            "published_date_shanghai": "2026-02-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "26c7bc9ffa4efede987e5d14c154ad67b368d45c3c9b06a7e3787532d714e4f8",
+            "frozen_body_chars": 130,
+            "excerpt_start": 0,
+            "excerpt_end": 130,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "26c7bc9ffa4efede987e5d14c154ad67b368d45c3c9b06a7e3787532d714e4f8",
+            "matched_literal": "man"
+          }
+        },
+        {
+          "source_id": "5304785309795442",
+          "reading": "本义",
+          "reason": "Mirrors与Magic Man在王嘉尔音乐话语中以名称形式出现，Man是多词名称组成部分。",
+          "supports_sense_keys": [
+            "m110-name-component"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5304785309795442",
+            "url": "https://m.weibo.cn/detail/5304785309795442",
+            "published_at": "2026-05-31T15:53:00+00:00",
+            "published_date_shanghai": "2026-05-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "804317a00f5e6555cf8eb062cb3fc8fbbf57b6fa6b701808aae76b78a96d50f1",
+            "frozen_body_chars": 107,
+            "excerpt_start": 0,
+            "excerpt_end": 107,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "804317a00f5e6555cf8eb062cb3fc8fbbf57b6fa6b701808aae76b78a96d50f1",
+            "matched_literal": "Man"
+          }
+        },
+        {
+          "source_id": "5338121891743851",
+          "reading": "网络义",
+          "reason": "主管说你不用多想我来处理后被夸多man，明确以英文词作中文形容评价，赞的是担当与照顾员工。",
+          "supports_sense_keys": [
+            "m110-masculine-evaluation"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338121891743851",
+            "url": "https://m.weibo.cn/detail/5338121891743851",
+            "published_at": "2026-08-31T15:41:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ebc7fe56cb49dd786a071e56cf83aa0ceba097d67cb35e2b4bca535b39a0f032",
+            "frozen_body_chars": 359,
+            "excerpt_start": 0,
+            "excerpt_end": 359,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "ebc7fe56cb49dd786a071e56cf83aa0ceba097d67cb35e2b4bca535b39a0f032",
+            "matched_literal": "man"
+          }
+        },
+        {
+          "source_id": "5358057447491522",
+          "reading": "本义",
+          "reason": "比分Man Utd 0-3 Bournemouth与中文曼联对照，Man是球队英文缩写成分，不是独立男人一词。",
+          "supports_sense_keys": [
+            "m110-name-component"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057447491522",
+            "url": "https://m.weibo.cn/detail/5358057447491522",
+            "published_at": "2026-10-25T15:58:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c3d68e6c214456ea529eb660163edee8ee3510348d90c212cd1fc4e7c4e7c0fb",
+            "frozen_body_chars": 135,
+            "excerpt_start": 0,
+            "excerpt_end": 135,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "c3d68e6c214456ea529eb660163edee8ee3510348d90c212cd1fc4e7c4e7c0fb",
+            "matched_literal": "Man"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m110",
+          "name": "man",
+          "aliases": [
+            "man"
+          ],
+          "category": "网络亚文化",
+          "mechanism": "英文单词，短视频玩梗",
+          "period": "2024",
+          "original_meaning": "英文：男人、男子汉",
+          "current_meaning": "口语夸赞，形容人很有男人味、帅气",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 112
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m111",
+      "reading_summary": "候选有游戏英雄名、借英雄名称呼操作者以及皇马超新星/盒马超盒算的跨词误命中。反复不如马超看似接力话语，却没有比较对象和语音线索，不能据此确认原表魔性台词二创。",
+      "senses": [
+        {
+          "key": "m111-historical-person",
+          "meaning": "原表所列三国历史人物马超的姓名。",
+          "usage_function": "历史人物指称，与游戏角色、真人玩家分开；本包无直接历史例。"
+        },
+        {
+          "key": "m111-game-character",
+          "meaning": "游戏中的马超英雄名，本包王者荣耀/KPL语境明确。",
+          "usage_function": "记比赛使用角色、讨论平衡调整，不必然在玩梗。"
+        },
+        {
+          "key": "m111-player-reference",
+          "meaning": "在对局中用所选马超英雄的名字临时指操作者。",
+          "usage_function": "游戏会话中的角色名转指玩家，不确认其现实姓名或身份。"
+        },
+        {
+          "key": "m111-voice-meme-pending",
+          "meaning": "原表所列以马超魔性语音为素材的二创玩梗；本包具体台词、声音与机制待核。",
+          "usage_function": "据称用于搞笑模仿，不能由游戏名出现便确认。"
+        }
+      ],
+      "boundary_notes": [
+        "皇马/超新星与盒马/超盒算跨词命中不是姓名马超。",
+        "普通角色/操作者指称不作鬼畜语音证据；本条catalog_only限于原列二创网络义待核。",
+        "不如马超的接力可能在复读某梗，也可能普通比较，缺上下文不强判。",
+        "2020前后及二创来源仅原表，未核；同为游戏词不与颗秒等造边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "将角色名、游戏操作者代指和未核语音二创分列，补具体台词后再判断梗义。",
+          "reason": "三例能解释为游戏指称，没有一例给马超语音；尾例仅比较式复读。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227887629699165",
+          "reading": "本义",
+          "reason": "KPL赛季MVP记录将马超与镜、暃等角色按赛事列出，是英雄名，不是语音模仿。",
+          "supports_sense_keys": [
+            "m111-game-character"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227887629699165",
+            "url": "https://m.weibo.cn/detail/5227887629699165",
+            "published_at": "2025-10-31T11:10:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1ce2975ee2877059b5a590b8edc1a72deb05c0b7851a579a146a5a2ccf7a6371",
+            "frozen_body_chars": 1621,
+            "excerpt_start": 152,
+            "excerpt_end": 752,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "5190143af4391f767add15835926c97f532598b2c62cdbde2aed0f31f97e3593",
+            "matched_literal": "马超"
+          }
+        },
+        {
+          "source_id": "5256524839520104",
+          "reading": "不足以判断",
+          "reason": "足球报道租来皇马超新星，马属于皇马、超属于超新星，跨词字串与历史/游戏马超无关。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5256524839520104",
+            "url": "https://m.weibo.cn/detail/5256524839520104",
+            "published_at": "2026-01-18T11:44:00+00:00",
+            "published_date_shanghai": "2026-01-18",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ebd3c725e75350b09b6886b648fa8b72dfe855a61b3bdac99909cf7bbd1f9371",
+            "frozen_body_chars": 2734,
+            "excerpt_start": 547,
+            "excerpt_end": 1147,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "c85bd729660685910c88d3950622232364018d55ecbd41a374533939e6bc8c68",
+            "matched_literal": "马超"
+          }
+        },
+        {
+          "source_id": "5271444369968366",
+          "reading": "本义",
+          "reason": "有个马超想和打野换位置，后来叫爷爷，指操作者在对局聊天；笑话不等同马超角色原语音。",
+          "supports_sense_keys": [
+            "m111-player-reference"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5271444369968366",
+            "url": "https://m.weibo.cn/detail/5271444369968366",
+            "published_at": "2026-02-28T15:48:00+00:00",
+            "published_date_shanghai": "2026-02-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "f405a783b72ed6ad5f90ab6ff0d60d2844ef046d84b0666b558f7b61c734f530",
+            "frozen_body_chars": 65,
+            "excerpt_start": 0,
+            "excerpt_end": 65,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "f405a783b72ed6ad5f90ab6ff0d60d2844ef046d84b0666b558f7b61c734f530",
+            "matched_literal": "马超"
+          }
+        },
+        {
+          "source_id": "5304779580637569",
+          "reading": "本义",
+          "reason": "更新、皮肤打折、马超少司缘平衡是游戏版本资讯，明确英雄调整。",
+          "supports_sense_keys": [
+            "m111-game-character"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5304779580637569",
+            "url": "https://m.weibo.cn/detail/5304779580637569",
+            "published_at": "2026-05-31T15:31:00+00:00",
+            "published_date_shanghai": "2026-05-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "05c0711f6d98701919f79009bf90f0e6e619bc9e7b5591654c5d15f85f20bdf8",
+            "frozen_body_chars": 37,
+            "excerpt_start": 0,
+            "excerpt_end": 37,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "05c0711f6d98701919f79009bf90f0e6e619bc9e7b5591654c5d15f85f20bdf8",
+            "matched_literal": "马超"
+          }
+        },
+        {
+          "source_id": "5338125615235876",
+          "reading": "不足以判断",
+          "reason": "逛盒马超盒算、人多店小是购物体验，马超跨商店名称内部词界，不是独立马超人名。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338125615235876",
+            "url": "https://m.weibo.cn/detail/5338125615235876",
+            "published_at": "2026-08-31T15:56:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "39ddb02401c1368ce76c7d17a157722a22f1dd68976e95346afac31644dcdc30",
+            "frozen_body_chars": 192,
+            "excerpt_start": 0,
+            "excerpt_end": 192,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "39ddb02401c1368ce76c7d17a157722a22f1dd68976e95346afac31644dcdc30",
+            "matched_literal": "马超"
+          }
+        },
+        {
+          "source_id": "5358057699934878",
+          "reading": "引用讨论",
+          "reason": "多层转发重复不如马超，能见复读形式但不知比较对象、人物或所引台词，具体网络义未明。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057699934878",
+            "url": "https://m.weibo.cn/detail/5358057699934878",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1cf9822e847c2382d395b403a99f4e2689ba872d365dc57a3d34c1c354e80c93",
+            "frozen_body_chars": 48,
+            "excerpt_start": 0,
+            "excerpt_end": 48,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "1cf9822e847c2382d395b403a99f4e2689ba872d365dc57a3d34c1c354e80c93",
+            "matched_literal": "马超"
+          }
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m111",
+          "name": "马超",
+          "aliases": [
+            "马超"
+          ],
+          "category": "事件与人物",
+          "mechanism": "王者荣耀英雄，鬼畜台词二创",
+          "period": "2020 前后",
+          "original_meaning": "三国历史人物，游戏英雄名",
+          "current_meaning": "王者圈梗，多取自马超魔性语音二创，整活玩梗",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 113
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m112",
+      "reading_summary": "抽象有理论/战略非具象义，与表情包奇怪搞笑的网络评价应分开。片段支持娱乐内容的怪诞风格，不表示每次都猎奇、低俗或归属某主播圈。",
+      "senses": [
+        {
+          "key": "m112-conceptual",
+          "meaning": "脱离具体个别形象，以概念、一般性或非直接感官形式表达。",
+          "usage_function": "理论、艺术分析和方案设计中的普通形容或概念。"
+        },
+        {
+          "key": "m112-absurd",
+          "meaning": "评价表现或内容怪异、无厘头、让人觉得离谱或好笑。",
+          "usage_function": "调侃、赞赏另类搞笑或表示难理解，褒贬依情境，不必带低俗判断。"
+        }
+      ],
+      "boundary_notes": [
+        "丑表情包、互相斗图支持搞笑风格，但不需要观看图片来补具体图像，也不判定图像有害。",
+        "喜欢抽象的有笑声线索，仍不知被喜欢对象具体是哪种形式。",
+        "同名记录另待父agent读取两端后审duplicate_entry；本段不跨范围造边。",
+        "抽象TV/早期主播的源流与2024未核，单词用义不证明所有使用者属于同一圈。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "网络义写为怪异、无厘头或离谱搞笑的评价，注明不必猎奇低俗；保留普通概念义。",
+          "reason": "两条明确表情包例都在描述朋友逗趣，普通理论/品牌战略两例更非整活。"
+        },
+        {
+          "field": "period",
+          "proposal": "2024标原表记录，不能当首次出现年份。",
+          "reason": "现用例不能证明起点，原表自身早期传播叙述亦未核。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227517452749810",
+          "reading": "本义",
+          "reason": "文学分析将具体政治人物推向抽象的造物，明确具体/概念对照，非离谱搞笑评价。",
+          "supports_sense_keys": [
+            "m112-conceptual"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227517452749810",
+            "url": "https://m.weibo.cn/detail/5227517452749810",
+            "published_at": "2025-10-30T10:39:00+00:00",
+            "published_date_shanghai": "2025-10-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "4230de3c109d5b6f08dbcde671f2af918f644389f35ec69002a2bf4e831dfc5b",
+            "frozen_body_chars": 3759,
+            "excerpt_start": 1224,
+            "excerpt_end": 1824,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "16b6620228832845a42b394464d3eb226652638cc0f209b3af8f542f08a8f94d",
+            "matched_literal": "抽象"
+          }
+        },
+        {
+          "source_id": "5271447141354807",
+          "reading": "本义",
+          "reason": "把抽象战略转为可感知香气，与具象嗅觉方向对照，是设计方法普通术语。",
+          "supports_sense_keys": [
+            "m112-conceptual"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5271447141354807",
+            "url": "https://m.weibo.cn/detail/5271447141354807",
+            "published_at": "2026-02-28T16:00:00+00:00",
+            "published_date_shanghai": "2026-03-01",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "939171ab3aefd11e22231459e5044e1af46c1ebba0fd2565e4d838d668e0ffd2",
+            "frozen_body_chars": 832,
+            "excerpt_start": 157,
+            "excerpt_end": 757,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "6b43ec19b94910bf05496bb3710fc577ae066a5f077178d55f4cf34ebb2d17f7",
+            "matched_literal": "抽象"
+          }
+        },
+        {
+          "source_id": "5326890463134607",
+          "reading": "网络义",
+          "reason": "姐姐喜欢抽象的紧接大量笑声，语境倾向怪诞搞笑内容而非概念艺术；具体对象缺失，不补风格细节。",
+          "supports_sense_keys": [
+            "m112-absurd"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5326890463134607",
+            "url": "https://m.weibo.cn/detail/5326890463134607",
+            "published_at": "2026-07-31T15:51:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c0cf9da3bad88c74701e6c6b674c163830420da0f1c7e65712a6dc343cd5ab6a",
+            "frozen_body_chars": 28,
+            "excerpt_start": 0,
+            "excerpt_end": 28,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "c0cf9da3bad88c74701e6c6b674c163830420da0f1c7e65712a6dc343cd5ab6a",
+            "matched_literal": "抽象"
+          }
+        },
+        {
+          "source_id": "5357676424860549",
+          "reading": "网络义",
+          "reason": "正文说抽象丑表情包出场令人笑出声，直接把词用于逗趣的非常规表情包风格。",
+          "supports_sense_keys": [
+            "m112-absurd"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5357676424860549",
+            "url": "https://m.weibo.cn/detail/5357676424860549",
+            "published_at": "2026-10-24T14:44:00+00:00",
+            "published_date_shanghai": "2026-10-24",
+            "published_precision": "minute",
+            "sample_source": "weibo-search/native FEEDS",
+            "frozen_body_sha256": "61af4b66acc793cbc493c11cfc6f024b0d63d29fef667fb278451fa3df6c65a6",
+            "frozen_body_chars": 55,
+            "excerpt_start": 0,
+            "excerpt_end": 55,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "61af4b66acc793cbc493c11cfc6f024b0d63d29fef667fb278451fa3df6c65a6",
+            "matched_literal": "抽象"
+          }
+        },
+        {
+          "source_id": "5357686046328257",
+          "reading": "引用讨论",
+          "reason": "仅节目抽象剧透话题中出现，正文只表达期待，未说明剧透如何抽象，不单凭标签断言。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5357686046328257",
+            "url": "https://m.weibo.cn/detail/5357686046328257",
+            "published_at": "2026-10-24T15:22:00+00:00",
+            "published_date_shanghai": "2026-10-24",
+            "published_precision": "minute",
+            "sample_source": "weibo-search/native FEEDS",
+            "frozen_body_sha256": "dfec199668b6723983c75f5f064b4006ddda91ac2e937acc5ba80e86b84a30e7",
+            "frozen_body_chars": 41,
+            "excerpt_start": 0,
+            "excerpt_end": 41,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "dfec199668b6723983c75f5f064b4006ddda91ac2e937acc5ba80e86b84a30e7",
+            "matched_literal": "抽象"
+          }
+        },
+        {
+          "source_id": "5358057808986460",
+          "reading": "网络义",
+          "reason": "群聊用抽象表情包斗图并被形容真实搞笑，词修饰社交娱乐素材，非理论概念。",
+          "supports_sense_keys": [
+            "m112-absurd"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057808986460",
+            "url": "https://m.weibo.cn/detail/5358057808986460",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "00e3f5a418876cdd804d5b89105c778b4da21e5ce4fdc91e44ce3749a730b173",
+            "frozen_body_chars": 127,
+            "excerpt_start": 0,
+            "excerpt_end": 127,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "00e3f5a418876cdd804d5b89105c778b4da21e5ce4fdc91e44ce3749a730b173",
+            "matched_literal": "抽象"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m112",
+          "name": "抽象",
+          "aliases": [
+            "抽象"
+          ],
+          "category": "事件与人物",
+          "mechanism": "抽象 TV、早期土味主播，亚文化兴起",
+          "period": "2024",
+          "original_meaning": "哲学概念，脱离具体形象",
+          "current_meaning": "网络含义：怪异、无厘头、离谱、猎奇、难以理解的整活内容",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 114
+          },
+          "editor": "",
+          "notes": [
+            "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "m113",
+      "reading_summary": "两例把阿玛特拉斯和南无、入定、飞升等混搭作玩笑式念咒/祝愿，已支持脱离原角色的语用扩展。孤立口号、用户名和看图反应不足验证捂眼动作；天照神话、游戏技能与主播传播必须拆开待核。",
+      "senses": [
+        {
+          "key": "m113-mythic-name-pending",
+          "meaning": "原表称为日语天照神名的汉字记音；语言对应和神话指称未以本包核实。",
+          "usage_function": "若为神名应与动漫技能同名区分，不能把两对象视为一个。"
+        },
+        {
+          "key": "m113-game-call-pending",
+          "meaning": "原表称火影相关天照技能台词的记音，具体角色/版本及黑火设定本包待核。",
+          "usage_function": "可作为游戏或动漫招式名，不必然是二创。"
+        },
+        {
+          "key": "m113-spell-play",
+          "meaning": "将阿玛特拉斯当作夸张咒语式口号，和宗教修辞或祝愿话语拼接。",
+          "usage_function": "戏谑祈愿、自我安慰或中二化表达，不据此判断宗教信仰。"
+        },
+        {
+          "key": "m113-pose-pending",
+          "meaning": "原表所述捂眼并念台词的模仿动作，本包未可见验证。",
+          "usage_function": "被用来给某种姿势/行为命名的可能性存在，具体动作和语调待核。"
+        }
+      ],
+      "boundary_notes": [
+        "南无的搭配是本帖语言混用，不证明与佛教或其他咒语有共同来源。",
+        "你再阿玛特拉斯可看出动词化，但未看照片，不能补出一定捂眼。",
+        "我找人弄你是文中措辞，伴造型好看评价不够证明实际威胁意图。",
+        "主播coke、2024、空耳与日语准确形式均待核，不做外部源流推断。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "分列神话神名和动漫/游戏技能名，并标来源/语言对应待核。",
+          "reason": "原表把神与黑火并括，不能混作同一指称，包内又未给原作说明。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "增加已支持的咒语式拼接玩笑；捂眼模仿另标未核。",
+          "reason": "两例确实南无阿玛特拉斯，一例入定飞升；文字未描述捂眼动作。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227185461532117",
+          "reading": "不足以判断",
+          "reason": "只有阿玛特拉斯五字，无对象或动作，不能判断是在喊招式还是命名内容。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227185461532117",
+            "url": "https://m.weibo.cn/detail/5227185461532117",
+            "published_at": "2025-10-29T12:39:00+00:00",
+            "published_date_shanghai": "2025-10-29",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "05489e7607212ffe35c0d4d5144618b57051eaea31a804660e0ff1eda0710371",
+            "frozen_body_chars": 7,
+            "excerpt_start": 0,
+            "excerpt_end": 7,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "05489e7607212ffe35c0d4d5144618b57051eaea31a804660e0ff1eda0710371",
+            "matched_literal": "阿玛特拉斯"
+          }
+        },
+        {
+          "source_id": "5250042870891771",
+          "reading": "网络义",
+          "reason": "新年祝愿幸福、继续加油后接百无忌吧南无阿玛特拉斯无意冒犯，把词拼成戏谑祝祷收尾。",
+          "supports_sense_keys": [
+            "m113-spell-play"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5250042870891771",
+            "url": "https://m.weibo.cn/detail/5250042870891771",
+            "published_at": "2025-12-31T14:27:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "8ace063887b4c72fbf755141490835a8ae7cd53111c686734d3823840ff3a5d2",
+            "frozen_body_chars": 85,
+            "excerpt_start": 0,
+            "excerpt_end": 85,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "8ace063887b4c72fbf755141490835a8ae7cd53111c686734d3823840ff3a5d2",
+            "matched_literal": "阿玛特拉斯"
+          }
+        },
+        {
+          "source_id": "5282655625025528",
+          "reading": "不足以判断",
+          "reason": "纯五字口号没有语境，出现本身不证明动作、神名或游戏义。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5282655625025528",
+            "url": "https://m.weibo.cn/detail/5282655625025528",
+            "published_at": "2026-03-31T14:18:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "fb9d82c42ba5bc583d704de985be60c86ec113df54cf95b2cb330aa960aed46c",
+            "frozen_body_chars": 5,
+            "excerpt_start": 0,
+            "excerpt_end": 5,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "fb9d82c42ba5bc583d704de985be60c86ec113df54cf95b2cb330aa960aed46c",
+            "matched_literal": "阿玛特拉斯"
+          }
+        },
+        {
+          "source_id": "5315317723302590",
+          "reading": "不足以判断",
+          "reason": "看图后说你再阿玛特拉斯并夸造型，显示可能给姿势命名，但不看图无法确认捂眼或原招式。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5315317723302590",
+            "url": "https://m.weibo.cn/detail/5315317723302590",
+            "published_at": "2026-06-29T17:26:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "99b8d130ccf3c017ffeb1823e90601eb8ecf96b8904dd0530b0d3524733eab83",
+            "frozen_body_chars": 53,
+            "excerpt_start": 0,
+            "excerpt_end": 53,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "99b8d130ccf3c017ffeb1823e90601eb8ecf96b8904dd0530b0d3524733eab83",
+            "matched_literal": "阿玛特拉斯"
+          }
+        },
+        {
+          "source_id": "5337850629063809",
+          "reading": "网络义",
+          "reason": "老僧、接受崩溃、入定、飞升后念南无阿玛特拉斯，是夸张自我镇定的咒语式混搭。",
+          "supports_sense_keys": [
+            "m113-spell-play"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5337850629063809",
+            "url": "https://m.weibo.cn/detail/5337850629063809",
+            "published_at": "2026-08-30T21:43:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7833c318371b124812b316bc2e47b8d919330ee4ea9a500c62d684fd24486ea9",
+            "frozen_body_chars": 36,
+            "excerpt_start": 0,
+            "excerpt_end": 36,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "7833c318371b124812b316bc2e47b8d919330ee4ea9a500c62d684fd24486ea9",
+            "matched_literal": "阿玛特拉斯"
+          }
+        },
+        {
+          "source_id": "5358057091764922",
+          "reading": "不足以判断",
+          "reason": "仅@嗯对阿玛特拉斯用户名含词，正文谈剧限免，与目标独立用义无关。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057091764922",
+            "url": "https://m.weibo.cn/detail/5358057091764922",
+            "published_at": "2026-10-25T15:57:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1dea4044e42e12f9c9f7525214f8dfd4582cbd6975a8b5aded4913d5830280a2",
+            "frozen_body_chars": 27,
+            "excerpt_start": 0,
+            "excerpt_end": 27,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "1dea4044e42e12f9c9f7525214f8dfd4582cbd6975a8b5aded4913d5830280a2",
+            "matched_literal": "阿玛特拉斯"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m113",
+          "name": "阿玛特拉斯",
+          "aliases": [
+            "阿玛特拉斯"
+          ],
+          "category": "谐音与缩写",
+          "mechanism": "日语「天照」空耳，火影手游佐助技能台词，主播 coke 演绎",
+          "period": "2024",
+          "original_meaning": "日语：天照（神话太阳女神，动漫不灭黑火）",
+          "current_meaning": "模仿捂眼动作念台词，中二搞笑整活",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 115
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m114",
+      "reading_summary": "原表仅释为反讽低俗爱好者过窄。两例显示和跳舞有关的标签或内容名称，其中跳高雅人士明确是动作名式用法，具体舞蹈/人物未明；画家例是看似高雅其实不配的普通评价反转，不足证明固定抽象圈身份。",
+      "senses": [
+        {
+          "key": "m114-refined-person",
+          "meaning": "品味、举止被认为雅致有修养的人。",
+          "usage_function": "普通评价，也可置于看似高雅其实不是的对比中；是评价而非客观认证。"
+        },
+        {
+          "key": "m114-ironic-label-pending",
+          "meaning": "原表所列对低俗或猎奇内容爱好者的反话称呼；本包特定群体义待核。",
+          "usage_function": "若使用反讽可反向调侃品味，但不能把所有舞蹈或企鹅指称归为低俗。"
+        },
+        {
+          "key": "m114-dance-label",
+          "meaning": "高雅人士被当作某段舞蹈、动作或相关表演的名称/标签，具体所指待核。",
+          "usage_function": "可说跳高雅人士，表示模仿该内容，不等同形容某人品味。"
+        }
+      ],
+      "boundary_notes": [
+        "民族舞并不因与高雅人士相连就低俗或猎奇。",
+        "跳高雅人士支持动作名用法，但不核定原舞者、舞种、音乐或起源。",
+        "奇怪的企鹅可能是角色/图片昵称，没看对象则指称待核。",
+        "2025及反讽抽象圈源流未核；与抽象同帖不建立near_meaning。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分列普通品味称呼、待核反讽群体义、已见舞蹈/动作标签义。",
+          "reason": "跳高雅人士在句中是动作宾语；画家看似高雅的句子保留高雅普通褒义与实际评价的对照。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227932213578825",
+          "reading": "不足以判断",
+          "reason": "学会高雅人士跳的民族舞，可能指雅致舞者也可能特定昵称/梗舞，缺人物与动作细节，不判低俗。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227932213578825",
+            "url": "https://m.weibo.cn/detail/5227932213578825",
+            "published_at": "2025-10-31T14:07:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "9a7f03407e5d9ea09b13f1ef67765ef8a3614c0c07831f410ed1116f031c848c",
+            "frozen_body_chars": 16,
+            "excerpt_start": 0,
+            "excerpt_end": 16,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "9a7f03407e5d9ea09b13f1ef67765ef8a3614c0c07831f410ed1116f031c848c",
+            "matched_literal": "高雅人士"
+          }
+        },
+        {
+          "source_id": "5250055170949882",
+          "reading": "网络义",
+          "reason": "别人考核他在下面跳高雅人士，并以自己造梗、抽象小孩评价，明确把词作舞蹈/动作标签。",
+          "supports_sense_keys": [
+            "m114-dance-label"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5250055170949882",
+            "url": "https://m.weibo.cn/detail/5250055170949882",
+            "published_at": "2025-12-31T15:15:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "2a4910454156330111d8e3acefc511eaa3c7747ba25443acdd9d048877a4d0c2",
+            "frozen_body_chars": 499,
+            "excerpt_start": 201,
+            "excerpt_end": 499,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "53458a7a4e6caeceee262e4f5ec6b9e411096b6d24976814e87d37a3e072134d",
+            "matched_literal": "高雅人士"
+          }
+        },
+        {
+          "source_id": "5282427813758455",
+          "reading": "引用讨论",
+          "reason": "正文措辞杂乱，目标只在话题中；无法认清对象或话题与所谓坏人士的关系。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5282427813758455",
+            "url": "https://m.weibo.cn/detail/5282427813758455",
+            "published_at": "2026-03-30T23:13:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7bbaa60cf4b306cde804cc2cc2175f6e77f27f3f55522a0d0e02ba1ddbe1b0b5",
+            "frozen_body_chars": 64,
+            "excerpt_start": 0,
+            "excerpt_end": 64,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "7bbaa60cf4b306cde804cc2cc2175f6e77f27f3f55522a0d0e02ba1ddbe1b0b5",
+            "matched_literal": "高雅人士"
+          }
+        },
+        {
+          "source_id": "5304435383471854",
+          "reading": "不足以判断",
+          "reason": "仅@争做高雅人士账号含词，转发评论浪漫，不是独立高雅人士评价。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5304435383471854",
+            "url": "https://m.weibo.cn/detail/5304435383471854",
+            "published_at": "2026-05-30T16:43:00+00:00",
+            "published_date_shanghai": "2026-05-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "0077f2de71785f6e485f1245905cae0890e201816e6415d9cb61e95819a8bd12",
+            "frozen_body_chars": 98,
+            "excerpt_start": 0,
+            "excerpt_end": 98,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "0077f2de71785f6e485f1245905cae0890e201816e6415d9cb61e95819a8bd12",
+            "matched_literal": "高雅人士"
+          }
+        },
+        {
+          "source_id": "5338019565666649",
+          "reading": "本义",
+          "reason": "看似高雅人士其实上不了台面用普通高雅评价构成反差，表达对画家的不满；不能据此证明他属某网络圈或判断事件真相。",
+          "supports_sense_keys": [
+            "m114-refined-person"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338019565666649",
+            "url": "https://m.weibo.cn/detail/5338019565666649",
+            "published_at": "2026-08-31T08:55:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "00bd1b8255ac6f5ae0360da89038c813bd748d9f8b28acf81cc81c797187ffee",
+            "frozen_body_chars": 71,
+            "excerpt_start": 0,
+            "excerpt_end": 71,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "00bd1b8255ac6f5ae0360da89038c813bd748d9f8b28acf81cc81c797187ffee",
+            "matched_literal": "高雅人士"
+          }
+        },
+        {
+          "source_id": "5358049642153325",
+          "reading": "不足以判断",
+          "reason": "奇怪的企鹅后接高雅人士似为指称/标签，缺被指形象，不能确定人群义或舞蹈义。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358049642153325",
+            "url": "https://m.weibo.cn/detail/5358049642153325",
+            "published_at": "2026-10-25T15:27:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "cbc43b484ec5aad5df501b0cb77d8fd5dce301e1edaf7417bff955127f2f88ca",
+            "frozen_body_chars": 14,
+            "excerpt_start": 0,
+            "excerpt_end": 14,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "cbc43b484ec5aad5df501b0cb77d8fd5dce301e1edaf7417bff955127f2f88ca",
+            "matched_literal": "高雅人士"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m114",
+          "name": "高雅人士",
+          "aliases": [
+            "高雅人士"
+          ],
+          "category": "反讽与评价",
+          "mechanism": "反讽抽象圈梗，反向调侃",
+          "period": "2025",
+          "original_meaning": "本义：品味高雅的人",
+          "current_meaning": "反话，用来调侃低俗、猎奇的抽象内容爱好者",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 116
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m115",
+      "reading_summary": "颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。对SM表达不满时出现你老冯已被我颗秒的攻击性夸张句，老冯具体所指未明；不补为公司本身被击败，也不当真实伤害行动。",
+      "senses": [
+        {
+          "key": "m115-game-instant-defeat",
+          "meaning": "在游戏语境中迅速击败或被击败，带瞬间秒掉的意味；本包不能核定是否必为一发爆头。",
+          "usage_function": "描述或模仿操作效果，可拿反被秒来制造失败笑点。"
+        },
+        {
+          "key": "m115-one-tap-pending",
+          "meaning": "原表所列无畏契约One Tap、一发子弹爆头击杀的专门义，严格机制与词源待核。",
+          "usage_function": "若作技术术语须具体对局/规则证明，不能从秒字推得爆头。"
+        },
+        {
+          "key": "m115-figurative-overwhelm",
+          "meaning": "脱离游戏，夸张说一方一下压倒、击败或搞定另一方。",
+          "usage_function": "可赞表演冲击力，也可用作不满发泄，不等于真实暴力计划。"
+        }
+      ],
+      "boundary_notes": [
+        "被花颗秒的花是玩家名、敌人还是别物不明，不补具体游戏击杀画面。",
+        "用户名中颗秒你不算正文独立用例；不耍颗秒缺动作对象。",
+        "2025、二创动画出圈与One Tap对应仅原表，未核。",
+        "与马超同属游戏不能建立语义边；与其他秒类表达没有两端证据不造变体。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "区分片段支持的快速击败/压倒用法与严格一发爆头机制，后者待核。",
+          "reason": "弹幕仅说确实秒了，歌手赞语和对公司的不满都是非实际射击场景。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227936082825009",
+          "reading": "引用讨论",
+          "reason": "转述表演颗秒后下一秒反被颗秒、弹幕说确实秒了，支持瞬间击败的游戏笑点，但没有弹数或爆头信息。",
+          "supports_sense_keys": [
+            "m115-game-instant-defeat"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227936082825009",
+            "url": "https://m.weibo.cn/detail/5227936082825009",
+            "published_at": "2025-10-31T14:22:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7c9ddb4ba430e4e87f234b599bbe23bd9ff29ac5d1a6c8a06d237a2e2c6d28c6",
+            "frozen_body_chars": 46,
+            "excerpt_start": 0,
+            "excerpt_end": 46,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "7c9ddb4ba430e4e87f234b599bbe23bd9ff29ac5d1a6c8a06d237a2e2c6d28c6",
+            "matched_literal": "颗秒"
+          }
+        },
+        {
+          "source_id": "5261281500071494",
+          "reading": "网络义",
+          "reason": "在合作舞台话题下向SM表达不满，并说你老冯已被我颗秒；可见攻击性夸张的情绪表达，但老冯所指未展开，不能把SM呼语直接当作被颗秒的受事，也不据此认定真实伤害行动。",
+          "supports_sense_keys": [
+            "m115-figurative-overwhelm"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5261281500071494",
+            "url": "https://m.weibo.cn/detail/5261281500071494",
+            "published_at": "2026-01-31T14:45:00+00:00",
+            "published_date_shanghai": "2026-01-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "5d61d3e2969d59a5e8667018cfa706a25b61f4bd70537513774ccd6a7eb48825",
+            "frozen_body_chars": 32,
+            "excerpt_start": 0,
+            "excerpt_end": 32,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "5d61d3e2969d59a5e8667018cfa706a25b61f4bd70537513774ccd6a7eb48825",
+            "matched_literal": "颗秒"
+          }
+        },
+        {
+          "source_id": "5282479044824396",
+          "reading": "不足以判断",
+          "reason": "颗秒只在@凌辰拾赫光-张家玮来打瓦颗秒你账号内，转发内容无操作叙述。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5282479044824396",
+            "url": "https://m.weibo.cn/detail/5282479044824396",
+            "published_at": "2026-03-31T02:36:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "d5ae5f2515eabd83eb101ed3329a7f393f1ce1a8b06495fab06eb49f8bb1acc4",
+            "frozen_body_chars": 132,
+            "excerpt_start": 0,
+            "excerpt_end": 132,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "d5ae5f2515eabd83eb101ed3329a7f393f1ce1a8b06495fab06eb49f8bb1acc4",
+            "matched_literal": "颗秒"
+          }
+        },
+        {
+          "source_id": "5293528214405277",
+          "reading": "不足以判断",
+          "reason": "那个颗秒了呗回指不明，引用也未给谁被谁压倒，不能精确落定用法。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5293528214405277",
+            "url": "https://m.weibo.cn/detail/5293528214405277",
+            "published_at": "2026-04-30T14:22:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "255d478fdebb8c4d900821c798a2f5ae628a7ae6c43873416305b62df566a2fe",
+            "frozen_body_chars": 23,
+            "excerpt_start": 0,
+            "excerpt_end": 23,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "255d478fdebb8c4d900821c798a2f5ae628a7ae6c43873416305b62df566a2fe",
+            "matched_literal": "颗秒"
+          }
+        },
+        {
+          "source_id": "5326853474880381",
+          "reading": "网络义",
+          "reason": "歌手直播里夸万妮达太牛、称颗秒，把瞬间压倒/惊艳效果移用于舞台评价，非游戏击杀。",
+          "supports_sense_keys": [
+            "m115-figurative-overwhelm"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5326853474880381",
+            "url": "https://m.weibo.cn/detail/5326853474880381",
+            "published_at": "2026-07-31T13:24:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "41b9b85b12e47372e0a34fdce08526303fabbeda0a7d865be43ee9851754e36b",
+            "frozen_body_chars": 26,
+            "excerpt_start": 0,
+            "excerpt_end": 26,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "41b9b85b12e47372e0a34fdce08526303fabbeda0a7d865be43ee9851754e36b",
+            "matched_literal": "颗秒"
+          }
+        },
+        {
+          "source_id": "5358057089664044",
+          "reading": "不足以判断",
+          "reason": "不耍颗秒只有否定和短词，超话也不说明在玩游戏还是拒绝模仿，具体所指保留未知。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057089664044",
+            "url": "https://m.weibo.cn/detail/5358057089664044",
+            "published_at": "2026-10-25T15:57:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "9515657d2c8111bb67b189ca65fc4075e93f68af6065c42fcbcc87943d38df83",
+            "frozen_body_chars": 18,
+            "excerpt_start": 0,
+            "excerpt_end": 18,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "9515657d2c8111bb67b189ca65fc4075e93f68af6065c42fcbcc87943d38df83",
+            "matched_literal": "颗秒"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m115",
+          "name": "颗秒",
+          "aliases": [
+            "颗秒"
+          ],
+          "category": "网络亚文化",
+          "mechanism": "无畏契约游戏 One Tap 中文叫法，二创动画出圈",
+          "period": "2025",
+          "original_meaning": "One Tap，一发子弹击杀对手",
+          "current_meaning": "游戏梗，一枪爆头秒杀；引申为一击直接搞定",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 117
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m116",
+      "reading_summary": "我要验牌既可字面要求查验牌，也被借作对数字、身份或身体表现求核看的调侃。和给我擦皮鞋的成组模仿有两条明确文字线索：儿子学切片腔调，以及游戏剧情两句突然带语音并被称玩梗；裸并列不单独作关系证据。具体原片、角色、1991/2025均待核。",
+      "senses": [
+        {
+          "key": "m116-card-check",
+          "meaning": "字面要求检查牌的内容或状态。",
+          "usage_function": "牌局中的查验请求；本包提及三国杀也不能自动证明发生实际验牌。"
+        },
+        {
+          "key": "m116-playful-inspection",
+          "meaning": "把验牌借用于对某项说法、次数、身份或外在表现要求看看/核实。",
+          "usage_function": "表达不信、好奇或调侃式查验；不必每次都意在找漏洞，具体对象须靠语境。"
+        },
+        {
+          "key": "m116-quotation",
+          "meaning": "将我要验牌作为可模仿的台词，或与给我擦皮鞋成组引用。",
+          "usage_function": "学腔调、移用语音和制造识梗笑点；关系仅限被文字说明的成组引用，不证明源流。"
+        }
+      ],
+      "boundary_notes": [
+        "你是小弟弟还是小妹妹与扯衣服的例子有窥看/身份调侃可能，不能代替当事人自我认同，更不推断真实身体、年龄或现场动作。",
+        "四次最多的疑问体现核查态度，不核验所述次数。",
+        "裸两句并列、同事三句清单或广告转发中的并排，不单独证明特定影视出处。",
+        "原表赌侠2、1991、2025、三国杀翻红待核；同名记录未读另端不建duplicate_entry。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "区分检查/怀疑的情境借用与直接台词模仿；搭配关系仅表述已见成组引用。",
+          "reason": "数字质疑、身份玩笑与学腔调具有不同功能，不可都释成挑漏洞。"
+        },
+        {
+          "field": "mechanism/period",
+          "proposal": "原片名、角色归属、1991及2025爆火标为原表源流待核。",
+          "reason": "两条强成组例都未说明原片，且本次不访问媒体。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226324482329498",
+          "reading": "不足以判断",
+          "reason": "对求安利图二的团接我要验牌，可能要看图或逗趣，但图未读、具体查什么不明，不认作真实查牌。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5226324482329498",
+            "url": "https://m.weibo.cn/detail/5226324482329498",
+            "published_at": "2025-10-27T03:38:00+00:00",
+            "published_date_shanghai": "2025-10-27",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "fa5fc3529faf895bd448d0d5dfdf6dd88d6e0502878a1f65014b77bf1112a287",
+            "frozen_body_chars": 35,
+            "excerpt_start": 0,
+            "excerpt_end": 35,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "fa5fc3529faf895bd448d0d5dfdf6dd88d6e0502878a1f65014b77bf1112a287",
+            "matched_literal": "我要验牌"
+          }
+        },
+        {
+          "source_id": "5271301746854594",
+          "reading": "引用讨论",
+          "reason": "仅给我擦皮鞋、我要验牌裸并列，可记录共现但缺模仿/引用说明，不作为成组关系核心证据。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5271301746854594",
+            "url": "https://m.weibo.cn/detail/5271301746854594",
+            "published_at": "2026-02-28T06:22:00+00:00",
+            "published_date_shanghai": "2026-02-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "e6ff224fb0834f22d7e4415a28e836fadc5d6d8dab8b5b94643dcd978e8a1ca1",
+            "frozen_body_chars": 12,
+            "excerpt_start": 0,
+            "excerpt_end": 12,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "e6ff224fb0834f22d7e4415a28e836fadc5d6d8dab8b5b94643dcd978e8a1ca1",
+            "matched_literal": "我要验牌"
+          }
+        },
+        {
+          "source_id": "5293271551050408",
+          "reading": "网络义",
+          "reason": "先问小弟弟还是小妹妹再说我要验牌，把查验借用于所问身份的调侃；不据此确定对方性别或身体。",
+          "supports_sense_keys": [
+            "m116-playful-inspection"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5293271551050408",
+            "url": "https://m.weibo.cn/detail/5293271551050408",
+            "published_at": "2026-04-29T21:22:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "316bd687a07b5a25ef80f7a121cf0d1d00b69a086b847d303822760cadac148c",
+            "frozen_body_chars": 17,
+            "excerpt_start": 0,
+            "excerpt_end": 17,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "316bd687a07b5a25ef80f7a121cf0d1d00b69a086b847d303822760cadac148c",
+            "matched_literal": "我要验牌"
+          }
+        },
+        {
+          "source_id": "5315191845422180",
+          "reading": "引用讨论",
+          "reason": "怎么又扯衣服后引号引用我要验牌，将核看台词与衣着动作并置，支持非牌局的玩笑性核看，但画面未见。",
+          "supports_sense_keys": [
+            "m116-playful-inspection"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5315191845422180",
+            "url": "https://m.weibo.cn/detail/5315191845422180",
+            "published_at": "2026-06-29T09:05:00+00:00",
+            "published_date_shanghai": "2026-06-29",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c75e301e1239e73b9980cf489161d9fc5eac4ef3ad6cd5e35924f2c2fa08605d",
+            "frozen_body_chars": 13,
+            "excerpt_start": 0,
+            "excerpt_end": 13,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "c75e301e1239e73b9980cf489161d9fc5eac4ef3ad6cd5e35924f2c2fa08605d",
+            "matched_literal": "我要验牌"
+          }
+        },
+        {
+          "source_id": "5337657501549189",
+          "reading": "网络义",
+          "reason": "对4次、吕一最多连发疑问后要求验牌，表达对次数/排名说法的质疑，非字面纸牌检查。",
+          "supports_sense_keys": [
+            "m116-playful-inspection"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5337657501549189",
+            "url": "https://m.weibo.cn/detail/5337657501549189",
+            "published_at": "2026-08-30T08:56:00+00:00",
+            "published_date_shanghai": "2026-08-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7a0a9324ab09d886edd1779e4325fef61340fc9c4f6c04bbea41b8201c126524",
+            "frozen_body_chars": 15,
+            "excerpt_start": 0,
+            "excerpt_end": 15,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "7a0a9324ab09d886edd1779e4325fef61340fc9c4f6c04bbea41b8201c126524",
+            "matched_literal": "我要验牌"
+          }
+        },
+        {
+          "source_id": "5358030581402880",
+          "reading": "不足以判断",
+          "reason": "三国杀、我要验牌、炸弹猫、感谢堆接，知道游戏话语背景仍不能判断是在实际查牌还是复述口号。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358030581402880",
+            "url": "https://m.weibo.cn/detail/5358030581402880",
+            "published_at": "2026-10-25T14:11:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "dc82abfa13ee1b65431c63fec50cc113b427477e7412a8c57e832a7b1fba01b2",
+            "frozen_body_chars": 17,
+            "excerpt_start": 0,
+            "excerpt_end": 17,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "dc82abfa13ee1b65431c63fec50cc113b427477e7412a8c57e832a7b1fba01b2",
+            "matched_literal": "我要验牌"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [
+        {
+          "source": "m116",
+          "target": "m117",
+          "source_sense": "m116-quotation",
+          "target_sense": "m117-quotation",
+          "type": "paired_quotation",
+          "confidence": "high",
+          "status": "candidate",
+          "claim": "在已读文字中，两句被作为一组学腔调的台词或游戏中的成组语音引用。",
+          "reason": "5237040109323673明确儿子看切片、天天学着腔调后接两句；5357867104472283明确前面说第一句到第二句就发笑，且就这两句突然来语音、就是想玩梗。两种文字线索均超出单纯同帖并列。",
+          "source_ids": [
+            "5237040109323673",
+            "5357867104472283"
+          ],
+          "evidence_roles": [
+            {
+              "source_id": "5237040109323673",
+              "scope": "supplementary_new",
+              "role": "explicit_paired_imitation"
+            },
+            {
+              "source_id": "5357867104472283",
+              "scope": "primary_m117_and_supplementary_overlap",
+              "role": "explicit_paired_game_quotation_count_once"
+            }
+          ],
+          "limitations": [
+            "仅限成组引用，不是同义、相互衍生、共同来源已核实或所有场景必须搭配。",
+            "不确认具体电影/游戏原作、原演员、1991或2025年份、首创与最初传播。",
+            "三条其他裸并列补充/主包例不独立升级关系；同一游戏评论跨阅读材料仅算一个源。",
+            "父agent已有判断已读，但本候选依据实际正文线索；一致判断不构成人类独立验证，仍须逐边复核。"
+          ]
+        }
+      ],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m116",
+          "name": "我要验牌",
+          "aliases": [
+            "我要验牌"
+          ],
+          "category": "事件与人物",
+          "mechanism": "赌侠 2 台词，三国杀玩家翻红，全网二创",
+          "period": "原片 1991，2025 爆火",
+          "original_meaning": "电影赌桌台词，查验扑克牌",
+          "current_meaning": "整活口头禅，检查、核验、挑漏洞，搭配“给我擦皮鞋”连用",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 118
+          },
+          "editor": "",
+          "notes": [
+            "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "m117",
+      "reading_summary": "给我擦皮鞋有家人帮忙的真实擦鞋叙述，不能全标嚣张命令；也有网络中摆强势架子的命令式话语和明确游戏台词模仿。和我要验牌的候选仅在m116存一条，补例去重计数。",
+      "senses": [
+        {
+          "key": "m117-shoe-care",
+          "meaning": "替说话人擦拭皮鞋的实际动作，可作请求、命令或陈述的一部分。",
+          "usage_function": "描述家务照料或服务，不天然含羞辱。"
+        },
+        {
+          "key": "m117-dominance-taunt",
+          "meaning": "以让别人给自己擦鞋的命令摆出高人一等姿态或进行挑衅。",
+          "usage_function": "可用于调侃/嘲弄，也可能贬辱；是否真实命令及伤害意图须另看情境。"
+        },
+        {
+          "key": "m117-quotation",
+          "meaning": "把给我擦皮鞋当作被模仿/移用的台词，特定语境和我要验牌成组出现。",
+          "usage_function": "学腔调、引用声音或剧情逗趣，不等于作者亲自要求现实对象服从。"
+        }
+      ],
+      "boundary_notes": [
+        "会给我擦皮鞋的会使全句成为家人照顾的陈述，不可截出词形当命令。",
+        "林宥嘉给我擦皮鞋（拖孩）可能演出玩笑或实际互动，未看媒体不能确证。",
+        "对不明对象的滚出来命令带贬斥姿态，不确认现实身份或把视频转发等同作者实际威胁。",
+        "原表赌侠2、电影赌神角色归属、1991/2025仍待核；游戏评论仅证明用户识别两句玩梗。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning/current_meaning",
+          "proposal": "分列普通擦鞋服务、强势挑衅及台词引用，删去所有命中都搞笑装逼的泛化。",
+          "reason": "一例赞家人照料，另一例在转述游戏语音，功能不同。"
+        },
+        {
+          "field": "mechanism/period",
+          "proposal": "把具体原片、角色和年代标为待核，不由paired_quotation候选反推。",
+          "reason": "已读文字没有原片证据。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227549509557879",
+          "reading": "本义",
+          "reason": "赞公婆拿快递、擦皮鞋、盛饭、买衣服，是感激照料的陈述，非侮辱或台词。",
+          "supports_sense_keys": [
+            "m117-shoe-care"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227549509557879",
+            "url": "https://m.weibo.cn/detail/5227549509557879",
+            "published_at": "2025-10-30T12:46:00+00:00",
+            "published_date_shanghai": "2025-10-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "6d10aa13ce435c4fda640d1ae5b4bab5bbe4b6da0b6b330aff9dcda048149225",
+            "frozen_body_chars": 101,
+            "excerpt_start": 0,
+            "excerpt_end": 101,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "6d10aa13ce435c4fda640d1ae5b4bab5bbe4b6da0b6b330aff9dcda048149225",
+            "matched_literal": "给我擦皮鞋"
+          }
+        },
+        {
+          "source_id": "5271042291404036",
+          "reading": "引用讨论",
+          "reason": "我同事每天后接擦皮鞋/验牌/牌没有问题，显示转述日常口头重复，可支持引用用法，但没有腔调或出处说明，不独立作为关系核心。",
+          "supports_sense_keys": [
+            "m117-quotation"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5271042291404036",
+            "url": "https://m.weibo.cn/detail/5271042291404036",
+            "published_at": "2026-02-27T13:11:00+00:00",
+            "published_date_shanghai": "2026-02-27",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "2d8564814155f1b2968a4c225d80965a60092f810afc2efd2835213d12076fd9",
+            "frozen_body_chars": 24,
+            "excerpt_start": 0,
+            "excerpt_end": 24,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "2d8564814155f1b2968a4c225d80965a60092f810afc2efd2835213d12076fd9",
+            "matched_literal": "给我擦皮鞋"
+          }
+        },
+        {
+          "source_id": "5293180845038690",
+          "reading": "引用讨论",
+          "reason": "代言话题中转发两句并笑，显为所引话语，不清楚原场景或模仿动作；并排和笑声不独证成组原出处。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5293180845038690",
+            "url": "https://m.weibo.cn/detail/5293180845038690",
+            "published_at": "2026-04-29T15:21:00+00:00",
+            "published_date_shanghai": "2026-04-29",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "33c541d5d337ac03cf746515ce1029f9329c41d5136c9ef08e44d31562adf2d8",
+            "frozen_body_chars": 62,
+            "excerpt_start": 0,
+            "excerpt_end": 62,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "33c541d5d337ac03cf746515ce1029f9329c41d5136c9ef08e44d31562adf2d8",
+            "matched_literal": "给我擦皮鞋"
+          }
+        },
+        {
+          "source_id": "5314928313373842",
+          "reading": "不足以判断",
+          "reason": "林宥嘉给我擦皮鞋（拖孩）接演唱会回忆，可能套梗或现场互动，不凭未看画面判断真擦鞋或台词来源。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5314928313373842",
+            "url": "https://m.weibo.cn/detail/5314928313373842",
+            "published_at": "2026-06-28T15:38:00+00:00",
+            "published_date_shanghai": "2026-06-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ea30f01868856017cd738247037e241bdfaecd3e333e35b9ee22b83000700628",
+            "frozen_body_chars": 138,
+            "excerpt_start": 0,
+            "excerpt_end": 138,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "ea30f01868856017cd738247037e241bdfaecd3e333e35b9ee22b83000700628",
+            "matched_literal": "给我擦皮鞋"
+          }
+        },
+        {
+          "source_id": "5336889856890313",
+          "reading": "网络义",
+          "reason": "向不明对象说赶紧滚出来给我擦皮鞋，把擦鞋命令用于强势贬斥/挑衅话语；不认定现实服务或行动计划。",
+          "supports_sense_keys": [
+            "m117-dominance-taunt"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5336889856890313",
+            "url": "https://m.weibo.cn/detail/5336889856890313",
+            "published_at": "2026-08-28T06:05:00+00:00",
+            "published_date_shanghai": "2026-08-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1d278aa85fe9d1d290a8b2c3afa862f04a478d1e0269078c34425bfc2d54182b",
+            "frozen_body_chars": 52,
+            "excerpt_start": 0,
+            "excerpt_end": 52,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "1d278aa85fe9d1d290a8b2c3afa862f04a478d1e0269078c34425bfc2d54182b",
+            "matched_literal": "给我擦皮鞋"
+          }
+        },
+        {
+          "source_id": "5357867104472283",
+          "reading": "引用讨论",
+          "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+          "supports_sense_keys": [
+            "m117-quotation"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5357867104472283",
+            "url": "https://m.weibo.cn/detail/5357867104472283",
+            "published_at": "2026-10-25T03:22:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "frozen_body_chars": 142,
+            "excerpt_start": 0,
+            "excerpt_end": 142,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+            "matched_literal": "给我擦皮鞋"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m117",
+          "name": "给我擦皮鞋",
+          "aliases": [
+            "给我擦皮鞋"
+          ],
+          "category": "事件与人物",
+          "mechanism": "出自赌侠 2，和“我要验牌”配套台词",
+          "period": "原片 1991，2025 爆火",
+          "original_meaning": "电影赌神嚣张台词，命令对方擦鞋",
+          "current_meaning": "抽象玩梗，夸张装逼、挑衅的搞笑台词",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 119
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m118",
+      "reading_summary": "胖猫六例为广告标签堆砌、用户名、胖猫宠爱/撸猫日常。没有清楚指向原表社会事件或当事人的正文，不能借用户名和亲子鉴定广告补造事件关联，更不能复述未核舆论指控。",
+      "senses": [
+        {
+          "key": "m118-fat-cat",
+          "meaning": "体态较胖的猫，或对猫的亲昵描述。",
+          "usage_function": "宠物观察、抚摸等普通日常指称。"
+        },
+        {
+          "key": "m118-affectionate-metaphor-pending",
+          "meaning": "把受宠的人或形象昵称为胖猫的可能用法，具体所指待核。",
+          "usage_function": "亲昵比喻或称呼，不等于特定网名人物。"
+        },
+        {
+          "key": "m118-person-event-pending",
+          "meaning": "原表所说当事人网名及由此代指的社会事件；本包无可确认指向的正文。",
+          "usage_function": "若讨论恋爱、金钱、公共事件须有具体指称，人物和事件事实另核。"
+        }
+      ],
+      "boundary_notes": [
+        "含胖猫的账号名既可能普通昵称也可能用典，单看账号不能确认现实人物。",
+        "两份亲子鉴定标签模板只有字串拼接，无主谓事实叙述，不得建立胖猫与亲子鉴定事件关系。",
+        "原表重庆、2024、职业、所谓舆论反转均未在本包核实，保留原资料但不替其背书。",
+        "不将社会悲剧人物天然视作娱乐梗，也不从宠物语境推导对当事人的侮辱。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "将特定人物/事件代指标待核，并保留普通胖猫与不明昵称的消歧。",
+          "reason": "六候选均不能独立支持该事件义，不能把全部词形频次当事件讨论量。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227958441874118",
+          "reading": "不足以判断",
+          "reason": "亲子鉴定广告模板在有个人隐私亲子鉴定吗后黏胖猫，无说明谁或何事，不支持事件义。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227958441874118",
+            "url": "https://m.weibo.cn/detail/5227958441874118",
+            "published_at": "2025-10-31T15:51:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "df93b5d57604b3ef7c5b271773d21f6d2f1cdf816a89d534e341b6a00e075c1b",
+            "frozen_body_chars": 3800,
+            "excerpt_start": 3274,
+            "excerpt_end": 3800,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "96157df1e03c9998da4abfc519dfc17ee8b80b8c796ff4c16342e1eff278ca67",
+            "matched_literal": "胖猫"
+          }
+        },
+        {
+          "source_id": "5261291203592682",
+          "reading": "不足以判断",
+          "reason": "只在@全网最尊重胖猫的博主QvQ账号中含词，正文可爱、想捏未指明胖猫事件。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5261291203592682",
+            "url": "https://m.weibo.cn/detail/5261291203592682",
+            "published_at": "2026-01-31T15:23:00+00:00",
+            "published_date_shanghai": "2026-01-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "5cc75a7c0d5c80e3eba23ba6ab03e55dc61ce28c6f670cce71b35e7f3a60398a",
+            "frozen_body_chars": 71,
+            "excerpt_start": 0,
+            "excerpt_end": 71,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "5cc75a7c0d5c80e3eba23ba6ab03e55dc61ce28c6f670cce71b35e7f3a60398a",
+            "matched_literal": "胖猫"
+          }
+        },
+        {
+          "source_id": "5293547406493770",
+          "reading": "不足以判断",
+          "reason": "另一地名亲子鉴定标签堆砌同样黏胖猫，属于无语义展开的关键词，不是可用事件叙述。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5293547406493770",
+            "url": "https://m.weibo.cn/detail/5293547406493770",
+            "published_at": "2026-04-30T15:38:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "377947ec67d6a1da6c434464e851e6a1aee6f1aa6b2368a17652225e0e2a8de2",
+            "frozen_body_chars": 3471,
+            "excerpt_start": 3035,
+            "excerpt_end": 3471,
+            "excerpt_is_full_frozen_body": false,
+            "excerpt_sha256": "ebbb5a7fa58176c8d09441dd472e58aedead965c09218678e187f725903339c6",
+            "matched_literal": "胖猫"
+          }
+        },
+        {
+          "source_id": "5315653284403415",
+          "reading": "不足以判断",
+          "reason": "被宠成胖猫可指真猫或人的亲昵称呼，缺主体和画面，无法唯一选义，更无事件指向。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5315653284403415",
+            "url": "https://m.weibo.cn/detail/5315653284403415",
+            "published_at": "2026-06-30T15:39:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "25eda5d1c8f02fb8fc432a563d9699e5410aba91561858a23d94b743f54df3d3",
+            "frozen_body_chars": 10,
+            "excerpt_start": 0,
+            "excerpt_end": 10,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "25eda5d1c8f02fb8fc432a563d9699e5410aba91561858a23d94b743f54df3d3",
+            "matched_literal": "胖猫"
+          }
+        },
+        {
+          "source_id": "5338125313509286",
+          "reading": "不足以判断",
+          "reason": "@飞檐走壁的胖猫用户名包含词，正文推广周深歌曲，与事件并无文本关联。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338125313509286",
+            "url": "https://m.weibo.cn/detail/5338125313509286",
+            "published_at": "2026-08-31T15:55:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "6a258039db4e8a891f87b076c005ed1d7f7423fa3263c6f4955b55cd2df70dc1",
+            "frozen_body_chars": 111,
+            "excerpt_start": 0,
+            "excerpt_end": 111,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "6a258039db4e8a891f87b076c005ed1d7f7423fa3263c6f4955b55cd2df70dc1",
+            "matched_literal": "胖猫"
+          }
+        },
+        {
+          "source_id": "5358057678701600",
+          "reading": "本义",
+          "reason": "吃酒席、撸胖猫、爬山的活动清单，撸的对象按日常宠物理解，支持普通猫义而非人物事件。",
+          "supports_sense_keys": [
+            "m118-fat-cat"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358057678701600",
+            "url": "https://m.weibo.cn/detail/5358057678701600",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "bef487925767d5c91c16bd5d5f82c8d88ffb8502dea633433afaab2948cbfa4e",
+            "frozen_body_chars": 16,
+            "excerpt_start": 0,
+            "excerpt_end": 16,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "bef487925767d5c91c16bd5d5f82c8d88ffb8502dea633433afaab2948cbfa4e",
+            "matched_literal": "胖猫"
+          }
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m118",
+          "name": "胖猫",
+          "aliases": [
+            "胖猫"
+          ],
+          "category": "事件与人物",
+          "mechanism": "2024 重庆感情悲剧事件当事人网名",
+          "period": "2024",
+          "original_meaning": "当事人网名（游戏代练）",
+          "current_meaning": "指代该社会事件，讨论恋爱、金钱、舆论反转相关话题",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 120
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m119",
+      "reading_summary": "本包这首APT、反复APT唱段、每天听apt和跳APT提供音乐/舞蹈义依据。没有一例网络安全攻击上下文，不能由相同缩写断言音乐梗借自高级持续性威胁。另两条粉圈短语以及仅谈零宣发出圈的传播评论中，apt所指仍不足单独确认。",
+      "senses": [
+        {
+          "key": "m119-security-pending",
+          "meaning": "原表所列高级持续性威胁的网安缩写；本包未给专业语境。",
+          "usage_function": "专业安全讨论，和同形歌名不能自动建立语源关系。"
+        },
+        {
+          "key": "m119-song",
+          "meaning": "在这些文字中名为APT/apt的歌曲或相关音乐、舞蹈内容。",
+          "usage_function": "听歌、评洗脑程度、指称舞蹈或讨论传播；具体作者、语言、正式拼写与发行日期未核。"
+        },
+        {
+          "key": "m119-refrain-play",
+          "meaning": "把APT连续重复或与其他句子拼接作为歌曲相关的口号/唱段式玩笑。",
+          "usage_function": "模仿洗脑重复、混搭娱乐话语；不因此判为源自网安术语。"
+        }
+      ],
+      "boundary_notes": [
+        "原表网安主业论不能代表本包指称，更不能代表全网频率。",
+        "歌名与安全缩写是同形而不同指称，来源关系需独立证明。",
+        "0宣发、亲妈不管和大爆是帖主评价，未做市场数据核验，不用其断定传播史。",
+        "apt配蜡烛或反黑话语缺展开，不擅自补为另一缩写、对象或侮辱含义；同帖鸡你太美也不造关系。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "补入歌曲/舞蹈名称和相关唱段复读义；抽象圈借用网安缩写改为待核主张。",
+          "reason": "这首APT和每天听apt直接说明音乐对象，样本没有网安语境或借用方向证据。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "将同形的安全缩写与音乐表达分别核源，不合写为单向借用。",
+          "reason": "相同三个字母不能证明共同来源或衍生。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227805542975327",
+          "reading": "网络义",
+          "reason": "明确这首APT太洗脑，接类似歌词内容并反复APT，前置其他口号形成唱段式拼接；不是讨论持续网络攻击。",
+          "supports_sense_keys": [
+            "m119-song",
+            "m119-refrain-play"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227805542975327",
+            "url": "https://m.weibo.cn/detail/5227805542975327",
+            "published_at": "2025-10-31T05:43:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "3e8ce493a5fb10fd0c17036623bd6768e8909803c177b01a9e821d49981dbd86",
+            "frozen_body_chars": 112,
+            "excerpt_start": 0,
+            "excerpt_end": 112,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "3e8ce493a5fb10fd0c17036623bd6768e8909803c177b01a9e821d49981dbd86",
+            "matched_literal": "APT"
+          }
+        },
+        {
+          "source_id": "5250063607799420",
+          "reading": "不足以判断",
+          "reason": "一串未展开的zgk/gc后说真可怜apt并配蜡烛，可能另有所指，不能套为网安或歌名。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5250063607799420",
+            "url": "https://m.weibo.cn/detail/5250063607799420",
+            "published_at": "2025-12-31T15:49:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "e366397ebe662104304605ce9c75f5f1e37450b032c0fb7e3c0653301a47e3c7",
+            "frozen_body_chars": 29,
+            "excerpt_start": 0,
+            "excerpt_end": 29,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "e366397ebe662104304605ce9c75f5f1e37450b032c0fb7e3c0653301a47e3c7",
+            "matched_literal": "apt"
+          }
+        },
+        {
+          "source_id": "5282666229268532",
+          "reading": "引用讨论",
+          "reason": "秦霄贤跳APT话题以跳限定为舞蹈/表演对象，可支持音乐相关名称，不证明真的跳过或具体舞步。",
+          "supports_sense_keys": [
+            "m119-song"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5282666229268532",
+            "url": "https://m.weibo.cn/detail/5282666229268532",
+            "published_at": "2026-03-31T15:00:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c32602ec60a2f5dfbe352f4690d4c37cb7affa0e76301c55d5ce4346359500cb",
+            "frozen_body_chars": 103,
+            "excerpt_start": 0,
+            "excerpt_end": 103,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "c32602ec60a2f5dfbe352f4690d4c37cb7affa0e76301c55d5ce4346359500cb",
+            "matched_literal": "APT"
+          }
+        },
+        {
+          "source_id": "5315643860588880",
+          "reading": "本义",
+          "reason": "每天不听一下apt就不得劲直接把apt作可听的音乐名称，普通听歌用法，不是网络攻击术语。",
+          "supports_sense_keys": [
+            "m119-song"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5315643860588880",
+            "url": "https://m.weibo.cn/detail/5315643860588880",
+            "published_at": "2026-06-30T15:01:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "b4e7451c8e0291eb9453fdd78735ca9a468e1c4828253c3aa948122a8153763f",
+            "frozen_body_chars": 18,
+            "excerpt_start": 0,
+            "excerpt_end": 18,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "b4e7451c8e0291eb9453fdd78735ca9a468e1c4828253c3aa948122a8153763f",
+            "matched_literal": "apt"
+          }
+        },
+        {
+          "source_id": "5338126013697169",
+          "reading": "引用讨论",
+          "reason": "把apt拟人化，说它零宣发、大爆、出圈和把自己养好；可见在评论传播表现，但apt具体所指未明。正文没有音乐/听唱跳线索，不能只因同拼写绑定为另帖APT歌曲；保留指称未决，也不据此核实宣传事实。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5338126013697169",
+            "url": "https://m.weibo.cn/detail/5338126013697169",
+            "published_at": "2026-08-31T15:58:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "53a4c5f40c2789e4321d86d06c7fd8412536a72b1a777ef7701bb9ecf88468fd",
+            "frozen_body_chars": 97,
+            "excerpt_start": 0,
+            "excerpt_end": 97,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "53a4c5f40c2789e4321d86d06c7fd8412536a72b1a777ef7701bb9ecf88468fd",
+            "matched_literal": "apt"
+          }
+        },
+        {
+          "source_id": "5358049310544384",
+          "reading": "不足以判断",
+          "reason": "反黑、粉群缩写与apt apt的忍不住混写，缺展开或音乐说明，不把字串重复自动判为目标歌曲。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358049310544384",
+            "url": "https://m.weibo.cn/detail/5358049310544384",
+            "published_at": "2026-10-25T15:26:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1a99af6bd86ceb64890c0429e540881cdd2dc6d883195b59a018fd502f30c6ce",
+            "frozen_body_chars": 48,
+            "excerpt_start": 0,
+            "excerpt_end": 48,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "1a99af6bd86ceb64890c0429e540881cdd2dc6d883195b59a018fd502f30c6ce",
+            "matched_literal": "apt"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m119",
+          "name": "APT",
+          "aliases": [
+            "APT"
+          ],
+          "category": "谐音与缩写",
+          "mechanism": "网络安全术语，抽象圈借用缩写",
+          "period": "安全领域很早出现",
+          "original_meaning": "高级持续性威胁（网络攻击）",
+          "current_meaning": "抽象圈借用，部分语境用于整活；主业为网安专业名词",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 121
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "m120",
+      "reading_summary": "大胃袋在饥饿饮食日常里指自己的胃/食欲，也可转指吃得多的猫；另有歌曲创作者式昵称和良子大胃袋的不明指称。未见足够线索将全部用例归为老八猎奇吃播，原表范围过窄且源流未核。",
+      "senses": [
+        {
+          "key": "m120-stomach-appetite",
+          "meaning": "字面的大胃或口语夸张的胃口、饥饿感。",
+          "usage_function": "谈吃饭、充饥、食量，不等于经医学测量的器官容量。"
+        },
+        {
+          "key": "m120-big-eater",
+          "meaning": "以大胃袋转指胃口大、吃得多的人或动物。",
+          "usage_function": "亲昵、夸张地称大食量对象，不限定人类吃播，更不天然猎奇。"
+        },
+        {
+          "key": "m120-named-content-pending",
+          "meaning": "大胃袋在听大胃袋的歌等句中作为创作者/内容的名称或昵称，具体身份待核。",
+          "usage_function": "命名、推荐或比较对象，不能用食量义或老八身份自动解释。"
+        },
+        {
+          "key": "m120-streamer-origin-pending",
+          "meaning": "原表称岛市老八相关二创与疯狂干饭的猎奇吃播形象；本包未核。",
+          "usage_function": "若为特定形象需独立指认，不能用模糊字面关联充当出处。"
+        }
+      ],
+      "boundary_notes": [
+        "胃容量与饭量/饥饿不能直接画等号；没有医学测量或诊断。",
+        "动漫解说变成大胃袋不清楚是情节变身还是吃量夸张，未看视频不补画面。",
+        "食量大的猫不推出与胖猫词项同义，体型胖和胃口大是不同维度，且未有两词直接对照。",
+        "原表老八与2019待核，不能借m109同提老八就造shared_origin。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "增加日常饥饿/胃口及大食量对象的泛称，和未核吃播来源、名称用法分开。",
+          "reason": "野菜馒头充饥与小橘猫吃不饱都不是猎奇吃播；还有音乐推荐语境。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227749390156900",
+          "reading": "不足以判断",
+          "reason": "动漫解说标题称吃午饭后变成大胃袋，缺具体情节，可能变身或大食量比喻，不看视频不能落定。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5227749390156900",
+            "url": "https://m.weibo.cn/detail/5227749390156900",
+            "published_at": "2025-10-31T02:00:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1a06b4caf58f38850003cad4912c0aaa9d49636c19705ee1f50221527d169935",
+            "frozen_body_chars": 83,
+            "excerpt_start": 0,
+            "excerpt_end": 83,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "1a06b4caf58f38850003cad4912c0aaa9d49636c19705ee1f50221527d169935",
+            "matched_literal": "大胃袋"
+          }
+        },
+        {
+          "source_id": "5250049325146646",
+          "reading": "不足以判断",
+          "reason": "只在@天使大胃袋账号含词，正文评品味未谈食量或特定吃播，不算独立用义。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5250049325146646",
+            "url": "https://m.weibo.cn/detail/5250049325146646",
+            "published_at": "2025-12-31T14:52:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "d00af8a1c8041c8eb09830dbadb8bf12b3712d7d24458a8cdd057fe2fb4010c6",
+            "frozen_body_chars": 227,
+            "excerpt_start": 0,
+            "excerpt_end": 227,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "d00af8a1c8041c8eb09830dbadb8bf12b3712d7d24458a8cdd057fe2fb4010c6",
+            "matched_literal": "大胃袋"
+          }
+        },
+        {
+          "source_id": "5293450167585202",
+          "reading": "本义",
+          "reason": "自己的野菜馒头救了饥饿的大胃袋，是日常充饥时夸张指胃/胃口，不是主播专名。",
+          "supports_sense_keys": [
+            "m120-stomach-appetite"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5293450167585202",
+            "url": "https://m.weibo.cn/detail/5293450167585202",
+            "published_at": "2026-04-30T09:12:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c69d096579c61da17bd60fef68f614d22306b3417f9bcee28b1aff20a4d8b64c",
+            "frozen_body_chars": 120,
+            "excerpt_start": 0,
+            "excerpt_end": 120,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "c69d096579c61da17bd60fef68f614d22306b3417f9bcee28b1aff20a4d8b64c",
+            "matched_literal": "大胃袋"
+          }
+        },
+        {
+          "source_id": "5315657936932724",
+          "reading": "不足以判断",
+          "reason": "呼吁听大胃袋的歌，明确是音乐对象相关名称/昵称，但没有具体歌手或作品展开，身份和食量无从确认。",
+          "supports_sense_keys": [
+            "m120-named-content-pending"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5315657936932724",
+            "url": "https://m.weibo.cn/detail/5315657936932724",
+            "published_at": "2026-06-30T15:57:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "e750a3ea40900113fbd3284e08f0f6fc71308f5f62ea066df228486ad02f3c09",
+            "frozen_body_chars": 64,
+            "excerpt_start": 0,
+            "excerpt_end": 64,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "e750a3ea40900113fbd3284e08f0f6fc71308f5f62ea066df228486ad02f3c09",
+            "matched_literal": "大胃袋"
+          }
+        },
+        {
+          "source_id": "5348632866065721",
+          "reading": "网络义",
+          "reason": "给小橘猫少量猫粮后说它是个大胃袋、还翻垃圾应没吃饱，以身体部位称食量大动物，支持泛称扩展，不指猎奇主播。",
+          "supports_sense_keys": [
+            "m120-big-eater"
+          ],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5348632866065721",
+            "url": "https://m.weibo.cn/detail/5348632866065721",
+            "published_at": "2026-09-29T15:48:00+00:00",
+            "published_date_shanghai": "2026-09-29",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "2cd1dfc83bfa8e250054e48670b85d3fe777d03e6a3bbc909e7f3f872b37397e",
+            "frozen_body_chars": 143,
+            "excerpt_start": 0,
+            "excerpt_end": 143,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "2cd1dfc83bfa8e250054e48670b85d3fe777d03e6a3bbc909e7f3f872b37397e",
+            "matched_literal": "大胃袋"
+          }
+        },
+        {
+          "source_id": "5358048061162250",
+          "reading": "不足以判断",
+          "reason": "跟良子大胃袋一样每天饿，明确自述饥饿，但良子大胃袋可能昵称或组合称呼，不能确认其身份或原梗。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+            "source_id": "5358048061162250",
+            "url": "https://m.weibo.cn/detail/5358048061162250",
+            "published_at": "2026-10-25T15:21:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7efce6c7346812da6c7f3294f8904060f8e2a0b76abc3c29bc46ae295695f27a",
+            "frozen_body_chars": 18,
+            "excerpt_start": 0,
+            "excerpt_end": 18,
+            "excerpt_is_full_frozen_body": true,
+            "excerpt_sha256": "7efce6c7346812da6c7f3294f8904060f8e2a0b76abc3c29bc46ae295695f27a",
+            "matched_literal": "大胃袋"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [],
+      "definition_binding": {
+        "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+        "original_definition": {
+          "id": "m120",
+          "name": "大胃袋",
+          "aliases": [
+            "大胃袋"
+          ],
+          "category": "网络亚文化",
+          "mechanism": "岛市老八相关二创，形容超大食量",
+          "period": "2019",
+          "original_meaning": "字面：巨大的胃容量",
+          "current_meaning": "抽象梗，指代大食量、疯狂干饭的猎奇吃播形象",
+          "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+          "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+          "provenance": {
+            "file": "150个梗.xlsx",
+            "sheet": "网络梗汇总表",
+            "row": 122
+          },
+          "editor": "",
+          "notes": []
+        }
+      }
+    }
+  ],
+  "supplementary_evidence_reviews": [
+    {
+      "source_id": "5237040109323673",
+      "definition_ids": [
+        "m116",
+        "m117"
+      ],
+      "reading": "引用讨论",
+      "reason": "儿子不知哪看过切片、天天学着腔调后接两句，明确成组模仿的文字线索，独立支持paired_quotation；不知哪说明原片未指认。",
+      "supports_sense_keys": [
+        "m116-quotation",
+        "m117-quotation"
+      ],
+      "core_relation_evidence": true,
+      "overlaps_primary": false,
+      "source_binding": {
+        "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+        "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+        "section": "m116 我要验牌 / also_matches m117",
+        "source_id": "5237040109323673",
+        "url": "https://m.weibo.cn/detail/5237040109323673",
+        "published_date_shanghai": "2025-11-26",
+        "date_precision_shown_in_reading": "day",
+        "excerpt_is_full_frozen_body": true,
+        "excerpt_chars": 28,
+        "excerpt_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+        "excerpt": "儿子不知哪看过切片，天天学着腔调：我要验牌。给我擦皮鞋。",
+        "original_minute_precision_not_read": true,
+        "full_body_hash_computed_from_displayed_text": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506"
+      }
+    },
+    {
+      "source_id": "5282568246920744",
+      "definition_ids": [
+        "m116",
+        "m117"
+      ],
+      "reading": "引用讨论",
+      "reason": "仅两句并列无动作/模仿说明，只能记录字面组合，不能独立支持成组引用解释或原片来源。",
+      "supports_sense_keys": [],
+      "core_relation_evidence": false,
+      "overlaps_primary": false,
+      "source_binding": {
+        "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+        "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+        "section": "m116 我要验牌 / also_matches m117",
+        "source_id": "5282568246920744",
+        "url": "https://m.weibo.cn/detail/5282568246920744",
+        "published_date_shanghai": "2026-03-31",
+        "date_precision_shown_in_reading": "day",
+        "excerpt_is_full_frozen_body": true,
+        "excerpt_chars": 12,
+        "excerpt_sha256": "e809ee0986efc66cc330001cd10d685f14fe79bd61001b844b67597ce95e7bae",
+        "excerpt": "给我擦皮鞋 我要验牌 ​",
+        "original_minute_precision_not_read": true,
+        "full_body_hash_computed_from_displayed_text": "e809ee0986efc66cc330001cd10d685f14fe79bd61001b844b67597ce95e7bae"
+      }
+    },
+    {
+      "source_id": "5303997150004706",
+      "definition_ids": [
+        "m116",
+        "m117"
+      ],
+      "reading": "不足以判断",
+      "reason": "两句配鞋和笑脸、@账号，可能玩笑但仍缺明确模仿线索，不单独升级为语义关系或定源。",
+      "supports_sense_keys": [],
+      "core_relation_evidence": false,
+      "overlaps_primary": false,
+      "source_binding": {
+        "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+        "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+        "section": "m116 我要验牌 / also_matches m117",
+        "source_id": "5303997150004706",
+        "url": "https://m.weibo.cn/detail/5303997150004706",
+        "published_date_shanghai": "2026-05-29",
+        "date_precision_shown_in_reading": "day",
+        "excerpt_is_full_frozen_body": true,
+        "excerpt_chars": 21,
+        "excerpt_sha256": "94fb06ceaaea3a0c9ed1f8ab2fe8be7890c15203e523877f8da6784d59c9a8dd",
+        "excerpt": "给我擦皮鞋👞，我要验牌[呲牙]@快来一起玩",
+        "original_minute_precision_not_read": true,
+        "full_body_hash_computed_from_displayed_text": "94fb06ceaaea3a0c9ed1f8ab2fe8be7890c15203e523877f8da6784d59c9a8dd"
+      }
+    },
+    {
+      "source_id": "5357867104472283",
+      "definition_ids": [
+        "m116",
+        "m117"
+      ],
+      "reading": "引用讨论",
+      "reason": "同m117主包末例，文字明确游戏特殊剧情两句突然有语音并称玩梗，支持成组迁移引用；同源在补例重读不是第二份独立证据。",
+      "supports_sense_keys": [
+        "m116-quotation",
+        "m117-quotation"
+      ],
+      "core_relation_evidence": true,
+      "overlaps_primary": true,
+      "source_binding": {
+        "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+        "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+        "section": "m116 我要验牌 / also_matches m117",
+        "source_id": "5357867104472283",
+        "url": "https://m.weibo.cn/detail/5357867104472283",
+        "published_date_shanghai": "2026-10-25",
+        "date_precision_shown_in_reading": "day",
+        "excerpt_is_full_frozen_body": true,
+        "excerpt_chars": 142,
+        "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+        "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+        "same_source_primary_definition_ids": [
+          "m117"
+        ],
+        "primary_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+        "primary_frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#F7F9FC' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    <Box style={{ position: 'absolute', top: 40, left: 56, right: 56, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230' }}>四个数字看懂全局</Text>
+      <Box style={{ width: 1168, height: 1, background: '#1E4FA8' }} />
+    </Box>
+
+    {/* 2x2 KPI */}
+    <Box style={{ position: 'absolute', top: 122, left: 56, width: 568, height: 240, padding: 24, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>烂梗最密集的场景 · 贴吧评论</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 6 }}>
+        <Text style={{ fontSize: 66, fontWeight: 'bold', color: '#C0392B', lineHeight: 1 }}>37.9%</Text>
+        <Text style={{ fontSize: 16, color: '#6B7787', paddingBottom: 8 }}>恶意标注占比</Text>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45, marginTop: 12 }}>是微博主帖（12.5%）的 3 倍；评论比主帖高 2.5 倍。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 122, right: 56, width: 568, height: 240, padding: 24, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>最易变质的成因 · 贬损污名型</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 6 }}>
+        <Text style={{ fontSize: 66, fontWeight: 'bold', color: '#C0392B', lineHeight: 1 }}>30.3%</Text>
+        <Text style={{ fontSize: 16, color: '#6B7787', paddingBottom: 8 }}>加权恶意率</Text>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45, marginTop: 12 }}>约为事件二创型（15.4%）的 2 倍，骂人比玩梗更毒。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 382, left: 56, width: 568, height: 240, padding: 24, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>发酵节奏 · 慢热快衰</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 20, marginTop: 6 }}>
+        <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1 }}>128</Text>
+        <Text style={{ fontSize: 30, color: '#6B7787', paddingBottom: 6 }}>天起势</Text>
+        <Text style={{ fontSize: 30, color: '#C0392B', paddingBottom: 6 }}>19 天</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', paddingBottom: 8 }}>回落</Text>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45, marginTop: 14 }}>熬约 4 个月到顶，热度退潮只要约 3 周。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 382, right: 56, width: 568, height: 240, padding: 24, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 18, color: '#4A5568' }}>最反直觉 · 越恶意越拖尾</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 6 }}>
+        <Text style={{ fontSize: 66, fontWeight: 'bold', color: '#C0392B', lineHeight: 1 }}>29.5</Text>
+        <Text style={{ fontSize: 16, color: '#6B7787', paddingBottom: 8 }}>天回落（高恶意组）</Text>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45, marginTop: 12 }}>低恶意组仅 7 天，差异统计显著（p=0.0002）。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 22, left: 56, right: 56, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 烂梗成因分析</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>03</Text>
+    </Box>
+  </Box>
+</Slide>

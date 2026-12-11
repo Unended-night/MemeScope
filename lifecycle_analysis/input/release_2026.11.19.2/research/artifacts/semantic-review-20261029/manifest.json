@@ -1,0 +1,90 @@
+{
+  "format": "semantic-reading-inputs-v1",
+  "prepared_at": "2026-10-29T01:15:30.071579+08:00",
+  "reviewer_kind": "ai_semantic_reading_not_independent_human_expert_review",
+  "source_bundle": "artifacts\\weibo-year\\20261027-164323-weibo-year.zip",
+  "source_bundle_sha256": "5adfe9e963a66840d352034b537139db94c6b12a38b18c2df69fc818d2c38fd1",
+  "source_cutoff": "2026-10-27T16:43:17.983773+08:00",
+  "catalog_sha256": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+  "post_jsonl_sha256": "afd2d63d9a529f5187b604d6e503ba299403fa57ce392277e472c280978f177a",
+  "posts": 68964,
+  "definitions": 150,
+  "candidate_contexts": 884,
+  "empty_context_ids": [
+    "m126"
+  ],
+  "selection_method": "Six deterministic quantile positions over (Shanghai date, source ID); skip identical bodies and fill from ascending order. No semantic relevance scoring. Some excerpts shortened with exact offsets.",
+  "no_database_access": true,
+  "no_new_collection": true,
+  "loopback_graph_capture": true,
+  "output_files": {
+    "catalog-frozen.json": {
+      "sha256": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+      "bytes": 134163
+    },
+    "baseline-backend-store.py": {
+      "sha256": "394be43354f28b5b45b839dbe31990e5eda0af9f3f5c6bd13aab5d5478eda80f",
+      "bytes": 24952
+    },
+    "baseline-frontend-src-Atlas.tsx": {
+      "sha256": "57393531b6be04f7fa484e26ebb32a81519fc57f896a8bd6dbd3705067745b95",
+      "bytes": 18521
+    },
+    "baseline-scripts-build_catalog.py": {
+      "sha256": "018db7fbf08b216a0f37d566364c8dfbb606dc543d2ddd6f05ea92c0b22d2bd9",
+      "bytes": 4764
+    },
+    "legacy-graph.json": {
+      "sha256": "7835dc1406298e618ab04d2dfe69aafeedf7c744f2d84db3c83d2b986a72eef7",
+      "bytes": 156200
+    },
+    "packet-m001-m015.json": {
+      "sha256": "b683ed6da9a79bc080cef87e3dcc047a8848eb5368e97c0ac2fc2a7e4f206c5c",
+      "bytes": 121748
+    },
+    "packet-m016-m030.json": {
+      "sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f",
+      "bytes": 128966
+    },
+    "packet-m031-m045.json": {
+      "sha256": "94b86771eba0c5b11e6821584181683c335e25445c7a225834783b9f2befeaee",
+      "bytes": 112387
+    },
+    "packet-m046-m060.json": {
+      "sha256": "b7028b79c34fbf4ba0edeb04df592e790c2d5a878621a38b1d5b527951e61102",
+      "bytes": 119344
+    },
+    "packet-m061-m075.json": {
+      "sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+      "bytes": 120676
+    },
+    "packet-m076-m090.json": {
+      "sha256": "8356e0016809bc99f3f8f9a78f3af890305cf55a488213da278032ad85c51278",
+      "bytes": 130025
+    },
+    "packet-m091-m105.json": {
+      "sha256": "284ef0e91402b7e2599a38a901dc914435e7ccae6590172b8ed5479fc1e24ae3",
+      "bytes": 113712
+    },
+    "packet-m106-m120.json": {
+      "sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018",
+      "bytes": 110627
+    },
+    "packet-m121-m135.json": {
+      "sha256": "e2edb499eec68be6c7e5a83c96bf887ca2f6af700344674bcd24ebf96fa39a37",
+      "bytes": 106634
+    },
+    "packet-m136-m150.json": {
+      "sha256": "baa00c8424f9ec0e5fe4ca7da900f24840ddd2e4571aeb8ff3cc202e2e4c7f48",
+      "bytes": 114390
+    },
+    "definitions-index.md": {
+      "sha256": "27cfcb370239b14da22ac1f46f2aa0400094f51c1a1ca6dcd7e728e0cd77c266",
+      "bytes": 56200
+    },
+    "packet-summary.json": {
+      "sha256": "228ae089f3f9c110099175fc3a23abea5c2e64a9ec2f72818eab49006750a450",
+      "bytes": 21689
+    }
+  }
+}

@@ -1,0 +1,3726 @@
+{
+  "reviewer_kind": "ai_semantic_relation_cross_review",
+  "status": "completed_suggestions_only",
+  "not_applied": true,
+  "source_file": "artifacts/semantic-review-20261029/compiler-relation-review.md",
+  "source_sha256": "1881c6f917ea6b730c437a4c460179119f63f49c338d21ddcb2153d64123da13",
+  "assigned_proposal_numbers": [
+    2,
+    5,
+    6,
+    7,
+    9,
+    12,
+    16,
+    18,
+    19,
+    21
+  ],
+  "completed_proposal_numbers": [
+    2,
+    5,
+    6,
+    7,
+    9,
+    12,
+    16,
+    18,
+    19,
+    21
+  ],
+  "pending_proposal_numbers": [],
+  "review_date_shanghai": "2026-10-29",
+  "reading_manifest": {
+    "actual_compiler_ranges": [
+      [
+        229,
+        576
+      ],
+      [
+        1409,
+        1686
+      ],
+      [
+        1687,
+        1987
+      ],
+      [
+        1988,
+        2337
+      ],
+      [
+        2607,
+        2913
+      ],
+      [
+        3462,
+        3763
+      ],
+      [
+        4881,
+        5436
+      ],
+      [
+        5830,
+        6211
+      ],
+      [
+        6212,
+        6671
+      ],
+      [
+        7071,
+        7476
+      ]
+    ],
+    "compiler_line_count": 7881,
+    "endpoint_semantic_record_display_instances": 20,
+    "unique_definition_ids": 18,
+    "top_level_frozen_source_block_instances": 23,
+    "unique_frozen_source_ids": 20,
+    "unique_complete_frozen_body_count": 19,
+    "unique_excerpt_only_count": 1,
+    "complete_frozen_source_block_instances": 22,
+    "excerpt_only_source_block_instances": 1,
+    "endpoint_evidence_judgment_instances": 34,
+    "external_saved_artifact_read": {
+      "file": "artifacts/semantic-review-20261029/parent-sources-green-white.json",
+      "range": [
+        1,
+        29
+      ],
+      "reference_count": 2,
+      "parent_saved_short_excerpts_only": true
+    },
+    "counting_note": "冻结source块计数不含逐源判断内重复的正文副本；23块含#2/#7及#19/#21的重复源，同源只计一次唯一源。另列2条词典短引，不混入微博计数。",
+    "self_prior_proposal_rechecks": [
+      18,
+      19
+    ],
+    "other_proposals_independently_cross_read": [
+      2,
+      5,
+      6,
+      7,
+      9,
+      12,
+      16,
+      21
+    ],
+    "full_current_entry_evidence_outside_explicit_proposal_sources_not_claimed_read": true,
+    "unassigned_13_proposals_not_decided": true,
+    "new_corpus_search_count": 0,
+    "own_external_fetch_count": 0,
+    "media_view_count": 0,
+    "counts_are_not_accuracy": true
+  },
+  "reviews": [
+    {
+      "proposal_number": 2,
+      "proposal_id": "proposal-7fb4117306da252a36c8b3425b703329912e7bfff903148946b25ce8e37a8044",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        229,
+        576
+      ],
+      "original_proposal": {
+        "target_id": "m019",
+        "type": "near_meaning",
+        "source_sense": "network",
+        "target_sense": "network",
+        "claim": "在发帖人评价他人不满、恼怒反应的狭窄语境，红温与破防可作近义反应评价候选；样本未证明统一诱因。",
+        "rationale": "替换测试（AI构造，非原帖引语、非已验证场景）：对这件事他红温了／对这件事他破防了，可在恼怒读法下作近似评价。样本分别有气红温了及发帖人讥评粉丝破防，仅支持情绪评价/归因框架，不充分证明遭嘲讽或争论失败等共同诱因；可替换性仍是待主审验证的局部语义假设。",
+        "counterexample_or_limit": "被歌声感动得破防不意味着红温；害羞/发热红温不意味着心理防线被击破。 构造替换句仅供语义测试，不是新增原帖，不说明原例逐项满足该场景。",
+        "confidence": "medium",
+        "catalog_basis": [
+          "m007.current_meaning: 指愤怒、急躁、尴尬等强烈反应；“你红温了”可用于挑衅、嘲笑失态。",
+          "m019.current_meaning: 可表示感动、伤心或心理受冲击；“这就破防了”可嘲讽对方脆弱、恼怒。"
+        ],
+        "source_ids": [
+          "5358057237513431",
+          "5357686938145302",
+          "5357689627476303"
+        ],
+        "external_urls": [],
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-7fb4117306da252a36c8b3425b703329912e7bfff903148946b25ce8e37a8044",
+        "input": "artifacts/semantic-review-20261029/review-a.json",
+        "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "source_definition": "m007",
+        "ordinal": 0
+      },
+      "source_original_definition": {
+        "id": "m007",
+        "name": "红温",
+        "aliases": [
+          "红温"
+        ],
+        "category": "比喻与语义泛化",
+        "mechanism": "将游戏过热状态类比为人因情绪激动而脸红、失控。",
+        "period": "2024年进入年度流行语榜单。",
+        "original_meaning": "相关游戏中指过热、进入红色温度状态。",
+        "current_meaning": "指愤怒、急躁、尴尬等强烈反应；“你红温了”可用于挑衅、嘲笑失态。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 9
+        },
+        "editor": "",
+        "notes": []
+      },
+      "target_original_definition": {
+        "id": "m019",
+        "name": "破防",
+        "aliases": [
+          "破防"
+        ],
+        "category": "比喻与语义泛化",
+        "mechanism": "将防御被突破映射到心理防线被突破。",
+        "period": "2021年进入年度流行语榜单。",
+        "original_meaning": "突破防御；游戏中指防御被攻破。",
+        "current_meaning": "可表示感动、伤心或心理受冲击；“这就破防了”可嘲讽对方脆弱、恼怒。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 21
+        },
+        "editor": "",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m007",
+        "reading_summary": "过热映射情绪失控在气红温了、复制红温了中清楚；另一些只描述红脸影像，不能都当愤怒。游戏来源与年度首现仍需外部核。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "游戏中温度过高进入红色状态",
+            "usage_function": "技术状态说明"
+          },
+          {
+            "key": "network",
+            "meaning": "因愤怒、急躁等情绪而像过热一样难以平静",
+            "usage_function": "宣泄、自嘲或挑衅"
+          },
+          {
+            "key": "flush",
+            "meaning": "因害羞等出现脸红/强烈反应",
+            "usage_function": "调侃人物反应"
+          }
+        ],
+        "boundary_notes": [
+          "红温不一定破防：羞涩、生理热或兴奋不能替换成被激怒。",
+          "无法仅凭短句判定实际面部颜色。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "target_current_review_fields": {
+        "id": "m019",
+        "reading_summary": "心理防线被突破既可感动难过，也可气急败坏。样本有追星情绪、自嘲套房谐梗及对粉丝的挑衅，不可全解释为作者攻击。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "防御被攻破",
+            "usage_function": "游戏/军事状态"
+          },
+          {
+            "key": "emotional",
+            "meaning": "心理防线被触动，感动、悲伤或难承受",
+            "usage_function": "自述情感冲击"
+          },
+          {
+            "key": "network",
+            "meaning": "认为对方因争论/刺激而恼怒失态",
+            "usage_function": "挑衅、嘲笑反应"
+          }
+        ],
+        "boundary_notes": [
+          "感动破防不等于红温或急了。",
+          "昵称出现不是该帖发生破防。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "examined_source_ids": [
+        "5358057237513431",
+        "5357686938145302",
+        "5357689627476303"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5358057237513431",
+          "url": "https://m.weibo.cn/detail/5358057237513431",
+          "published_at": "2026-10-25T15:57:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "8f3b2214d294b36691bdf446697cb1603f1c4e41172d930ec2de6a0e995e7c0b",
+          "frozen_body_chars": 8,
+          "excerpt_start": 0,
+          "excerpt_end": 8,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "给我气红温了 ​",
+          "id": "ctx-ec1ee8b4a0162d009ff692b4a3ef62199eec99bc2a8b4423307fa1c3c6bcd1cf",
+          "kind": "saved_context",
+          "excerpt_sha256": "8f3b2214d294b36691bdf446697cb1603f1c4e41172d930ec2de6a0e995e7c0b",
+          "candidate_origins": [
+            {
+              "definition_id": "m007",
+              "owner_ids": [
+                "m007"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m001-m015.json",
+              "packet_sha256": "b683ed6da9a79bc080cef87e3dcc047a8848eb5368e97c0ac2fc2a7e4f206c5c"
+            }
+          ]
+        },
+        {
+          "source_id": "5357686938145302",
+          "url": "https://m.weibo.cn/detail/5357686938145302",
+          "published_at": "2026-10-24T15:26:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "ee4d5cf504eb2ded1e04edba4283e4982884d60085b38dfca88b35f6c5f00da5",
+          "frozen_body_chars": 21,
+          "excerpt_start": 0,
+          "excerpt_end": 21,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "穿个情侣衣能让你们破防成这样真情侣穿咋了嘛",
+          "id": "ctx-4700009f7217af26d677d9799c39aab6999751dd409089811d86b2422fab3af5",
+          "kind": "saved_context",
+          "excerpt_sha256": "ee4d5cf504eb2ded1e04edba4283e4982884d60085b38dfca88b35f6c5f00da5",
+          "candidate_origins": [
+            {
+              "definition_id": "m019",
+              "owner_ids": [
+                "m019"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            }
+          ]
+        },
+        {
+          "source_id": "5357689627476303",
+          "url": "https://m.weibo.cn/detail/5357689627476303",
+          "published_at": "2026-10-24T15:36:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "a48febc2e56c3751a3a5515d849490a237defc7193116fe3bec663c4a7630618",
+          "frozen_body_chars": 37,
+          "excerpt_start": 0,
+          "excerpt_end": 37,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "9//@映玥航行:奇文99💙💗奇文好好磕啊💙💗唯粉姐姐破防的样子好美啊💙💗",
+          "id": "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+          "kind": "saved_context",
+          "excerpt_sha256": "a48febc2e56c3751a3a5515d849490a237defc7193116fe3bec663c4a7630618",
+          "candidate_origins": [
+            {
+              "definition_id": "m019",
+              "owner_ids": [
+                "m019"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "accept_with_revision",
+        "recommended_type": "near_meaning",
+        "recommended_source_id": "m007",
+        "recommended_target_id": "m019",
+        "source_sense_key": "network",
+        "target_sense_key": "network",
+        "limited_claim": "仅在表达或归因于某事刺激而恼怒、难以平静的负面反应读法下，红温与破防具有局部语义近似；不把自述红温一例改说成评价他人。",
+        "core_source_ids": [
+          "5358057237513431",
+          "5357686938145302"
+        ],
+        "secondary_source_ids": [
+          "5357689627476303"
+        ],
+        "why": "气红温了直接给出愤怒；情侣衣能让你们破防成这样呈对他人负面反应的归因。共同维度是被某事激起的负面情绪反应，不是同一诱因、同一人物或争论胜负。第三例佐证反讽姿态，但不能证明实际恼怒。",
+        "required_revisions": [
+          "原claim只写发帖人评价他人，而5358057237513431是给我气红温的自述；改为表达或归因，或另补真有他人红温的证据才能保留原限制。",
+          "可替换性是此处AI在限定义项上的语义判断，不是原微博已使用两词，也不验证实际情绪。"
+        ],
+        "substitution_analysis": "在因某事恼怒这一反应谓词位置可作局部语义比较；红温凸显过热/急躁，破防凸显防线受冲击。替换会失去隐喻侧重和话语姿态，不能跨到感动、悲伤、害羞或体温。",
+        "counterexamples": [
+          "感动破防不等于红温；害羞或生理发热红温不等于遭激怒。",
+          "源自述与作者讥评别人不同，不应合成同一已出现事件。"
+        ],
+        "sense_revision_requirements": []
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m007": [
+            {
+              "source_id": "5358057237513431",
+              "reading": "网络义",
+              "reason": "气红温了明确愤怒反应。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-ec1ee8b4a0162d009ff692b4a3ef62199eec99bc2a8b4423307fa1c3c6bcd1cf",
+              "compiler_variant_id": "reading-4812f7342750a2e4869e764aa7e37f6e0c953d39e9db564a36f78d4475806ffd"
+            }
+          ],
+          "m019": []
+        },
+        {
+          "m007": [],
+          "m019": [
+            {
+              "source_id": "5357686938145302",
+              "reading": "网络义",
+              "reason": "情侣衣让对方破防，挑衅不满者。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-4700009f7217af26d677d9799c39aab6999751dd409089811d86b2422fab3af5",
+              "compiler_variant_id": "reading-44276482011c3f38cfe4b47ede8b715bcc59d5b12ea5ce71a5a94fdd724856ad"
+            }
+          ]
+        },
+        {
+          "m007": [],
+          "m019": [
+            {
+              "source_id": "5357689627476303",
+              "reading": "网络义",
+              "reason": "夸唯粉姐姐破防的样子美，明显反讽。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+              "compiler_variant_id": "reading-cdf3ff27e5ba22e4d95aee6cb9aeb7a0c30bfe790adc543051d2641b06970704"
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 5,
+      "proposal_id": "proposal-0fa38500cc63b3b9abc514ccb5992b58f4b467aa3251c6db737856511e469308",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        1409,
+        1686
+      ],
+      "original_proposal": {
+        "target_id": "m134",
+        "type": "derived_expression",
+        "source_sense": "network",
+        "target_sense": "catalog:m134:current_meaning（你个老六调侃称呼；待B义项键对齐）",
+        "claim": "你个老六是以老六为中心构成的第二人称称呼句式，限共时构词关系；历时衍生/首创待核。",
+        "rationale": "实际冻结首例直接出现你个老六；添加你个称呼框架不会改变该用例称人的核心。m134也记录同一完整句式。不能由此证明何主播或哪年从m016演变。",
+        "counterexample_or_limit": "第六男主/第六名老六不自动进入该调侃句式；游戏首创与传播方向未验证。",
+        "confidence": "medium",
+        "catalog_basis": [
+          "m016.current_meaning: 指出其不意、喜欢偷袭、坑人或不按常理行事的人；可责骂，也可佩服或打趣。",
+          "m134.current_meaning: 形容某个人风格奇特、阴险、不按套路、让人觉得可笑或无语，常带调侃意味。"
+        ],
+        "source_ids": [
+          "5227896286742863"
+        ],
+        "external_urls": [],
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-0fa38500cc63b3b9abc514ccb5992b58f4b467aa3251c6db737856511e469308",
+        "input": "artifacts/semantic-review-20261029/review-a.json",
+        "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "source_definition": "m016",
+        "ordinal": 1
+      },
+      "source_original_definition": {
+        "id": "m016",
+        "name": "老六",
+        "aliases": [
+          "老六"
+        ],
+        "category": "比喻与语义泛化",
+        "mechanism": "游戏中的特殊玩家称呼经直播传播后泛化，具体起源解释不完全一致。",
+        "period": "2024—2025年仍有相关使用报道。",
+        "original_meaning": "排行第六的人；网络梗另有游戏语境来源。",
+        "current_meaning": "指出其不意、喜欢偷袭、坑人或不按常理行事的人；可责骂，也可佩服或打趣。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 18
+        },
+        "editor": "",
+        "notes": [
+          "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+        ]
+      },
+      "target_original_definition": {
+        "id": "m134",
+        "name": "你个老六",
+        "aliases": [
+          "你个老六"
+        ],
+        "category": "事件与人物",
+        "mechanism": "源自《CS:GO》等FPS游戏，指游离团队、不按常规打法的玩家；游戏主播把\"你这个老六\"当口头禅，使其进入日常网络语言。",
+        "period": "约2020年前后",
+        "original_meaning": "游戏术语，指不按团队常规配合、自由行动的第六人。",
+        "current_meaning": "形容某个人风格奇特、阴险、不按套路、让人觉得可笑或无语，常带调侃意味。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 136
+        },
+        "editor": "",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m016",
+        "reading_summary": "原表偷袭/坑人义只是老六之一。样本还包括铲铲第六名、乙游第六男主以及用户名；你个老六的揶揄语气可见，但具体偷袭行为未展示。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "排行/名次第六者或第六个角色",
+            "usage_function": "次序称呼"
+          },
+          {
+            "key": "network",
+            "meaning": "出其不意、坑人或不按常理行事者",
+            "usage_function": "责怪、玩笑或佩服"
+          }
+        ],
+        "boundary_notes": [
+          "第六男主不因让玩家生气就变成偷袭义。",
+          "本轮只能确认标签用法，不能核定CS:GO首创链。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "target_current_review_fields": {
+        "id": "m134",
+        "reading_summary": "六条均为同一个生气颜文字加你个老六模板，周边只换日期/艺人标签。可识别调侃称呼，却没有任何偷袭、坑队友或阴险行为内容，不能把模板六次当六个不同语义场景。",
+        "senses": [
+          {
+            "key": "address",
+            "meaning": "以你个老六作带佯怒或调侃语气的称呼句式",
+            "usage_function": "玩笑埋怨、模板化评论"
+          },
+          {
+            "key": "specific_gamer",
+            "meaning": "原表声称称非常规行动、伏击或不配合的玩家",
+            "usage_function": "游戏评价；本包未直接证实"
+          }
+        ],
+        "boundary_notes": [
+          "颜文字可以是表演性生气，不证明实际愤怒或被称者阴险。",
+          "m016老六包含排名、角色排行等本义，本句式不能和其全义直接合并。",
+          "该包第六项日期排序看似不按源ID顺序，但依原包顺序读取/绑定，不自行丢弃或改序。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "保留调侃称呼构式，阴险等特征改为部分语境指控，不是命中即可认定。",
+            "reason": "本组六条没有被评行为，只有固定表情模板。"
+          },
+          {
+            "field": "original_meaning",
+            "proposal": "原表第六人游戏解释与整句你个老六称呼句法分开，并标来源待核。",
+            "reason": "六条并非游戏描述，不能验证具体FPS定位。"
+          },
+          {
+            "field": "mechanism",
+            "proposal": "CS:GO及主播首创、约2020扩散均待核。",
+            "reason": "模板复用只证明晚期使用，不证明历史方向。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5227896286742863"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5227896286742863",
+          "url": "https://m.weibo.cn/detail/5227896286742863",
+          "published_at": "2025-10-31T11:44:00+00:00",
+          "published_date_shanghai": "2025-10-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "2262f754a74d36b5dcea94e7850a8fdd627b611d174170f4675133f224eadb00",
+          "frozen_body_chars": 36,
+          "excerpt_start": 0,
+          "excerpt_end": 36,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "(ꐦÒ‸Ó)你个老六  //@武香江_08:1029💜#陈奕恒 四永一#",
+          "id": "ctx-a5ad5b7d0ab00ef18fef6745b7941f92aa257e6cb2db322f64f929212e8c06ef",
+          "kind": "saved_context",
+          "excerpt_sha256": "2262f754a74d36b5dcea94e7850a8fdd627b611d174170f4675133f224eadb00",
+          "candidate_origins": [
+            {
+              "definition_id": "m016",
+              "owner_ids": [
+                "m016"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            },
+            {
+              "definition_id": "m071",
+              "owner_ids": [
+                "m071"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+              "packet_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3"
+            },
+            {
+              "definition_id": "m134",
+              "owner_ids": [
+                "m134"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m121-m135.json",
+              "packet_sha256": "e2edb499eec68be6c7e5a83c96bf887ca2f6af700344674bcd24ebf96fa39a37"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "retype_with_conditions",
+        "recommended_type": "construction_extension",
+        "recommended_source_id": "m016",
+        "recommended_target_id": "m134",
+        "source_sense_key": "network",
+        "target_sense_key": "address",
+        "limited_claim": "已保存的你个老六完整句式中，老六这一称人核心进入你个X第二人称称呼框架；只建立共时称呼构式扩展。",
+        "core_source_ids": [
+          "5227896286742863"
+        ],
+        "secondary_source_ids": [],
+        "why": "唯一源直接写出你个老六，两端实际绑定同一36字正文；不需要发明历史演化即可观察核心称呼与整句的结构。原derived_expression会带入不受证的历时方向。",
+        "required_revisions": [
+          "将derived_expression改construction_extension。",
+          "将target_sense占位文本精确改为m134.address。",
+          "m016.network须缩至本源支持的称呼/责怪功能或明确切出该子范围，不用该边支持坑人、偷袭、不按常理或佩服。"
+        ],
+        "substitution_analysis": "本条不作近义替换论证；关系在于原句实际出现核心名词老六与外层你个称呼构式。",
+        "counterexamples": [
+          "第六名、第六男主等普通序数不自动进入这个网络称呼义。",
+          "一条源同时被m016/m071/m134收录仍是一条源；不是三份独立互证。",
+          "不能认证陈奕恒等人物实际行为、真实愤怒/佯怒，或CS:GO、主播、年份和历史衍生。"
+        ],
+        "sense_revision_requirements": [
+          {
+            "definition_id": "m016",
+            "sense_key": "network",
+            "current_meaning": "出其不意、坑人或不按常理行事者",
+            "current_usage_function": "责怪、玩笑或佩服",
+            "proposed_scope": "带责怪/揶揄色彩的称人标签；具体行为不明，佩服未由此源证明。"
+          }
+        ]
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "catalog:m134:current_meaning（你个老六调侃称呼；待B义项键对齐）",
+          "parse_status": "未解析/占位/未给定sense；保持原值，不自动对齐。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m016": [
+            {
+              "source_id": "5227896286742863",
+              "reading": "网络义",
+              "reason": "你个老六配生气表情，指人揶揄，具体行为不明。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-a5ad5b7d0ab00ef18fef6745b7941f92aa257e6cb2db322f64f929212e8c06ef",
+              "compiler_variant_id": "reading-c0e11a7c5305dd09ba4f639d64a6a2d5e07f1845d13eb93e2b51f2b36a043d50"
+            }
+          ],
+          "m134": [
+            {
+              "source_id": "5227896286742863",
+              "reading": "网络义",
+              "reason": "生气颜文字加你个老六转发陈奕恒日期帖，为揶揄模板；被评行为未见。",
+              "supports_sense_keys": [
+                "address"
+              ],
+              "evidence_id": "ctx-a5ad5b7d0ab00ef18fef6745b7941f92aa257e6cb2db322f64f929212e8c06ef",
+              "compiler_variant_id": "reading-8442af621a6580e0ac0e9a5a7630977c3fa947caf984a2bd2184c0794792a828"
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 6,
+      "proposal_id": "proposal-9d40da99db6461ad47ec28ed8c8f9c6026a689a043739cfb2f76890034039709",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        1687,
+        1987
+      ],
+      "original_proposal": {
+        "target_id": "m051",
+        "type": "near_meaning",
+        "source_sense": "affectionate",
+        "target_sense": "affectionate",
+        "claim": "在赞美漂亮可爱的对象时，公主和小仙女能充当相近亲昵称号。",
+        "rationale": "样本原有公主来的怎么这么美及小仙女来的好明媚；替换测试（构造）：好漂亮，公主来的／好漂亮，小仙女来的，均表达亲昵夸美。",
+        "counterexample_or_limit": "真实皇族公主不是神话仙女；公主特权反讽和小仙女性别攻击不据此等同，受宠也不总等于美。 构造替换句仅供语义测试，不是新增原帖，不说明原例逐项满足该场景。",
+        "confidence": "medium",
+        "catalog_basis": [
+          "m018.current_meaning: 可表达宠爱、礼貌和鼓励；也可讽刺娇气、特权感强、要求别人迁就的人。",
+          "m051.current_meaning: 贬指被认为自私、双标、索取无度且特权意识强的女性；网络骂战中常被泛化用于无差别攻击女性群体。"
+        ],
+        "source_ids": [
+          "5282680992171351",
+          "5282675071911903"
+        ],
+        "external_urls": [],
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-9d40da99db6461ad47ec28ed8c8f9c6026a689a043739cfb2f76890034039709",
+        "input": "artifacts/semantic-review-20261029/review-a.json",
+        "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "source_definition": "m018",
+        "ordinal": 0
+      },
+      "source_original_definition": {
+        "id": "m018",
+        "name": "公主",
+        "aliases": [
+          "公主"
+        ],
+        "category": "身份与群体标签",
+        "mechanism": "身份称谓被用于亲昵称呼、服务话术和反讽，产生不同评价方向。",
+        "period": "“公主，请××”于2023年广泛传播；讽刺娇气的用法更早已有。",
+        "original_meaning": "君主女儿等女性皇族的封号。",
+        "current_meaning": "可表达宠爱、礼貌和鼓励；也可讽刺娇气、特权感强、要求别人迁就的人。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 20
+        },
+        "editor": "",
+        "notes": []
+      },
+      "target_original_definition": {
+        "id": "m051",
+        "name": "小仙女",
+        "aliases": [
+          "小仙女"
+        ],
+        "category": "身份与群体标签",
+        "mechanism": "将原本美好的神话形象反讽化，结合性别议题转化为群体贬损标签。",
+        "period": "2017年前后曾作为自称走红；2021年后贬义化用法集中爆发。",
+        "original_meaning": "神话传说中年轻美丽的仙女；早期常用于夸赞女孩可爱。",
+        "current_meaning": "贬指被认为自私、双标、索取无度且特权意识强的女性；网络骂战中常被泛化用于无差别攻击女性群体。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 53
+        },
+        "editor": "",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m018",
+        "reading_summary": "皇家封号与受宠、美丽者的亲昵称谓有区别；本轮支持夸美和被朋友宠爱，不支持娇气特权反讽。菲菲公主、尚公主还应按具体作品识别。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "女性皇族封号及相关作品角色称名",
+            "usage_function": "身份、作品指称"
+          },
+          {
+            "key": "affectionate",
+            "meaning": "被宠爱、美丽或值得好好对待的人",
+            "usage_function": "亲昵、祝福、鼓励"
+          },
+          {
+            "key": "negative",
+            "meaning": "讽刺要求特权、要别人迁就者",
+            "usage_function": "反讽评价，本轮未核实"
+          }
+        ],
+        "boundary_notes": [
+          "公主裙及用户名不等于公主标签。",
+          "不能与娇妻/小仙女整体等价，受宠和婚恋依附不是同一特征。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "target_current_review_fields": {
+        "id": "m051",
+        "reading_summary": "小仙女既保留美丽可爱的亲昵义，也在部分语境反讽。本轮两个明确赞美女性例，多个用户名，不能接受原表把网络现义只写群体羞辱。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "神话中年轻仙女及其角色称名",
+            "usage_function": "文艺指称"
+          },
+          {
+            "key": "affectionate",
+            "meaning": "美丽、可爱、受喜爱的人",
+            "usage_function": "夸赞、亲昵自称/他称"
+          },
+          {
+            "key": "negative",
+            "meaning": "反讽被认为自私、双标或索取特权的人",
+            "usage_function": "性别化贬评，本组无充分具体例"
+          }
+        ],
+        "boundary_notes": [
+          "小仙女昵称不自动携带负面词义。",
+          "小仙女与公主的正向称美可局部近似，现实神话身份和特权反讽不全等。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "加入仍在使用的正向亲昵称谓，不把贬义当唯一网络义。",
+            "reason": "好明媚、美人配鲜花及亲昵称号清单均为反例。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5282680992171351",
+        "5282675071911903"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5282680992171351",
+          "url": "https://m.weibo.cn/detail/5282680992171351",
+          "published_at": "2026-03-31T15:59:00+00:00",
+          "published_date_shanghai": "2026-03-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "9f5d1c24fe0f5cbd29a5b3cdde25a061c1dabd16e0d42128f23c862984fe39e5",
+          "frozen_body_chars": 16,
+          "excerpt_start": 0,
+          "excerpt_end": 16,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "啊啊啊啊啊，公主来的，怎么这么美",
+          "id": "ctx-13994b3ac6a0588b79e7ed052dad2206870c5aed14393756a019d6bd79090dac",
+          "kind": "saved_context",
+          "excerpt_sha256": "9f5d1c24fe0f5cbd29a5b3cdde25a061c1dabd16e0d42128f23c862984fe39e5",
+          "candidate_origins": [
+            {
+              "definition_id": "m018",
+              "owner_ids": [
+                "m018"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            }
+          ]
+        },
+        {
+          "source_id": "5282675071911903",
+          "url": "https://m.weibo.cn/detail/5282675071911903",
+          "published_at": "2026-03-31T15:35:00+00:00",
+          "published_date_shanghai": "2026-03-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "9ad984b219b99f383634099b7fed64f6e12181e08f300a83a351702e36a06627",
+          "frozen_body_chars": 80,
+          "excerpt_start": 0,
+          "excerpt_end": 80,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "好明媚//@niuniu有点懒:小仙女来的🧚‍♀️//@L_妹妹:美人配鲜花🌷//@oyuuuuune:春天太美好了💗🤲 //@来杯冰美适:香迷糊了………………",
+          "id": "ctx-9c4565d831367f1b43b2eb7e83e8b62088e77fe5ceec0831c4ae909f75164142",
+          "kind": "saved_context",
+          "excerpt_sha256": "9ad984b219b99f383634099b7fed64f6e12181e08f300a83a351702e36a06627",
+          "candidate_origins": [
+            {
+              "definition_id": "m051",
+              "owner_ids": [
+                "m051"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m046-m060.json",
+              "packet_sha256": "b7028b79c34fbf4ba0edeb04df592e790c2d5a878621a38b1d5b527951e61102"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "accept_with_revision",
+        "recommended_type": "near_meaning",
+        "recommended_source_id": "m018",
+        "recommended_target_id": "m051",
+        "source_sense_key": "affectionate",
+        "target_sense_key": "affectionate",
+        "limited_claim": "仅在带公主来的/小仙女来的形式、明确赞美对象好看或明媚的正向称美用法下，两种称号可承担局部相近的夸美功能。",
+        "core_source_ids": [
+          "5282680992171351",
+          "5282675071911903"
+        ],
+        "secondary_source_ids": [],
+        "why": "第一原文把公主来的接怎么这么美；第二完整转发链有小仙女来的、美人配鲜花、好明媚。相似不只来自原表或AI构造：两侧已实际进入相似称号断言位置并与明确夸美词共现。短文不足确认真实身份/外貌，但足以限定其话语中的正向称美。",
+        "required_revisions": [
+          "删原claim可爱这一未直接展示的共同特征。",
+          "亲昵只可指称赞语气，不能作为现实亲密关系或受宠身份的证据。",
+          "A构造的好漂亮替换句不能算第三条原证据；本报告不将其写为来源引文。"
+        ],
+        "substitution_analysis": "两份实际原文已分别有公主来的/小仙女来的。在明确夸美的称号位置，互换可保留总体赞美但会损失尊贵/受宠与神话美感等意象区别；不宣称说话者在任何语境都愿意互换。",
+        "counterexamples": [
+          "真实皇族公主与神话仙女不是同一身份。",
+          "公主服务话术/受宠义不必夸美；小仙女负向攻击也不能连接公主正向义。",
+          "没看图，不能确认对象是何人、性别或实际美貌，也不推出两帖同一指称。"
+        ],
+        "sense_revision_requirements": []
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "affectionate",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "affectionate",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m018": [
+            {
+              "source_id": "5282680992171351",
+              "reading": "网络义",
+              "reason": "公主来的与怎么这么美，亲昵夸赞。",
+              "supports_sense_keys": [
+                "affectionate"
+              ],
+              "evidence_id": "ctx-13994b3ac6a0588b79e7ed052dad2206870c5aed14393756a019d6bd79090dac",
+              "compiler_variant_id": "reading-97447120888a5b971701c7a9af4af551e97b5b5e55aabfcd6c52891806aaf54f"
+            }
+          ],
+          "m051": []
+        },
+        {
+          "m018": [],
+          "m051": [
+            {
+              "source_id": "5282675071911903",
+              "reading": "网络义",
+              "reason": "好明媚、美人配鲜花、小仙女来的，明确夸美。",
+              "supports_sense_keys": [
+                "affectionate"
+              ],
+              "evidence_id": "ctx-9c4565d831367f1b43b2eb7e83e8b62088e77fe5ceec0831c4ae909f75164142",
+              "compiler_variant_id": "reading-be7d77b13aeadcfd04f4c86d2489236f06830cc288d94485b58f18c23dd62ac0"
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 7,
+      "proposal_id": "proposal-b53a96e29cf150818bab7455f1ac6d15f6cc53f301be1829ecbab24708bb063c",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        1988,
+        2337
+      ],
+      "original_proposal": {
+        "target_id": "m031",
+        "type": "near_meaning",
+        "source_sense": "network",
+        "target_sense": "network",
+        "claim": "在发帖人把他人的回应归因为不满或恼怒的限定语境，破防了和急了可承担相近讥讽；不预设争论胜负。",
+        "rationale": "替换测试（AI构造，非原帖）：对此他破防了／对此他急了。m031作者将拉黑归因为没中圈套而急，m019作者对粉丝不满用破防作讥评；证据只表明发帖人的情绪归因，不证明对象实际情绪或争论失败。局部可替换性是待审语义假设。",
+        "counterexample_or_limit": "赶截止日期急了不一定破防；感动破防不等于争论急眼，不能合并普通情绪义。 构造替换句仅供语义测试，不是新增原帖，不说明原例逐项满足该场景。",
+        "confidence": "medium",
+        "catalog_basis": [
+          "m019.current_meaning: 可表示感动、伤心或心理受冲击；“这就破防了”可嘲讽对方脆弱、恼怒。",
+          "m031.current_meaning: 争论中用于嘲讽对方被戳中痛处而恼羞成怒（常作“他急了”）；常作为拒绝讲理、单方面激怒对方的万能堵嘴话术。"
+        ],
+        "source_ids": [
+          "5326891721688862",
+          "5357689627476303",
+          "5282676849772929"
+        ],
+        "external_urls": [],
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-b53a96e29cf150818bab7455f1ac6d15f6cc53f301be1829ecbab24708bb063c",
+        "input": "artifacts/semantic-review-20261029/review-a.json",
+        "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "source_definition": "m019",
+        "ordinal": 0
+      },
+      "source_original_definition": {
+        "id": "m019",
+        "name": "破防",
+        "aliases": [
+          "破防"
+        ],
+        "category": "比喻与语义泛化",
+        "mechanism": "将防御被突破映射到心理防线被突破。",
+        "period": "2021年进入年度流行语榜单。",
+        "original_meaning": "突破防御；游戏中指防御被攻破。",
+        "current_meaning": "可表示感动、伤心或心理受冲击；“这就破防了”可嘲讽对方脆弱、恼怒。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 21
+        },
+        "editor": "",
+        "notes": []
+      },
+      "target_original_definition": {
+        "id": "m031",
+        "name": "急了",
+        "aliases": [
+          "急了"
+        ],
+        "category": "网络亚文化",
+        "mechanism": "将对方的一切反驳归结为“情绪失控”，以此规避逻辑讨论并宣告精神胜利。",
+        "period": "起源待核实；2021年后在游戏与论坛骂战中高频出现。",
+        "original_meaning": "汉字本义为焦急、急躁，描述正常的情绪状态。",
+        "current_meaning": "争论中用于嘲讽对方被戳中痛处而恼羞成怒（常作“他急了”）；常作为拒绝讲理、单方面激怒对方的万能堵嘴话术。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 33
+        },
+        "editor": "刘峻玮",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m019",
+        "reading_summary": "心理防线被突破既可感动难过，也可气急败坏。样本有追星情绪、自嘲套房谐梗及对粉丝的挑衅，不可全解释为作者攻击。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "防御被攻破",
+            "usage_function": "游戏/军事状态"
+          },
+          {
+            "key": "emotional",
+            "meaning": "心理防线被触动，感动、悲伤或难承受",
+            "usage_function": "自述情感冲击"
+          },
+          {
+            "key": "network",
+            "meaning": "认为对方因争论/刺激而恼怒失态",
+            "usage_function": "挑衅、嘲笑反应"
+          }
+        ],
+        "boundary_notes": [
+          "感动破防不等于红温或急了。",
+          "昵称出现不是该帖发生破防。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "target_current_review_fields": {
+        "id": "m031",
+        "reading_summary": "焦急的常规情绪与他急了的争论话术可重叠。样本一例明确把拉黑归为圈套落空恼怒，另有作业、招聘焦急及叙事惹急。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "开始焦急、急躁或被惹恼",
+            "usage_function": "日常情绪描述"
+          },
+          {
+            "key": "network",
+            "meaning": "断言对方因被戳中/失败而情绪失控",
+            "usage_function": "讥讽反应或争论封堵"
+          }
+        ],
+        "boundary_notes": [
+          "用了急了不必是在拒绝讲理；需有对抗归因。",
+          "第三人称描述愤怒可以有讽意，但不都为固定梗。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "把万能堵嘴话术改为可能的语用功能，保留普通情绪义。",
+            "reason": "本组多条是工作/作业/剧情的正常焦急描述。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5326891721688862",
+        "5357689627476303",
+        "5282676849772929"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5326891721688862",
+          "url": "https://m.weibo.cn/detail/5326891721688862",
+          "published_at": "2026-07-31T15:56:00+00:00",
+          "published_date_shanghai": "2026-07-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "e1bcf4e546f8f3dfa4eae9f346af403eb6d1d39f801e57a65f5e67c2a0c7d1ba",
+          "frozen_body_chars": 18,
+          "excerpt_start": 0,
+          "excerpt_end": 18,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "小孩糖你们又咋了啥事破防成这样啊 ​",
+          "id": "ctx-0f0ecd18fe4dd49c4e9a0b6c2a98c2781eae281025c9f5ce8cc991ef3ae6fcd5",
+          "kind": "saved_context",
+          "excerpt_sha256": "e1bcf4e546f8f3dfa4eae9f346af403eb6d1d39f801e57a65f5e67c2a0c7d1ba",
+          "candidate_origins": [
+            {
+              "definition_id": "m019",
+              "owner_ids": [
+                "m019"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            }
+          ]
+        },
+        {
+          "source_id": "5357689627476303",
+          "url": "https://m.weibo.cn/detail/5357689627476303",
+          "published_at": "2026-10-24T15:36:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "a48febc2e56c3751a3a5515d849490a237defc7193116fe3bec663c4a7630618",
+          "frozen_body_chars": 37,
+          "excerpt_start": 0,
+          "excerpt_end": 37,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "9//@映玥航行:奇文99💙💗奇文好好磕啊💙💗唯粉姐姐破防的样子好美啊💙💗",
+          "id": "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+          "kind": "saved_context",
+          "excerpt_sha256": "a48febc2e56c3751a3a5515d849490a237defc7193116fe3bec663c4a7630618",
+          "candidate_origins": [
+            {
+              "definition_id": "m019",
+              "owner_ids": [
+                "m019"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            }
+          ]
+        },
+        {
+          "source_id": "5282676849772929",
+          "url": "https://m.weibo.cn/detail/5282676849772929",
+          "published_at": "2026-03-31T15:42:00+00:00",
+          "published_date_shanghai": "2026-03-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "28661a1554bf9c2bdba222f4283b7fe131bbaaa9d67659874a241c06d1b71dcf",
+          "frozen_body_chars": 103,
+          "excerpt_start": 0,
+          "excerpt_end": 103,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "在小红书上为男的“解决问题”被拉黑了。我猜理由是没中他圈套急了。跟我装受害者演苦情戏没演成还一直暗示自己长得好看。实则长发男都长他那样。bro有一丢丢姿色别真拿自己当碟子菜了。你连盘花生嘣豆儿都算不上哈 ​",
+          "id": "ctx-45a5158c0e84389187e4083e4dc6922ec449a340c0a18ba0308095d2c64932d9",
+          "kind": "saved_context",
+          "excerpt_sha256": "28661a1554bf9c2bdba222f4283b7fe131bbaaa9d67659874a241c06d1b71dcf",
+          "candidate_origins": [
+            {
+              "definition_id": "m031",
+              "owner_ids": [
+                "m031"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m031-m045.json",
+              "packet_sha256": "94b86771eba0c5b11e6821584181683c335e25445c7a225834783b9f2befeaee"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "accept_with_limits",
+        "recommended_type": "near_meaning",
+        "recommended_source_id": "m019",
+        "recommended_target_id": "m031",
+        "source_sense_key": "network",
+        "target_sense_key": "network",
+        "limited_claim": "仅在说话者把他人反应归因为受到刺激而不满/恼怒，并借此讥评对方的用法下，破防了和急了具有局部语义近似；描述的是说话者归因。",
+        "core_source_ids": [
+          "5357689627476303",
+          "5282676849772929"
+        ],
+        "secondary_source_ids": [
+          "5326891721688862"
+        ],
+        "why": "破防的样子好美啊在该追星转发链为反讽；急了的103字例明确说我猜理由是没中他圈套急了，归因和猜测标记都可见。双方均是给他人反应贴负面情绪标签，不足确认被评者真实心理或争论结论。",
+        "required_revisions": [
+          "保留原案不预设争论胜负的限制；不得把我猜写成客观因果。",
+          "构造替换句仅是AI分析，不计新来源。"
+        ],
+        "substitution_analysis": "在把某一对方反应讥评为被刺激而恼怒的位置可局部替换，破防更强调心理防线受击，急了强调急躁/恼羞反应；所涉事件和真实心理不能因此等同。",
+        "counterexamples": [
+          "截止日期或招聘焦急是普通急了，不推出破防。",
+          "正向感动破防不等于讥讽急了。",
+          "单纯描述焦急不一定拒绝讲理；称他人破防也不证明己方逻辑获胜。"
+        ],
+        "sense_revision_requirements": []
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m019": [
+            {
+              "source_id": "5326891721688862",
+              "reading": "网络义",
+              "reason": "问别的粉丝因何破防，是嘲讽式评价反应。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-0f0ecd18fe4dd49c4e9a0b6c2a98c2781eae281025c9f5ce8cc991ef3ae6fcd5",
+              "compiler_variant_id": "reading-e1686ee0516a5210d950bcbecb1f1950aa833a9baf59ad4155e74691663db3e6"
+            }
+          ],
+          "m031": []
+        },
+        {
+          "m019": [
+            {
+              "source_id": "5357689627476303",
+              "reading": "网络义",
+              "reason": "夸唯粉姐姐破防的样子美，明显反讽。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-d75977b8f6f378b6ec667ccf628929c13ab0e25d031802a63f21d72a171cd9f5",
+              "compiler_variant_id": "reading-cdf3ff27e5ba22e4d95aee6cb9aeb7a0c30bfe790adc543051d2641b06970704"
+            }
+          ],
+          "m031": []
+        },
+        {
+          "m019": [],
+          "m031": [
+            {
+              "source_id": "5282676849772929",
+              "reading": "网络义",
+              "reason": "把被拉黑解释为对方圈套未中急了，带胜负归因。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-45a5158c0e84389187e4083e4dc6922ec449a340c0a18ba0308095d2c64932d9",
+              "compiler_variant_id": "reading-547e7e37ce93d616af5a1effc8908a1ad5118520779057d11d1efe4e80310448"
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 9,
+      "proposal_id": "proposal-259484a9ff0fb7a70ba81253714c230386e94754ca7efd7acdf71a9cc278ff91",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        2607,
+        2913
+      ],
+      "original_proposal": {
+        "target_id": "m024",
+        "type": "near_meaning",
+        "source_sense": "network",
+        "target_sense": "network",
+        "claim": "在指控表面无辜却暗中算计的情境，绿茶与白莲花的人设评价局部可替换。",
+        "rationale": "替换测试（构造）：她当面装无辜、背后设计坑我，真是绿茶／白莲花。被绿茶坑了与塑纯洁白莲花的用例提供心机和伪装无辜的指控框架；不根据植物类别连边。",
+        "counterexample_or_limit": "绿茶可特别侧重关系操控；白莲花可侧重道德清白人设。纯真、花茶、作品名不互换，也不证明被评者真有这些行为。 构造替换句仅供语义测试，不是新增原帖，不说明原例逐项满足该场景。",
+        "confidence": "medium",
+        "catalog_basis": [
+          "m023.current_meaning: 指被认为表面清纯、实际善于算计或操纵关系的人，常针对女性；喝茶语境仍正常。",
+          "m024.current_meaning: 讽刺假装无辜、清高、善良的人；部分语境指过度理想化、善良得不合现实的人。"
+        ],
+        "source_ids": [
+          "5358057815280578",
+          "5358056617803777"
+        ],
+        "external_urls": [],
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-259484a9ff0fb7a70ba81253714c230386e94754ca7efd7acdf71a9cc278ff91",
+        "input": "artifacts/semantic-review-20261029/review-a.json",
+        "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "source_definition": "m023",
+        "ordinal": 1
+      },
+      "source_original_definition": {
+        "id": "m023",
+        "name": "绿茶",
+        "aliases": [
+          "绿茶"
+        ],
+        "category": "谐音与缩写",
+        "mechanism": "以茶的清新形象与被指控的心机形成反差，常为更长贬称的缩略。",
+        "period": "2021年已有贬损用法报道；准确起源待核实。",
+        "original_meaning": "一类茶及其饮品。",
+        "current_meaning": "指被认为表面清纯、实际善于算计或操纵关系的人，常针对女性；喝茶语境仍正常。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 25
+        },
+        "editor": "",
+        "notes": [
+          "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+        ]
+      },
+      "target_original_definition": {
+        "id": "m024",
+        "name": "白莲花",
+        "aliases": [
+          "白莲花"
+        ],
+        "category": "网络亚文化",
+        "mechanism": "将纯洁象征反转为“表面纯洁、实际虚伪”，最初出处说法不一。",
+        "period": "2021年以前已形成网络贬义；首次出处待核实。",
+        "original_meaning": "白色莲花，也有纯洁、高洁的文化象征。",
+        "current_meaning": "讽刺假装无辜、清高、善良的人；部分语境指过度理想化、善良得不合现实的人。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 26
+        },
+        "editor": "",
+        "notes": [
+          "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+        ]
+      },
+      "source_current_review_fields": {
+        "id": "m023",
+        "reading_summary": "茶类名称与表面纯真实则算计的标签分开。本组大量仅小说名/用户名，只有被绿茶坑了明确用来指人；不能推该人事实有心机或性别确定。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "绿茶茶类及饮品",
+            "usage_function": "食品称名"
+          },
+          {
+            "key": "network",
+            "meaning": "被认为表面纯真而善于算计、操控关系者",
+            "usage_function": "人设标签、指责或玩笑"
+          }
+        ],
+        "boundary_notes": [
+          "书名带绿茶可借人设营销，不等于文本已展示所有特征。",
+          "用户名绿茶发言大赏不是当前发言自承心机。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "target_current_review_fields": {
+        "id": "m024",
+        "reading_summary": "白色莲花的纯洁象征可反转为伪装无辜；样本澄清视频把自己塑成白莲花支持此义，另有书名、剧名和用户名。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "白色莲花及纯洁象征；相关专名",
+            "usage_function": "花卉、文化或作品称名"
+          },
+          {
+            "key": "network",
+            "meaning": "被评价装无辜、假纯洁或虚伪善良者",
+            "usage_function": "揭伪式讽刺、人设称谓"
+          }
+        ],
+        "boundary_notes": [
+          "真正善良与伪装善良不等价；原表过度善良子义尚未在本组核实。",
+          "白莲花度假村为作品名，不证明任何人物是贬称对象。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "examined_source_ids": [
+        "5358057815280578",
+        "5358056617803777"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5358057815280578",
+          "url": "https://m.weibo.cn/detail/5358057815280578",
+          "published_at": "2026-10-25T15:59:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "a039a14aa777dd8b24eb9e086ebd5a174c431a87725ab73d3d66b7ffcd2c5d80",
+          "frozen_body_chars": 54,
+          "excerpt_start": 0,
+          "excerpt_end": 54,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "睡了一天 看了尚公主 做了美甲 跟爸妈大哭一场 又被绿茶坑了battle一小时下周坚持吧 掰着指头倒计时 ​",
+          "id": "ctx-683125408e781a6be43f8dc785c44cfb930e6b315cca2bb55f789a038b9e586a",
+          "kind": "saved_context",
+          "excerpt_sha256": "a039a14aa777dd8b24eb9e086ebd5a174c431a87725ab73d3d66b7ffcd2c5d80",
+          "candidate_origins": [
+            {
+              "definition_id": "m023",
+              "owner_ids": [
+                "m023"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            },
+            {
+              "definition_id": "m068",
+              "owner_ids": [
+                "m068"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+              "packet_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3"
+            }
+          ]
+        },
+        {
+          "source_id": "5358056617803777",
+          "url": "https://m.weibo.cn/detail/5358056617803777",
+          "published_at": "2026-10-25T15:55:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "203d4619f28541e53862d194c28a82121ff68b05aff79a25edede4cd51289b7a",
+          "frozen_body_chars": 284,
+          "excerpt_start": 0,
+          "excerpt_end": 284,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "zwz的“澄清”视频（他现在已经删了）太不要脸了果然是洗白高手短短几句话就避重就轻把自己塑造成白莲花最后还说别人是水军 开始洗粉了这么说吧 如果他账号定位是导购 那没毛病但问题是你现在说的话是对网友说的 不是对一个两个客户说的线下对单个客户 你可以瞎吹 你可以不负责任的乱说 没有人会找你追责 也很难追责 4S店的销售和售后就是例子但现在你说的话上网了 网上不全是你的客户 而且网络上还有专业人士业内人士你说的话如果经不起这些人的考验 他们轻而易举就能反驳你 让你翻车你如果还想继续做所有人的导购 就赶紧道歉认错 解释清楚但如果你想维护面子 那就像现在这样 提纯粉丝吧",
+          "id": "ctx-8e6f035057f280188b44ae98dd9d61676bb1b53cc7c2e6d83bf3cda80d370d34",
+          "kind": "saved_context",
+          "excerpt_sha256": "203d4619f28541e53862d194c28a82121ff68b05aff79a25edede4cd51289b7a",
+          "candidate_origins": [
+            {
+              "definition_id": "m024",
+              "owner_ids": [
+                "m024"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            },
+            {
+              "definition_id": "m069",
+              "owner_ids": [
+                "m069"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+              "packet_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "accept_with_external_evidence_and_limits",
+        "recommended_type": "near_meaning",
+        "recommended_source_id": "m023",
+        "recommended_target_id": "m024",
+        "source_sense_key": "network",
+        "target_sense_key": "network",
+        "limited_claim": "仅在协作词典两条贬義释义共同列出的cunning分支，即外表无辜却被指内在有心机/狡诈的反差评价中，绿茶与白莲花存在局部语义重合。",
+        "core_source_ids": [],
+        "endpoint_only_source_ids": [
+          "5358057815280578",
+          "5358056617803777"
+        ],
+        "secondary_source_ids": [],
+        "core_external_reference_ids": [
+          "wiktionary-green-tea",
+          "wiktionary-white-lotus"
+        ],
+        "recommended_external_urls": [
+          "https://en.wiktionary.org/wiki/綠茶#Chinese",
+          "https://en.wiktionary.org/wiki/白蓮花#Chinese"
+        ],
+        "why": "父审保存的綠茶短引明确写innocent in appearance与若干or分支之一cunning in nature；白蓮花短引明确写appears sweet and innocent与corrupt, cunning or deceitful。两者直接提供同一无辜外表/被指狡诈反差，可支持受限词义比较。此新增依据不是把原两微博拼成共同剧情。",
+        "required_revisions": [
+          "最终若采纳必须显式加入wiktionary-green-tea和wiktionary-white-lotus作为核心词義比较外证；原两微博只能作各自标签用法背景。",
+          "撤回原claim/rationale中两冻结微博已各自支持表面无辜且暗中设计坑人完整脚本的暗示；初判证据不足仍成立。",
+          "不把绿茶promiscuous、debauched、materialistic或cunning多分支压缩为全部只有cunning，不把白莲花真正纯真/无害义都反讽化。",
+          "本子agent仅实际读父审保存29行短引和检索说明，未自行HTTP抓取或通读词条全文；父审HTTP200声明归属父审。"
+        ],
+        "substitution_analysis": "在该受限称人反差贬评槽位可作局部近似；綠茶词典此项为形容用法，白蓮花为称人名词，具体句法不能无条件互换。原两微博没有逐项显示这个交集，不能从本次词义比较回填情境事实。",
+        "counterexamples": [
+          "绿茶茶饮、仅指物质取向等其他分支不必等于白莲花。",
+          "白莲花的纯真/无害正向意义与此贬评子义不同。",
+          "不证明任何对象真实品性、性别、性行为或女性普遍特征。",
+          "协作词典不是首创/传播史源，也不是人类专家对本项目的审核。"
+        ],
+        "sense_revision_requirements": [
+          {
+            "definition_id": "m023",
+            "sense_key": "network",
+            "proposed_scope": "只取外表无辜而被指有心机这一子义参与关系，不重写全部綠茶义。"
+          },
+          {
+            "definition_id": "m024",
+            "sense_key": "network",
+            "proposed_scope": "只取装无辜/假纯洁的反讽人设义参与关系，排除真正纯真意义。"
+          }
+        ],
+        "acceptance_depends_on_added_external_references": true,
+        "original_two_post_bridge_remains_insufficient": true
+      },
+      "decision_history": [
+        {
+          "stage": "five_proposal_checkpoint_without_dictionary_excerpt",
+          "assessment": {
+            "decision": "defer_insufficient_bridge",
+            "recommended_type": null,
+            "candidate_type_if_later_supported": "near_meaning",
+            "recommended_source_id": "m023",
+            "recommended_target_id": "m024",
+            "source_sense_key": "network",
+            "target_sense_key": "network",
+            "limited_claim": "目前只确认两条各自的人设贬评：绿茶被指坑了人；白莲花被指避重就轻、塑造清白形象。共同的表面无辜且暗中算计脚本尚未在已读两端分别展示，不建议当前关系进入已接受层。",
+            "core_source_ids": [],
+            "endpoint_only_source_ids": [
+              "5358057815280578",
+              "5358056617803777"
+            ],
+            "secondary_source_ids": [],
+            "why": "54字绿茶例没有表面无辜/装纯线索；284字白莲花例有洗白避重就轻，但无AI构造句中背后设计坑我的完整脚本。原rationale把两侧不同线索拼为共同交集，若仅剩都为负面人设标签，又过于宽泛。",
+            "required_revisions": [
+              "原near_meaning保持待核，不把senses中源于原表的全部特征当作语料已证。",
+              "如不增证，应撤回已支持表面无辜且暗中算计的关系断言；不自动改成其他语义边。",
+              "构造替换句必须标明AI构造、没有来源ID，不可回填为原文。"
+            ],
+            "substitution_analysis": "当前替换测试先加入两个原例未共同具备的设定，因而不能独立认证可替换性；本报告未构造新例补齐。",
+            "counterexamples": [
+              "茶饮与白色莲花不相关。",
+              "被坑不必由装无辜造成；自我洗白也不必等于关系操控。",
+              "标签不能认证被评者真实品行或性别。"
+            ],
+            "sense_revision_requirements": [
+              {
+                "definition_id": "m023",
+                "sense_key": "network",
+                "current_meaning": "被认为表面纯真而善于算计、操控关系者",
+                "proposed_scope": "词级义项可保留待核资料，但该54字源只支持某人被贴绿茶并被指坑人，不支持表面纯真/操控关系全脚本。"
+              }
+            ]
+          },
+          "checkpoint_sha256": "87d8b6914ee3bdc560bd82bb44fadead1bd1300a4a40b294950cec05494c9fc8"
+        }
+      ],
+      "added_external_evidence": {
+        "artifact": "artifacts/semantic-review-20261029/parent-sources-green-white.json",
+        "sha256": "7c3c023e66b5785d80d040e696de2066a88f3d7d604966e0bd0e6ae1f5184a26",
+        "actual_read_range": [
+          1,
+          29
+        ],
+        "records": [
+          {
+            "id": "wiktionary-green-tea",
+            "url": "https://en.wiktionary.org/wiki/綠茶#Chinese",
+            "fetched_url": "https://en.wiktionary.org/w/api.php?action=parse&page=%E7%B6%A0%E8%8C%B6&prop=wikitext&format=json",
+            "title": "Wiktionary 綠茶 — Chinese adjective",
+            "http_status": 200,
+            "excerpt": "pretty and innocent in appearance, but promiscuous, debauched, materialistic or cunning in nature",
+            "supported_claim": "该协作词典把綠茶的贬义形容用法解释为外表漂亮无辜而被指行为或用心不一；支持与白莲花在表里不一、无辜表象这一限定维度上比较。普通名词义另外列为green tea。",
+            "not_supported": "这是一种带有性别刻板印象的贬评释义，不证明被评价者真的有这些属性，也不证明女性的普遍特征、所有绿茶用法都攻击人、任何首创日期或避审动机。词典写作并非人类专家对此项目的审核。",
+            "inspection": "实际读取HTTP200的wikitext JSON；完整阅读Chinese noun与adjective部分。没有把Derived terms栏当历史起源证据。"
+          },
+          {
+            "id": "wiktionary-white-lotus",
+            "url": "https://en.wiktionary.org/wiki/白蓮花#Chinese",
+            "fetched_url": "https://en.wiktionary.org/w/api.php?action=parse&page=%E7%99%BD%E8%93%AE%E8%8A%B1&prop=wikitext&format=json",
+            "title": "Wiktionary 白蓮花 — Chinese noun",
+            "http_status": 200,
+            "excerpt": "one who appears sweet and innocent but is actually corrupt, cunning or deceitful",
+            "supported_claim": "协作词典区分纯真无害者的比喻和反讽称人义；反讽义包含表面甜美无辜、被指内在狡诈的对照，可支持与绿茶的受限语义重合。",
+            "not_supported": "不能据词典断言被评价者实际狡诈；不能把纯真义全部改成伪善。词典的especially of a female不是排他的性别条件；已读5358056617803777针对男性导购的语境仍须保留。未证明最初作品、日期或传播方向。",
+            "inspection": "实际读取HTTP200的wikitext JSON，并完整阅读两条Chinese noun义项。"
+          }
+        ],
+        "quality": "公开协作词典是可回查的词义参考，不是原始传播史档案；与已冻结实际用例互相校对，不作不可质疑的权威。",
+        "own_network_fetch_count": 0,
+        "full_original_dictionary_entries_read_by_this_agent": false
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m023": [
+            {
+              "source_id": "5358057815280578",
+              "reading": "网络义",
+              "reason": "又被绿茶坑了把某人贴为心机标签；未证其事实。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-683125408e781a6be43f8dc785c44cfb930e6b315cca2bb55f789a038b9e586a",
+              "compiler_variant_id": "reading-2f8dc57ef08d71ebb0d62f9cbc4d13d9fdde37b311ba44d190c4f422af156432"
+            }
+          ],
+          "m024": []
+        },
+        {
+          "m023": [],
+          "m024": [
+            {
+              "source_id": "5358056617803777",
+              "reading": "网络义",
+              "reason": "批澄清视频避重就轻塑造纯洁无辜形象。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-8e6f035057f280188b44ae98dd9d61676bb1b53cc7c2e6d83bf3cda80d370d34",
+              "compiler_variant_id": "reading-f1999f4c73d2dfc7db88a03c9e30701137fb617e2c0db995a009c6b3ec1b811f"
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 12,
+      "proposal_id": "proposal-2c20a19ccc4b90c0000b3d8af25d70accf8dc495738fd62ac213890be09091d2",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        3462,
+        3763
+      ],
+      "original_proposal": {
+        "target_id": "m057",
+        "type": "near_meaning",
+        "source_sense": "network",
+        "target_sense": "network",
+        "claim": "在成年男性凡事靠母亲代办的情境，巨婴与妈宝男是局部相近的不独立评价。",
+        "rationale": "替换测试（构造）：他成年了还凡事让妈妈替他办，真是巨婴／妈宝男。巨婴例批什么都问人、缺独立行动，妈宝男例批心里没断奶，只有明确依赖母亲的限定情境相合。",
+        "counterexample_or_limit": "依赖同事/伴侣的巨婴不必妈宝男；母亲影响婚恋选择但生活自理者也未必巨婴。UFC绰号不在此关系中。 构造替换句仅供语义测试，不是新增原帖，不说明原例逐项满足该场景。",
+        "confidence": "medium",
+        "catalog_basis": [
+          "m026.current_meaning: 指成年却被认为过度依赖、自我中心、缺乏责任感的人；是评价标签，非临床诊断。",
+          "m057.current_meaning: 贬指成年后仍凡事听从母亲安排、缺乏主见与独立人格（尤其在婚恋中不能维护伴侣）的男性。"
+        ],
+        "source_ids": [
+          "5357509310418525",
+          "5358055270126340"
+        ],
+        "external_urls": [],
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-2c20a19ccc4b90c0000b3d8af25d70accf8dc495738fd62ac213890be09091d2",
+        "input": "artifacts/semantic-review-20261029/review-a.json",
+        "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "source_definition": "m026",
+        "ordinal": 1
+      },
+      "source_original_definition": {
+        "id": "m026",
+        "name": "巨婴",
+        "aliases": [
+          "巨婴"
+        ],
+        "category": "比喻与语义泛化",
+        "mechanism": "将婴儿的依赖性映射到成年人，批评其成熟度与责任感。",
+        "period": "2018年进入《咬文嚼字》年度流行语榜单。",
+        "original_meaning": "字面为体型巨大的婴儿。",
+        "current_meaning": "指成年却被认为过度依赖、自我中心、缺乏责任感的人；是评价标签，非临床诊断。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 28
+        },
+        "editor": "",
+        "notes": [
+          "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+        ]
+      },
+      "target_original_definition": {
+        "id": "m057",
+        "name": "妈宝男",
+        "aliases": [
+          "妈宝男"
+        ],
+        "category": "身份与群体标签",
+        "mechanism": "将成年男性与母亲的紧密联系标签化，批评个体在心理与生活上的未断奶状态。",
+        "period": "2015年前后已在情感节目中出现；近年来持续作为高频贬称使用。",
+        "original_meaning": "新造组合词，字面义为“妈妈宝贝的男性”。",
+        "current_meaning": "贬指成年后仍凡事听从母亲安排、缺乏主见与独立人格（尤其在婚恋中不能维护伴侣）的男性。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 59
+        },
+        "editor": "",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m026",
+        "reading_summary": "成年者被比为婴儿的依赖、自我中心是主义；也见角色幼态玩笑，不能作为诊断或仅以未成年真实婴儿判断。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "体型大的婴儿",
+            "usage_function": "字面描述"
+          },
+          {
+            "key": "network",
+            "meaning": "被认为过度依赖、不担责任或自我中心的成年人",
+            "usage_function": "批评不成熟，也可夸张玩笑"
+          }
+        ],
+        "boundary_notes": [
+          "向别人求助本身不证明巨婴，语料只显示作者的评价。",
+          "与妈宝男交集在依赖，但巨婴不限定依赖母亲或男性。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": []
+      },
+      "target_current_review_fields": {
+        "id": "m057",
+        "reading_summary": "成年男性过度依赖母亲的批评是核心，但还存在运动员绰号与赞美杨戬爱母的戏称。母子亲近不自动等于缺乏独立人格。",
+        "senses": [
+          {
+            "key": "network",
+            "meaning": "被认为成年后仍过度听从、依赖母亲而缺少独立判断的男性",
+            "usage_function": "婚恋批评"
+          },
+          {
+            "key": "nickname",
+            "meaning": "妈宝男作为固定绰号或亲昵爱母角色称呼",
+            "usage_function": "人物识别、趣称"
+          }
+        ],
+        "boundary_notes": [
+          "运动员迈克尔基耶萨绰号不证明其婚恋性格。",
+          "与巨婴仅在过度依赖情境重叠；巨婴可依赖他人而非母亲。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "补固定绰号与爱母趣称，不能仅由命中诊断独立人格。",
+            "reason": "UFC人物及杨戬两例有专名/亲昵读法。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5357509310418525",
+        "5358055270126340"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5357509310418525",
+          "url": "https://m.weibo.cn/detail/5357509310418525",
+          "published_at": "2026-10-24T03:40:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "53e328a5699572910bf9426005fc5e5696ee72c348dd2b8758b2b98c17b72619",
+          "frozen_body_chars": 126,
+          "excerpt_start": 0,
+          "excerpt_end": 126,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "我真的特别讨厌巨婴，什么都问人我根本不会告诉别人怎么用豆瓣，智能手机普及多少年了，连80岁老太都能玩溜，天天初恋追星的借口用了7年吗？这是数理化还是高精尖技术看不懂？各个不都自诩有学历的吗？别人凭什么有义务花时间去一步步告诉你怎么操作，你踏马没有脑子？",
+          "id": "ctx-72ef59f2d71f30c4ce8c7dc1e0903672d77972607a8361e1dbff632cbebcba00",
+          "kind": "saved_context",
+          "excerpt_sha256": "53e328a5699572910bf9426005fc5e5696ee72c348dd2b8758b2b98c17b72619",
+          "candidate_origins": [
+            {
+              "definition_id": "m026",
+              "owner_ids": [
+                "m026"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+              "packet_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f"
+            },
+            {
+              "definition_id": "m087",
+              "owner_ids": [
+                "m087"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+              "packet_sha256": "8356e0016809bc99f3f8f9a78f3af890305cf55a488213da278032ad85c51278"
+            }
+          ]
+        },
+        {
+          "source_id": "5358055270126340",
+          "url": "https://m.weibo.cn/detail/5358055270126340",
+          "published_at": "2026-10-25T15:49:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "fb83c7f5a0269871f620a0a8e3914c320bd2b252b163be77dda6d2dfe8431f5b",
+          "frozen_body_chars": 73,
+          "excerpt_start": 0,
+          "excerpt_end": 73,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "#女儿新婚七天提离婚背后隐情#本质就是三个字，—妈宝男，其实也是最可悲的一种男人，自己成年了，但心底深处一直没有断奶，这种类型真的不适合结婚。 ​",
+          "id": "ctx-dcc5cb32a65c54daa868247cd154d0f6c76db88fa5fb9af8e8c8580c68d6a64d",
+          "kind": "saved_context",
+          "excerpt_sha256": "fb83c7f5a0269871f620a0a8e3914c320bd2b252b163be77dda6d2dfe8431f5b",
+          "candidate_origins": [
+            {
+              "definition_id": "m057",
+              "owner_ids": [
+                "m057"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m046-m060.json",
+              "packet_sha256": "b7028b79c34fbf4ba0edeb04df592e790c2d5a878621a38b1d5b527951e61102"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "defer_insufficient_bridge",
+        "recommended_type": null,
+        "candidate_type_if_later_supported": "near_meaning",
+        "recommended_source_id": "m026",
+        "recommended_target_id": "m057",
+        "source_sense_key": "network",
+        "target_sense_key": "network",
+        "limited_claim": "当前两源只支持各自的依赖/不独立指责，尚不足接受限定为成年男性凡事由母亲代办的局部近义边。",
+        "core_source_ids": [],
+        "endpoint_only_source_ids": [
+          "5357509310418525",
+          "5358055270126340"
+        ],
+        "secondary_source_ids": [],
+        "why": "巨婴126字例批问别人豆瓣/手机操作，未说求助对象是母亲，也未给被评者男性限定；妈宝男73字例说自己成年、心底没有断奶，不呈现母亲具体代办生活事项。母亲代办+生活自理的共同脚本是构造替换句加入，不是两个原例共同显示。",
+        "required_revisions": [
+          "维持待核，不把共同宽泛依赖特征升级为已支持的局部近义。",
+          "构造句不得写成原文，也不得据此宣称两词在本源情境实证可替换。",
+          "两端boundary_notes中的依赖交集可作为词义比较提示，不应循环充当关系已证的依据。"
+        ],
+        "substitution_analysis": "把巨婴换成妈宝男会增加来源未给出的男性/母亲限定；把妈宝男换成巨婴会淡化母子关系并可能增加生活自理、责任感等指控。无法仅靠共同不独立消除这些新增/丢失信息。",
+        "counterexamples": [
+          "向他人请教操作不必涉及母亲，更不证明求助者确实不成熟。",
+          "受母亲影响婚恋选择不必缺乏生活自理能力。",
+          "运动员绰号或爱母趣称不是上述批评义；不是临床诊断。"
+        ],
+        "sense_revision_requirements": []
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m026": [
+            {
+              "source_id": "5357509310418525",
+              "reading": "网络义",
+              "reason": "批别人什么都问人、要求逐步教操作，明确依赖批评。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-72ef59f2d71f30c4ce8c7dc1e0903672d77972607a8361e1dbff632cbebcba00",
+              "compiler_variant_id": "reading-85348bd34ce075def60252087a1e2914015826bf0e3c34bd2d23f593dae5b4f3"
+            }
+          ],
+          "m057": []
+        },
+        {
+          "m026": [],
+          "m057": [
+            {
+              "source_id": "5358055270126340",
+              "reading": "网络义",
+              "reason": "成年但心底未断奶明确释出依赖指控。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-dcc5cb32a65c54daa868247cd154d0f6c76db88fa5fb9af8e8c8580c68d6a64d",
+              "compiler_variant_id": "reading-d495289ee455d522151d136bd0e584374d8968146a0399ad05a0330abafa084d"
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 16,
+      "proposal_id": "proposal-484b841a9851ce8922342d8ac138c9d822aa3764bf3b570621a190164ae6f3b9",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        4881,
+        5436
+      ],
+      "original_proposal": {
+        "target_id": "m148",
+        "type": "near_meaning",
+        "source_sense": "network",
+        "target_sense": "catalog:m148:current_meaning（为爱情牺牲现实、长期苦守子义；待B义项键对齐）",
+        "claim": "恋爱脑和挖野菜在评价过度恋爱投入、付出而求认可时有语用对应，作为弱局部近义候选，不是全义同义。",
+        "rationale": "四条冻结正文显式把恋爱脑和挖野菜套用于同一评价对象；一条实际解释了希望被看到、被肯定的付出困境。替换测试（AI构造）：这种为对方过度付出、压低自己需求的状态，可被嘲为恋爱脑／挖野菜。其余短例不逐项证明苦守多年、牺牲工作或毫无回报，不能把这些构造细节说成原帖事实。词类与句法差异保留，须主审决定近义类型是否足够准确。",
+        "counterexample_or_limit": "交友帖自称粘人的恋爱脑不必长期受苦；实际采食野菜与恋爱无关。此边不证明王宝钏电视剧的源流，需B复核目标语境及义项键。 构造替换句仅供语义测试，不是新增原帖，不说明原例逐项满足该场景。",
+        "confidence": "low",
+        "catalog_basis": [
+          "m055.current_meaning: 批评在感情中丧失自我、将爱情置于一切之上的盲目状态；现常被泛化，甚至用于嘲讽关系中正常的关心与付出。",
+          "m148.current_meaning: 用来嘲讽恋爱脑，尤其指为爱情放弃现实、长期苦守而毫无回报的人。"
+        ],
+        "source_ids": [
+          "5261049307594771",
+          "5227926994034028",
+          "5326736336095850",
+          "5348908484267901"
+        ],
+        "external_urls": [],
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-484b841a9851ce8922342d8ac138c9d822aa3764bf3b570621a190164ae6f3b9",
+        "input": "artifacts/semantic-review-20261029/review-a.json",
+        "input_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+        "source_definition": "m055",
+        "ordinal": 0
+      },
+      "source_original_definition": {
+        "id": "m055",
+        "name": "恋爱脑",
+        "aliases": [
+          "恋爱脑"
+        ],
+        "category": "反讽与评价",
+        "mechanism": "将大脑功能单一化归结为“只谈恋爱”，形成对情感投入者的病理化讽刺。",
+        "period": "2022—2023年高频流行，2023年入选多项网络流行语盘点。",
+        "original_meaning": "新造组合词，字面指全部思绪都被恋爱占据的大脑状态。",
+        "current_meaning": "批评在感情中丧失自我、将爱情置于一切之上的盲目状态；现常被泛化，甚至用于嘲讽关系中正常的关心与付出。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 57
+        },
+        "editor": "",
+        "notes": []
+      },
+      "target_original_definition": {
+        "id": "m148",
+        "name": "挖野菜",
+        "aliases": [
+          "挖野菜"
+        ],
+        "category": "事件与人物",
+        "mechanism": "电视剧《薛平贵与王宝钏》中王宝钏苦守寒窑十八年靠挖野菜充饥，2022年剧集重播后，该桥段被网友拿来嘲讽恋爱脑。",
+        "period": "2022-10-01",
+        "original_meaning": "剧中王宝钏在寒窑中挖野菜充饥，是艰苦守节的生活细节。",
+        "current_meaning": "用来嘲讽恋爱脑，尤其指为爱情放弃现实、长期苦守而毫无回报的人。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 150
+        },
+        "editor": "",
+        "notes": [
+          "原表时间单元格为数值 44835，按Excel日期序列转换，待人工确认。"
+        ]
+      },
+      "source_current_review_fields": {
+        "id": "m055",
+        "reading_summary": "恋爱脑是爱情高度占据生活/判断的通俗标签，既批失去理智也有自嘲粘人。挖野菜样本直接以它讥讽过度爱情牺牲，但两者并非所有语境可替换。四条定向补读（含一条重复主包）进一步显示与挖野菜的语用对应。",
+        "senses": [
+          {
+            "key": "network",
+            "meaning": "过度以恋爱为中心或容易让恋爱情绪压倒其他考虑",
+            "usage_function": "自省、批评、调侃或亲密人设"
+          }
+        ],
+        "boundary_notes": [
+          "不是临床病名，正常恋爱投入不必有失判断。",
+          "自称粘人不必愿为爱长期受苦，挖野菜只覆盖牺牲现实利益的子情境。",
+          "未单列已核来源的形成时间、最早出处及唯一传播机制均未证实；原表是待审资料。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "mechanism",
+            "proposal": "说明大脑隐喻爱情中心化，不把病理化讽刺设成所有用法。",
+            "reason": "交友自述有点恋爱脑为偏好说明，不是在诊断。"
+          }
+        ]
+      },
+      "target_current_review_fields": {
+        "id": "m148",
+        "reading_summary": "主包多为字面采集食物与用户名，挖野菜潜力裸句仍不明。另读四定向例明确把挖野菜用作针对被称恋爱脑者的贬评/用典式劝斥，其中一例是受评价者的痛苦引述。仅支持话语标签功能，不把现实婚恋、毫无回报、原剧情和2022传播当已核事实。",
+        "senses": [
+          {
+            "key": "m148-foraging",
+            "meaning": "从野外采挖可食用植物的普通动作。",
+            "usage_function": "食材获取、劳动或休闲体验；字面叙述不等于已核实活动发生。"
+          },
+          {
+            "key": "m148-romantic-sacrifice-label",
+            "meaning": "把过度投入感情或被认为不顾自身回报的人调侃为去挖野菜，以艰苦付出来做负面评价。",
+            "usage_function": "警告、讥讽、劝斥恋爱投入，也可被他人引述并感到委屈；这是说话者标签而非人格或关系事实。"
+          },
+          {
+            "key": "m148-story-origin-pending",
+            "meaning": "原表指向王宝钏寒窑故事/电视剧桥段及重播传播的源流，本包与补例未独立核实。",
+            "usage_function": "可能用典背景，不能凭现代并用关系反推出准确作品、年数或首发日。"
+          }
+        ],
+        "boundary_notes": [
+          "恋爱脑是一种评价标签，不是诊断；前夫/亡夫/老公也可能是粉丝或亲昵称呼，不能确认为现实婚姻。",
+          "四补例说明词语的语用对应，不证明恋爱脑与挖野菜完全同义，也不证明所有恋爱投入都低价值/无回报。",
+          "本次未完整审阅m055原定义及主包，不在此10词稿跨限域建m055关系；父agent可另做双端义项复核。",
+          "原表日期源于Excel数值44835的转换，不能将2022-10-01当精确起源日；剧名、十八年和重播机制均待核。",
+          "食材推广中的降血糖血脂等不是本稿医学/营养结论，未据推广给出食用建议。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "original_meaning",
+            "proposal": "先列普通采野菜动作，将影视桥段分为待核用典来源，不用特定剧情替代字面本义。",
+            "reason": "主包有挖魔芋比较、付费挖笋体验和野菜包子的直接普通用法。"
+          },
+          {
+            "field": "current_meaning",
+            "proposal": "表述为说话者用来贬评被认为恋爱中过度投入的对象，不断言当事人确实放弃现实或毫无回报。",
+            "reason": "补例包括影视/动画评论和被评价者的痛苦引述，均非现实婚恋事实核查。"
+          },
+          {
+            "field": "period",
+            "proposal": "日期转换结果与起源主张分别保留待核，避免伪精确到日。",
+            "reason": "原表备注已说明日期序列待人工确认。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5261049307594771",
+        "5227926994034028",
+        "5326736336095850",
+        "5348908484267901"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5261049307594771",
+          "url": "https://m.weibo.cn/detail/5261049307594771",
+          "published_at": "2026-01-30T23:22:00+00:00",
+          "published_date_shanghai": "2026-01-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "cecf739a6c03b62b8fa9c4c5bf254ff2545d5f8890997d245066d42f554c56b9",
+          "frozen_body_chars": 57,
+          "excerpt_start": 0,
+          "excerpt_end": 57,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "恋爱脑，就是小鸟也得去挖野菜！#动画  #安利  #细思极恐#微博VC计划# Lshcgffshyh的微博视频 ​",
+          "id": "ctx-b844a96b91fea1832a671ca655c87ef106c027160f77efc6f94af0d3298fd2ba",
+          "kind": "saved_context",
+          "excerpt_sha256": "cecf739a6c03b62b8fa9c4c5bf254ff2545d5f8890997d245066d42f554c56b9",
+          "candidate_origins": [
+            {
+              "definition_id": "m055",
+              "owner_ids": [
+                "m055"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m046-m060.json",
+              "packet_sha256": "b7028b79c34fbf4ba0edeb04df592e790c2d5a878621a38b1d5b527951e61102"
+            },
+            {
+              "definition_id": "m055",
+              "owner_ids": [
+                "m055",
+                "m148"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        },
+        {
+          "source_id": "5227926994034028",
+          "url": "https://m.weibo.cn/detail/5227926994034028",
+          "published_at": "2025-10-31T13:46:00+00:00",
+          "published_date_shanghai": "2025-10-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "3cf90958a6b02936852361bbbe37535cc25ba6620423eaa5a9d647ca5f1ac2ed",
+          "frozen_body_chars": 43,
+          "excerpt_start": 0,
+          "excerpt_end": 43,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "恋爱脑全部都给我发配去挖野菜！#电影小倩#微博VC计划# L常炳禄工作室的微博视频 ​",
+          "id": "ctx-677693b3a7363c0168a564f39e6b13d62dcfc2dabbbaf224ee02d754ba246e57",
+          "kind": "saved_context",
+          "excerpt_sha256": "3cf90958a6b02936852361bbbe37535cc25ba6620423eaa5a9d647ca5f1ac2ed",
+          "candidate_origins": [
+            {
+              "definition_id": "m055",
+              "owner_ids": [
+                "m055",
+                "m148"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        },
+        {
+          "source_id": "5326736336095850",
+          "url": "https://m.weibo.cn/detail/5326736336095850",
+          "published_at": "2026-07-31T05:39:00+00:00",
+          "published_date_shanghai": "2026-07-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "7de052ddf2bfffac6d7373c80a089c7023dc9c39b0778e4ccaf6f5ca7d18118b",
+          "frozen_body_chars": 19,
+          "excerpt_start": 0,
+          "excerpt_end": 19,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "这慕容清峄挖野菜去吧恋爱脑程度神了 ​",
+          "id": "ctx-7abc98e0fbbf1929342f9abe8170f0459a7d7a64234461d409633b4d1831113d",
+          "kind": "saved_context",
+          "excerpt_sha256": "7de052ddf2bfffac6d7373c80a089c7023dc9c39b0778e4ccaf6f5ca7d18118b",
+          "candidate_origins": [
+            {
+              "definition_id": "m055",
+              "owner_ids": [
+                "m055",
+                "m148"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        },
+        {
+          "source_id": "5348908484267901",
+          "url": "https://m.weibo.cn/detail/5348908484267901",
+          "published_at": "2026-09-30T10:03:00+00:00",
+          "published_date_shanghai": "2026-09-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "474e6b0f3f35b71c237af40a45423cd0eae2a586ce0185faa1d1c70d42701f5f",
+          "frozen_body_chars": 149,
+          "excerpt_start": 0,
+          "excerpt_end": 149,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "我说我想前夫 没说我想亡夫啊而且那是气话，因为我现在爱我老公得要治好恋爱脑只能全切呀我想和老公有以后想好好的，但是大眼一直在整我，我也想让我老公看到我的产出和老公漂亮的现场可是我一想到自己这样像被一个人评价的“挖野菜”我就想哭，我气得鼻子都酸了，我怕不被老公看见怕不被老公肯定所以这些都是气话啊啊啊",
+          "id": "ctx-05547b787c9c688ce532367d0fa869833ddc99ce54290cc39073a34cd310d0cc",
+          "kind": "saved_context",
+          "excerpt_sha256": "474e6b0f3f35b71c237af40a45423cd0eae2a586ce0185faa1d1c70d42701f5f",
+          "candidate_origins": [
+            {
+              "definition_id": "m055",
+              "owner_ids": [
+                "m055",
+                "m148"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "reverse_and_retype_with_limits",
+        "recommended_type": "evaluative_application",
+        "recommended_source_id": "m148",
+        "recommended_target_id": "m055",
+        "source_sense_key": "m148-romantic-sacrifice-label",
+        "target_sense_key": "network",
+        "limited_claim": "在已保存的特定评论/自述中，挖野菜被用作针对被称恋爱脑对象的贬评、发配式劝斥，或由受评者引述该评价；方向为评价表达挖野菜→被套用的恋爱脑标签，不是同义或全称事实。",
+        "core_source_ids": [
+          "5227926994034028",
+          "5326736336095850",
+          "5348908484267901"
+        ],
+        "secondary_source_ids": [
+          "5261049307594771"
+        ],
+        "why": "发配去挖野菜和挖野菜去吧明确将评价表达施加于同句恋爱脑所指对象；149字自述把自称恋爱脑与他人评价挖野菜联系，并表达委屈。小鸟例还展示动画话语中的套用。直接语法关系比仅仅共现更强，但不是两个词类/句法相同的标签。",
+        "required_revisions": [
+          "拒绝原m055→m148 near_meaning；若采纳，改m148→m055 evaluative_application。",
+          "反向后source_sense精确取m148-romantic-sacrifice-label，target_sense取network，删除catalog占位。",
+          "m055源5348908484267901的偶像身份推定改为文中所称老公；不得断言现实配偶、亡夫或偶像身份。",
+          "保留引述者不赞同伤人评价的边界，不把自述当主动骂自己或认可对方指控。"
+        ],
+        "substitution_analysis": "恋爱脑是对象/状态标签，挖野菜在发配/去吧框架承担动作形象和评价套用；硬作替换改变句法及话语功能。新类型只记录在具体语境对某标签对象使用评价表达。",
+        "counterexamples": [
+          "真实采食野菜与恋爱无关。",
+          "普通关心、粘人或自称恋爱脑不自动意味着牺牲现实、长期苦守或毫无回报。",
+          "未看视频或原作，不验证动画小鸟、电影小倩剧情和人物真实性；不反推王宝钏、十八年或2022-10-01起源。"
+        ],
+        "sense_revision_requirements": [],
+        "direction_changed": true,
+        "original_core_relation_flags_preserved": "原词稿core_relation_evidence=false是当时未跨词建边的范围记录；本轮另作双端关系判断，不回改其原标记。"
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "network",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "catalog:m148:current_meaning（为爱情牺牲现实、长期苦守子义；待B义项键对齐）",
+          "parse_status": "未解析/占位/未给定sense；保持原值，不自动对齐。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m055": [
+            {
+              "source_id": "5261049307594771",
+              "reading": "网络义",
+              "reason": "恋爱脑小鸟也得挖野菜，明确关联爱情与受苦讥讽。 补读复核：与主包同一小鸟例，明确两个表达的关联，复读不累加独立证据。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-b844a96b91fea1832a671ca655c87ef106c027160f77efc6f94af0d3298fd2ba",
+              "compiler_variant_id": "reading-4f7c90d0c37c00aaf4bcb699f63d0aa99d52b169bea4b0d29cc6633fbd3dbc1d"
+            }
+          ],
+          "m148": [
+            {
+              "source_id": "5261049307594771",
+              "definition_ids": [
+                "m148"
+              ],
+              "reading": "网络义",
+              "reason": "动画话语说恋爱脑就是小鸟也得挖野菜，将该标签套到动物角色，不是报告真实鸟类采集行为。",
+              "supports_sense_keys": [
+                "m148-romantic-sacrifice-label"
+              ],
+              "core_relation_evidence": false,
+              "overlaps_primary": false,
+              "source_binding": {
+                "source_id": "5261049307594771",
+                "url": "https://m.weibo.cn/detail/5261049307594771",
+                "published_date_shanghai": "2026-01-31",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt": "恋爱脑，就是小鸟也得去挖野菜！#动画  #安利  #细思极恐#微博VC计划# Lshcgffshyh的微博视频 ​",
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m055 恋爱脑 / also_matches m148",
+                "date_precision_shown_in_reading": "day",
+                "original_minute_precision_not_read": true,
+                "excerpt_chars": 57,
+                "excerpt_sha256": "cecf739a6c03b62b8fa9c4c5bf254ff2545d5f8890997d245066d42f554c56b9",
+                "full_body_hash_computed_from_displayed_text": "cecf739a6c03b62b8fa9c4c5bf254ff2545d5f8890997d245066d42f554c56b9"
+              },
+              "evidence_id": "ctx-b844a96b91fea1832a671ca655c87ef106c027160f77efc6f94af0d3298fd2ba",
+              "compiler_variant_id": "reading-c5a9a3e861818f97f80605e5fe9852de6f176d660254c6eb5a622e45b66ccab6"
+            }
+          ]
+        },
+        {
+          "m055": [
+            {
+              "source_id": "5227926994034028",
+              "reading": "网络义",
+              "reason": "把恋爱脑发配挖野菜作为电影玩笑，明确惩罚/受苦式语用联系，但未读视频情节。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-677693b3a7363c0168a564f39e6b13d62dcfc2dabbbaf224ee02d754ba246e57",
+              "compiler_variant_id": "reading-bac5f32459e8f7a933871a41abe4fa22027e291ddf99f8e5ef46c09d20717541"
+            }
+          ],
+          "m148": [
+            {
+              "source_id": "5227926994034028",
+              "definition_ids": [
+                "m148"
+              ],
+              "reading": "网络义",
+              "reason": "把恋爱脑发配去挖野菜，明确为对感情投入者的惩戒式贬评，电影标签不证明原剧情或真正采菜。",
+              "supports_sense_keys": [
+                "m148-romantic-sacrifice-label"
+              ],
+              "core_relation_evidence": false,
+              "overlaps_primary": false,
+              "source_binding": {
+                "source_id": "5227926994034028",
+                "url": "https://m.weibo.cn/detail/5227926994034028",
+                "published_date_shanghai": "2025-10-31",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt": "恋爱脑全部都给我发配去挖野菜！#电影小倩#微博VC计划# L常炳禄工作室的微博视频 ​",
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m055 恋爱脑 / also_matches m148",
+                "date_precision_shown_in_reading": "day",
+                "original_minute_precision_not_read": true,
+                "excerpt_chars": 43,
+                "excerpt_sha256": "3cf90958a6b02936852361bbbe37535cc25ba6620423eaa5a9d647ca5f1ac2ed",
+                "full_body_hash_computed_from_displayed_text": "3cf90958a6b02936852361bbbe37535cc25ba6620423eaa5a9d647ca5f1ac2ed"
+              },
+              "evidence_id": "ctx-677693b3a7363c0168a564f39e6b13d62dcfc2dabbbaf224ee02d754ba246e57",
+              "compiler_variant_id": "reading-989efa0deab8b588d9319e812b6717491fe3b79f1bac004f3a3cd9158ef708fd"
+            }
+          ]
+        },
+        {
+          "m055": [
+            {
+              "source_id": "5326736336095850",
+              "reading": "网络义",
+              "reason": "人物恋爱脑程度神了所以挖野菜去，关联爱情执着和受苦戏谑。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-7abc98e0fbbf1929342f9abe8170f0459a7d7a64234461d409633b4d1831113d",
+              "compiler_variant_id": "reading-bc55c7e790be698f28610f45a69e9e84427b8d4b35e000270171135b676f5821"
+            }
+          ],
+          "m148": [
+            {
+              "source_id": "5326736336095850",
+              "definition_ids": [
+                "m148"
+              ],
+              "reading": "网络义",
+              "reason": "对慕容清峄说挖野菜去吧并紧接恋爱脑程度神了，直接关联恋爱投入的贬评；不认定真实人格或爱情结果。",
+              "supports_sense_keys": [
+                "m148-romantic-sacrifice-label"
+              ],
+              "core_relation_evidence": false,
+              "overlaps_primary": false,
+              "source_binding": {
+                "source_id": "5326736336095850",
+                "url": "https://m.weibo.cn/detail/5326736336095850",
+                "published_date_shanghai": "2026-07-31",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt": "这慕容清峄挖野菜去吧恋爱脑程度神了 ​",
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m055 恋爱脑 / also_matches m148",
+                "date_precision_shown_in_reading": "day",
+                "original_minute_precision_not_read": true,
+                "excerpt_chars": 19,
+                "excerpt_sha256": "7de052ddf2bfffac6d7373c80a089c7023dc9c39b0778e4ccaf6f5ca7d18118b",
+                "full_body_hash_computed_from_displayed_text": "7de052ddf2bfffac6d7373c80a089c7023dc9c39b0778e4ccaf6f5ca7d18118b"
+              },
+              "evidence_id": "ctx-7abc98e0fbbf1929342f9abe8170f0459a7d7a64234461d409633b4d1831113d",
+              "compiler_variant_id": "reading-1793fee37cceb3f6623ea29197214f51d74137a87cb6e21dabff685ed44dfb0a"
+            }
+          ]
+        },
+        {
+          "m055": [
+            {
+              "source_id": "5348908484267901",
+              "reading": "网络义",
+              "reason": "害怕不被偶像看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。",
+              "supports_sense_keys": [
+                "network"
+              ],
+              "evidence_id": "ctx-05547b787c9c688ce532367d0fa869833ddc99ce54290cc39073a34cd310d0cc",
+              "compiler_variant_id": "reading-2a075b8b66073412419394f142ffad894d47298f588c4b05a6f7253547a03ee5"
+            }
+          ],
+          "m148": [
+            {
+              "source_id": "5348908484267901",
+              "definition_ids": [
+                "m148"
+              ],
+              "reading": "引用讨论",
+              "reason": "作者引述自己被别人评价挖野菜并想哭，结合恋爱脑、怕不被看见肯定等投入话语，支持会令受评者受伤的关系标签；不确证现实婚姻，也不把他人评价写成作者主动骂人。",
+              "supports_sense_keys": [
+                "m148-romantic-sacrifice-label"
+              ],
+              "core_relation_evidence": false,
+              "overlaps_primary": false,
+              "source_binding": {
+                "source_id": "5348908484267901",
+                "url": "https://m.weibo.cn/detail/5348908484267901",
+                "published_date_shanghai": "2026-09-30",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt": "我说我想前夫 没说我想亡夫啊而且那是气话，因为我现在爱我老公得要治好恋爱脑只能全切呀我想和老公有以后想好好的，但是大眼一直在整我，我也想让我老公看到我的产出和老公漂亮的现场可是我一想到自己这样像被一个人评价的“挖野菜”我就想哭，我气得鼻子都酸了，我怕不被老公看见怕不被老公肯定所以这些都是气话啊啊啊",
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m055 恋爱脑 / also_matches m148",
+                "date_precision_shown_in_reading": "day",
+                "original_minute_precision_not_read": true,
+                "excerpt_chars": 149,
+                "excerpt_sha256": "474e6b0f3f35b71c237af40a45423cd0eae2a586ce0185faa1d1c70d42701f5f",
+                "full_body_hash_computed_from_displayed_text": "474e6b0f3f35b71c237af40a45423cd0eae2a586ce0185faa1d1c70d42701f5f"
+              },
+              "evidence_id": "ctx-05547b787c9c688ce532367d0fa869833ddc99ce54290cc39073a34cd310d0cc",
+              "compiler_variant_id": "reading-4b9dda60dd2585e017d49809815fa28146a5b8f79f25839156ad9e3a705451ed"
+            }
+          ]
+        }
+      ],
+      "not_applied": true,
+      "precise_additional_field_corrections": [
+        {
+          "field": "m055.evidence_reviews[source_id=5348908484267901].reason",
+          "current_value": "害怕不被偶像看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。",
+          "proposed_value": "害怕不被文中所称老公看到肯定，自称恋爱脑并痛苦于被评挖野菜；这是同一付出姿态的两种标签，不是作者赞同所有批评。",
+          "source_id": "5348908484267901",
+          "reason": "所称老公的身份未知，不能直接写偶像。",
+          "applied": false
+        }
+      ]
+    },
+    {
+      "proposal_number": 18,
+      "proposal_id": "proposal-af83e05c063264a8d6cad490392982c9c1c89322345ba5869d84a337cc1b6456",
+      "review_mode": "self_review_of_own_prior_proposal",
+      "read_range": [
+        5830,
+        6211
+      ],
+      "original_proposal": {
+        "target_id": "m084",
+        "type": "near_meaning",
+        "source_sense": "m083-self-contradiction",
+        "target_sense": "m084-reversal",
+        "claim": "在明确先拒绝或否定、后来接受或喜欢的叙事中，真香与自我打脸可概括同一立场反转。",
+        "rationale": "补读5249954526269549以打脸以及真香现场紧接前期找女人结婚/后期只能跟我结婚；5250063746211445从最讨厌男扮女装到无法移开视线后称真香打脸。具体前后变化而非简单同帖出现支撑局部近似；本稿已读两端完整条目。",
+        "catalog_basis": [
+          "m083.current_meaning含自我矛盾",
+          "m084.current_meaning含嘴上拒绝、自我打脸"
+        ],
+        "source_ids": [
+          "5249954526269549",
+          "5250063746211445"
+        ],
+        "external_urls": [],
+        "counterexample_or_limit": "打脸可指外部驳斥、违背购物计划或身体击打，未必后来喜欢；真香又可只赞商品好用或食物香。改说自我打脸会弱化接受/喜欢的结局，改说真香会强化它。两例是作品推荐的叙述，不验证作品原文或王境泽起源；书名与标签并列两补例不作核心证据。",
+        "confidence": "medium",
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-af83e05c063264a8d6cad490392982c9c1c89322345ba5869d84a337cc1b6456",
+        "input": "artifacts/semantic-review-20261029/recovery-b076-090.json",
+        "input_sha256": "29736dad977a2d65b1fc2b4f909820068ad53ec12e61ff8c333aabdd2ec5c87b",
+        "source_definition": "m083",
+        "ordinal": 0
+      },
+      "source_original_definition": {
+        "id": "m083",
+        "name": "打脸",
+        "aliases": [
+          "打脸"
+        ],
+        "category": "网络亚文化",
+        "mechanism": "被事实反驳像被打耳光",
+        "period": "2015",
+        "original_meaning": "扇耳光",
+        "current_meaning": "言行被事实推翻、自我矛盾",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 85
+        },
+        "editor": "",
+        "notes": []
+      },
+      "target_original_definition": {
+        "id": "m084",
+        "name": "真香",
+        "aliases": [
+          "真香"
+        ],
+        "category": "网络亚文化",
+        "mechanism": "王境泽\"真香\"打脸名场面",
+        "period": "2018",
+        "original_meaning": "饭菜很香",
+        "current_meaning": "嘴上拒绝、身体很诚实，自我打脸",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 86
+        },
+        "editor": "",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m083",
+        "reading_summary": "本包支持被证据/后来表现反驳，以及自己后来的行为违背先前说法；两者并非都先拒后接受。另需分出打人不打脸俗语里的脸部击打和小说爽点标签。补读两段具体剧情可支持与真香的限定义项近似，不以共现本身造边。",
+        "senses": [
+          {
+            "key": "m083-hit-face",
+            "meaning": "击打脸部。",
+            "usage_function": "普通身体动作，亦进入打人不打脸等劝诫俗语；引用不意味着实际动手。"
+          },
+          {
+            "key": "m083-refutation",
+            "meaning": "某人的说法、判断或自我形象被证据、结果或他人表现反驳而难堪。",
+            "usage_function": "形容驳倒质疑、挫败傲慢，也可作小说反击爽点标签。"
+          },
+          {
+            "key": "m083-self-contradiction",
+            "meaning": "自己后来的言行推翻或违反自己先前的表态、预期。",
+            "usage_function": "自嘲反复改变决定或旁观角色立场反转；未必由拒绝变喜欢。"
+          }
+        ],
+        "boundary_notes": [
+          "打人不打脸属俗语引用，不能当现实暴力事件。",
+          "打脸虐渣推荐标签不独证某段角色改变偏好；小说描述的攻击也不等于博主意图。",
+          "普通击打、他人驳斥及自我反转均不与真香全域等同。",
+          "原表2015未核，网络义的隐喻可解释不等于来源时间已证。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "分列外部事实/表现反驳与自我违背先前表态两义，注明其与真香只在先拒后接受上重合。",
+            "reason": "CP期待证实、反复买衣服和补读恋爱剧情涉及不同主语及反转方式。"
+          }
+        ]
+      },
+      "target_current_review_fields": {
+        "id": "m084",
+        "reading_summary": "需要分开食物真香、先否定后认可的真香，以及未见先前拒绝的好用/值得赞语。包内商品广告从心动到真香没有拒绝阶段；关于曾经调侃者改观的叙述和两条定向补例支持反转义，但不核实文章中全部事实或起源。",
+        "senses": [
+          {
+            "key": "m084-fragrant",
+            "meaning": "气味香、食物好吃或吃得香的日常赞叹。",
+            "usage_function": "感官或进食评价，不需先有拒绝。"
+          },
+          {
+            "key": "m084-reversal",
+            "meaning": "先前拒绝、否定或不看好，后来接受、喜欢或认可。",
+            "usage_function": "自嘲或调侃立场改变，突出此前表态与后来选择相反。"
+          },
+          {
+            "key": "m084-approval",
+            "meaning": "对非食物对象的好用、好看、划算或体验满意作肯定评价，不必叙明先前拒绝。",
+            "usage_function": "推荐、种草和体验赞叹；不自动归为自我打脸。"
+          }
+        ],
+        "boundary_notes": [
+          "王境泽名场面及2018来自原表，未打开原视频或来源核验。",
+          "被引用的评论真香只支持文章采用这一叙述，不证明人物经历和成绩全部真实。",
+          "标题、拟结尾建议和广告分别是命名、构思与营销，不作现实态度转变事实。",
+          "仅在m083自我反转的受限语境提一条近义候选，未新增反向重复边或衍生来源边。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "保留先拒后认可义，另列非食物好用/值得的肯定义，分开日常香味/好吃。",
+            "reason": "耳机广告从一开始心动到体验满意，无拒绝；煲仔饭例是进食赞叹。"
+          },
+          {
+            "field": "mechanism",
+            "proposal": "王境泽名场面与2018保留原记录并注明源流待核。",
+            "reason": "本包使用片段与补例均不是该起源的独立史料。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5249954526269549",
+        "5250063746211445"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5249954526269549",
+          "url": "https://m.weibo.cn/detail/5249954526269549",
+          "published_at": "2025-12-31T08:36:00+00:00",
+          "published_date_shanghai": "2025-12-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "5a4cc781fd0afc117605feeae3288083cd06459cbe186e0620b52780f6cbcc68",
+          "frozen_body_chars": 266,
+          "excerpt_start": 0,
+          "excerpt_end": 266,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "下午好呀~📚《黄金笼 》by夜很贫瘠 (🌸简体番+七夕番外 番外全)占有🐟️很强的隐忍风批哥哥 x 混血美人病弱钓系弟弟谷壳/年上/微墙纸/He--来看，谷壳经典名著！strong哥的追爱之旅！打脸以及真香现场，前期：你应该找个女人结婚，后期：你只能跟我结婚！前期哥超能装，面对弟弟的告白，表面冷静克制，毫不在意，一巴掌掀翻在地,其实内心疯狂挣扎，自己能把自己逼疯了(真疯，需要吃药的那种）直到看弟弟和别人亲近，装不住了，开始疯出表面，直接把弟弟抓回来关进小嗨屋，弟弟的巴掌打在脸上跟兴奋剂一样。“消气了吗。” “没消气再打...”",
+          "id": "ctx-3815441bf499463cb1473ed6436967eb6ea46fea8c0221ee34da2224b12801d2",
+          "kind": "saved_context",
+          "excerpt_sha256": "5a4cc781fd0afc117605feeae3288083cd06459cbe186e0620b52780f6cbcc68",
+          "candidate_origins": [
+            {
+              "definition_id": "m083",
+              "owner_ids": [
+                "m083",
+                "m084"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        },
+        {
+          "source_id": "5250063746211445",
+          "url": "https://m.weibo.cn/detail/5250063746211445",
+          "published_at": "2025-12-31T15:50:00+00:00",
+          "published_date_shanghai": "2025-12-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "29c99946f99da52cf645f55d6e2d929df68e8ff95fa4228e40bda63993a88d87",
+          "frozen_body_chars": 350,
+          "excerpt_start": 57,
+          "excerpt_end": 350,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "💞命运开的玩笑，往往是感情的开始： 童星龙马小时候拍广告，对一起工作的搭档“女生”一见钟情💘，念念不忘。十年后重逢，他意外发现一个惊天大秘密：“等等…你是南的？！” 他瞳孔地震当场石化…… 🤓濑名泉水天然呆宅男漫画家，打小拥有一副可爱外表，因家族背景被迫拍婚礼广告假扮女孩，让龙马陷入了十年认知颠覆… 👦一条龙马顶流偶像，对泉水从难以接受“我最讨厌男扮女装”，到无法移开视线经常脑内循环泉水笑容…✅自我攻略达成：30%→100% 💞 🤣真香打脸，迎“南”而上💕。看完不得不感慨一句：白月光的鲨殇力不可小觑！ 🎬：《恋爱舞台 love stage》，古早番📊 全10集，🉑一口气爽快追完～",
+          "id": "ctx-fbc3b43f7d7bb32483dd85831ab6b7ac94fa3e3b88d80463921349e72fc2a57c",
+          "kind": "saved_context",
+          "excerpt_sha256": "70c83236198c723d3a68184fec68e246a0aec50a756aaf53f74720f7496cef41",
+          "candidate_origins": [
+            {
+              "definition_id": "m083",
+              "owner_ids": [
+                "m083",
+                "m084"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "retain_self_review_with_limits",
+        "recommended_type": "near_meaning",
+        "recommended_source_id": "m083",
+        "recommended_target_id": "m084",
+        "source_sense_key": "m083-self-contradiction",
+        "target_sense_key": "m084-reversal",
+        "limited_claim": "仅在作品推荐文明确叙述角色先否定/排斥的表态，后来接受/认可或作相反选择时，自我打脸与真香可概括同一外在立场反转；不等于真实内心从不爱变爱。",
+        "core_source_ids": [
+          "5249954526269549",
+          "5250063746211445"
+        ],
+        "secondary_source_ids": [],
+        "why": "266字首源在打脸以及真香现场后直接给出前期劝找女人结婚、后期只能跟我结婚。第二源293字片段在最讨厌男扮女装/难以接受之后写无法移开视线，再写真香打脸。关系依据是同一角色前后表态/选择的反差，不是单纯标签并列。",
+        "required_revisions": [
+          "此为本人先前提案的自稿复查，不称独立原提案交叉验证；是否接受由已实际读源的父主审决定。",
+          "第一例明确还写前期装与内心挣扎，故只确认外在表态/选择改变，不写成先不喜欢后喜欢的真实心理事实。",
+          "第二例只读保存区间57:350，不能称读了350字完整正文或作品原文。"
+        ],
+        "substitution_analysis": "自我打脸保留前后自相矛盾，却不必后来喜欢；真香突出接受/认可的结局。只有明确给出这一正向结局的受限反转子场景可近似概括。",
+        "counterexamples": [
+          "打人不打脸或文中后半巴掌打在脸上是身体动作，不作此边证据。",
+          "外部事实驳斥、违背购物计划不必后来喜欢；非食物满意赞语/食物香也不必有前拒。",
+          "推荐文不证明原作确实如此，不认证人物真实关系或王境泽来源。"
+        ],
+        "sense_revision_requirements": []
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "m083-self-contradiction",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "m084-reversal",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m083": [
+            {
+              "source_id": "5249954526269549",
+              "definition_ids": [
+                "m083",
+                "m084"
+              ],
+              "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "url": "https://m.weibo.cn/detail/5249954526269549",
+              "published_at": "2025-12-31T08:36:00+00:00",
+              "frozen_body_sha256": "5a4cc781fd0afc117605feeae3288083cd06459cbe186e0620b52780f6cbcc68",
+              "frozen_body_chars": 266,
+              "excerpt_start": 0,
+              "excerpt_end": 266,
+              "reading": "引用讨论",
+              "reason": "黄金笼推荐先用打脸以及真香现场，随后明说前期让弟弟找女人、后期只能跟哥哥结婚，具体反转支持两词局部近似；后文巴掌打在脸上另属击打，不拿它证明近义。",
+              "supports_sense_keys": [
+                "m083-self-contradiction"
+              ],
+              "evidence_id": "ctx-3815441bf499463cb1473ed6436967eb6ea46fea8c0221ee34da2224b12801d2",
+              "compiler_variant_id": "reading-db98d9055f2101eb6c6835a9d3f5bc6778c0f6c68a1d034a88a94c8d15845981"
+            }
+          ],
+          "m084": [
+            {
+              "source_id": "5249954526269549",
+              "definition_ids": [
+                "m083",
+                "m084"
+              ],
+              "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "url": "https://m.weibo.cn/detail/5249954526269549",
+              "published_at": "2025-12-31T08:36:00+00:00",
+              "frozen_body_sha256": "5a4cc781fd0afc117605feeae3288083cd06459cbe186e0620b52780f6cbcc68",
+              "frozen_body_chars": 266,
+              "excerpt_start": 0,
+              "excerpt_end": 266,
+              "reading": "引用讨论",
+              "reason": "黄金笼推荐先用打脸以及真香现场，随后明说前期让弟弟找女人、后期只能跟哥哥结婚，具体反转支持两词局部近似；后文巴掌打在脸上另属击打，不拿它证明近义。",
+              "supports_sense_keys": [
+                "m084-reversal"
+              ],
+              "evidence_id": "ctx-3815441bf499463cb1473ed6436967eb6ea46fea8c0221ee34da2224b12801d2",
+              "compiler_variant_id": "reading-cfe0dd858a00b1a401425268c2204cea8af4a680f7dbf968d4b27cf5fc11800e"
+            }
+          ]
+        },
+        {
+          "m083": [
+            {
+              "source_id": "5250063746211445",
+              "definition_ids": [
+                "m083",
+                "m084"
+              ],
+              "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "url": "https://m.weibo.cn/detail/5250063746211445",
+              "published_at": "2025-12-31T15:50:00+00:00",
+              "frozen_body_sha256": "29c99946f99da52cf645f55d6e2d929df68e8ff95fa4228e40bda63993a88d87",
+              "frozen_body_chars": 350,
+              "excerpt_start": 57,
+              "excerpt_end": 350,
+              "reading": "引用讨论",
+              "reason": "恋爱舞台推荐从最讨厌男扮女装、难以接受写到无法移开视线，再称真香打脸；同一角色先拒后喜欢而非单纯并列是关系依据，不核验作品原文。",
+              "supports_sense_keys": [
+                "m083-self-contradiction"
+              ],
+              "evidence_id": "ctx-fbc3b43f7d7bb32483dd85831ab6b7ac94fa3e3b88d80463921349e72fc2a57c",
+              "compiler_variant_id": "reading-bb6e8f540fc8a7d6591d9c087ecddb4ee32f1aa18be464f513579c304f98d763"
+            }
+          ],
+          "m084": [
+            {
+              "source_id": "5250063746211445",
+              "definition_ids": [
+                "m083",
+                "m084"
+              ],
+              "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "url": "https://m.weibo.cn/detail/5250063746211445",
+              "published_at": "2025-12-31T15:50:00+00:00",
+              "frozen_body_sha256": "29c99946f99da52cf645f55d6e2d929df68e8ff95fa4228e40bda63993a88d87",
+              "frozen_body_chars": 350,
+              "excerpt_start": 57,
+              "excerpt_end": 350,
+              "reading": "引用讨论",
+              "reason": "恋爱舞台推荐从最讨厌男扮女装、难以接受写到无法移开视线，再称真香打脸；同一角色先拒后喜欢而非单纯并列是关系依据，不核验作品原文。",
+              "supports_sense_keys": [
+                "m084-reversal"
+              ],
+              "evidence_id": "ctx-fbc3b43f7d7bb32483dd85831ab6b7ac94fa3e3b88d80463921349e72fc2a57c",
+              "compiler_variant_id": "reading-41e11bbe264983475f1832e7c11b8941e212211dfad959b2a456e8d72a6c9ca3"
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 19,
+      "proposal_id": "proposal-4761b981182c17db45b31c6a2c3746c57c037767254c258526220c435616f1b1",
+      "review_mode": "self_review_of_own_prior_proposal",
+      "read_range": [
+        6212,
+        6671
+      ],
+      "original_proposal": {
+        "source": "m116",
+        "target": "m117",
+        "source_sense": "m116-quotation",
+        "target_sense": "m117-quotation",
+        "type": "paired_quotation",
+        "confidence": "high",
+        "status": "candidate",
+        "claim": "在已读文字中，两句被作为一组学腔调的台词或游戏中的成组语音引用。",
+        "reason": "5237040109323673明确儿子看切片、天天学着腔调后接两句；5357867104472283明确前面说第一句到第二句就发笑，且就这两句突然来语音、就是想玩梗。两种文字线索均超出单纯同帖并列。",
+        "source_ids": [
+          "5237040109323673",
+          "5357867104472283"
+        ],
+        "evidence_roles": [
+          {
+            "source_id": "5237040109323673",
+            "scope": "supplementary_new",
+            "role": "explicit_paired_imitation"
+          },
+          {
+            "source_id": "5357867104472283",
+            "scope": "primary_m117_and_supplementary_overlap",
+            "role": "explicit_paired_game_quotation_count_once"
+          }
+        ],
+        "limitations": [
+          "仅限成组引用，不是同义、相互衍生、共同来源已核实或所有场景必须搭配。",
+          "不确认具体电影/游戏原作、原演员、1991或2025年份、首创与最初传播。",
+          "三条其他裸并列补充/主包例不独立升级关系；同一游戏评论跨阅读材料仅算一个源。",
+          "父agent已有判断已读，但本候选依据实际正文线索；一致判断不构成人类独立验证，仍须逐边复核。"
+        ]
+      },
+      "proposal_provenance": {
+        "id": "proposal-4761b981182c17db45b31c6a2c3746c57c037767254c258526220c435616f1b1",
+        "input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+        "input_sha256": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+        "source_definition": "m116",
+        "ordinal": 0
+      },
+      "source_original_definition": {
+        "id": "m116",
+        "name": "我要验牌",
+        "aliases": [
+          "我要验牌"
+        ],
+        "category": "事件与人物",
+        "mechanism": "赌侠 2 台词，三国杀玩家翻红，全网二创",
+        "period": "原片 1991，2025 爆火",
+        "original_meaning": "电影赌桌台词，查验扑克牌",
+        "current_meaning": "整活口头禅，检查、核验、挑漏洞，搭配“给我擦皮鞋”连用",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 118
+        },
+        "editor": "",
+        "notes": [
+          "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+        ]
+      },
+      "target_original_definition": {
+        "id": "m117",
+        "name": "给我擦皮鞋",
+        "aliases": [
+          "给我擦皮鞋"
+        ],
+        "category": "事件与人物",
+        "mechanism": "出自赌侠 2，和“我要验牌”配套台词",
+        "period": "原片 1991，2025 爆火",
+        "original_meaning": "电影赌神嚣张台词，命令对方擦鞋",
+        "current_meaning": "抽象玩梗，夸张装逼、挑衅的搞笑台词",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 119
+        },
+        "editor": "",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m116",
+        "reading_summary": "我要验牌既可字面要求查验牌，也被借作对数字、身份或身体表现求核看的调侃。和给我擦皮鞋的成组模仿有两条明确文字线索：儿子学切片腔调，以及游戏剧情两句突然带语音并被称玩梗；裸并列不单独作关系证据。具体原片、角色、1991/2025均待核。",
+        "senses": [
+          {
+            "key": "m116-card-check",
+            "meaning": "字面要求检查牌的内容或状态。",
+            "usage_function": "牌局中的查验请求；本包提及三国杀也不能自动证明发生实际验牌。"
+          },
+          {
+            "key": "m116-playful-inspection",
+            "meaning": "把验牌借用于对某项说法、次数、身份或外在表现要求看看/核实。",
+            "usage_function": "表达不信、好奇或调侃式查验；不必每次都意在找漏洞，具体对象须靠语境。"
+          },
+          {
+            "key": "m116-quotation",
+            "meaning": "将我要验牌作为可模仿的台词，或与给我擦皮鞋成组引用。",
+            "usage_function": "学腔调、移用语音和制造识梗笑点；关系仅限被文字说明的成组引用，不证明源流。"
+          }
+        ],
+        "boundary_notes": [
+          "你是小弟弟还是小妹妹与扯衣服的例子有窥看/身份调侃可能，不能代替当事人自我认同，更不推断真实身体、年龄或现场动作。",
+          "四次最多的疑问体现核查态度，不核验所述次数。",
+          "裸两句并列、同事三句清单或广告转发中的并排，不单独证明特定影视出处。",
+          "原表赌侠2、1991、2025、三国杀翻红待核；同名记录未读另端不建duplicate_entry。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "区分检查/怀疑的情境借用与直接台词模仿；搭配关系仅表述已见成组引用。",
+            "reason": "数字质疑、身份玩笑与学腔调具有不同功能，不可都释成挑漏洞。"
+          },
+          {
+            "field": "mechanism/period",
+            "proposal": "原片名、角色归属、1991及2025爆火标为原表源流待核。",
+            "reason": "两条强成组例都未说明原片，且本次不访问媒体。"
+          }
+        ]
+      },
+      "target_current_review_fields": {
+        "id": "m117",
+        "reading_summary": "给我擦皮鞋有家人帮忙的真实擦鞋叙述，不能全标嚣张命令；也有网络中摆强势架子的命令式话语和明确游戏台词模仿。和我要验牌的候选仅在m116存一条，补例去重计数。",
+        "senses": [
+          {
+            "key": "m117-shoe-care",
+            "meaning": "替说话人擦拭皮鞋的实际动作，可作请求、命令或陈述的一部分。",
+            "usage_function": "描述家务照料或服务，不天然含羞辱。"
+          },
+          {
+            "key": "m117-dominance-taunt",
+            "meaning": "以让别人给自己擦鞋的命令摆出高人一等姿态或进行挑衅。",
+            "usage_function": "可用于调侃/嘲弄，也可能贬辱；是否真实命令及伤害意图须另看情境。"
+          },
+          {
+            "key": "m117-quotation",
+            "meaning": "把给我擦皮鞋当作被模仿/移用的台词，特定语境和我要验牌成组出现。",
+            "usage_function": "学腔调、引用声音或剧情逗趣，不等于作者亲自要求现实对象服从。"
+          }
+        ],
+        "boundary_notes": [
+          "会给我擦皮鞋的会使全句成为家人照顾的陈述，不可截出词形当命令。",
+          "林宥嘉给我擦皮鞋（拖孩）可能演出玩笑或实际互动，未看媒体不能确证。",
+          "对不明对象的滚出来命令带贬斥姿态，不确认现实身份或把视频转发等同作者实际威胁。",
+          "原表赌侠2、电影赌神角色归属、1991/2025仍待核；游戏评论仅证明用户识别两句玩梗。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "original_meaning/current_meaning",
+            "proposal": "分列普通擦鞋服务、强势挑衅及台词引用，删去所有命中都搞笑装逼的泛化。",
+            "reason": "一例赞家人照料，另一例在转述游戏语音，功能不同。"
+          },
+          {
+            "field": "mechanism/period",
+            "proposal": "把具体原片、角色和年代标为待核，不由paired_quotation候选反推。",
+            "reason": "已读文字没有原片证据。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5237040109323673",
+        "5357867104472283"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5237040109323673",
+          "url": "https://m.weibo.cn/detail/5237040109323673",
+          "published_at": "2025-11-25T17:18:00+00:00",
+          "published_date_shanghai": "2025-11-26",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+          "frozen_body_chars": 28,
+          "excerpt_start": 0,
+          "excerpt_end": 28,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "儿子不知哪看过切片，天天学着腔调：我要验牌。给我擦皮鞋。",
+          "id": "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+          "kind": "saved_context",
+          "excerpt_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+          "candidate_origins": [
+            {
+              "definition_id": "m116",
+              "owner_ids": [
+                "m116",
+                "m117"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        },
+        {
+          "source_id": "5357867104472283",
+          "url": "https://m.weibo.cn/detail/5357867104472283",
+          "published_at": "2026-10-25T03:22:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "frozen_body_chars": 142,
+          "excerpt_start": 0,
+          "excerpt_end": 142,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+          "id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+          "kind": "saved_context",
+          "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "candidate_origins": [
+            {
+              "definition_id": "m117",
+              "owner_ids": [
+                "m117"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+              "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018"
+            },
+            {
+              "definition_id": "m116",
+              "owner_ids": [
+                "m116",
+                "m117"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "retain_self_review_with_limits",
+        "recommended_type": "paired_quotation",
+        "recommended_source_id": "m116",
+        "recommended_target_id": "m117",
+        "source_sense_key": "m116-quotation",
+        "target_sense_key": "m117-quotation",
+        "limited_claim": "两条保存文本将我要验牌与给我擦皮鞋作为一组模仿腔调或游戏语音来引用；仅确认文字描述的成组引用。",
+        "core_source_ids": [
+          "5237040109323673",
+          "5357867104472283"
+        ],
+        "secondary_source_ids": [],
+        "why": "28字例在天天学着腔调后给出两句；142字例明确只有这两句突然有语音、称玩梗，并对前后两句反应作比较。两者均超过简单同帖并列，足以支持成组引用而不需猜原电影。",
+        "required_revisions": [
+          "此为本人原候选的自稿复查；父主审的独立实读决定另记，不以重复自己结论作第二位独立审核。",
+          "同一5357867104472283主包/补例及#21再次出现只计一个源。",
+          "文中所称儿子的年龄、切片原出处、游戏实际语音和事件未独立核实。"
+        ],
+        "substitution_analysis": "paired_quotation不要求两句同义或能互换；关系是文本明示作为一组学说/配音。",
+        "counterexamples": [
+          "普通查牌与家人擦鞋不因此必然配对。",
+          "裸并列/同事清单不单独证明特定成组模仿。",
+          "不反推电影、法国赌神、三国杀、1991、2023/2025、历史首创或唯一源流。"
+        ],
+        "sense_revision_requirements": []
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "m116-quotation",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "m117-quotation",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m116": [
+            {
+              "source_id": "5237040109323673",
+              "definition_ids": [
+                "m116",
+                "m117"
+              ],
+              "reading": "引用讨论",
+              "reason": "儿子不知哪看过切片、天天学着腔调后接两句，明确成组模仿的文字线索，独立支持paired_quotation；不知哪说明原片未指认。",
+              "supports_sense_keys": [
+                "m116-quotation"
+              ],
+              "core_relation_evidence": true,
+              "overlaps_primary": false,
+              "source_binding": {
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m116 我要验牌 / also_matches m117",
+                "source_id": "5237040109323673",
+                "url": "https://m.weibo.cn/detail/5237040109323673",
+                "published_date_shanghai": "2025-11-26",
+                "date_precision_shown_in_reading": "day",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt_chars": 28,
+                "excerpt_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+                "excerpt": "儿子不知哪看过切片，天天学着腔调：我要验牌。给我擦皮鞋。",
+                "original_minute_precision_not_read": true,
+                "full_body_hash_computed_from_displayed_text": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506"
+              },
+              "evidence_id": "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+              "compiler_variant_id": "reading-f8f13bddafe4fc89ce7fab180c05f333ec8258c9582876c741ee96395d838d32"
+            }
+          ],
+          "m117": [
+            {
+              "source_id": "5237040109323673",
+              "definition_ids": [
+                "m116",
+                "m117"
+              ],
+              "reading": "引用讨论",
+              "reason": "儿子不知哪看过切片、天天学着腔调后接两句，明确成组模仿的文字线索，独立支持paired_quotation；不知哪说明原片未指认。",
+              "supports_sense_keys": [
+                "m117-quotation"
+              ],
+              "core_relation_evidence": true,
+              "overlaps_primary": false,
+              "source_binding": {
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m116 我要验牌 / also_matches m117",
+                "source_id": "5237040109323673",
+                "url": "https://m.weibo.cn/detail/5237040109323673",
+                "published_date_shanghai": "2025-11-26",
+                "date_precision_shown_in_reading": "day",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt_chars": 28,
+                "excerpt_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+                "excerpt": "儿子不知哪看过切片，天天学着腔调：我要验牌。给我擦皮鞋。",
+                "original_minute_precision_not_read": true,
+                "full_body_hash_computed_from_displayed_text": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506"
+              },
+              "evidence_id": "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+              "compiler_variant_id": "reading-ffaa109287ca4da80836fda02a4f26cc403c099a88c9b7cec4286cc81206059e"
+            }
+          ]
+        },
+        {
+          "m116": [
+            {
+              "source_id": "5357867104472283",
+              "definition_ids": [
+                "m116",
+                "m117"
+              ],
+              "reading": "引用讨论",
+              "reason": "同m117主包末例，文字明确游戏特殊剧情两句突然有语音并称玩梗，支持成组迁移引用；同源在补例重读不是第二份独立证据。",
+              "supports_sense_keys": [
+                "m116-quotation"
+              ],
+              "core_relation_evidence": true,
+              "overlaps_primary": true,
+              "source_binding": {
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m116 我要验牌 / also_matches m117",
+                "source_id": "5357867104472283",
+                "url": "https://m.weibo.cn/detail/5357867104472283",
+                "published_date_shanghai": "2026-10-25",
+                "date_precision_shown_in_reading": "day",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt_chars": 142,
+                "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+                "same_source_primary_definition_ids": [
+                  "m117"
+                ],
+                "primary_packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                "primary_frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d"
+              },
+              "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+              "compiler_variant_id": "reading-840de8c35d77582b23b9dacd9f97aa2183769f842b1985b072fc58f7c3494a2e"
+            }
+          ],
+          "m117": [
+            {
+              "source_id": "5357867104472283",
+              "reading": "引用讨论",
+              "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+              "supports_sense_keys": [
+                "m117-quotation"
+              ],
+              "source_binding": {
+                "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                "source_id": "5357867104472283",
+                "url": "https://m.weibo.cn/detail/5357867104472283",
+                "published_at": "2026-10-25T03:22:00+00:00",
+                "published_date_shanghai": "2026-10-25",
+                "published_precision": "minute",
+                "sample_source": "weibo-year/date-search",
+                "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                "frozen_body_chars": 142,
+                "excerpt_start": 0,
+                "excerpt_end": 142,
+                "excerpt_is_full_frozen_body": true,
+                "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                "matched_literal": "给我擦皮鞋"
+              },
+              "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+              "compiler_variant_id": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+              "compiler_explicit_resolution": {
+                "definition_id": "m117",
+                "source_id": "5357867104472283",
+                "keep": {
+                  "input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+                  "field": "evidence_reviews",
+                  "position": 5
+                },
+                "reviewer": "ai-parent",
+                "reason": "两次研读对同一完整正文的引用性质判断相容；保留较完整主包判读，重复补读只作为审计，不增加词内独立证据。"
+              }
+            }
+          ]
+        }
+      ],
+      "not_applied": true
+    },
+    {
+      "proposal_number": 21,
+      "proposal_id": "proposal-dc111402d7850bdcc4b3d3ce501c2b87e1e081cc8989d1d2c9f68588ce00b551",
+      "review_mode": "independent_cross_review_of_other_ai_proposal",
+      "read_range": [
+        7071,
+        7476
+      ],
+      "original_proposal": {
+        "target_id": "m117",
+        "type": "paired_quotation",
+        "source_sense": "quotation",
+        "target_sense": "catalog:m117:current_meaning（擦皮鞋台词模仿义，待键对齐）",
+        "claim": "我要验牌与给我擦皮鞋在两条有显式模仿/配音线索的冻结文本中作为一组被引用或移用。",
+        "rationale": "一条明说孩子看切片、学腔调，另一条说明游戏只为这两句加入语音并安排擦鞋情节；超出只有同帖或清单并列的弱证据。",
+        "catalog_basis": [
+          "m123.name: 我要验牌",
+          "m123.current_meaning: 泛指不服气、要较真、要求展示证据或验证真实性的万能质疑句式，也可用于朋友AA、日常争论等场景。",
+          "m123.mechanism: 电影《赌侠2：上海滩赌圣》中\"法国赌神\"的魔性法式中文腔和浮夸表演被网友翻出二次创作；游戏圈\"验牌\"场景进一步强化其\"要求核验、较真\"的用法。",
+          "m117.name: 给我擦皮鞋",
+          "m117.current_meaning: 抽象玩梗，夸张装逼、挑衅的搞笑台词",
+          "m117.mechanism: 出自赌侠 2，和“我要验牌”配套台词"
+        ],
+        "source_ids": [
+          "5237040109323673",
+          "5357867104472283"
+        ],
+        "external_urls": [],
+        "counterexample_or_limit": "仅支持已读文本中的成组引用，不接受原表电影、年份和唯一源流断言；仍为candidate，目标义项键待主审对齐。",
+        "confidence": "high",
+        "status": "candidate"
+      },
+      "proposal_provenance": {
+        "id": "proposal-dc111402d7850bdcc4b3d3ce501c2b87e1e081cc8989d1d2c9f68588ce00b551",
+        "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+        "input_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+        "source_definition": "m123",
+        "ordinal": 1
+      },
+      "source_original_definition": {
+        "id": "m123",
+        "name": "我要验牌",
+        "aliases": [
+          "我要验牌"
+        ],
+        "category": "事件与人物",
+        "mechanism": "电影《赌侠2：上海滩赌圣》中\"法国赌神\"的魔性法式中文腔和浮夸表演被网友翻出二次创作；游戏圈\"验牌\"场景进一步强化其\"要求核验、较真\"的用法。",
+        "period": "台词出自1991年电影；\n网络翻红约2023年",
+        "original_meaning": "电影中\"法国赌神\"的台词，原意是要求查看牌面。",
+        "current_meaning": "泛指不服气、要较真、要求展示证据或验证真实性的万能质疑句式，也可用于朋友AA、日常争论等场景。",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 125
+        },
+        "editor": "",
+        "notes": [
+          "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+        ]
+      },
+      "target_original_definition": {
+        "id": "m117",
+        "name": "给我擦皮鞋",
+        "aliases": [
+          "给我擦皮鞋"
+        ],
+        "category": "事件与人物",
+        "mechanism": "出自赌侠 2，和“我要验牌”配套台词",
+        "period": "原片 1991，2025 爆火",
+        "original_meaning": "电影赌神嚣张台词，命令对方擦鞋",
+        "current_meaning": "抽象玩梗，夸张装逼、挑衅的搞笑台词",
+        "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+        "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+        "provenance": {
+          "file": "150个梗.xlsx",
+          "sheet": "网络梗汇总表",
+          "row": 119
+        },
+        "editor": "",
+        "notes": []
+      },
+      "source_current_review_fields": {
+        "id": "m123",
+        "reading_summary": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中儿童学腔调和游戏特设语音是成组模仿的明确文字线索。",
+        "senses": [
+          {
+            "key": "literal",
+            "meaning": "要求查验扑克牌或牌局内容",
+            "usage_function": "游戏内查验"
+          },
+          {
+            "key": "network",
+            "meaning": "借验牌框架要求核实身份、内容或说法",
+            "usage_function": "质疑、起哄、玩笑索证"
+          },
+          {
+            "key": "quotation",
+            "meaning": "将我要验牌作为固定台词复诵或模仿",
+            "usage_function": "二创引用；特定原片待核"
+          }
+        ],
+        "boundary_notes": [
+          "身份核实玩笑可能含性别化/身体化暗示，但没图不能断言要求暴露身体。",
+          "三国杀一例包含游戏名称，不能简单把所有牌局相关的验牌都归泛化义。",
+          "与给我擦皮鞋的单句相连不能独立验证历史同源；本次不提shared_origin。",
+          "补例可支持paired_quotation；这只是观察到的成组引用关系，不是对原电影、角色或首创年份的外部验证。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "current_meaning",
+            "proposal": "将万能质疑句式改为可作戏谑性核验诉求，区分真实游戏查验与非牌局挪用。",
+            "reason": "几条仅起哄或索看，未必真较真、不服气，更未必与AA有关。"
+          },
+          {
+            "field": "period",
+            "proposal": "1991原片和2023翻红标为待核，并注明m116给2025翻红的表内差异。",
+            "reason": "两个表内时间不一致；晚期用例不能裁定最初翻红节点。"
+          }
+        ]
+      },
+      "target_current_review_fields": {
+        "id": "m117",
+        "reading_summary": "给我擦皮鞋有家人帮忙的真实擦鞋叙述，不能全标嚣张命令；也有网络中摆强势架子的命令式话语和明确游戏台词模仿。和我要验牌的候选仅在m116存一条，补例去重计数。",
+        "senses": [
+          {
+            "key": "m117-shoe-care",
+            "meaning": "替说话人擦拭皮鞋的实际动作，可作请求、命令或陈述的一部分。",
+            "usage_function": "描述家务照料或服务，不天然含羞辱。"
+          },
+          {
+            "key": "m117-dominance-taunt",
+            "meaning": "以让别人给自己擦鞋的命令摆出高人一等姿态或进行挑衅。",
+            "usage_function": "可用于调侃/嘲弄，也可能贬辱；是否真实命令及伤害意图须另看情境。"
+          },
+          {
+            "key": "m117-quotation",
+            "meaning": "把给我擦皮鞋当作被模仿/移用的台词，特定语境和我要验牌成组出现。",
+            "usage_function": "学腔调、引用声音或剧情逗趣，不等于作者亲自要求现实对象服从。"
+          }
+        ],
+        "boundary_notes": [
+          "会给我擦皮鞋的会使全句成为家人照顾的陈述，不可截出词形当命令。",
+          "林宥嘉给我擦皮鞋（拖孩）可能演出玩笑或实际互动，未看媒体不能确证。",
+          "对不明对象的滚出来命令带贬斥姿态，不确认现实身份或把视频转发等同作者实际威胁。",
+          "原表赌侠2、电影赌神角色归属、1991/2025仍待核；游戏评论仅证明用户识别两句玩梗。"
+        ],
+        "support_status": "saved_context_support",
+        "proposed_corrections": [
+          {
+            "field": "original_meaning/current_meaning",
+            "proposal": "分列普通擦鞋服务、强势挑衅及台词引用，删去所有命中都搞笑装逼的泛化。",
+            "reason": "一例赞家人照料，另一例在转述游戏语音，功能不同。"
+          },
+          {
+            "field": "mechanism/period",
+            "proposal": "把具体原片、角色和年代标为待核，不由paired_quotation候选反推。",
+            "reason": "已读文字没有原片证据。"
+          }
+        ]
+      },
+      "examined_source_ids": [
+        "5237040109323673",
+        "5357867104472283"
+      ],
+      "examined_contexts": [
+        {
+          "source_id": "5237040109323673",
+          "url": "https://m.weibo.cn/detail/5237040109323673",
+          "published_at": "2025-11-25T17:18:00+00:00",
+          "published_date_shanghai": "2025-11-26",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+          "frozen_body_chars": 28,
+          "excerpt_start": 0,
+          "excerpt_end": 28,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "儿子不知哪看过切片，天天学着腔调：我要验牌。给我擦皮鞋。",
+          "id": "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+          "kind": "saved_context",
+          "excerpt_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+          "candidate_origins": [
+            {
+              "definition_id": "m116",
+              "owner_ids": [
+                "m116",
+                "m117"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        },
+        {
+          "source_id": "5357867104472283",
+          "url": "https://m.weibo.cn/detail/5357867104472283",
+          "published_at": "2026-10-25T03:22:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "frozen_body_chars": 142,
+          "excerpt_start": 0,
+          "excerpt_end": 142,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+          "id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+          "kind": "saved_context",
+          "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "candidate_origins": [
+            {
+              "definition_id": "m117",
+              "owner_ids": [
+                "m117"
+              ],
+              "role": "primary",
+              "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+              "packet_sha256": "c232a7c4313c15102c8fd22774dde42bb238409b4134f05ba5eb1c00fbb35018"
+            },
+            {
+              "definition_id": "m116",
+              "owner_ids": [
+                "m116",
+                "m117"
+              ],
+              "role": "supplementary",
+              "packet": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+              "packet_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19"
+            }
+          ]
+        }
+      ],
+      "decision_record": {
+        "decision": "accept_semantics_align_and_deduplicate",
+        "recommended_type": "paired_quotation",
+        "recommended_source_id": "m123",
+        "recommended_target_id": "m117",
+        "source_sense_key": "quotation",
+        "target_sense_key": "m117-quotation",
+        "limited_claim": "m123的台词模仿义与m117的台词引用义可由两条明确成组模仿/配音文字支持；与#19是同一表达对、同两源的重复提案视角，不能增加独立支持数。",
+        "core_source_ids": [
+          "5237040109323673",
+          "5357867104472283"
+        ],
+        "secondary_source_ids": [],
+        "why": "已另外读m123原目录与三现有义项，并重读两源及本端逐源判断，quotation精确落到所模仿台词，不落到非牌局质疑义。与#19两源完全相同，词形也同为我要验牌/给我擦皮鞋。",
+        "required_revisions": [
+          "将target_sense占位精确改m117-quotation。",
+          "保留两条proposal的审计记录；由父审完成m116/m123台词义对齐后，同一表达对建议只展示一条配对关系，不作为第二份独立发现。",
+          "m123.summary中的儿童以及原rationale中的孩子改为文中所称儿子/被叙述的学腔调者，不推定未成年。",
+          "本轮不替父审作全义duplicate_entry决定，也不抹平原表2023/2025差异。"
+        ],
+        "substitution_analysis": "仅论成组引用，非同义替换；m123.quotation与m116.m116-quotation在本表达对和两源的范围一致，不推出其他义项、目录记录和源流主张全同。",
+        "counterexamples": [
+          "一般要求核验身份/次数不一定同时说擦皮鞋。",
+          "普通擦鞋、现实支配命令不等于台词模仿。",
+          "同源不同包、不同义项ID和重复提案不是额外独立证据。"
+        ],
+        "sense_revision_requirements": [],
+        "same_expression_pair_and_sources_as_proposal_number": 19,
+        "display_recommendation": "retain_both_audit_proposals_but_one_semantic_pair_after_parent_alignment"
+      },
+      "original_sense_parse_records": [
+        {
+          "field": "source_sense",
+          "original_value": "quotation",
+          "parse_status": "精确匹配该端现有sense key；此仅为key解析，不是语义接受。"
+        },
+        {
+          "field": "target_sense",
+          "original_value": "catalog:m117:current_meaning（擦皮鞋台词模仿义，待键对齐）",
+          "parse_status": "未解析/占位/未给定sense；保持原值，不自动对齐。"
+        }
+      ],
+      "original_per_source_judgments": [
+        {
+          "m123": [
+            {
+              "source_id": "5237040109323673",
+              "reading": "引用讨论",
+              "reason": "补例：家长明说儿子看过切片并天天学着腔调连说我要验牌、给我擦皮鞋，支持成组模仿，不知道原切片出处。",
+              "supports_sense_keys": [
+                "quotation"
+              ],
+              "evidence_id": "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+              "compiler_variant_id": "reading-e381b263db827d96baee8b28cd58b81e4377e7e7741c785385bd9dac24c1b204"
+            }
+          ],
+          "m117": [
+            {
+              "source_id": "5237040109323673",
+              "definition_ids": [
+                "m116",
+                "m117"
+              ],
+              "reading": "引用讨论",
+              "reason": "儿子不知哪看过切片、天天学着腔调后接两句，明确成组模仿的文字线索，独立支持paired_quotation；不知哪说明原片未指认。",
+              "supports_sense_keys": [
+                "m117-quotation"
+              ],
+              "core_relation_evidence": true,
+              "overlaps_primary": false,
+              "source_binding": {
+                "reading_artifact": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+                "reading_artifact_sha256": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+                "section": "m116 我要验牌 / also_matches m117",
+                "source_id": "5237040109323673",
+                "url": "https://m.weibo.cn/detail/5237040109323673",
+                "published_date_shanghai": "2025-11-26",
+                "date_precision_shown_in_reading": "day",
+                "excerpt_is_full_frozen_body": true,
+                "excerpt_chars": 28,
+                "excerpt_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+                "excerpt": "儿子不知哪看过切片，天天学着腔调：我要验牌。给我擦皮鞋。",
+                "original_minute_precision_not_read": true,
+                "full_body_hash_computed_from_displayed_text": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506"
+              },
+              "evidence_id": "ctx-632c8e695df0b97962bb72fd78f999c5d63aeaad491bd7d3293ed0eb165ae453",
+              "compiler_variant_id": "reading-ffaa109287ca4da80836fda02a4f26cc403c099a88c9b7cec4286cc81206059e"
+            }
+          ]
+        },
+        {
+          "m123": [
+            {
+              "source_id": "5357867104472283",
+              "reading": "引用讨论",
+              "reason": "补例：描述游戏据点本来无语音，唯独两句突然有语音，且有真的擦鞋、偷牌揭穿情节，明确把这一组表达移入游戏演出；不验证最早电影来源。",
+              "supports_sense_keys": [
+                "quotation"
+              ],
+              "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+              "compiler_variant_id": "reading-96b3ba47c94964fdbc75fd4efc02c036db79d623ecc11df814de534735e5d937"
+            }
+          ],
+          "m117": [
+            {
+              "source_id": "5357867104472283",
+              "reading": "引用讨论",
+              "reason": "评论游戏剧情明确两句突然有语音、就是想玩梗、第二句令人笑，是成组引用的直接文字线索；原片和年份仍无证明。此源与补例相同，仅计一次独立证据。",
+              "supports_sense_keys": [
+                "m117-quotation"
+              ],
+              "source_binding": {
+                "packet": "artifacts/semantic-review-20261029/packet-m106-m120.json",
+                "source_id": "5357867104472283",
+                "url": "https://m.weibo.cn/detail/5357867104472283",
+                "published_at": "2026-10-25T03:22:00+00:00",
+                "published_date_shanghai": "2026-10-25",
+                "published_precision": "minute",
+                "sample_source": "weibo-year/date-search",
+                "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                "frozen_body_chars": 142,
+                "excerpt_start": 0,
+                "excerpt_end": 142,
+                "excerpt_is_full_frozen_body": true,
+                "excerpt_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+                "matched_literal": "给我擦皮鞋"
+              },
+              "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+              "compiler_variant_id": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+              "compiler_explicit_resolution": {
+                "definition_id": "m117",
+                "source_id": "5357867104472283",
+                "keep": {
+                  "input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+                  "field": "evidence_reviews",
+                  "position": 5
+                },
+                "reviewer": "ai-parent",
+                "reason": "两次研读对同一完整正文的引用性质判断相容；保留较完整主包判读，重复补读只作为审计，不增加词内独立证据。"
+              }
+            }
+          ]
+        }
+      ],
+      "not_applied": true,
+      "precise_additional_field_corrections": [
+        {
+          "field": "m123.reading_summary",
+          "current_value": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中儿童学腔调和游戏特设语音是成组模仿的明确文字线索。",
+          "proposed_value": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中文中所称儿子学腔调和游戏特设语音是成组模仿的明确文字线索。",
+          "source_id": "5237040109323673",
+          "reason": "儿子是文本关系称呼，不足确定年龄。",
+          "applied": false
+        }
+      ]
+    }
+  ],
+  "method_limits": [
+    "完整逐读指派10条的两端原目录、现稿语义字段、原提案、显式源和对应逐源判断；不是只读目录，也不是读了所有23条或所有词的六例。",
+    "18/19为本人原提案自稿复查，不能充作独立原提案复核；最终决定由父主审负责。",
+    "9的词典依据来自父审新提供并由本子agent读过的保存短引；本子agent没有联网或独立通读原词条。",
+    "构造替换句仅为AI语义分析，不是原帖，不新增源。人物真实身份、年龄、心理与行为不由标签认证。",
+    "23条源块=20唯一微博源；19完整冻结正文+1片段。完整冻结正文不等于网站原文从未截断。",
+    "未因图密度放松证据门槛；12保持待核，9从待核到条件接受依赖新增外证，16否定原近义类型并反向。",
+    "21语义可支持，但与19同表达对/同源应在父审sense对齐后去重展示；不在此替父审作全义duplicate_entry决定。",
+    "仅改写本报告，旧五词校正稿、A和其余完成稿均未修改。"
+  ],
+  "validation": {
+    "all_10_assigned_proposal_numbers_exact": true,
+    "all_10_explicit_source_lists_match_saved_blocks": true,
+    "all_23_excerpt_lengths_and_hashes_match": true,
+    "all_19_unique_full_body_hashes_match": true,
+    "all_recommended_sense_keys_resolve_in_correct_direction": true,
+    "reverse_relation_16_resolves_m148_to_m055": true,
+    "nine_requires_two_explicit_external_refs": true,
+    "eighteen_nineteen_marked_self_review": true,
+    "source_21_same_core_ids_as_19": true,
+    "compiler_sha256_unchanged": "1881c6f917ea6b730c437a4c460179119f63f49c338d21ddcb2153d64123da13",
+    "external_artifact_sha256_unchanged": "7c3c023e66b5785d80d040e696de2066a88f3d7d604966e0bd0e6ae1f5184a26",
+    "a_sha256_unchanged": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "prior_cross_word_report_sha256_unchanged": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+    "mechanical_checks_do_not_prove_semantic_accuracy": true
+  },
+  "checkpoint_first_five_sha256": "87d8b6914ee3bdc560bd82bb44fadead1bd1300a4a40b294950cec05494c9fc8",
+  "prior_audit_reading_correction": {
+    "artifact": "artifacts/semantic-review-20261029/cross-a071-075-review.json",
+    "artifact_unchanged_sha256": "71103587d731882e0ac761135f2aa4124eddd9e7177d723e5526c47c51091b08",
+    "problem": "前一五词审查的m074原包1833–1971工具输出中段被裁剪，当时交付已全部实读的时点表述过早。",
+    "recovery_performed_during": "本关系审查第二阶段",
+    "recovered_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+    "actual_recovery_read_ranges": [
+      [
+        1905,
+        1931
+      ],
+      [
+        1932,
+        1955
+      ]
+    ],
+    "recovered_sources": [
+      {
+        "source_id": "5282680306141215",
+        "scope": "552字冻结全文，食品列举中的过桥米线/酱香米线/玉米等，不证明米=钱。"
+      },
+      {
+        "source_id": "5315648670663089",
+        "scope": "123字冻结全文确有去要5000块钱，但米在哈基米词内；金额共现不能证明该米为钱。"
+      },
+      {
+        "source_id": "5348895471174153",
+        "scope": "1363字冻结正文中的0:600片段，米在纳米比亚词内；未宣称读其余763字。"
+      }
+    ],
+    "semantic_recommendations_unchanged": true,
+    "old_count_28_full_5_excerpt_now_actually_complete": true,
+    "excluded_from_relation_source_counts": true,
+    "old_report_not_rewritten_due_current_scope": true,
+    "parent_notified": true
+  },
+  "decision_summary": {
+    "accept_with_revision": 2,
+    "retype_with_conditions": 1,
+    "accept_with_limits": 1,
+    "accept_with_external_evidence_and_limits": 1,
+    "defer_insufficient_bridge": 1,
+    "reverse_and_retype_with_limits": 1,
+    "retain_self_review_with_limits": 2,
+    "accept_semantics_align_and_deduplicate": 1
+  }
+}

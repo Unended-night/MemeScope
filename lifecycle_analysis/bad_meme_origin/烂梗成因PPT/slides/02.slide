@@ -1,0 +1,46 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    {/* 页眉 */}
+    <Box style={{ position: 'absolute', top: 40, left: 56, right: 56, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1A2230' }}>口径与研究问题</Text>
+      <Box style={{ width: 1168, height: 1, background: '#1E4FA8' }} />
+    </Box>
+
+    {/* 双卡 */}
+    <Box style={{ position: 'absolute', top: 128, left: 56, right: 56, height: 420, flexDirection: 'row', gap: 28 }}>
+      <Box style={{ flex: 1, padding: 26, background: '#F0F5FC', borderRadius: 10, flexDirection: 'column', gap: 16 }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>数据口径</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', lineHeight: 1.55 }}>
+          标注库 v2026.11.19.2：22.4 万条记录，其中 73,673 条 <span style={{ fontWeight: 'bold', color: '#C0392B' }}>is_malicious=1</span>，占已标注的 32.9%。<br /><br />
+          周期分析用 v2026.12.07 全量每日 7 日均校正率，覆盖 334 天 × 150 词。
+        </Text>
+        <Box style={{ marginTop: 'auto', paddingTop: 14, borderTop: '1px solid #D6DCE5' }}>
+          <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.45 }}>恶意率是平台标注口径，非人工确认标签，不作价值判断。</Text>
+        </Box>
+      </Box>
+
+      <Box style={{ flex: 1, padding: 26, background: '#E8EFF8', borderRadius: 10, flexDirection: 'column', gap: 16 }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>三个问题</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', lineHeight: 1.7 }}>
+          <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>01</span>　从哪出现：平台 / 内容类型 / 词条类别<br />
+          <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>02</span>　怎么出现：六类成因机制的恶意率<br />
+          <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>03</span>　发酵多久：起势 → 峰值 → 回落
+        </Text>
+        <Box style={{ marginTop: 'auto', paddingTop: 14, borderTop: '1px solid #D6DCE5' }}>
+          <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.45 }}>全部为群体统计规律，不用于判定单个词条。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    {/* 结论条 */}
+    <Box style={{ position: 'absolute', top: 568, left: 56, right: 56, padding: 16, background: '#1E4FA8', borderRadius: 8 }}>
+      <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>口径先立住，后面的比例与周期才有意义。</Text>
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', bottom: 22, left: 56, right: 56, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 烂梗成因分析</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>02</Text>
+    </Box>
+  </Box>
+</Slide>

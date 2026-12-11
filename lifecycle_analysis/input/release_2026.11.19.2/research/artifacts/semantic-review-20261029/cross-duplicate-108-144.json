@@ -1,0 +1,108 @@
+{
+  "reviewer_kind": "ai_structural_catalog_cross_review",
+  "reviewer": "ai-C",
+  "proposer": "ai-parent",
+  "review_date_shanghai": "2026-10-29",
+  "not_applied": true,
+  "source": "m108",
+  "target": "m144",
+  "type": "duplicate_entry",
+  "shared_forms": ["傻福"],
+  "claim_scope": "catalog_same_form_records_only",
+  "bounded_claim": "冻结目录中m108与m144均以傻福为name及alias，分别记载来源原表第110与146行；仅认定同形资料记录重复，不认定全义相同，不合并既有ID。",
+  "cross_review": {
+    "reviewer": "ai-C",
+    "decision": "accepted",
+    "reason": "已独立于提议者逐字读取视图34–36行，并实际对照冻结目录m108、m144两条完整记录。两条name与唯一alias均为傻福，来源分别记载为同一工作表第110、146行，足以接受仅限目录同形资料重复的duplicate_entry。该接受不以原释义相同为前提：m108原本义人物昵称与m144原本义原本无此固定词组/傻人有傻福俗语的差异必须原样保留。不得据此合并150ID、认定全部义项或谐音机制相同、证实审核动机/2023年源流，或累加重复自然语料。"
+  },
+  "reading_manifest": {
+    "proposal_view": {
+      "file": "artifacts/semantic-review-20261029/parent-duplicate-catalog-view.md",
+      "sha256": "4dc31f1d72908a1e0738a7b43508f6cc51a8ff19d97503564daeed363e4c03f0",
+      "actual_read_ranges": [[34, 36]],
+      "entire_36_line_view_read_by_this_reviewer": false
+    },
+    "frozen_catalog": {
+      "file": "artifacts/semantic-review-20261029/catalog-frozen.json",
+      "sha256": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+      "actual_read_ranges": [[2300, 2323], [3079, 3102]],
+      "complete_records_read": [
+        {"id": "m108", "record_line_range": [2300, 2322]},
+        {"id": "m144", "record_line_range": [3079, 3101]}
+      ],
+      "all_catalog_records_semantically_read": false
+    },
+    "draft_definitions_read_for_this_task": false,
+    "why_drafts_not_needed": "本次限定主张只涉及冻结目录name/alias与来源行的重复，不作草稿义项准确性或对齐判断；两条原本义差异已在冻结目录直接可见。",
+    "original_workbook_opened": false,
+    "provenance_scope": "来源工作表和行号为冻结目录所记载，不冒称本次打开原Excel核验。",
+    "natural_contexts_read_for_this_task": 0,
+    "new_sources_or_searches": 0,
+    "external_fetches": 0,
+    "counts_are_not_accuracy": true
+  },
+  "catalog_records": [
+    {
+      "id": "m108",
+      "name": "傻福",
+      "aliases": ["傻福"],
+      "category": "网络亚文化",
+      "mechanism": "骂人用语",
+      "period": "2023",
+      "original_meaning": "人物昵称",
+      "current_meaning": "骂人用语",
+      "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+      "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+      "provenance": {"file": "150个梗.xlsx", "sheet": "网络梗汇总表", "row": 110},
+      "editor": "",
+      "notes": ["原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"]
+    },
+    {
+      "id": "m144",
+      "name": "傻福",
+      "aliases": ["傻福"],
+      "category": "谐音与缩写",
+      "mechanism": "网络审核趋严后，网友用\"福\"字代替\"逼\"字，是\"傻逼\"的谐音变形，属于规避审查的脏话替代词，因以文字游戏骂人而被视为烂梗。",
+      "period": "约2023年前后",
+      "original_meaning": "原本无此固定词组，\"傻人有傻福\"是褒义俗语。",
+      "current_meaning": "是\"傻逼\"的谐音替代词，用于骂人或表达嫌弃，属于规避网络审查的脏话变体。",
+      "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+      "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+      "provenance": {"file": "150个梗.xlsx", "sheet": "网络梗汇总表", "row": 146},
+      "editor": "",
+      "notes": ["原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"]
+    }
+  ],
+  "comparison": {
+    "ids": ["m108", "m144"],
+    "names_identical": true,
+    "aliases_identical": true,
+    "shared_forms": ["傻福"],
+    "provenance_rows": {"m108": 110, "m144": 146},
+    "both_record_notes_already_flag_same_name": true,
+    "preserved_original_meaning_conflict": {
+      "m108": "人物昵称",
+      "m144": "原本无此固定词组，\"傻人有傻福\"是褒义俗语。",
+      "resolution": "不裁定孰是，不以一个条目覆盖另一个；同形资料重复不意味着所指词位、人物昵称与俗语成分或全部义项相同。"
+    },
+    "other_differences_preserved": [
+      "分类分别为网络亚文化与谐音与缩写。",
+      "m108仅写骂人用语，m144另有谐音替换与规避审核机制主张；本次均不作真实性认证。",
+      "period分别为2023与约2023年前后，保留原有表述和精度，不据两条记录互证年份。"
+    ]
+  },
+  "acceptance_boundaries": [
+    "duplicate_entry只作目录同形资料重复标记，不是near_meaning、全义同一、同源或衍生关系。",
+    "保留原有150个ID和两条来源记录；不得据本次复核自动合并、删除或覆盖词条。",
+    "不得因两个目录记录重复使用同一自然语料而累加频率；本次没有审阅或统计自然语料。",
+    "人物昵称、无固定词组、褒义俗语、骂人用法之间的原记录差异保留待核，不把所有命中都判成攻击。",
+    "不核实福/逼谐音理据、规避审核动机、所谓审核趋严、烂梗评价、形成或流行于2023的历史主张。",
+    "本复核是独立于ai-parent提议者的AI检查，但不是盲审、人类专家审核或词义准确率测量。"
+  ],
+  "protected_prior_report": {
+    "file": "artifacts/semantic-review-20261029/cross-relations-c.json",
+    "sha256_before_new_report_creation": "7ca3f144bbabbf1ae23d1a02b3fbc101b0398e724debf020f79c0ff704a9f62d",
+    "modified": false
+  },
+  "only_output_written": "artifacts/semantic-review-20261029/cross-duplicate-108-144.json"
+}

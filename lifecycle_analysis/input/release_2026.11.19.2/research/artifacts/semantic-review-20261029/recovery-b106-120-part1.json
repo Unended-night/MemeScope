@@ -1,0 +1,66 @@
+{
+"reviewer_kind":"ai_semantic_reading","definition_ids":["m106","m107","m108","m109","m110"],
+"review_metadata":{"actual_primary_context_instances_read":30,"actual_supplementary_context_instances_read":0,"sampling_limits":"实际逐读五条原定义及全部30个候选片段；长工具返回被裁去的部分已按小段重新read。冻结年度为上海时间2025-10-26至2026-10-25的68964个唯一真实帖；每词至多6例按日期/ID排序分位选取，非随机或语义代表性样本。正文可能截取，完整冻结正文也可能平台截断。未打开原链接或媒体、未外搜；缺证不等于全网不存在。saved_context_support仅代表至少一种相关网络扩展有片段支持，不担保源流、全义或所述事实。"},
+"definition_reviews":[
+{"id":"m106","reading_summary":"中国人能飞在游戏接话和续火花改写中构成夸张、非字面的接梗；出行愿望、旅行定位或演唱会话题也可能按具体飞行场景理解。原表所谓无严谨原意不应抹去这些可解释用法，具体原视频和2026源流仍待核。",
+"senses":[{"key":"m106-literal-flight","meaning":"按字面说中国人能够飞行，或希望自己能飞行；是否借助交通/运动器械依语境。","usage_function":"陈述或假设飞行能力、表达赶路愿望；不自动判为固定梗。"},{"key":"m106-playful-retort","meaning":"把中国人能飞当作夸张、突兀的接话口号，或依句式改说某群体也飞。","usage_function":"利用飞的共同字面把话题接到不合常规对象上，制造荒诞或轻松气氛；具体来源待核。"}],
+"boundary_notes":["仅有旅行地点不证明滑翔伞或任何实际飞行项目，未看媒体。","话题华晨宇这是真的中国人能飞只说明关联演出话题，不足复原表演或原梗出处。","原表短视频台词、鬼畜传播与2026未获独立源流证明；不因同为魔性口号向别词连边。"],
+"proposed_corrections":[{"field":"current_meaning","proposal":"分列夸张接话/句式套用与按场景理解的飞行愿望，删除无严谨原意的全称判断。","reason":"游戏里问能飞精灵而答中国人能飞、续火花改写可具体解释；路上希望能飞也有明确情境。"}],
+"evidence_reviews":[
+{"source_id":"5326782980951870","reading":"网络义","reason":"对幻兽帕鲁里没有能飞精灵的抱怨答中国人能飞，切换精灵/人作为突兀接话，支持玩笑功能。","supports_sense_keys":["m106-playful-retort"]},
+{"source_id":"5326891579088619","reading":"网络义","reason":"续火花之后接中国人能飞、楼擦女也飞，对原句作群体替换和递进，显示句式套用而非飞行报告。","supports_sense_keys":["m106-playful-retort"]},
+{"source_id":"5338116368107270","reading":"本义","reason":"反复赶路遇红灯后说能飞就好了，是摆脱道路耗时的假设愿望；可以兼有玩梗，但本句不独证来源。","supports_sense_keys":["m106-literal-flight"]},
+{"source_id":"5348984162097030","reading":"不足以判断","reason":"仅中国人能飞加右书名号，可能标题或独立口号，缺被指内容，不能复原功能。","supports_sense_keys":[]},
+{"source_id":"5358025873558089","reading":"引用讨论","reason":"只在演唱会话题名中含该句，正文是歌词，无法确认具体飞行表演或台词模仿。","supports_sense_keys":[]},
+{"source_id":"5358057609759294","reading":"不足以判断","reason":"短句加土耳其费特希耶定位，可能旅行体验或口号，未给动作且不看配图，保留待核。","supports_sense_keys":[]}
+],"support_status":"saved_context_support","external_evidence":[],"relation_candidates":[]},
+{"id":"m107","reading_summary":"六例没有清楚的独立登场口号。朵牛来袭、很牛来的、骑着牛来、 生了个牛来均应检查词界；另两例像作品名或代称，但对象不明。不能据这些字串证明原表空耳或登场义。",
+"senses":[{"key":"m107-call-pending","meaning":"原表所说以牛来作登场/出场时喊的搞笑口头禅；本包未确证。","usage_function":"拟作出场烘托，原台词、空耳对象和具体用法均待核。"},{"key":"m107-title-pending","meaning":"牛来在书名号和票房话语中作为作品/内容名称或代称出现，所指待核。","usage_function":"命名或回指某作品，不等于独立登场呼喊。"},{"key":"m107-composition","meaning":"牛与后续来的普通句法相邻字串，如骑着牛来；不必组成词项。","usage_function":"表达来、产生等动作或口语句尾结构，防止机械截词。"}],
+"boundary_notes":["很牛来的里牛是厉害评价、来的是句尾表达，不能把其中两字另立为本梗。","朵牛、牛来那个票房的具体指称未知，不猜特定电影或人物。","2024及原视频空耳没有可核原台词；本包全网覆盖不足，不宣称此梗不存在。"],
+"proposed_corrections":[{"field":"current_meaning","proposal":"登场口头禅标待核，同时记录作品名/代称和跨词误命中。","reason":"六例没有清楚的登场喊话，作品称呼也没有原台词说明。"},{"field":"mechanism","proposal":"原视频空耳补注原语句与出处均未提供，不强判谐音关系。","reason":"仅有原表概述不能说明听成牛来的究竟是什么。"}],
+"evidence_reviews":[
+{"source_id":"5238823694114181","reading":"不足以判断","reason":"命中朵牛来袭中间两字，应先按朵牛/来袭分析；朵牛所指待核，未见独立牛来口号。","supports_sense_keys":[]},
+{"source_id":"5282135113730003","reading":"本义","reason":"自夸配bgm很牛来的，后又说是神来的，平行句法显示牛/来的，不是出场呼喊。","supports_sense_keys":["m107-composition"]},
+{"source_id":"5282633804153270","reading":"本义","reason":"农村孩子骑着牛来偷偷听课，牛是坐骑、来是移动动词，字串跨句法成分。","supports_sense_keys":["m107-composition"]},
+{"source_id":"5338124076975212","reading":"引用讨论","reason":"从八仙到牛来再到目不转睛，三者均用书名号，支持标题式命名，未说明牛来的作品或台词。","supports_sense_keys":["m107-title-pending"]},
+{"source_id":"5338125620740876","reading":"不足以判断","reason":"生了个牛来可拆作生出一头牛的结果结构，也可能带比喻；缺前文，不认作固定牛来喊词。","supports_sense_keys":[]},
+{"source_id":"5357689800753865","reading":"不足以判断","reason":"牛来那个票房以牛来回指被比较的作品/对象，但没有片名展开，无法将其归为出场口号。","supports_sense_keys":[]}
+],"support_status":"unresolved","external_evidence":[],"relation_candidates":[]},
+{"id":"m108","reading_summary":"傻福可用作对被认为愚蠢者的贬称，也常在不善交际、付出受挫时自嘲；傻人有傻福中的福气普通义不同。原表人物昵称缺对象，另有同名条目也不在本范围擅连。",
+"senses":[{"key":"m108-dumb-luck","meaning":"傻人所得的意外好运，常处于傻人有傻福俗语。","usage_function":"解释侥幸或安慰、逗趣，不是在骂某人为傻福。"},{"key":"m108-fool-label","meaning":"把人称作傻、笨或做了不明智事情的人的口语标签。","usage_function":"可贬斥别人，也可自嘲笨拙、过分投入或受骗，不自动认定攻击意图。"},{"key":"m108-nickname-pending","meaning":"原表人物昵称所指不明，待核。","usage_function":"若是专名须凭人物上下文确认，不能反推所有用例来自同一人物。"}],
+"boundary_notes":["不得从傻福自行补出另一粗口的谐音、首创者或原人物。","用户名@傻福骂我先给钱不是本帖独立用词。","原表同名记录只作资料提示，未读对方稿不提duplicate_entry候选；2023待核。"],
+"proposed_corrections":[{"field":"current_meaning","proposal":"分开贬称/自嘲和俗语好运义，不一律写骂人用语。","reason":"两例明确指自己笨拙或不明智，另有一例句法含混、一例为获奖好运，不能统统判为攻击别人。"},{"field":"original_meaning","proposal":"人物昵称标具体指称待核。","reason":"原表未给人物名，候选无独立指认。"}],
+"evidence_reviews":[
+{"source_id":"5227937620296078","reading":"本义","reason":"猜时间获奖金后说傻人有傻福，福指侥幸好运，不是称人为傻福。","supports_sense_keys":["m108-dumb-luck"]},
+{"source_id":"5238830262914834","reading":"网络义","reason":"抱怨打游戏再碰到傻福并许银行卡多钱的愿，傻福指被嫌弃的玩家，非福气。","supports_sense_keys":["m108-fool-label"]},
+{"source_id":"5271443933234773","reading":"网络义","reason":"把付出真心却受伤归为自己当傻福，自责投入不智，是自嘲而非对外骂人。","supports_sense_keys":["m108-fool-label"]},
+{"source_id":"5293548918542203","reading":"不足以判断","reason":"心疼他的高富帅人生很像傻福，可能是自嘲心疼不明智，也可能在描述人物设定，句法和所指不够明确，不强归贬称或特定昵称。","supports_sense_keys":[]},
+{"source_id":"5326868367809847","reading":"不足以判断","reason":"仅转发账号@傻福骂我先给钱含词，正文喜欢和刻板印象未展开本词语义。","supports_sense_keys":[]},
+{"source_id":"5358055028164710","reading":"网络义","reason":"签售见到摊主不知道说什么，称自己像个傻福，具体指社交笨拙的自嘲。","supports_sense_keys":["m108-fool-label"]}
+],"support_status":"saved_context_support","external_evidence":[],"relation_candidates":[]},
+{"id":"m109","reading_summary":"奥力给/奥利给的独立出现配加油手势、愉快等支持打气或欢呼。三例仅DYG奥力给超话名；没有老八相关或所谓低俗引申的清楚实例。来源人名、首创和年代不能从现用反推。",
+"senses":[{"key":"m109-cheer","meaning":"表达加油、提振劲头或正向欢呼的感叹语。","usage_function":"鼓励、自我打气、表示高兴或赞许；奥力给和奥利给均在此类位置出现。"},{"key":"m109-lowbrow-pending","meaning":"原表称老八二创后的低俗引申义，但未给具体所指，本包待核。","usage_function":"不得只因词形就判为低俗；具体指称和表达作用未明。"}],
+"boundary_notes":["三个超话名出现只证明社群名称包含词形，不算本帖正文独立喊加油。","本稿只记录同一条目下两种写法的类似用法，不制造两个节点间lexical_variant边。","双叶湖雷哥首创、冬泳怪鸽推广、给力哦倒读及2016/2019均为原表未核源流。"],
+"proposed_corrections":[{"field":"mechanism","proposal":"将首创、传播人物及年代逐项标为原表来源待核。","reason":"现有六例都不叙述这段来源史。"},{"field":"current_meaning","proposal":"打气/正向欢呼作为获支持义；低俗引申因所指不清单列待核。","reason":"加油手势和愉快提供积极语境，未见所谓低俗义对象。"}],
+"evidence_reviews":[
+{"source_id":"5227492665460986","reading":"引用讨论","reason":"奥力给只在DYG超话名，正文买人是引援诉求，不能当独立加油用词。","supports_sense_keys":[]},
+{"source_id":"5238811178042187","reading":"网络义","reason":"Dec.后接奥力给和屈臂鼓劲表情，像为新月份打气，没有低俗所指。","supports_sense_keys":["m109-cheer"]},
+{"source_id":"5261273374916657","reading":"引用讨论","reason":"超话名含词，实际正文问茶话会与赛后互动区别，未用奥力给表达评价。","supports_sense_keys":[]},
+{"source_id":"5293459776735396","reading":"网络义","reason":"极氪话题后单独奥利给是简短支持/鼓劲表达，具体支持事件不明，不补低俗解释。","supports_sense_keys":["m109-cheer"]},
+{"source_id":"5326884069966316","reading":"网络义","reason":"奥利给与愉快并列，显示正向欢呼心情，不是指某个具体人物或物品。","supports_sense_keys":["m109-cheer"]},
+{"source_id":"5358057271592550","reading":"引用讨论","reason":"奥力给仍仅超话名；大屏太帅评价不能直接转嫁为本词的独立语义。","supports_sense_keys":[]}
+],"support_status":"saved_context_support","external_evidence":[],"relation_candidates":[]},
+{"id":"m110","reading_summary":"只有徐哥愿替员工处理考核的叙述把man当中文程度评价，强调担当而不单是外貌。其余为英语普通词、Man姐角色称呼、Magic Man名称、艾man平台代称及Man Utd缩写，不能并归男人味梗。",
+"senses":[{"key":"m110-english-noun","meaning":"英语man可指成年男性，也可在给定英语句中泛指人。","usage_function":"英语普通名词；须按整句而非中文梗解释。"},{"key":"m110-masculine-evaluation","meaning":"在很/多man等中文句式中，评价某人有被说话人视为男子气概的气质或担当。","usage_function":"赞许形象或行为；是说话人的性别化评价，不意味着勇敢担当只属于男性。"},{"key":"m110-name-component","meaning":"Man/man可作为角色、作品/品牌称呼或缩写的一部分。","usage_function":"识别专名而非把每个字母序列翻译为男人味；具体各专名不互相等同。"}],
+"boundary_notes":["Man姐明确为角色称呼，不能因为角色霸气就把名字当形容词。","Magic Man在音乐相关文案中作名称，具体作品/人格定位不额外猜定。","Man Utd中Man为Manchester的缩写成分，不是man男人。","原表2024和短视频传播不能说明这种中英夹用始于该年，源流待核。"],
+"proposed_corrections":[{"field":"current_meaning","proposal":"除外貌帅气外，包含被评价为有担当的行为；与英语普通名词和名称/缩写分开。","reason":"唯一明确程度用法夸主管主动承担工作问题，而非描述身材或外貌。"}],
+"evidence_reviews":[
+{"source_id":"5227947297348586","reading":"本义","reason":"报道说明佘诗曼饰演的Man姐离开SNK，Man属于剧中角色称呼，非形容男性魅力。","supports_sense_keys":["m110-name-component"]},
+{"source_id":"5250064870016582","reading":"不足以判断","reason":"艾man和tie吧、百du并列为签到积分渠道，是平台名称的混写部分，非独立英文man；具体平台未展开。","supports_sense_keys":[]},
+{"source_id":"5271446881306118","reading":"本义","reason":"A poet is a man who...及中文诗人是这样的人，英语名词在此泛指人，不是中文程度赞语。","supports_sense_keys":["m110-english-noun"]},
+{"source_id":"5304785309795442","reading":"本义","reason":"Mirrors与Magic Man在王嘉尔音乐话语中以名称形式出现，Man是多词名称组成部分。","supports_sense_keys":["m110-name-component"]},
+{"source_id":"5338121891743851","reading":"网络义","reason":"主管说你不用多想我来处理后被夸多man，明确以英文词作中文形容评价，赞的是担当与照顾员工。","supports_sense_keys":["m110-masculine-evaluation"]},
+{"source_id":"5358057447491522","reading":"本义","reason":"比分Man Utd 0-3 Bournemouth与中文曼联对照，Man是球队英文缩写成分，不是独立男人一词。","supports_sense_keys":["m110-name-component"]}
+],"support_status":"saved_context_support","external_evidence":[],"relation_candidates":[]}
+]
+}

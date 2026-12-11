@@ -1,0 +1,179 @@
+{
+  "format": "semantic-review-independent-replacements-code-review-v2",
+  "review_date": "2026-10-29",
+  "reviewer": "ai-independent-scoped-code-review",
+  "addressee": "White",
+  "scope": "只读复核CCB-01新增--review-replacements接口、v2累计字段审计、实际staging/validation及既有生产release gate；不重评词义或重复扫描68,964帖正文。",
+  "semantic_accuracy_measured": false,
+  "human_expert_validation": false,
+  "result": "CCB-01_closed_no_remaining_blocker_in_checked_scope",
+  "ccb_01_status": "closed_verified",
+  "ccb_02_release_gate_status": "previous_fix_reverified_new_staging_rejected",
+  "blocker_count": 0,
+  "optional_count": 0,
+  "findings": [],
+  "recommendation": "替换接口通过本次代码复核；当前产物仍只是staging，不因本报告或结构校验成功取得发布许可。生产promotion仍须显式填写已约定publication记录并保存来源staging字节hash。",
+  "checked_source_sha256": {
+    "scripts/compile_semantic_review.py": "17d6e47002ada09aeab38e06bf90b88897696859cef0ac27f037f00ec05ee11e",
+    "tests/test_compile_semantic_review.py": "092603496f45a4a77664e763b63b17f658b436f1795290ca539c0e1c75f6ee91",
+    "backend/semantic_review.py": "41d17fc9fd65fcacd8fad1a1617df80bc005dad14134b599b4bc6ec015b1f56c",
+    "tests/test_semantic_review.py": "95e09f92fb33049ce99ca39d0a43ba785d80e909603a3cc16147ee8ec82aadb2"
+  },
+  "checked_artifact_sha256": {
+    "artifacts/semantic-review-20261029/compiler-review-replacements-v2.json": "92fbbfdec46f3882f1b08a971c6bca1bd8ed1cdddf95e62563cb8a63dbfbe83a",
+    "artifacts/semantic-review-20261029/parent-word-adjudication-v2.json": "abf143acc44428cced8ba286f145d66f72f1b6039167e52ec29ecad7a07fc4e5",
+    "artifacts/semantic-review-20261029/review-a.json": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "artifacts/semantic-review-20261029/recovery-b121-135.json": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+    "artifacts/semantic-review-20261029/parent-review-a-adjudicated-v2.json": "73f035d3a58c9541c9302e9f285d71e5e9eab0b82ebe52c62086f03b7a451439",
+    "artifacts/semantic-review-20261029/parent-review-121-135-adjudicated-v2.json": "3862f29f9bf66fb80a234bae0c2c0d64c2c41917484402ef1586daf32b810ea8",
+    "artifacts/semantic-review-20261029/compiler-staging-parent-decisions-v1.json": "7a3d2f13f5530fcc584068f3a232d2bde0b09092a8c6611a2d1c9260096245f5",
+    "artifacts/semantic-review-20261029/compiler-validation-parent-decisions-v1.json": "bf7ff79bfae685328afa604834f06eb6ff75bc8002c2d223696a48e9800c7a10",
+    "artifacts/semantic-review-20261029/parent-relation-decisions-v1.json": "4d157993496c744f0f00a7edbf7b3d8d06c7ebb5be48f0e5306214844d52d5a2"
+  },
+  "checked_properties": [
+    {
+      "property": "原稿到累计audit到派生稿的全对象重建",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 186, "end_line": 275},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 316, "end_line": 357}
+      ],
+      "reasoning": "每项必须有definition_id、field_path、before、after、reason、adjudicator及accepted决策；before从原稿而非上一步结果核对，同词重复或前缀重叠路径被拒绝。只允许语义字段修改；完整重建JSON还必须与整个derived对象相等。不可变视图进一步保留ID、义项key、source/binding、目录字段、原始proposals和未知字段。",
+      "independent_execution": "真实调用load_review_inputs成功读入七角色/150词；另外不用编译器reconstruct_review实现，独立deepcopy每份original，用全部对应before/after字段修改重建，JSON规范序列化后与完整derived逐对象相等。",
+      "manual_reconstruction_results": [
+        {"original_role": "review-a.json", "definition_count": 75, "cumulative_changes": 31, "all_before_values_equal_original": true, "whole_derived_object_equal": true},
+        {"original_role": "recovery-b121-135.json", "definition_count": 15, "cumulative_changes": 1, "all_before_values_equal_original": true, "whole_derived_object_equal": true}
+      ],
+      "total_cumulative_changes": 32,
+      "v1_first_28_changes_identical": true,
+      "previous_stage_recorded_hash_matches_actual_v1_audit": true
+    },
+    {
+      "property": "明确替换声明、原角色与路径限制",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 172, "end_line": 193},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 278, "end_line": 315},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 358, "end_line": 366},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 904, "end_line": 918}
+      ],
+      "result": "只认七个原角色；原角色、派生名均唯一，派生不能占原名。manifest及替换模式下所有稿件必须在固定artifact目录；original/derived/audit只能是无路径分隔符或盘符的JSON basename，拒绝symlink，三者路径必须互异。--reviews集合必须恰好是未替换原角色加全部显式派生名，每个角色保持原定义范围。默认不带manifest仍拒绝派生名。"
+    },
+    {
+      "property": "哈希限制与默认A固定pin不被替换接口绕过",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 131, "end_line": 153},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 309, "end_line": 345},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 358, "end_line": 365},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 928, "end_line": 940}
+      ],
+      "result": "original、derived、audit均按显式小写64hex核对真实字节hash；audit输入/输出映射必须匹配声明，额外input_sha256依赖也逐个读取核对。无替换时A仍用A_SHA256；替换A也要求原A声明hash严格等于固定A_SHA256。末尾重读manifest、原稿、派生稿、audit及其声明输入，Ledger拒绝混代输入。实测默认七原稿仍通过，派生两稿原/派生/audit字节hash均吻合；测试覆盖重pin原A及错误三类hash。"
+    },
+    {
+      "property": "共享audit完整归属及禁止仅增量v2隐式继承",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 331, "end_line": 352},
+        {"path": "artifacts/semantic-review-20261029/parent-word-adjudication-v2.json", "start_line": 644, "end_line": 654}
+      ],
+      "result": "共享audit每项definition_id必须属于声明的替换角色，output_sha256必须恰好等于这批声明派生输出，每角色至少有一项明确改动。v2不是从v1派生稿隐式继承，而是完整从冻结original重建；本轮额外实测只提供v2后4条改动时拒绝全对象不相等。"
+    },
+    {
+      "property": "输出与替换传递输入不能互相覆盖",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 291, "end_line": 308},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 337, "end_line": 345},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 849, "end_line": 854},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 941, "end_line": 956}
+      ],
+      "result": "在解析/校验失败前尽早保护声明输入；original/derived/audit及audit依赖不能充当输出或失败报告。仍限制compiler-*.json staging目录；测试覆盖提前畸形声明不掩盖后续audit输入与失败路径不写staging。"
+    },
+    {
+      "property": "refs编译不升级决策，原proposals仍是审计",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 641, "end_line": 653},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 784, "end_line": 838}
+      ],
+      "result": "替换稿原proposals不可变，proposal identity继续绑定原角色及原hash，同时记录实际派生输入。关系只来自显式authority；refs仅解析为evidence_ids，不改变status/claim/rationale/cross_review等决策字段。不带decisions仍零关系；不存在把word audit accepted或relation_candidates自动升级成已接受关系的新增通路。",
+      "actual_staging_checks": {
+        "original_decision_document_identical_to_parent_file": true,
+        "relation_count_exactly_matches_authority": 24,
+        "all_input_relation_fields_including_refs_unchanged": true,
+        "compiled_catalog_ids_match_refs": true,
+        "compiled_external_ids_match_explicit_alias_mapping": true,
+        "compiled_source_ids_match_refs": true,
+        "explicit_context_binding_fields_match_selected_evidence": true,
+        "statuses": {"accepted": 20, "pending": 1, "downgraded": 3},
+        "reading_conflicts_pending_count": 0,
+        "note": "1条pending是显式关系处置，不是遗漏的待决阅读冲突；不能把它当accepted边。"
+      }
+    },
+    {
+      "property": "结构有效的新staging仍不能隐式发布",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 829, "end_line": 845},
+        {"path": "backend/semantic_review.py", "start_line": 163, "end_line": 211},
+        {"path": "artifacts/semantic-review-20261029/compiler-staging-parent-decisions-v1.json", "start_line": 116140, "end_line": 116144},
+        {"path": "artifacts/semantic-review-20261029/compiler-staging-parent-decisions-v1.json", "start_line": 117892, "end_line": 117897}
+      ],
+      "actual_result": {
+        "structural_validate_review": "passed",
+        "staging_only": true,
+        "decision_authority_supplied": true,
+        "publication_present": false,
+        "load_review_status": "invalid",
+        "loaded_document": null,
+        "real_graph_nodes": 150,
+        "real_graph_links": 0,
+        "all_literal_counts_unknown": true,
+        "all_word_reviews_withheld": true,
+        "demo_links": 0,
+        "demo_reviews_withheld": true,
+        "production_review_exists_at_check": false
+      }
+    }
+  ],
+  "artifact_provenance_verification": {
+    "staging_bytes": 6689726,
+    "staging_hash_and_size_match_validation_output": true,
+    "embedded_input_hashes_equal_validation_report": true,
+    "current_compiler_and_backend_hashes_match_generation_ledger": true,
+    "live_replacement_input_ledger_entries_match_generation_ledger": true,
+    "embedded_replacements_equal_report_and_fresh_loader_result": true,
+    "parent_decisions_equal_embedded_authority": true,
+    "note": "这验证所选源码/稿件/审计及实际产物的字节一致性；未把validation.success或文件名当成语义正确或发布授权。"
+  },
+  "extra_read_only_negative_checks": [
+    {
+      "case": "使用真实original和derived但仅提供累计audit末尾4项v2增量",
+      "entry_point": "reconstruct_review",
+      "observed": "CompileError: review-a.json: derived object has unrecorded changes or differs from audit reconstruction"
+    },
+    {
+      "case": "实际七稿中两份是v2派生但不提供--review-replacements",
+      "entry_point": "load_review_inputs",
+      "observed": "CompileError: supply exactly seven final review files; unauthorized renamed/derived input"
+    }
+  ],
+  "tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_compile_semantic_review.py tests/test_semantic_review.py",
+    "environment": {"PYTHONDONTWRITEBYTECODE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+    "passed": 155,
+    "subtests_passed": 43,
+    "exit_code": 0,
+    "runtime_seconds": 6.0,
+    "replacement_regression_locations": [
+      {"path": "tests/test_compile_semantic_review.py", "start_line": 559, "end_line": 629},
+      {"path": "tests/test_compile_semantic_review.py", "start_line": 632, "end_line": 765}
+    ],
+    "coverage": "包括显式累计替换正例、默认A pin、重pin拒绝、三类错误hash、未记录改动、错误before、保护字段及sense key、未知角色/重名/越界路径/symlink、共享audit额外输出、重复patch、缺accepted、额外依赖hash、传递输入输出碰撞与CLI入口；也回归现有refs/片段/冲突/发布门槛测试。",
+    "owned_background_jobs": [
+      {"id": "pwsh-7e11da4381554638", "status": "completed", "exit_code": 0, "output_collected": true}
+    ]
+  },
+  "limits": [
+    "未重做68,964帖归档正文扫描，也未重新编译整套真实语料；本次运行真实替换loader、独立原稿重建、已有staging的一致性校验和两套隔离测试。",
+    "未重新判断词义、关系语义正确性、证据对主张的支持程度或测量准确率；审查只说明接口结构和实际绑定未产生隐式改变。",
+    "哈希与reviewer字段不是对真实身份、独立评审或外部来源真实性的密码学认证。",
+    "audit的input_sha256依赖由实现验证；previous_stage是历史说明而非执行式增量链。本次另外独立验证其实际hash及前28项相等，不把该说明当重建前提。",
+    "publication.source_staging_sha256仍由实际promotion填写并绑定已检查的staging字节；本报告不授权或执行promotion。",
+    "本轮未修改源码、父审、既有报告、生产资料、服务或依赖；唯一新增文件为本报告。结论仅绑定本报告列出的精确源码与产物hash。"
+  ]
+}

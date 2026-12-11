@@ -1,0 +1,2 @@
+﻿db_sha256,hit_rows_in_window,hit_rows_out_of_window,real_records,records_without_usable_date,catalog_entries,memes_with_hits,silhouette_by_k,chosen_k,chosen_silhouette,eligible,excluded_single_char,cap_99pct,min_cluster_size
+2a51bd965ac885776850a7ff43674ca0b9f237982acc883674ffd0a7e1ab625d,476635,0,253714,0,150,149,"{2: 0.5085, 3: 0.3052, 4: None, 5: None, 6: None}",2,0.5085,145,3,12.873,7

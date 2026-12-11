@@ -1,0 +1,385 @@
+{
+  "format": "compiler-relation-review-index-v1",
+  "semantic_accuracy_measured": false,
+  "input_staging": "artifacts/semantic-review-20261029/compiler-staging-resolved.json",
+  "input_staging_sha256": "926addf7d42900d2c27ba15f99b705143de962f2343c2dd74cbec469b286d052",
+  "output": "artifacts/semantic-review-20261029/compiler-relation-review.md",
+  "output_sha256": "1881c6f917ea6b730c437a4c460179119f63f49c338d21ddcb2153d64123da13",
+  "bytes": 294906,
+  "line_count": 7881,
+  "proposals": [
+    {
+      "number": 1,
+      "proposal_id": "proposal-1a2952fdead78aa3ae6b48ed4f1764e7ccb2e7c80e1263d78d26a8f61dc3a22b",
+      "source": "m002",
+      "target": "m124",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [],
+      "explicit_external_urls": [],
+      "start_line": 37,
+      "end_line": 228
+    },
+    {
+      "number": 2,
+      "proposal_id": "proposal-7fb4117306da252a36c8b3425b703329912e7bfff903148946b25ce8e37a8044",
+      "source": "m007",
+      "target": "m019",
+      "type": "near_meaning",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5358057237513431",
+        "5357686938145302",
+        "5357689627476303"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 229,
+      "end_line": 577
+    },
+    {
+      "number": 3,
+      "proposal_id": "proposal-eb9e01b023994c03ded0b7f1086eb1d41fd2880aa9ea227acb2577c9f91c07a8",
+      "source": "m008",
+      "target": "m112",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5326890463134607",
+        "5357676424860549",
+        "5357686046328257",
+        "5358057808986460"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 578,
+      "end_line": 1130
+    },
+    {
+      "number": 4,
+      "proposal_id": "proposal-9dff347d1d6900a04edb7eb990a2e7e49bc74aa1f81260dcd0a28562c213608e",
+      "source": "m016",
+      "target": "m071",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5227896286742863"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 1131,
+      "end_line": 1408
+    },
+    {
+      "number": 5,
+      "proposal_id": "proposal-0fa38500cc63b3b9abc514ccb5992b58f4b467aa3251c6db737856511e469308",
+      "source": "m016",
+      "target": "m134",
+      "type": "derived_expression",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 1,
+      "explicit_source_ids": [
+        "5227896286742863"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 1409,
+      "end_line": 1686
+    },
+    {
+      "number": 6,
+      "proposal_id": "proposal-9d40da99db6461ad47ec28ed8c8f9c6026a689a043739cfb2f76890034039709",
+      "source": "m018",
+      "target": "m051",
+      "type": "near_meaning",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5282680992171351",
+        "5282675071911903"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 1687,
+      "end_line": 1987
+    },
+    {
+      "number": 7,
+      "proposal_id": "proposal-b53a96e29cf150818bab7455f1ac6d15f6cc53f301be1829ecbab24708bb063c",
+      "source": "m019",
+      "target": "m031",
+      "type": "near_meaning",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5326891721688862",
+        "5357689627476303",
+        "5282676849772929"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 1988,
+      "end_line": 2337
+    },
+    {
+      "number": 8,
+      "proposal_id": "proposal-e535eed210265b8c624c97ed40865f567d7f40a94a85f1b55155c2fa81893a89",
+      "source": "m023",
+      "target": "m068",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5358057815280578"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 2338,
+      "end_line": 2606
+    },
+    {
+      "number": 9,
+      "proposal_id": "proposal-259484a9ff0fb7a70ba81253714c230386e94754ca7efd7acdf71a9cc278ff91",
+      "source": "m023",
+      "target": "m024",
+      "type": "near_meaning",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 1,
+      "explicit_source_ids": [
+        "5358057815280578",
+        "5358056617803777"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 2607,
+      "end_line": 2913
+    },
+    {
+      "number": 10,
+      "proposal_id": "proposal-8e6c5b7d0111d239ecc09213dcccfb2e23d6e79b34471ff3973342f9b8da53c9",
+      "source": "m024",
+      "target": "m069",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5358056617803777"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 2914,
+      "end_line": 3177
+    },
+    {
+      "number": 11,
+      "proposal_id": "proposal-1f7f20b9c9c95455ca20bdcaea07d92a8b5243e92a2a80e7015a7f85410cc8d6",
+      "source": "m026",
+      "target": "m087",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5357509310418525"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 3178,
+      "end_line": 3461
+    },
+    {
+      "number": 12,
+      "proposal_id": "proposal-2c20a19ccc4b90c0000b3d8af25d70accf8dc495738fd62ac213890be09091d2",
+      "source": "m026",
+      "target": "m057",
+      "type": "near_meaning",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 1,
+      "explicit_source_ids": [
+        "5357509310418525",
+        "5358055270126340"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 3462,
+      "end_line": 3763
+    },
+    {
+      "number": 13,
+      "proposal_id": "proposal-1f0142ebc3418a4a76b8ed5af1673243a2cd5ed7beec57226ec851544e4def57",
+      "source": "m028",
+      "target": "m070",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5227949004693831",
+        "5271446910673528",
+        "5357612897143807",
+        "5358057521416625"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 3764,
+      "end_line": 4259
+    },
+    {
+      "number": 14,
+      "proposal_id": "proposal-31b897792297f052e0ecd167039d4b9cb7a8e05695cbc1efd6f6e8f0164f3005",
+      "source": "m029",
+      "target": "m067",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5271446022523436",
+        "5326891628108723",
+        "5357654608449310"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 4260,
+      "end_line": 4671
+    },
+    {
+      "number": 15,
+      "proposal_id": "proposal-d87001c22a233e9e956ccd3c8459a407f5f21404aa28817d244598cf04ca2e2d",
+      "source": "m045",
+      "target": "m129",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [],
+      "explicit_external_urls": [],
+      "start_line": 4672,
+      "end_line": 4880
+    },
+    {
+      "number": 16,
+      "proposal_id": "proposal-484b841a9851ce8922342d8ac138c9d822aa3764bf3b570621a190164ae6f3b9",
+      "source": "m055",
+      "target": "m148",
+      "type": "near_meaning",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5261049307594771",
+        "5227926994034028",
+        "5326736336095850",
+        "5348908484267901"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 4881,
+      "end_line": 5436
+    },
+    {
+      "number": 17,
+      "proposal_id": "proposal-a40e70994cacf5cd4f04937dbf04269a7bc3b3af37aac71cb4e330669546633e",
+      "source": "m066",
+      "target": "m096",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/review-a.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5315657654865514",
+        "5338126252771202"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 5437,
+      "end_line": 5829
+    },
+    {
+      "number": 18,
+      "proposal_id": "proposal-af83e05c063264a8d6cad490392982c9c1c89322345ba5869d84a337cc1b6456",
+      "source": "m083",
+      "target": "m084",
+      "type": "near_meaning",
+      "input": "artifacts/semantic-review-20261029/recovery-b076-090.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5249954526269549",
+        "5250063746211445"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 5830,
+      "end_line": 6211
+    },
+    {
+      "number": 19,
+      "proposal_id": "proposal-4761b981182c17db45b31c6a2c3746c57c037767254c258526220c435616f1b1",
+      "source": "m116",
+      "target": "m117",
+      "type": "paired_quotation",
+      "input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5237040109323673",
+        "5357867104472283"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 6212,
+      "end_line": 6671
+    },
+    {
+      "number": 20,
+      "proposal_id": "proposal-cf67ef0d386fc594a86414434972d45fe417573cc46663615329842f98d26a69",
+      "source": "m123",
+      "target": "m116",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "ordinal": 0,
+      "explicit_source_ids": [
+        "5293271551050408",
+        "5337657501549189"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 6672,
+      "end_line": 7070
+    },
+    {
+      "number": 21,
+      "proposal_id": "proposal-dc111402d7850bdcc4b3d3ce501c2b87e1e081cc8989d1d2c9f68588ce00b551",
+      "source": "m123",
+      "target": "m117",
+      "type": "paired_quotation",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "ordinal": 1,
+      "explicit_source_ids": [
+        "5237040109323673",
+        "5357867104472283"
+      ],
+      "explicit_external_urls": [],
+      "start_line": 7071,
+      "end_line": 7476
+    },
+    {
+      "number": 22,
+      "proposal_id": "proposal-1af6327ab6789b73e27124ea99d864c2bffa350fa5b0f99d40880309f60408cc",
+      "source": "m124",
+      "target": "m002",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "ordinal": 0,
+      "explicit_source_ids": [],
+      "explicit_external_urls": [],
+      "start_line": 7477,
+      "end_line": 7670
+    },
+    {
+      "number": 23,
+      "proposal_id": "proposal-b4b5e43f9e3de89740d8776402af56643d46ba0672706cde92ee9223eee0394f",
+      "source": "m129",
+      "target": "m045",
+      "type": "duplicate_entry",
+      "input": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+      "ordinal": 0,
+      "explicit_source_ids": [],
+      "explicit_external_urls": [],
+      "start_line": 7671,
+      "end_line": 7881
+    }
+  ],
+  "unresolved_reference_or_sense_warnings": [
+    "proposal-1a2952fdead78aa3ae6b48ed4f1764e7ccb2e7c80e1263d78d26a8f61dc3a22b: target_sense unresolved: catalog:m124:current_meaning（对应network，待另一组义项键对齐）",
+    "proposal-eb9e01b023994c03ded0b7f1086eb1d41fd2880aa9ea227acb2577c9f91c07a8: target_sense unresolved: catalog:m112:current_meaning（对应network，待另一组义项键对齐）",
+    "proposal-0fa38500cc63b3b9abc514ccb5992b58f4b467aa3251c6db737856511e469308: target_sense unresolved: catalog:m134:current_meaning（你个老六调侃称呼；待B义项键对齐）",
+    "proposal-1f7f20b9c9c95455ca20bdcaea07d92a8b5243e92a2a80e7015a7f85410cc8d6: target_sense unresolved: catalog:m087:current_meaning（对应network，待另一组义项键对齐）",
+    "proposal-d87001c22a233e9e956ccd3c8459a407f5f21404aa28817d244598cf04ca2e2d: target_sense unresolved: catalog:m129:current_meaning（对应network，待另一组义项键对齐）",
+    "proposal-484b841a9851ce8922342d8ac138c9d822aa3764bf3b570621a190164ae6f3b9: target_sense unresolved: catalog:m148:current_meaning（为爱情牺牲现实、长期苦守子义；待B义项键对齐）",
+    "proposal-a40e70994cacf5cd4f04937dbf04269a7bc3b3af37aac71cb4e330669546633e: target_sense unresolved: catalog:m096:current_meaning（对应network，待另一组义项键对齐）",
+    "proposal-cf67ef0d386fc594a86414434972d45fe417573cc46663615329842f98d26a69: target_sense unresolved: catalog:m116:current_meaning（检查核验子义，待键对齐）",
+    "proposal-dc111402d7850bdcc4b3d3ce501c2b87e1e081cc8989d1d2c9f68588ce00b551: target_sense unresolved: catalog:m117:current_meaning（擦皮鞋台词模仿义，待键对齐）"
+  ],
+  "original_proposal_count": 23,
+  "no_new_references_or_judgments": true
+}

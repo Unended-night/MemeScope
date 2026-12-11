@@ -1,0 +1,26 @@
+{
+  "reviewer_kind": "ai_cross_semantic_review",
+  "review_identity": "另一AI上下文交叉复读；不是独立人类审核、双盲标注或准确率测量。",
+  "source_review": "artifacts/semantic-review-20261029/recovery-b076-090.json",
+  "source_review_sha256": "29736dad977a2d65b1fc2b4f909820068ad53ec12e61ff8c333aabdd2ec5c87b",
+  "reviewed_definition_ids": ["m076","m077","m078","m079","m080","m081","m082","m083","m084","m085","m086","m087","m088","m089","m090"],
+  "reviewed_fields": ["reading_summary","senses","boundary_notes","proposed_corrections","support_status","external_evidence","relation_candidates","evidence_reviews[*].reading","evidence_reviews[*].reason","evidence_reviews[*].supports_sense_keys"],
+  "primary_review_range": "上述15条全部evidence_reviews与packet-m076-m090.json同ID的全部候选原文逐一对读；m077为4条，其余14词各6条，共88条。",
+  "supplementary_review_range": "原稿顶层supplementary_evidence_reviews全部4项，均对读parent-extra-reading.md 173–201行；每项同时涉及m083/m084，4唯一片段、8定义-片段绑定，不混进88主例。",
+  "primary_context_instances_read": 88,
+  "supplementary_unique_contexts_read": 4,
+  "supplementary_definition_context_bindings_reviewed": 8,
+  "supplementary_source_ids": ["5249954526269549","5250063746211445","5326891995106178","5357628915190518"],
+  "lossless_reading_note": "artifacts/semantic-review-20261029/a-cross-c076-120-reading-part1.md:1–420；较大返回出现截断的部分已用短段逐段重读。",
+  "findings": [],
+  "disposition": "本段未发现需要修改已写语义结论或sense绑定的实质问题；不等于验证所有词源、帖子事实或证明全网用法。",
+  "checked_limits": [
+    {"ids":["m076","m078","m079","m088"],"note":"酱料、制度参保、善果及历史姓名均没有被误升级为原表网络义；catalog_only与逐例判读一致。"},
+    {"ids":["m077"],"note":"5250066157667491饮品清单单例确实不能独立认定酒，原稿已在reason和boundary明确这一点；5282636249698449的喝酒=喝8+1元语言说明和5358057623132847的酒醒语内照应是更强依据，不把清单并列当词源。"},
+    {"ids":["m080","m081","m082"],"note":"成功并非永久脱困；节省工作时间后的休闲并非全时不干活；围观者不必然中立。账号和无上下文图像均未作独立网络例。"},
+    {"ids":["m083","m084"],"note":"唯一近义候选限定在先拒后接受，两个核心补例写出前后立场变化；打脸的身体动作/外部驳斥，以及真香无前拒的好用赞语均已分义。后两条书名/标签补例没有被当作具体反转。候选仍需主审，不升级成验证边。"},
+    {"ids":["m085","m086","m087"],"note":"财富称呼、泛受众称呼和依赖成人评价均限定说话者视角；中老/铁路跨词已排除；巨婴绰号和昵称不强定对象、不当临床诊断。"},
+    {"ids":["m089","m090"],"note":"文学组合清单未绑诉苦特征；自述与共情不等于无理抱怨。氪金TOP独立作为宣传指标义，未被记成充值交易、排名事实或金额。"}
+  ],
+  "work_limits": "没有修改被审稿、A稿或本人恢复稿；没有外搜、原站/图片/视频访问；没有新增词间关系。"
+}

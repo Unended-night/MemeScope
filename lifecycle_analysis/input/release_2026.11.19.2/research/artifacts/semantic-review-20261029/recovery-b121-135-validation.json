@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "checks": [
+    "15 IDs exactly m121-m135",
+    "all 84 primary contexts in exact packet order",
+    "7 extra contexts bound to saved parent source IDs",
+    "all local sense keys exist",
+    "all 4 candidate types/statuses and source IDs valid",
+    "m126 remains zero-evidence unresolved",
+    "no external evidence fabricated",
+    "frozen review-a SHA256 unchanged",
+    "relation catalog_basis contains exact frozen names/current meanings/mechanisms; title-only citation separated from marketing sense"
+  ],
+  "counts": {
+    "assigned_definitions": 15,
+    "primary_context_instances_read": 84,
+    "primary_unique_source_ids": 84,
+    "supplementary_context_instances_read": 7,
+    "supplementary_unique_source_ids": 7,
+    "evidence_review_instances": 91,
+    "all_unique_source_ids": 91
+  },
+  "support_status_counts": {
+    "unresolved": 2,
+    "catalog_only": 3,
+    "saved_context_support": 10
+  },
+  "reading_counts": {
+    "本义": 26,
+    "不足以判断": 8,
+    "引用讨论": 18,
+    "网络义": 39
+  },
+  "relation_counts": {
+    "duplicate_entry": 3,
+    "paired_quotation": 1
+  },
+  "sha256": {
+    "review-a.json": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "recovery-b121-135-part1.json": "73b2b99e53c9218218b88a31dba5b5fc4e0e35a7207357c3979cab56f174bcb6",
+    "recovery-b121-135-part2.json": "9e5f1e7913103273083fdf5a1e055c3debf5572dd80ccf10d6a686feacc28d6a",
+    "recovery-b121-135-part3.json": "6a35177830b71cbfda45e95de7d838ecbefc7fe44f2a23fff027c3317f8c8dcd",
+    "recovery-b121-135.json": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80"
+  }
+}

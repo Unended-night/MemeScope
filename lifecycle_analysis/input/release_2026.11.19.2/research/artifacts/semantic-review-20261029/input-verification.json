@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "definitions": 150,
+  "definition_context_pairs": 884,
+  "unique_source_posts": 800,
+  "all_frozen_file_hashes_match": true,
+  "all_excerpts_exact": true,
+  "all_metadata_exact": true,
+  "database_access": false,
+  "network_access": false
+}

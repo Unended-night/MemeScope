@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    <Box style={{ position: 'absolute', top: 36, left: 56, right: 56, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 14, color: '#3D7BD9', letterSpacing: 1 }}>04 · 发酵周期</Text>
+      <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>慢热快衰：熬四个月到顶，三周退潮</Text>
+      <Box style={{ width: 1168, height: 1, background: '#1E4FA8' }} />
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 132, left: 56, right: 56, padding: 12, background: '#F0F5FC', borderRadius: 6 }}>
+      <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>引导问题：一个梗从起势到峰值、再到回落，各要多少天？</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 186, left: 56, width: 660, height: 400, padding: 8, border: '1px solid #D6DCE5', borderRadius: 8 }}>
+      <Image src="assets/chart_cycle.png" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 186, right: 56, width: 480, height: 400, padding: 22, background: '#E8EFF8', borderRadius: 8, flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>全体中位数</Text>
+      <Box style={{ flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.05 }}>128 天</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>起势（峰值10%→峰值）</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#C0392B', lineHeight: 1.05 }}>19 天</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>回落（峰值→峰值10%）</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.05 }}>180 天</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>总周期</Text>
+      </Box>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>事件二创型起势最长（150天）、回落最快（18天），典型追热点节奏。</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 600, left: 56, right: 56, height: 48, padding: 13, background: '#1E4FA8', borderRadius: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>传播是慢积累、快衰减；干预要抓在起势阶段。</Text>
+      <Text style={{ fontSize: 14, color: '#FFFFFF' }}>06</Text>
+    </Box>
+  </Box>
+</Slide>

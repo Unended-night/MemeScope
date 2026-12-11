@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-10-29T11:10:29.412054+00:00",
+  "url": "http://127.0.0.1:8765",
+  "all_seven_built_assets_served_exactly": true,
+  "assets": [
+    {
+      "file": "frontend/dist/index.html",
+      "url": "http://127.0.0.1:8765/",
+      "bytes": 798,
+      "sha256": "a527d3288e0e1e9dedc3539753937f6935700d5cb8551e1a7998bea579a1a047",
+      "http_status": 200,
+      "served_bytes_equal_built_file": true
+    },
+    {
+      "file": "frontend/dist/favicon.svg",
+      "url": "http://127.0.0.1:8765/favicon.svg",
+      "bytes": 272,
+      "sha256": "d7036c9ea4b6912d612ba96c0646ea5ce72a2247aa8bae5f26e66b971dc52485",
+      "http_status": 200,
+      "served_bytes_equal_built_file": true
+    },
+    {
+      "file": "frontend/dist/assets/index-DI-KefG-.css",
+      "url": "http://127.0.0.1:8765/assets/index-DI-KefG-.css",
+      "bytes": 84605,
+      "sha256": "995dd8a09adbadf7cfd43a1bf41a5ff7c0220b4a087803f6155e2d7087573df0",
+      "http_status": 200,
+      "served_bytes_equal_built_file": true
+    },
+    {
+      "file": "frontend/dist/assets/index-CZjn-e08.js",
+      "url": "http://127.0.0.1:8765/assets/index-CZjn-e08.js",
+      "bytes": 285355,
+      "sha256": "92bfd90619a15c337fcc8cdc1a33b04eede50dcc0003a9865d5959d6ec1026f8",
+      "http_status": 200,
+      "served_bytes_equal_built_file": true
+    },
+    {
+      "file": "frontend/dist/assets/Atlas-vfwoM38X.js",
+      "url": "http://127.0.0.1:8765/assets/Atlas-vfwoM38X.js",
+      "bytes": 16376,
+      "sha256": "09ac9968098935a53c4e3c988c6a133108c864841dba763539159e67aa8375ff",
+      "http_status": 200,
+      "served_bytes_equal_built_file": true
+    },
+    {
+      "file": "frontend/dist/assets/charts-DXXxQLrc.js",
+      "url": "http://127.0.0.1:8765/assets/charts-DXXxQLrc.js",
+      "bytes": 561629,
+      "sha256": "3f8334b2a9b9d4edbabf74ba87aa6a54230d1c9b88191ae407f70d461d8cd976",
+      "http_status": 200,
+      "served_bytes_equal_built_file": true
+    },
+    {
+      "file": "frontend/dist/assets/graph-BK10r5ge.js",
+      "url": "http://127.0.0.1:8765/assets/graph-BK10r5ge.js",
+      "bytes": 1407354,
+      "sha256": "fc196a7b2a790a96067f4c12e6a6dea98e7257aca4608924dc4a14976e024f98",
+      "http_status": 200,
+      "served_bytes_equal_built_file": true
+    }
+  ],
+  "production_review_sha256": "a8b7b4a61c8f2835797c5bd490a888da6b32650c950b89788f2d367ab22a2349",
+  "collection_state_sha256": "5ccb4271ce051230f389bac4b63701304f5af50df83e3ced77943c796f503cfb",
+  "collection_paused_and_unchanged": true,
+  "browser_acceptance_by_this_check": false,
+  "scope": "Exact HTTP static artifact deployment only; does not certify DOM, WebGL, interactions or semantic accuracy.",
+  "publication_preflight_log_encoding_issue": "First promotion attempt stopped before production writes because PowerShell Tee output was UTF-16 BOM, not UTF-8. Strict BOM-based decoding fixed the preflight; original log bytes and 1-failure conclusion were retained."
+}

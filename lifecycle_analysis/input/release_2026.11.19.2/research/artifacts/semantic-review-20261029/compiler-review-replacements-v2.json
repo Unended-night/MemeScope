@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "replacements": [
+    {
+      "original": "review-a.json",
+      "derived": "parent-review-a-adjudicated-v2.json",
+      "audit": "parent-word-adjudication-v2.json",
+      "original_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+      "derived_sha256": "73f035d3a58c9541c9302e9f285d71e5e9eab0b82ebe52c62086f03b7a451439",
+      "audit_sha256": "abf143acc44428cced8ba286f145d66f72f1b6039167e52ec29ecad7a07fc4e5"
+    },
+    {
+      "original": "recovery-b121-135.json",
+      "derived": "parent-review-121-135-adjudicated-v2.json",
+      "audit": "parent-word-adjudication-v2.json",
+      "original_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+      "derived_sha256": "3862f29f9bf66fb80a234bae0c2c0d64c2c41917484402ef1586daf32b810ea8",
+      "audit_sha256": "abf143acc44428cced8ba286f145d66f72f1b6039167e52ec29ecad7a07fc4e5"
+    }
+  ]
+}

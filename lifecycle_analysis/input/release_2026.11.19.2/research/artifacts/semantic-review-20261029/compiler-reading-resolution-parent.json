@@ -1,0 +1,11 @@
+{
+  "resolutions": [
+    {
+      "definition_id": "m117",
+      "source_id": "5357867104472283",
+      "select_variant_id": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+      "reviewer": "ai-parent",
+      "reason": "两次研读对同一完整正文的引用性质判断相容；保留较完整主包判读，重复补读只作为审计，不增加词内独立证据。"
+    }
+  ]
+}

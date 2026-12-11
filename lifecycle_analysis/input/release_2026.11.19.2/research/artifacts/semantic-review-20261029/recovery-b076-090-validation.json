@@ -1,0 +1,133 @@
+{
+  "validation_kind": "structural_and_source_binding_only",
+  "result": "passed",
+  "definition_count": 15,
+  "primary_context_instances_read": 88,
+  "primary_unique_sources": 88,
+  "supplementary_context_instances_read": 4,
+  "support_status_counts": {
+    "catalog_only": 4,
+    "saved_context_support": 11
+  },
+  "coverage": [
+    {
+      "definition_id": "m076",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m077",
+      "expected_primary": 4,
+      "reviewed_primary": 4,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m078",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m079",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m080",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m081",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m082",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m083",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m084",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m085",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m086",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m087",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m088",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m089",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "definition_id": "m090",
+      "expected_primary": 6,
+      "reviewed_primary": 6,
+      "missing": [],
+      "unexpected": []
+    }
+  ],
+  "all_support_sense_keys_exist": true,
+  "all_candidate_endpoint_sense_keys_exist": true,
+  "all_candidate_sources_bound": true,
+  "relations": [
+    {
+      "source_id": "m083",
+      "target_id": "m084",
+      "type": "near_meaning",
+      "status": "candidate"
+    }
+  ],
+  "final_path": "artifacts/semantic-review-20261029/recovery-b076-090.json",
+  "final_sha256": "29736dad977a2d65b1fc2b4f909820068ad53ec12e61ff8c333aabdd2ec5c87b",
+  "no_accuracy_claim": true
+}

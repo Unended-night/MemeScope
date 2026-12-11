@@ -1,0 +1,158 @@
+{
+  "reviewer_kind": "ai_cross_semantic_review",
+  "scope": "仅C的m076–m120；没有自审A、本人m121–m135、父稿或m141–m150。",
+  "reviewed_definition_ids": [
+    "m076",
+    "m077",
+    "m078",
+    "m079",
+    "m080",
+    "m081",
+    "m082",
+    "m083",
+    "m084",
+    "m085",
+    "m086",
+    "m087",
+    "m088",
+    "m089",
+    "m090",
+    "m091",
+    "m092",
+    "m093",
+    "m094",
+    "m095",
+    "m096",
+    "m097",
+    "m098",
+    "m099",
+    "m100",
+    "m101",
+    "m102",
+    "m103",
+    "m104",
+    "m105",
+    "m106",
+    "m107",
+    "m108",
+    "m109",
+    "m110",
+    "m111",
+    "m112",
+    "m113",
+    "m114",
+    "m115",
+    "m116",
+    "m117",
+    "m118",
+    "m119",
+    "m120"
+  ],
+  "reviewed_fields": [
+    "reading_summary",
+    "senses",
+    "boundary_notes",
+    "proposed_corrections",
+    "support_status",
+    "external_evidence",
+    "relation_candidates",
+    "evidence_reviews[*].reading",
+    "evidence_reviews[*].reason",
+    "evidence_reviews[*].supports_sense_keys"
+  ],
+  "counts": {
+    "definitions": 45,
+    "primary_context_instances_read": 268,
+    "primary_unique_source_ids_read": 268,
+    "supplementary_context_records_read": 8,
+    "supplementary_unique_source_ids_read": 8,
+    "supplementary_definition_context_bindings_reviewed": 16,
+    "supplementary_source_ids_already_in_primary": [
+      "5357867104472283"
+    ],
+    "supplementary_new_unique_sources": 7,
+    "all_unique_sources_read": 275,
+    "findings": 2,
+    "proposed_field_changes": 5
+  },
+  "part_results": [
+    {
+      "part": 1,
+      "file": "cross-c076-120-part1.json",
+      "sha256": "0fd89d58614a27a94aac2cf459c95ca28900378c542615721627312698ff9989",
+      "primary_context_instances": 88,
+      "findings": []
+    },
+    {
+      "part": 2,
+      "file": "cross-c076-120-part2.json",
+      "sha256": "11ec2c3731a3cab20e6557072be8d6760a8841bc40d4f3232b680a311c0479bc",
+      "primary_context_instances": 90,
+      "findings": []
+    },
+    {
+      "part": 3,
+      "file": "cross-c076-120-part3.json",
+      "sha256": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd",
+      "primary_context_instances": 90,
+      "findings": [
+        "cross-c3-m115-object",
+        "cross-c3-m119-binding"
+      ]
+    }
+  ],
+  "semantic_result": "part1、part2各15词未要求实质修改；part3仅m115受事措辞和m119一例同形缩写绑定共2项5字段收窄，不改reading分类、既有sense定义、support_status或关系。没有产生新边。",
+  "parent_feedback": "父代理已告知采纳5字段；m119 reason将娱乐对象进一步收窄为传播表现且具体所指未明。父将另写v3裁定，交叉报告不修改，发布与裁定由父执行。",
+  "authorship_confirmation": {
+    "confirmed_by": "本A会话，实际写作者本人确认",
+    "artifact": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+    "proposal_pairs": [
+      [
+        "m123",
+        "m116"
+      ],
+      [
+        "m124",
+        "m002"
+      ],
+      [
+        "m129",
+        "m045"
+      ]
+    ],
+    "actual_author": "ai-A-original-proposal",
+    "note": "恢复15词及这3项提案确由本会话分批手写并编译，不是C会话；文件名前缀b不表示作者B。此为实际创作记录确认，不是本轮自审其语义内容。"
+  },
+  "validation_checks": [
+    {
+      "part": 1,
+      "review_hash_unchanged": true,
+      "all_primary_source_ids_in_original_order": true,
+      "all_primary_bindings_match_packet_metadata": true,
+      "all_sense_keys_exist": true,
+      "all_supplementary_bindings_match_saved_context": true,
+      "all_finding_current_values_and_quoted_excerpts_match": true
+    },
+    {
+      "part": 2,
+      "review_hash_unchanged": true,
+      "all_primary_source_ids_in_original_order": true,
+      "all_primary_bindings_match_packet_metadata": true,
+      "all_sense_keys_exist": true,
+      "all_supplementary_bindings_match_saved_context": true,
+      "all_finding_current_values_and_quoted_excerpts_match": true
+    },
+    {
+      "part": 3,
+      "review_hash_unchanged": true,
+      "all_primary_source_ids_in_original_order": true,
+      "all_primary_bindings_match_packet_metadata": true,
+      "all_sense_keys_exist": true,
+      "all_supplementary_bindings_match_saved_context": true,
+      "all_finding_current_values_and_quoted_excerpts_match": true
+    }
+  ],
+  "validation_limit": "结构/哈希核对只是防错配；语义结论是本AI读后的有限建议，不报告准确率，不声称人类独立验证。所有历史来源/帖子事实仍按原稿待核边界。",
+  "reading_limit": "45词所有指定语义字段与268主例原文已读；8补记录已读并去重。没有读取未提供图片/视频/原站长文。part2/3长metadata行返回截断，未声称全文阅读元数据；计数和source_binding字段另以程序核对。",
+  "work_limits": "未改三份被审稿或生产数据，仅新增交叉记录与本人阅读辅助文件；没有网络访问或后台任务。"
+}

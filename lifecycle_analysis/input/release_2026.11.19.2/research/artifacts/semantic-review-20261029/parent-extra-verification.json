@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "reviewed_definition_context_pairs": 36,
+  "all_selected_candidates_have_exactly_one_parent_judgement": true,
+  "all_excerpts_and_source_metadata_match_frozen_corpus": true,
+  "base_distinct_posts": 800,
+  "extra_distinct_posts": 36,
+  "extra_posts_not_in_base": 32,
+  "combined_distinct_posts": 832,
+  "semantic_accuracy_measured": false
+}

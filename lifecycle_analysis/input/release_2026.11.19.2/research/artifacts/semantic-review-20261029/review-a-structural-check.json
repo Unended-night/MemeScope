@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "source_review_sha256": "e595b395d777a194893b184a3228e210c540b20bc74f7ea4ac324dd599254b03",
+  "definitions": 75,
+  "evidence_reviews": 473,
+  "unique_source_ids": 436,
+  "missing_primary_or_selected_extra": [],
+  "cross_definition_rebindings": [
+    [
+      "m012",
+      "5357690763346627"
+    ],
+    [
+      "m074",
+      "5358057544486772"
+    ]
+  ],
+  "semantic_accuracy_measured": false,
+  "note": "仅验证定义覆盖、源ID存在、义项键及已声明补读覆盖；尚未验证每个语义判断正确。"
+}

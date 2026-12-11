@@ -1,0 +1,1024 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "started_at": "2026-11-03T03:50:17.672631+00:00",
+  "overall": "fail",
+  "checks": [
+    {
+      "name": "publication gate: real ready 150 nodes 20 edges exact frozen source",
+      "kind": "live-api",
+      "status": "pass",
+      "observed": {
+        "graph_sha256": "157e7102a96b78b119fbb321f3270dea963efb92cccbdd31f9ede14b4a226297",
+        "source_snapshot": {
+          "start_date": "2025-10-26",
+          "end_date": "2026-10-25",
+          "time_zone": "Asia/Shanghai",
+          "sample_posts": 68964,
+          "source_bundle_sha256": "5adfe9e963a66840d352034b537139db94c6b12a38b18c2df69fc818d2c38fd1",
+          "generated_at": "2026-10-27T16:43:17.983773+08:00"
+        },
+        "production_sha256": "a8b7b4a61c8f2835797c5bd490a888da6b32650c950b89788f2d367ab22a2349",
+        "nodes": 150,
+        "edges": 20,
+        "zero_nodes": 1,
+        "zero_ids": [
+          "m126"
+        ],
+        "expected_zero_ids_from_production": [
+          "m126"
+        ],
+        "isolated_nodes": 115,
+        "edge_types": {
+          "duplicate_entry": 12,
+          "near_meaning": 5,
+          "construction_extension": 1,
+          "evaluative_application": 1,
+          "paired_quotation": 1
+        }
+      },
+      "elapsed_seconds": 0.462
+    },
+    {
+      "name": "desktop published graph, isolated/zero nodes and frozen disclosures",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "api_nodes": 150,
+        "select_ids": 150,
+        "relation_buttons": 20,
+        "zero_node_ids": [
+          "m126"
+        ]
+      },
+      "elapsed_seconds": 2.262
+    },
+    {
+      "name": "actual 3D renderer observed, never inferred from button alone",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "real_webgl_draws_observed": true,
+        "canvases": [
+          {
+            "kind": "webgl2",
+            "draws": 2882,
+            "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "renderer": "WebKit WebGL",
+            "width": 986,
+            "height": 560,
+            "visible": true
+          }
+        ],
+        "screenshot": "artifacts\\semantic-review-20261029\\browser-acceptance\\20261103T035017.672631Z\\01-desktop-atlas.png",
+        "hardware_gpu_claimed": false
+      },
+      "elapsed_seconds": 0.509
+    },
+    {
+      "name": "actual 2D canvas and accessible graph alternative",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "canvases": [
+          {
+            "kind": "2d",
+            "draws": 0,
+            "version": null,
+            "renderer": null,
+            "width": 986,
+            "height": 560,
+            "visible": true
+          }
+        ],
+        "edges_via_accessible_list": 20
+      },
+      "elapsed_seconds": 0.301
+    },
+    {
+      "name": "isolated and m126 zero remain selectable; original text stays separate",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "isolated_selected": "m001",
+        "m126_literal_posts": 0,
+        "original_text_unchanged": true
+      },
+      "elapsed_seconds": 0.546
+    },
+    {
+      "name": "real checkbox/category/search filters and neighbor lists agree",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "selected_id": "m002",
+        "neighbors_before": 1,
+        "neighbors_without_duplicate": 0,
+        "type_filtered_edges": 8,
+        "category_filtered_edges": 2,
+        "search_node_ids": [
+          "m126"
+        ]
+      },
+      "elapsed_seconds": 0.906
+    },
+    {
+      "name": "keyboard Enter opens evidence; Tab trap Escape and focus return",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "relation_id": "rel-p01",
+        "focusable_controls": 5,
+        "tab_trapped": true,
+        "escape_closed": true,
+        "focus_returned": true
+      },
+      "elapsed_seconds": 0.364
+    },
+    {
+      "name": "catalog quotations external evidence source IDs and new-type limitations",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "catalog": {
+          "relation_id": "rel-p01",
+          "safe_links_not_opened": 0
+        },
+        "external": {
+          "relation_id": "rel-p09",
+          "safe_links_not_opened": 2
+        },
+        "saved": {
+          "relation_id": "rel-p02",
+          "safe_links_not_opened": 3
+        }
+      },
+      "elapsed_seconds": 2.065
+    },
+    {
+      "name": "full reviews use real async GET: m074 unresolved and m073 external",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "m074_status": "unresolved",
+        "m074_money_confirmed": false,
+        "m073_status": "external_evidence_support",
+        "explicit_real_review_gets": 2
+      },
+      "elapsed_seconds": 2.119
+    },
+    {
+      "name": "latest v3 production fields in real HTTP and expanded browser review: m115/5261281500071494",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "word_id": "m115",
+        "source_id": "5261281500071494",
+        "production_sha256": "a8b7b4a61c8f2835797c5bd490a888da6b32650c950b89788f2d367ab22a2349",
+        "actual_reading_summary": "颗秒的游戏瞬间击败意味及向文娱评价的迁移有文本支持，但一枪、爆头、精确One Tap机制未从片段验证。对SM表达不满时出现你老冯已被我颗秒的攻击性夸张句，老冯具体所指未明；不补为公司本身被击败，也不当真实伤害行动。",
+        "actual_reason": "在合作舞台话题下向SM表达不满，并说你老冯已被我颗秒；可见攻击性夸张的情绪表达，但老冯所指未展开，不能把SM呼语直接当作被颗秒的受事，也不据此认定真实伤害行动。",
+        "actual_reading": "网络义",
+        "actual_supports_sense_keys": [
+          "m115-figurative-overwhelm"
+        ],
+        "actual_support_status": "saved_context_support",
+        "senses_equal_pinned_production": true,
+        "actual_frozen_body_sha256": "5d61d3e2969d59a5e8667018cfa706a25b61f4bd70537513774ccd6a7eb48825",
+        "summary_reason_reading_keys_and_quotation_scrolled_into_view": true
+      },
+      "elapsed_seconds": 1.597
+    },
+    {
+      "name": "latest v3 production fields in real HTTP and expanded browser review: m119/5338126013697169",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "word_id": "m119",
+        "source_id": "5338126013697169",
+        "production_sha256": "a8b7b4a61c8f2835797c5bd490a888da6b32650c950b89788f2d367ab22a2349",
+        "actual_reading_summary": "本包这首APT、反复APT唱段、每天听apt和跳APT提供音乐/舞蹈义依据。没有一例网络安全攻击上下文，不能由相同缩写断言音乐梗借自高级持续性威胁。另两条粉圈短语以及仅谈零宣发出圈的传播评论中，apt所指仍不足单独确认。",
+        "actual_reason": "把apt拟人化，说它零宣发、大爆、出圈和把自己养好；可见在评论传播表现，但apt具体所指未明。正文没有音乐/听唱跳线索，不能只因同拼写绑定为另帖APT歌曲；保留指称未决，也不据此核实宣传事实。",
+        "actual_reading": "引用讨论",
+        "actual_supports_sense_keys": [],
+        "actual_support_status": "saved_context_support",
+        "senses_equal_pinned_production": true,
+        "actual_frozen_body_sha256": "53a4c5f40c2789e4321d86d06c7fd8412536a72b1a777ef7701bb9ecf88468fd",
+        "summary_reason_reading_keys_and_quotation_scrolled_into_view": true
+      },
+      "elapsed_seconds": 1.274
+    },
+    {
+      "name": "original Catalog entry reuses detail response without overwriting raw text",
+      "kind": "live",
+      "status": "fail",
+      "error": "Timeout 30000ms exceeded while waiting for event \"response\"",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 111, in check\n    observed = operation() or {}\n               ^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 612, in catalog_detail\n    with page.expect_response(lambda response: api_url(response.url, '/api/memes/m074', 'real')) as pending:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\.venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 82, in __exit__\n    self._event.value\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\.venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 56, in value\n    raise exception\nplaywright._impl._errors.TimeoutError: Timeout 30000ms exceeded while waiting for event \"response\"\n",
+      "elapsed_seconds": 30.07
+    },
+    {
+      "name": "minimum annual regression from actual API and DOM only",
+      "kind": "live",
+      "status": "fail",
+      "error": "Timeout 30000ms exceeded while waiting for event \"response\"",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 111, in check\n    observed = operation() or {}\n               ^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 632, in annual\n    with page.expect_response(lambda response: api_url(response.url, '/api/annual') and parse_qs(urlsplit(response.url).query).get('cohort') == ['all']) as pending:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\.venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 82, in __exit__\n    self._event.value\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\.venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 56, in value\n    raise exception\nplaywright._impl._errors.TimeoutError: Timeout 30000ms exceeded while waiting for event \"response\"\n",
+      "elapsed_seconds": 30.181
+    },
+    {
+      "name": "existing rules example remains explicitly non-LLM, not an accuracy test",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "engine": "rules",
+        "accuracy_measured": false,
+        "llm_or_key_configured": false
+      },
+      "elapsed_seconds": 0.459
+    },
+    {
+      "name": "demo does not display real reviews or send real-review GET",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "real_review_gets_during_demo": 0,
+        "demo_edges": 0,
+        "original_nodes": 150
+      },
+      "elapsed_seconds": 2.572
+    },
+    {
+      "name": "320px mobile navigation expanded evidence overflow and modal keyboard",
+      "kind": "live",
+      "status": "pass",
+      "observed": {
+        "viewport_width": 320,
+        "document_dimensions": {
+          "viewport": 320,
+          "document": 320,
+          "body": 320
+        },
+        "modal_box": {
+          "x": 11.990310668945312,
+          "y": 37.558563232421875,
+          "width": 296.01939392089844,
+          "height": 723.4590148925781
+        },
+        "focusable_controls": 5,
+        "tab_trapped": true,
+        "escape_closed": true,
+        "focus_returned": true
+      },
+      "elapsed_seconds": 2.215
+    },
+    {
+      "name": "network/pageerror diagnostics: live context",
+      "kind": "live",
+      "status": "fail",
+      "error": "desktop-to-mobile-live: unexpected requestfailure",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 111, in check\n    observed = operation() or {}\n               ^^^^^^^^^^^\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 215, in finish\n    require(not [row for row in self.failures if not row['expected']], f'{self.name}: unexpected requestfailure')\n  File \"E:\\学习\\BaiduSyncdisk\\研一\\研一上\\数据科学与知识工程\\MemeScope\\scripts\\browser_semantic_review.py\", line 74, in require\n    raise AssertionError(message)\nAssertionError: desktop-to-mobile-live: unexpected requestfailure\n",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "explicit isolated fault scenario: http-404",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "injected": "http-404",
+        "injected_requests": 1,
+        "retry_from_real_server": true
+      },
+      "elapsed_seconds": 6.874
+    },
+    {
+      "name": "network/pageerror diagnostics: http-404",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "requests": 11,
+        "expected_failures": 0,
+        "page_errors": 0
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "explicit isolated fault scenario: http-503",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "injected": "http-503",
+        "injected_requests": 1,
+        "retry_from_real_server": true
+      },
+      "elapsed_seconds": 2.12
+    },
+    {
+      "name": "network/pageerror diagnostics: http-503",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "requests": 11,
+        "expected_failures": 0,
+        "page_errors": 0
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "explicit isolated fault scenario: network-error",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "injected": "network-error",
+        "injected_requests": 1,
+        "retry_from_real_server": true
+      },
+      "elapsed_seconds": 2.584
+    },
+    {
+      "name": "network/pageerror diagnostics: network-error",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "requests": 11,
+        "expected_failures": 1,
+        "page_errors": 0
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "explicit isolated fault scenario: id-mismatch",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "injected": "real review envelope with deliberately wrong review.id",
+        "wrong_body_hidden": true
+      },
+      "elapsed_seconds": 2.13
+    },
+    {
+      "name": "network/pageerror diagnostics: id-mismatch",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "requests": 10,
+        "expected_failures": 0,
+        "page_errors": 0
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "explicit isolated fault scenario: no-webgl",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "injected": "getContext(webgl/webgl2)=null",
+        "actual_2d_fallback": true,
+        "real_3d_claimed": false
+      },
+      "elapsed_seconds": 1.89
+    },
+    {
+      "name": "network/pageerror diagnostics: no-webgl",
+      "kind": "fault-injection",
+      "status": "pass",
+      "observed": {
+        "requests": 9,
+        "expected_failures": 0,
+        "page_errors": 0
+      },
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "screenshots": [
+    "artifacts\\semantic-review-20261029\\browser-acceptance\\20261103T035017.672631Z\\01-desktop-atlas.png",
+    "artifacts\\semantic-review-20261029\\browser-acceptance\\20261103T035017.672631Z\\02-desktop-evidence.png",
+    "artifacts\\semantic-review-20261029\\browser-acceptance\\20261103T035017.672631Z\\03-mobile-atlas.png",
+    "artifacts\\semantic-review-20261029\\browser-acceptance\\20261103T035017.672631Z\\04-mobile-evidence.png"
+  ],
+  "diagnostics": [
+    {
+      "context": "desktop-to-mobile-live",
+      "kind": "live",
+      "page_errors": [],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:8765/api/memes/m074?data_mode=real",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 17.966,
+          "stage": "original Catalog entry reuses detail response without overwriting raw text",
+          "expected": true,
+          "reason": "short API cancellation during UI lifecycle"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/memes?q=&category=&sort=heat&data_mode=real",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 18.18,
+          "stage": "minimum annual regression from actual API and DOM only",
+          "expected": true,
+          "reason": "short API cancellation during UI lifecycle"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/overview?data_mode=real",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 18.179,
+          "stage": "minimum annual regression from actual API and DOM only",
+          "expected": true,
+          "reason": "short API cancellation during UI lifecycle"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/annual?cohort=all",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 3.668,
+          "stage": "minimum annual regression from actual API and DOM only",
+          "expected": true,
+          "reason": "short API cancellation during UI lifecycle"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 0.078,
+          "stage": "minimum annual regression from actual API and DOM only",
+          "expected": true,
+          "reason": "short API cancellation during UI lifecycle"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/annual?cohort=all",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 19.992,
+          "stage": "minimum annual regression from actual API and DOM only",
+          "expected": false,
+          "reason": "unexpected"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/memes?q=&category=&sort=heat&data_mode=real",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 10.037,
+          "stage": "existing rules example remains explicitly non-LLM, not an accuracy test",
+          "expected": true,
+          "reason": "short API cancellation during UI lifecycle"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/overview?data_mode=real",
+          "error": "net::ERR_ABORTED",
+          "elapsed_seconds": 10.036,
+          "stage": "existing rules example remains explicitly non-LLM, not an accuracy test",
+          "expected": true,
+          "reason": "short API cancellation during UI lifecycle"
+        }
+      ],
+      "http_errors": [],
+      "blocked_requests": [],
+      "unexpected_popups": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8765/",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-C6wQRegd.js",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/graph-CQ7Zeqw1.js",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/charts-DXXxQLrc.js",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-DoP8XC-2.css",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/Atlas-DIscK8mC.js",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/status",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "desktop published graph, isolated/zero nodes and frozen disclosures"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "full reviews use real async GET: m074 unresolved and m073 external"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m073?data_mode=real",
+          "method": "GET",
+          "stage": "full reviews use real async GET: m074 unresolved and m073 external"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m115?data_mode=real",
+          "method": "GET",
+          "stage": "latest v3 production fields in real HTTP and expanded browser review: m115/5261281500071494"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m119?data_mode=real",
+          "method": "GET",
+          "stage": "latest v3 production fields in real HTTP and expanded browser review: m119/5338126013697169"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/annual?cohort=all",
+          "method": "GET",
+          "stage": "original Catalog entry reuses detail response without overwriting raw text"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "original Catalog entry reuses detail response without overwriting raw text"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/memes/m074?data_mode=real",
+          "method": "GET",
+          "stage": "original Catalog entry reuses detail response without overwriting raw text"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/memes?q=&category=&sort=heat&data_mode=real",
+          "method": "GET",
+          "stage": "original Catalog entry reuses detail response without overwriting raw text"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/overview?data_mode=real",
+          "method": "GET",
+          "stage": "original Catalog entry reuses detail response without overwriting raw text"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/annual?cohort=all",
+          "method": "GET",
+          "stage": "original Catalog entry reuses detail response without overwriting raw text"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "minimum annual regression from actual API and DOM only"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "minimum annual regression from actual API and DOM only"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/annual?cohort=all",
+          "method": "GET",
+          "stage": "minimum annual regression from actual API and DOM only"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "minimum annual regression from actual API and DOM only"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/memes?q=&category=&sort=heat&data_mode=real",
+          "method": "GET",
+          "stage": "minimum annual regression from actual API and DOM only"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/overview?data_mode=real",
+          "method": "GET",
+          "stage": "minimum annual regression from actual API and DOM only"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "existing rules example remains explicitly non-LLM, not an accuracy test"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/analyze",
+          "method": "POST",
+          "stage": "existing rules example remains explicitly non-LLM, not an accuracy test"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "demo does not display real reviews or send real-review GET"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "demo does not display real reviews or send real-review GET"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=demo",
+          "method": "GET",
+          "stage": "demo does not display real reviews or send real-review GET"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "demo does not display real reviews or send real-review GET"
+        }
+      ]
+    },
+    {
+      "context": "http-404",
+      "kind": "fault-injection",
+      "page_errors": [],
+      "request_failures": [],
+      "http_errors": [
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "status": 404,
+          "expected_injection": true,
+          "stage": "explicit isolated fault scenario: http-404"
+        }
+      ],
+      "blocked_requests": [],
+      "unexpected_popups": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8765/",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-C6wQRegd.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/graph-CQ7Zeqw1.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/charts-DXXxQLrc.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-DoP8XC-2.css",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/Atlas-DIscK8mC.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/status",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-404"
+        }
+      ]
+    },
+    {
+      "context": "http-503",
+      "kind": "fault-injection",
+      "page_errors": [],
+      "request_failures": [],
+      "http_errors": [
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "status": 503,
+          "expected_injection": true,
+          "stage": "explicit isolated fault scenario: http-503"
+        }
+      ],
+      "blocked_requests": [],
+      "unexpected_popups": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8765/",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-C6wQRegd.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/graph-CQ7Zeqw1.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/charts-DXXxQLrc.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-DoP8XC-2.css",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/Atlas-DIscK8mC.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/status",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: http-503"
+        }
+      ]
+    },
+    {
+      "context": "network-error",
+      "kind": "fault-injection",
+      "page_errors": [],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "error": "net::ERR_FAILED",
+          "elapsed_seconds": 0.015,
+          "stage": "explicit isolated fault scenario: network-error",
+          "expected": true,
+          "reason": "explicit fault injection"
+        }
+      ],
+      "http_errors": [],
+      "blocked_requests": [],
+      "unexpected_popups": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8765/",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-C6wQRegd.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/graph-CQ7Zeqw1.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/charts-DXXxQLrc.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-DoP8XC-2.css",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/Atlas-DIscK8mC.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/status",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: network-error"
+        }
+      ]
+    },
+    {
+      "context": "id-mismatch",
+      "kind": "fault-injection",
+      "page_errors": [],
+      "request_failures": [],
+      "http_errors": [],
+      "blocked_requests": [],
+      "unexpected_popups": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8765/",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-C6wQRegd.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/graph-CQ7Zeqw1.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/charts-DXXxQLrc.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-DoP8XC-2.css",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/Atlas-DIscK8mC.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/status",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/semantic-review/m074?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: id-mismatch"
+        }
+      ]
+    },
+    {
+      "context": "no-webgl",
+      "kind": "fault-injection",
+      "page_errors": [],
+      "request_failures": [],
+      "http_errors": [],
+      "blocked_requests": [],
+      "unexpected_popups": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8765/",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-C6wQRegd.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/graph-CQ7Zeqw1.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/charts-DXXxQLrc.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/index-DoP8XC-2.css",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/Atlas-DIscK8mC.js",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/status",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/favicon.svg",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        },
+        {
+          "url": "http://127.0.0.1:8765/api/graph?data_mode=real",
+          "method": "GET",
+          "stage": "explicit isolated fault scenario: no-webgl"
+        }
+      ]
+    }
+  ],
+  "verification_boundaries": {
+    "live": "真实服务响应与DOM；无伪造响应。安全闸只阻止外域和未授权写请求。",
+    "fault_injection": "独立临时context注入404/503/网络失败/错ID/无WebGL，不是线上故障。",
+    "canvas_observation": "原生上下文及draw调用透传观察；不伪造WebGL、不证明硬件GPU。",
+    "not_certified": [
+      "canvas边的像素命中",
+      "外部链接在线可用性",
+      "语义准确率或人类审核",
+      "后台采集完整性",
+      "完整后端测试套件通过"
+    ],
+    "profiles": "仅browser.new_context临时无登录上下文，绝不使用采集persistent profile"
+  },
+  "deployment": {
+    "graph_sha256": "157e7102a96b78b119fbb321f3270dea963efb92cccbdd31f9ede14b4a226297",
+    "source_snapshot": {
+      "start_date": "2025-10-26",
+      "end_date": "2026-10-25",
+      "time_zone": "Asia/Shanghai",
+      "sample_posts": 68964,
+      "source_bundle_sha256": "5adfe9e963a66840d352034b537139db94c6b12a38b18c2df69fc818d2c38fd1",
+      "generated_at": "2026-10-27T16:43:17.983773+08:00"
+    },
+    "production_sha256": "a8b7b4a61c8f2835797c5bd490a888da6b32650c950b89788f2d367ab22a2349",
+    "nodes": 150,
+    "edges": 20,
+    "zero_nodes": 1,
+    "zero_ids": [
+      "m126"
+    ],
+    "expected_zero_ids_from_production": [
+      "m126"
+    ],
+    "isolated_nodes": 115,
+    "edge_types": {
+      "duplicate_entry": 12,
+      "near_meaning": 5,
+      "construction_extension": 1,
+      "evaluative_application": 1,
+      "paired_quotation": 1
+    }
+  },
+  "browser_executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "browser_version": "156.0.8078.80",
+  "browser_start_seconds": 0.621,
+  "continued_after_failures": [
+    {
+      "check": "original Catalog entry reuses detail response without overwriting raw text",
+      "error": "Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "check": "minimum annual regression from actual API and DOM only",
+      "error": "Timeout 30000ms exceeded while waiting for event \"response\""
+    }
+  ],
+  "cleanup_errors": [],
+  "completed_at": "2026-11-03T03:51:53.676072+00:00",
+  "exit_code": 1
+}

@@ -1,0 +1,40 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>采样偏差稳健性</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 22, height: '360px' }}>
+      <Box style={{ width: '700px', height: '360px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 8, flexDirection: 'column', justifyContent: 'center' }}>
+        <Image src="assets/robustness_curves.png" style={{ width: '100%', height: '340px', objectFit: 'contain' }} />
+      </Box>
+      <Box style={{ flex: 1, height: '360px', flexDirection: 'column', gap: 12 }}>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 10, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1E4FA8' }}>曲线相关 &gt; 0.90</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>原始 vs 每日等权 0.912、随机降采样 0.911、去月末 0.906（中位 Pearson）。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F9ECEE', borderRadius: 8, padding: 10, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#7C1428' }}>峰值月会变</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>主峰月改变 50 / 46 / 58 个（共 149），约三分之一词条。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 10, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1E4FA8' }}>聚类结构不变</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>四种口径自动选 k 均为 2，固定 k=2 的 ARI 0.8232~0.8519。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 436, width: '100%', height: '130px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 20px', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1E4FA8' }}>结论分层</Text>
+      <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.355 }}>
+        趋势形态稳健：先升后降、聚合峰在 2026-06。<br />
+        逐词条精确峰值月脆弱：不宜宣称“某词在某月达峰”。<br />
+        绝对量需降权：课堂展示使用每千样本提及率。
+      </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>09 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

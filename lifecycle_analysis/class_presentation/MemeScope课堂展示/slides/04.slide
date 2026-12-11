@@ -1,0 +1,36 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>数据质量与采样偏差</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 24, height: '360px' }}>
+      <Box style={{ width: '690px', height: '360px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+        <Image src="assets/sample_volume.png" style={{ width: '100%', height: '280px', objectFit: 'contain' }} />
+      </Box>
+      <Box style={{ flex: 1, height: '360px', flexDirection: 'column', gap: 12 }}>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 14, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>月度采样量不均</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.4 }}>完整月最高与最低相差约 3.4 倍；首月只有 6 天。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 14, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#D9534F' }}>月末集中采样</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.4 }}>月末单日合计占全窗 17.0%；2025-10-31 单日占当月 80.2%。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 14, flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>观察窗截断</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.4 }}>合格词集中 144/145 有左截断风险、145/145 有右截断风险。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 445, width: '100%', height: '72px', background: '#F9ECEE', border: '1px solid #D9534F', borderRadius: 8, padding: '10px 20px', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 19, color: '#7C1428', fontWeight: 'bold' }}>三条禁令</Text>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.4 }}>首次观测 ≠ 诞生时间　｜　末次观测 ≠ 消亡时间　｜　窗口内轨迹 ≠ 完整生命周期</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>04 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

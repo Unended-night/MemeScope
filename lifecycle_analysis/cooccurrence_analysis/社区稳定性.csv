@@ -1,0 +1,6 @@
+﻿方案,算法,分辨率,社区数,最大社区,模块度,与基准ARI,与基准NMI,是否基准
+GreedyModularity_r1.0,Greedy Modularity,1.0,14,42,0.206964,0.635985,0.715682,False
+Louvain_r0.8,Louvain,0.8,11,52,0.270577,0.458188,0.562285,False
+Louvain_r1.0,Louvain,1.0,13,43,0.204955,1.0,1.0,True
+Louvain_r1.2,Louvain,1.2,16,32,0.166875,0.668944,0.797937,False
+Louvain_r1.5,Louvain,1.5,18,22,0.121028,0.43709,0.641805,False

@@ -1,0 +1,241 @@
+{
+  "format": "cross-final-artifact-v3",
+  "review_date": "2026-10-29",
+  "reviewer_kind": "ai_independent_artifact_review",
+  "review_identity": "另一AI上下文的限定产物复核；不是独立人类鉴定，不报告语义准确率。",
+  "blocker_count": 0,
+  "blocker_scope": "仅本轮v3三角色替换、累计37字段、m117显式resolution身份重绑、实际final-v2编译产物的引用/处置保留与未发布拒绝检查。不是全项目无问题或全套测试通过。",
+  "result": "scoped_checks_passed",
+  "published": false,
+  "publication_authorized_by_this_report": false,
+  "semantic_accuracy_measured": false,
+  "human_expert_validation": false,
+  "summary": "真实新输入及最终文件已核验，不以compiler success字段代替独立检查。37项原before到最终after逐项相等；前32与v2一致，新增5项只收窄m115受事指认及m119单例歌曲绑定。m117两个variant仅因input路径改变而重新计算，新显式resolution继续选择主包。24整关系对象与前版完全相同，实际引用解析一致，零待决reading冲突；实际新staging仍被publication gate及backend.load_review拒绝。",
+  "file_sha256": {
+    "compiler-review-replacements-v3.json": "dde662222bdd6a3e56d5f48bcf8e7285808375e0c24a12be8b3778864ff0546d",
+    "parent-word-adjudication-v3.json": "a3c1e39a6cd4a4d958253fcaee8ec43bc989db060318e8adae21e8ac0f78be66",
+    "parent-word-adjudication-v2.json": "abf143acc44428cced8ba286f145d66f72f1b6039167e52ec29ecad7a07fc4e5",
+    "parent-review-a-adjudicated-v3.json": "d986719c1e5a9f6bf3c50069850dcac9da0b6f6bce771754aedd4392360d6b63",
+    "parent-review-121-135-adjudicated-v3.json": "799eb0229b62c898b2d45fdcf3f0872b40a79d90456830955fdf9b3ced393d0d",
+    "parent-review-106-120-adjudicated-v3.json": "788f4fd054dc3dbd83267963f1dfbc811a94b3ec71177af55e094b2ae5c96687",
+    "cross-c076-120-part3.json": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd",
+    "compiler-reading-resolution-parent.json": "127587a3210a220206aad711e0ae082a5a5b42821ebe069f21bd7acf59c5f454",
+    "compiler-reading-resolution-parent-final-v2.json": "2eef01df7672e85080e72ff9f6f975b00e633071adfae7b834030b1d235f601b",
+    "compiler-reading-resolution-parent-final-v2-remap-audit.json": "6d6fb2ffa6735f5662e883581e72e5e232ea35ca3fc0870acf4834b71c46faea",
+    "compiler-staging-parent-final-v2.json": "efa93c331c08a5135d182d529c970467f59548c55d8573421d72f314081cf8dc",
+    "compiler-validation-parent-final-v2.json": "e57135f77aba7d36dd02ea05126f50eda8f13f8078432d1bbdf59f4f32c0b3bf",
+    "compiler-parent-final-v2-checks.json": "196ba278effd0607a9d149ed44164f1230c1db23bbd2db81ada92fa9576931fe",
+    "parent-relation-decisions-v1.json": "4d157993496c744f0f00a7edbf7b3d8d06c7ebb5be48f0e5306214844d52d5a2"
+  },
+  "reviewed_code_sha256": {
+    "scripts/compile_semantic_review.py": "17d6e47002ada09aeab38e06bf90b88897696859cef0ac27f037f00ec05ee11e",
+    "backend/semantic_review.py": "41d17fc9fd65fcacd8fad1a1617df80bc005dad14134b599b4bc6ec015b1f56c"
+  },
+  "actual_reading": {
+    "cross_report": "cross-c076-120-part3.json:1-55",
+    "new_adjudications": "parent-word-adjudication-v3.json:646-760",
+    "m115_complete_source": "packet-m106-m120.json:1306-1321",
+    "m119_complete_source": "packet-m106-m120.json:1918-1933",
+    "derived_m115": "parent-review-106-120-adjudicated-v3.json:1930-2009",
+    "derived_m119": "parent-review-106-120-adjudicated-v3.json:2782-2843,2916-2935",
+    "identity_remap": "compiler-parent-final-v2-preflight.json:1-110; compiler-reading-resolution-parent.json:1-11; compiler-reading-resolution-parent-final-v2.json:1-11; compiler-reading-resolution-parent-final-v2-remap-audit.json:1-103",
+    "authorship": "parent-authorship-confirmation-v1.json:1-35",
+    "large_final_artifacts": "对完整JSON进行结构化计算与比较；只对相关片段作人工语义阅读，不把程序遍历声称为对120611行逐字语义复读。"
+  },
+  "three_role_reconstruction": {
+    "method": "独立从三份original深拷贝，先逐项按definition_id/field_path检查原稿before，再逐字段应用after并比较整个derived JSON；另外实际调用现有reconstruct_review与新的load_review_inputs，不调用compile_documents或archive扫描。",
+    "original_a_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "original_121_135_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+    "original_106_120_sha256": "af90464ab4c878a64c46f8e058881a4973691bbd852e5d81e9dc783c0a79df6a",
+    "change_counts": {"review-a.json": 31, "recovery-b121-135.json": 1, "recovery-b106-120.json": 5, "total": 37},
+    "all_original_before_checks_passed": true,
+    "all_three_whole_derived_objects_exactly_reconstructed": true,
+    "v3_first_32_changes_equal_v2_entire_changes_array": true,
+    "adjudication_all_input_and_output_hashes_reverified": true,
+    "a_and_121_135_serialization": {
+      "entire_json_objects_equal_v2": true,
+      "v2_bytes_after_crlf_to_lf_equal_v3_bytes": true,
+      "a_v2_crlf_count": 6552,
+      "a_v3_crlf_count": 0,
+      "121_135_v2_crlf_count": 1516,
+      "121_135_v3_crlf_count": 0
+    },
+    "106_120_only_new_five_fields_changed": true,
+    "actual_manifest_loader": {
+      "passed": true,
+      "manifest": "compiler-review-replacements-v3.json",
+      "loaded_final_review_roles": 7,
+      "definitions": 150,
+      "replacement_roles": 3,
+      "change_count": 37,
+      "whole_object_reconstruction_verified": true,
+      "immutable_identity_and_proposals_verified": true,
+      "protected_output_paths_supplied": ["compiler-staging-parent-final-v2.json", "compiler-validation-parent-final-v2.json"]
+    }
+  },
+  "five_new_semantic_fields": [
+    {"definition_id": "m115", "field_path": ["reading_summary"]},
+    {"definition_id": "m115", "field_path": ["evidence_reviews", 1, "reason"], "source_id": "5261281500071494"},
+    {"definition_id": "m119", "field_path": ["evidence_reviews", 4, "supports_sense_keys"], "source_id": "5338126013697169", "before": ["m119-song"], "after": []},
+    {"definition_id": "m119", "field_path": ["evidence_reviews", 4, "reason"], "source_id": "5338126013697169"},
+    {"definition_id": "m119", "field_path": ["reading_summary"]}
+  ],
+  "independent_semantic_narrowing_assessment": {
+    "m115": {
+      "source_id": "5261281500071494",
+      "full_frozen_chars": 32,
+      "source_sha256": "5d61d3e2969d59a5e8667018cfa706a25b61f4bd70537513774ccd6a7eb48825",
+      "source_range_and_utf8_hash_checked": true,
+      "assessment": "原句SM是呼语，已被我颗秒的显式受事/被动主语为你老冯，正文没有展开老冯所指。新摘要及reason不再把公司本身等同于被颗秒的受事；仅保留夸张情绪表达而不据此确认现实伤害，符合该32字正文的证据边界。",
+      "reading_unchanged": "网络义",
+      "supports_sense_keys_unchanged": ["m115-figurative-overwhelm"],
+      "senses_support_status_and_source_binding_unchanged": true
+    },
+    "m119": {
+      "source_id": "5338126013697169",
+      "full_frozen_chars": 97,
+      "source_sha256": "53a4c5f40c2789e4321d86d06c7fd8412536a72b1a777ef7701bb9ecf88468fd",
+      "source_range_and_utf8_hash_checked": true,
+      "assessment": "该句只有零宣发、大爆、出圈及拟人化说法，不能凭相同apt拼写把其它帖子明确音乐对象的判读移植到此例。移除m119-song单例绑定合理；父审reason进一步不确定为娱乐对象，比交叉建议更保守。并非断言此处一定不是歌曲，也不核实帖主宣发叙述。",
+      "reading_unchanged": "引用讨论",
+      "supports_sense_keys_after": [],
+      "reason_does_not_assert_entertainment_category": true,
+      "song_sense_itself_preserved": true,
+      "senses_support_status_and_source_binding_unchanged": true
+    }
+  },
+  "m117_explicit_resolution_identity_rebind": {
+    "definition_id": "m117",
+    "source_id": "5357867104472283",
+    "evidence_id": "ctx-44eec0c8cf84ea0a50bfd47e321fb07e93403da7c571243a2fc5b11a171d456f",
+    "context_id_independently_recalculated_from_packet": true,
+    "entire_m117_original_and_derived_definition_equal": true,
+    "entire_top_level_supplementary_array_equal": true,
+    "method": "按UTF-8 JSON ensure_ascii=False, sort_keys=True, separators=(',',':')独立构造canonical([mid,audit,eid,projected_supports_sense_keys])并SHA256；audit包括input、field、position、original，补读另含key_projection。对两份hash输入逐字段核对，只有input路径从original改为derived。",
+    "variant_map": [
+      {
+        "field": "evidence_reviews",
+        "position": 5,
+        "old_variant_id": "reading-261febd0078c517953fb2135ab10cf9357c5a997a63561679353c9e6c90aa372",
+        "new_variant_id": "reading-065023acbe28dc995953412d935fe81e40eb9720f98b646ea408aea8cf530fd5"
+      },
+      {
+        "field": "top_level_supplementary_evidence_reviews",
+        "position": 3,
+        "old_variant_id": "reading-ce6fb03b8630657ccae9791dca60526187921403b031bc230407e1d5e71ab8ff",
+        "new_variant_id": "reading-f823dd1ab2c87139de9d33f783cbf688eea0d94ba01b8372c22e46fe94d461be"
+      }
+    ],
+    "old_input": "artifacts/semantic-review-20261029/recovery-b106-120.json",
+    "new_input": "artifacts/semantic-review-20261029/parent-review-106-120-adjudicated-v3.json",
+    "new_resolution_only_select_variant_id_changed": true,
+    "reviewer_reason_and_other_fields_unchanged": true,
+    "actual_staging_selected_primary_evidence_reviews_position": 5,
+    "actual_staging_kept_source_once": true,
+    "actual_staging_selection_and_resolution_exact_match": true,
+    "supplementary_reading_not_promoted_over_primary": true,
+    "not_a_new_semantic_adjudication": true,
+    "old_resolution_attempt": {
+      "evidence": "compiler-validation-parent-final-v2-old-resolution.json",
+      "reported_error_checked": "m117/5357867104472283: unknown or nonunique selected reading variant; source/input may have changed",
+      "reported_staging_written": false,
+      "independently_reran_cli": false,
+      "note": "旧selector不再匹配由独立variant重算确认；未再次启动已被编译agent执行的全流CLI。"
+    }
+  },
+  "actual_final_staging_checks": {
+    "staging": "compiler-staging-parent-final-v2.json",
+    "staging_sha256": "efa93c331c08a5135d182d529c970467f59548c55d8573421d72f314081cf8dc",
+    "all_37_original_before_to_final_after_checks_passed": true,
+    "compiled_reading_field_lookup": "按definition_id及original evidence_reviews[index].source_id定位最终唯一判读，防止编译去重后误用数组下标。",
+    "whole_150_definition_comparison": "仅剔除判读中的compiler_variant_id、compiler_provenance、compiler_explicit_resolution三个编译身份字段后，前版150个完整定义对象施加本轮5项after精确等于新staging所有定义对象；没有额外语义差异。",
+    "counts_independently_computed_from_final_objects": {
+      "definitions": 150,
+      "judgments": 936,
+      "unique_read_source_ids": 832,
+      "unique_read_excerpt_ids": 840,
+      "evidence_records": 998,
+      "saved_context_records": 840,
+      "catalog_records": 150,
+      "external_records": 8
+    },
+    "all_24_entire_relation_objects_equal_previous_staging": true,
+    "explicit_authority_whole_document_equal_original_and_previous": true,
+    "relation_statuses": {"accepted": 20, "pending": 1, "downgraded": 3},
+    "refs_actual_resolution": {
+      "method": "从实际staging saved_context的candidate_bindings建立ContextRegistry，逐边真实解析source selectors；catalog refs构造catalog ID；外部alias从实际parent-sources两输入计算内容ID；逐边去重后的列表与actual evidence_ids精确比较。没有重编译或访问原始归档。",
+      "relations_checked": 24,
+      "source_selector_instances": 21,
+      "external_relation_reference_instances": 2,
+      "all_resolved_evidence_id_lists_exact": true,
+      "all_150_external_evidence_attachment_lists_equal_previous": true
+    },
+    "reading_conflicts_pending": [],
+    "resolved_reading_conflicts": 1,
+    "original_reading_resolution_document_exactly_new_authority": true,
+    "frozen_literal_counts_and_source_snapshot_equal_previous": true,
+    "evidence_preservation": {
+      "all_998_ids_and_order_equal_previous": true,
+      "all_saved_context_and_catalog_records_identical": true,
+      "all_external_substantive_content_identical": true,
+      "raw_entire_evidence_array_identical": false,
+      "expected_provenance_only_difference": "4条A内嵌外部证据的compiler_origins.input由parent-review-a-adjudicated-v2.json变为parent-review-a-adjudicated-v3.json；对旧记录只替换此路径后与新记录完整相等。其definition_id、position、正文、内容ID及附件关系均不变。",
+      "affected_external_ids": [
+        "ext-812112ff215eda5021dd11740801b35f7bec3bfcc8972af8a97e7f73b643ed9e",
+        "ext-4a39d5630ae3874d4a63f6059d7e192152327ca10ceb564334d0d2110bfc7145",
+        "ext-42eb8bbf1b1569aa7695417287874fef76abf110ccfdadbc326998421bda174c",
+        "ext-43695f3dd24b6d5154c64e08d8949d79bb431879b371a4b78f35c5f4f32a5a8e"
+      ],
+      "diagnostic_failure_handling": "第一次只读脚本使用过强的整个evidence数组相等断言而退出1；随即逐字段定位上述4个来源路径变化，未改任何被审文件。后续限定路径替换的完整对象校验与剩余检查通过，没有忽略该失败或将原断言记作通过。"
+    },
+    "staging_and_validation_actual_input_hashes_checked": [
+      "compiler-review-replacements-v3.json",
+      "parent-word-adjudication-v3.json",
+      "compiler-reading-resolution-parent-final-v2.json",
+      "parent-relation-decisions-v1.json",
+      "parent-review-a-adjudicated-v3.json",
+      "parent-review-121-135-adjudicated-v3.json",
+      "parent-review-106-120-adjudicated-v3.json"
+    ],
+    "compiler_checks_declared_output_hashes_recomputed": true,
+    "backend_structural_validator_actual_call_passed": true
+  },
+  "actual_unpublished_gate_checks": {
+    "unmodified_new_staging_used": true,
+    "publication_record_absent": true,
+    "compiler_audit_staging_only": true,
+    "validate_publication_rejected": true,
+    "rejection": "publication: explicit release record missing",
+    "load_review_actual_file_call": {"document": null, "status": "invalid"},
+    "production_review_path_used": false,
+    "no_automatic_release_inference": "blocker_count=0不构成发布许可。父审仍需根据实际staging hash单独明确决定；本报告不钳改staging_only、不伪造publication、不写生产文件。"
+  },
+  "authorship_confirmation_check": {
+    "artifact": "parent-authorship-confirmation-v1.json",
+    "actual_cross_confirmation_record_equal": true,
+    "cross_artifact_and_original_source_hashes_verified": true,
+    "relation_ids": ["rel-p20", "rel-p22", "rel-p23"],
+    "disposition": "使用part3实际写作者的显式确认，不从recovery-b文件名前缀推断作者；确认记录与原稿hash一致。现有归属及全部关系未改变。"
+  },
+  "scope_limits": {
+    "full_suite_passed": false,
+    "latest_full_suite_result": {"source": "父审明确报告；本子审未重跑全套", "failed": 1, "passed": 1547, "skipped": 1},
+    "windows_known_unresolved": {
+      "test": "tests/test_windows_owned_worker.py::test_real_aggregate_job_cap_and_roomy_control[128-43]",
+      "status": "仍未解决，不属于本轮产物blocker_count统计范围",
+      "prior_report": "cross-test-failures-20261029.json",
+      "interpretation": "分配拒绝与清理通过并不消除raw Job峰值越限问题；本轮不继续诊断、不放松断言、不skip/xfail、不称无害或已证实既有问题。"
+    },
+    "compiler_71_tests": "compiler-parent-final-v2-checks.json记录71 tests无failure/error；本子审未重跑，不能把该有限测试结果换算成全套通过。",
+    "archive_scans_by_this_review": 0,
+    "compiler_agent_archive_verification": "编译agent记录真实核验68964帖、832相关源；本报告仅核对最终文件及输入绑定，不声称本轮再次独立流扫归档。",
+    "new_semantic_source_reading_scope": "只实读本轮要求的m115完整32字与m119完整97字，并核读part3及新增5项裁定；不扩大成全部150词或全部原始平台内容已复读。",
+    "new_network_requests": 0,
+    "production_writes": 0,
+    "source_code_or_test_changes": 0,
+    "full_suite_runs": 0,
+    "compilation_runs": 0,
+    "only_new_persistent_deliverable": "artifacts/semantic-review-20261029/cross-final-artifact-v3.json",
+    "prior_audits_overwritten": false
+  }
+}

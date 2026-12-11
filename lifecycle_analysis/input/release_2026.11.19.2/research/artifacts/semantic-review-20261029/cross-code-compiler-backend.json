@@ -1,0 +1,217 @@
+{
+  "format": "semantic-review-independent-code-review-v1",
+  "reviewer": "ai-independent-scoped-code-review",
+  "review_date": "2026-10-29",
+  "addressee": "White",
+  "scope": "独立检查编译器、后端及其隔离测试的结构安全、冻结证据绑定、冲突保留和发布门槛；不重新评判词义。",
+  "semantic_accuracy_measured": false,
+  "human_expert_validation": false,
+  "recommendation": "backend_release_gate_fixed_cli_substitution_awaits_compiler_agent_fix_and_retest",
+  "blocker_count": 2,
+  "open_blocker_count": 1,
+  "resolved_blocker_count": 1,
+  "optional_count": 0,
+  "snapshot_note": "snapshot、原始发现位置及verification记录初次独立审查；authorized_follow_up记录后续明确授权的修复与回归。",
+  "snapshot": {
+    "scripts/compile_semantic_review.py": "25624cbd7b9dd6da9463870ab772db022ca5fe4bd972222f8328c4ca3867cee3",
+    "backend/semantic_review.py": "035333484502381c8b13ebddf6a322c2ac921c4e341b2f64b78ec676b127a89f",
+    "data/catalog.json": "272abd447e3fc76042a8252ec088214ce058047e605b801802b6f7b3c4ccd935",
+    "production_review_exists_at_check": false
+  },
+  "findings": [
+    {
+      "id": "CCB-01",
+      "status": "open_delegated_by_parent_to_compiler_agent",
+      "severity": "high",
+      "priority": "P1",
+      "classification": "blocker",
+      "blocks": "使用已明确审定的派生词条稿执行最终 CLI 编译",
+      "title": "固定原稿文件名与 A 稿哈希使已审定派生稿无法作为替换输入",
+      "locations": [
+        {"path": "scripts/compile_semantic_review.py", "start_line": 41, "end_line": 46},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 685, "end_line": 697}
+      ],
+      "reasoning": "main 要求七个输入的 basename 恰好等于 FINAL_REVIEWS 的固定集合，并按该 basename 查分区范围。parent-review-a-adjudicated-v1.json 与 parent-review-121-135-adjudicated-v1.json 因而在 load_frozen 前被拒绝。把派生 A 稿放到同名 review-a.json 仍受原始 A_SHA256 限制，不是可用且诚实的解决办法；也不应覆盖原稿。",
+      "reproduction": {
+        "method": "调用真实 main，--reviews 中仅替换两份稿件；mock save_output 避免创建任意报告或 staging 文件。",
+        "python": "replacements={'review-a.json':'parent-review-a-adjudicated-v1.json','recovery-b121-135.json':'parent-review-121-135-adjudicated-v1.json'}\nargs=['--reviews',*[str(c.ARTIFACTS/replacements.get(n,n)) for n in c.FINAL_REVIEWS],'--output',str(c.ARTIFACTS/'compiler-cross-review-never-write.json'),'--report',str(c.ARTIFACTS/'compiler-cross-report-never-write.json')]\nwith patch.object(c,'save_output',return_value={}) as save:\n    result=c.main(args)",
+        "observed_exit_code": 1,
+        "observed_error": "supply exactly seven final review files; old review-b/parts cannot be merged",
+        "staging_written": false,
+        "confirmation": "同一两份派生稿绕过 basename 限制直接交给 compile_documents，在真实冻结归档、原有阅读冲突决议及两个外部来源文件下内存编译通过。派生审计的28项修改、四个输入哈希及两个输出哈希均匹配；没有发现更深的 core 接口阻断。"
+      },
+      "suggested_correction": "增加窄范围、显式授权的派生稿替换入口：绑定原稿身份/哈希、派生稿路径/哈希及 parent-word-adjudication-v1 审计，维持原分区覆盖、全150词唯一覆盖与原稿不可变检查；不要全面取消覆盖或哈希保护。新增 CLI 正例（这两份派生稿）及错误哈希、错误分区、未授权替换反例。"
+    },
+    {
+      "id": "CCB-02",
+      "status": "resolved_in_authorized_follow_up",
+      "severity": "high",
+      "priority": "P1",
+      "classification": "blocker",
+      "blocks": "在没有显式最终发布决策时安全装载生产研读资料",
+      "title": "后端生产装载未区分结构有效 staging 与获准发布的最终资料，待决冲突也不会在返回结果中显现",
+      "locations": [
+        {"path": "backend/semantic_review.py", "start_line": 68, "end_line": 153},
+        {"path": "backend/semantic_review.py", "start_line": 162, "end_line": 183},
+        {"path": "backend/semantic_review.py", "start_line": 218, "end_line": 224},
+        {"path": "backend/store.py", "start_line": 427, "end_line": 438},
+        {"path": "scripts/compile_semantic_review.py", "start_line": 611, "end_line": 617}
+      ],
+      "reasoning": "结构 validate_review 不检查 compiler_audit；load_review 对一切结构有效文档直接返回 ready。compiler_audit.staging_only=true、decision_authority_supplied=false、original_decision_document=null 以及 reading_conflicts_pending 均不会阻断生产装载。graph 和单词 expanded review 又不返回编译级 pending 审计。因此误复制的待决或无最终决策草稿会被当作已装载研读展示，而不是拒绝。编译器自身不写生产目录，当前生产文件也不存在；这里不是已发生部署或伪造已接受边，而是实际可复现的服务端发布门槛缺失。",
+      "reproduction": {
+        "method": "只读调用现有 load_review/build_graph 的 review_path 参数指向已有 staging 文件，不复制或修改生产文件。",
+        "python": "loaded,meta=sr.load_review(review_path=c.ARTIFACTS/'compiler-staging-pending.json'); graph=sr.build_graph('real',review_path=c.ARTIFACTS/'compiler-staging-pending.json'); detail=sr.expanded_word_review(loaded,'m117')",
+        "observations": [
+          {"artifact": "artifacts/semantic-review-20261029/compiler-staging-hash-final.json", "staging_only": true, "decision_authority_supplied": false, "original_decision_document": null, "load_status": "ready", "nodes": 150, "links": 0, "pending_conflicts": 0},
+          {"artifact": "artifacts/semantic-review-20261029/compiler-staging-pending.json", "load_status": "ready", "nodes": 150, "links": 0, "pending_conflicts_in_document": 1, "pending_exposed_in_graph_meta": false, "pending_exposed_in_word_detail": false}
+        ],
+        "artifact_locations": [
+          {"path": "artifacts/semantic-review-20261029/compiler-staging-hash-final.json", "start_line": 114175, "end_line": 114177},
+          {"path": "artifacts/semantic-review-20261029/compiler-staging-hash-final.json", "start_line": 115855, "end_line": 115856}
+        ]
+      },
+      "suggested_correction": "把纯结构校验与生产发布许可分开：保留 validate_review 对 staging 的检查用途，在生产 load_review 入口要求显式最终发布/决策记录及零 pending；不能仅由文件名含 final、success=true 或 production_validate_review=passed 推断发布许可。拒绝仍为 staging 且没有明确发布决定的文档，并添加现有两个 staging 文档对应的隔离回归测试。若保留非生产预览，必须与 ready 明确区分并显式呈现待决状态。"
+    }
+  ],
+  "checked_properties_without_additional_blocker": [
+    {
+      "property": "不自动生成或接受关系",
+      "locations": ["scripts/compile_semantic_review.py:428-431", "scripts/compile_semantic_review.py:562-605", "backend/semantic_review.py:123-146", "backend/semantic_review.py:203-207"],
+      "result": "原 relation_candidates 仅进入审计；无 decisions 编译零边，即使 proposal 自称 accepted 也不升级。accepted 边要求显式 cross_review 接受理由与不同 proposed_by/reviewer；非 duplicate_entry 要求有效双端 sense 与非目录证据。真实服务仅显示 accepted。"
+    },
+    {
+      "property": "source ID 与精确冻结片段分别计数、绑定",
+      "locations": ["scripts/compile_semantic_review.py:167-239", "scripts/compile_semantic_review.py:242-302", "scripts/compile_semantic_review.py:528-556"],
+      "result": "片段ID绑定 source ID、区间、正文hash与片段hash；候选先与冻结原帖的精确切片和元数据逐项验证。存在不等片段且无法唯一选择时拒绝；同词主包的唯一候选偏好是明确实现，不等于把 source ID 当片段ID。实测832唯一source与840片段ID分开，8个source包含多片段。"
+    },
+    {
+      "property": "目录证据精确匹配且原始目录未被编译器改写",
+      "locations": ["scripts/compile_semantic_review.py:315-336", "scripts/compile_semantic_review.py:570-571", "scripts/compile_semantic_review.py:707-710", "backend/semantic_review.py:93-98"],
+      "result": "冻结及 live catalog 由固定原始字节sha256检查；packet 原定义必须相等；catalog evidence 直接复制原目录，不采用 proposed corrections；后端逐 quoted_field 检查原值。"
+    },
+    {
+      "property": "编译内核保留冲突且禁止待决状态生成 accepted 边",
+      "locations": ["scripts/compile_semantic_review.py:497-525", "scripts/compile_semantic_review.py:536-561", "scripts/compile_semantic_review.py:604-616"],
+      "result": "不同判断/理由/义项/片段进入完整冲突审计；默认拒绝，preserve_pending 隔离全部变体且全局禁止 accepted。resolution 只能选现有hash绑定变体并保留所有替代记录。服务端发布门槛缺失另列CCB-02。"
+    },
+    {
+      "property": "缺失、无效、演示模式失败关闭及保留孤立节点",
+      "locations": ["backend/semantic_review.py:162-171", "backend/semantic_review.py:186-207", "tests/test_semantic_review.py:61-149"],
+      "result": "现有无生产文件时实测 unavailable、150节点、0边；demo 指向真实staging仍150节点0边且不展开真实研读。无效hash/JSON及非accepted关系由隔离测试覆盖。节点按整个catalog枚举，不删孤立或零计数节点。"
+    },
+    {
+      "property": "编译输出仅 staging，无隐式生产写入",
+      "locations": ["scripts/compile_semantic_review.py:625-660", "scripts/compile_semantic_review.py:679-684", "scripts/compile_semantic_review.py:711-716"],
+      "result": "CLI输出限定指定artifact目录及compiler-*.json，拒绝生产目录、符号链接、输入冲突与默认覆盖；当前审查未调用真实 save_output。"
+    }
+  ],
+  "verification": {
+    "isolated_tests": {
+      "command": ".\\.venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_semantic_review.py tests/test_compile_semantic_review.py",
+      "environment": {"PYTHONDONTWRITEBYTECODE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "passed": 84,
+      "subtests_passed": 29,
+      "exit_code": 0,
+      "note": "当前测试没有覆盖已审定替代稿的CLI入口或生产装载的最终发布门槛。"
+    },
+    "existing_staging_provenance": {
+      "artifact": "artifacts/semantic-review-20261029/compiler-staging-hash-final.json",
+      "validation_report": "artifacts/semantic-review-20261029/compiler-validation-hash-final.json",
+      "sha256": "262951d790d6efb32aa66f04c0f3a6b149bcd484669e247da72fe8dec55d8a96",
+      "bytes": 6406674,
+      "output_digest_and_size_match_report": true,
+      "embedded_input_hashes_equal_report": true,
+      "compiler_and_backend_hashes_match_current_reviewed_sources": true,
+      "relations": 0,
+      "pending_reading_conflicts": 0,
+      "resolved_reading_conflicts": 1,
+      "is_final_release_authority": false
+    },
+    "derived_word_audit": {
+      "artifact": "artifacts/semantic-review-20261029/parent-word-adjudication-v1.json",
+      "change_count": 28,
+      "all_four_input_hashes_match": true,
+      "all_two_output_hashes_match": true,
+      "derived_definition_counts": [75, 15],
+      "original_A_hash_unchanged": true,
+      "original_121_135_hash_unchanged": true
+    },
+    "in_memory_derived_compilation": {
+      "load_frozen_archive_reverified": true,
+      "physical_posts_streamed": 68964,
+      "candidate_sources_verified": 832,
+      "original_body_hashes_slices_metadata_verified": true,
+      "definitions": 150,
+      "expanded_reading_instances": 937,
+      "compiled_reading_instances": 936,
+      "base_definition_context_pairs_read": 884,
+      "additional_definition_context_pairs_read": 52,
+      "unique_read_source_ids": 832,
+      "unique_read_excerpt_ids": 840,
+      "source_ids_with_multiple_excerpt_intervals": 8,
+      "pending_source_conflicts": 0,
+      "resolved_source_conflicts": 1,
+      "candidate_proposals": 23,
+      "compiled_relations": 0,
+      "decision_authority_supplied": false,
+      "production_validate_review": "passed",
+      "files_written": false
+    },
+    "owned_background_jobs": [
+      {"id": "pwsh-b726004feb804b03", "purpose": "existing isolated tests", "status": "completed", "exit_code": 0, "output_collected": true},
+      {"id": "pwsh-e4a15ffe8c6a4c63", "purpose": "read-only frozen archive verification and derived core compilation", "status": "completed", "exit_code": 0, "output_collected": true}
+    ]
+  },
+  "authorized_follow_up": {
+    "authorization": "父代理确认两项blocker后明确授权仅修改backend/semantic_review.py、tests/test_semantic_review.py与本报告；编译器入口交另一代理修复。",
+    "resolved_finding": "CCB-02",
+    "modified_sources": [
+      {"path": "backend/semantic_review.py", "sha256": "41d17fc9fd65fcacd8fad1a1617df80bc005dad14134b599b4bc6ec015b1f56c", "release_gate_lines": [163, 194], "load_gate_lines": [197, 211]},
+      {"path": "tests/test_semantic_review.py", "sha256": "95e09f92fb33049ce99ca39d0a43ba785d80e909603a3cc16147ee8ec82aadb2", "new_test_lines": [158, 258]}
+    ],
+    "publication_contract": {
+      "publication": {
+        "status": "published",
+        "reviewer_kind": "ai_semantic_reading",
+        "decision_by": "nonblank string",
+        "published_at": "valid ISO calendar date-time with explicit UTC offset; Z or +/-HH:MM; optional seconds and fractional seconds",
+        "source_staging_sha256": "64 lowercase hexadecimal characters",
+        "semantic_accuracy_measured": false
+      },
+      "compiler_audit": {
+        "staging_only": false,
+        "decision_authority_supplied": true,
+        "reading_conflicts_pending": [],
+        "original_decision_document": {"relations": "explicit list; empty list is a valid decision to publish no relations"}
+      },
+      "strict_booleans": true,
+      "no_filename_inference": true,
+      "source_staging_hash_authentication": "format is checked here; promotion must actually bind it to the source staging bytes, not a claimed authenticity guarantee"
+    },
+    "implementation": "validate_review仍只做结构一致性检查且供编译器验证staging；load_review在结构通过后独立调用validate_publication。未发布或门槛不满足返回None/status=invalid及明确的未发布诊断，图谱仍保留全catalog节点但0边、literal_posts=None且不展开研读。",
+    "postfix_existing_artifact_checks": [
+      {"path": "artifacts/semantic-review-20261029/compiler-staging-hash-final.json", "load_status": "invalid", "loaded_document": false, "nodes": 150, "links": 0, "all_literal_counts_unknown": true, "all_reviews_withheld": true},
+      {"path": "artifacts/semantic-review-20261029/compiler-staging-pending.json", "load_status": "invalid", "loaded_document": false, "nodes": 150, "links": 0, "all_literal_counts_unknown": true, "all_reviews_withheld": true}
+    ],
+    "regression_tests": {
+      "command": ".\\.venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_semantic_review.py tests/test_compile_semantic_review.py",
+      "environment": {"PYTHONDONTWRITEBYTECODE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "passed": 132,
+      "subtests_passed": 29,
+      "exit_code": 0,
+      "coverage": "显式合法发布ready、显式零边、带offset/Z/小数秒时间、40种未发布或畸形契约变体失败关闭、禁止按final文件名授权、缓存后重新检查、全部非final变体demo不暴露；现有编译器staging结构校验测试保持通过。",
+      "job_id": "pwsh-4c36a81d9c794a4f",
+      "output_collected": true
+    },
+    "production_review_exists_after_fix": false,
+    "scope_preserved": "没有写生产资料、服务、数据库、依赖、collector或任何词条稿；没有修改编译器。"
+  },
+  "limits": [
+    "没有评估中文词义、提出/接受关系的语义正确性或准确率。",
+    "cross_review 字段仅检查显式记录和不同身份字符串，不证明实际独立评审或人类专家资格。",
+    "外部证据未联网重新抓取；检查的是编译接口、已有来源材料绑定与失败响应/摘要拒绝规则。",
+    "尚无父代理最终关系决策文件供本次审查编译；真实输入内存编译故意不提供 decisions，零边是预期而不是最终图谱结论。",
+    "初始独立审查阶段只新增本报告；随后按父代理明确追加授权修改了两个指定后端/测试源码，详见authorized_follow_up。未修改任何生产资料或词条稿，也未运行服务、前端、collector、数据库操作或依赖安装。",
+    "结论绑定本报告列出的源码hash；父代理后续修改需要针对性复核，不自动视为已通过。"
+  ]
+}

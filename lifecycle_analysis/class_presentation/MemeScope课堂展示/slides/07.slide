@@ -1,0 +1,38 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 10 }}>典型案例：每类两个词条</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 22 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 22, height: '420px' }}>
+      <Box style={{ width: '740px', height: '420px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 8, flexDirection: 'column', justifyContent: 'center' }}>
+        <Image src="assets/typical_cases.png" style={{ width: '100%', height: '400px', objectFit: 'contain' }} />
+      </Box>
+      <Box style={{ flex: 1, height: '420px', flexDirection: 'column', gap: 10 }}>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>A · 唐／唐人</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>2026-04 达峰，峰后仍维持较高水平，年末回升。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>A · 破防</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>2026-02 达峰，多次起伏但整体高于 B 类。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#3D7BD9' }}>B · 牛来</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>平时接近 0，2026-08 单峰突起后迅速回落。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#3D7BD9' }}>B · 帕鲁</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>2026-07 单峰，前后月份水平很低。</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 508, width: '100%', height: '56px', background: '#E8EFF8', borderRadius: 8, padding: '11px 20px' }}>
+      <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>个案只用于理解簇的形状，不能替代统计结论；峰值月本身对采样口径敏感。</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>07 / 12</Text>
+    </Box>
+  </Box>
+</Slide>

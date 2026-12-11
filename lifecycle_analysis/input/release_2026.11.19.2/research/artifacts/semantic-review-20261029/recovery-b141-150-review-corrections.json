@@ -1,0 +1,199 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "review_scope": "可选父稿m136–m140一致性检查，仅另记建议，未改父稿",
+  "definition_ids": [
+    "m136",
+    "m137",
+    "m138",
+    "m139",
+    "m140"
+  ],
+  "actual_primary_context_instances_reread": 25,
+  "actual_packet_line_ranges_read": [
+    [
+      1,
+      140
+    ],
+    [
+      141,
+      279
+    ],
+    [
+      280,
+      418
+    ],
+    [
+      419,
+      544
+    ],
+    [
+      545,
+      612
+    ]
+  ],
+  "parent_file": "artifacts/semantic-review-20261029/parent-b136-150-part1.json",
+  "parent_sha256": "d432db35e11dcb7779eb520fc0ea4ac08f760a73ed91964bf4c2d1cbb1498708",
+  "source_hashes": {
+    "artifacts/semantic-review-20261029/packet-m136-m150.json": "baa00c8424f9ec0e5fe4ca7da900f24840ddd2e4571aeb8ff3cc202e2e4c7f48",
+    "artifacts/semantic-review-20261029/parent-b136-150-part1.json": "d432db35e11dcb7779eb520fc0ea4ac08f760a73ed91964bf4c2d1cbb1498708",
+    "artifacts/semantic-review-20261029/recovery-b141-150.json": "57c27129c7601bf02108b289b36965656e77bdcbc500b809120465c32c3dca92"
+  },
+  "structural_checks": {
+    "definition_ids_exact": true,
+    "all_25_candidate_ids_and_order_match": true,
+    "all_reading_enums_valid": true,
+    "all_sense_keys_resolve_within_definition": true,
+    "frozen_body_hashes_match_for_23_full_bodies": true,
+    "no_source_omission_or_unexpected_candidate": true
+  },
+  "review_corrections": [
+    {
+      "finding_id": "m137-username-not-literal-question",
+      "definition_id": "m137",
+      "source_id": "5250064595551222",
+      "severity": "high",
+      "field": "evidence_reviews.reading",
+      "current": "本义",
+      "proposal": "不足以判断",
+      "reason": "全部冻结文字由转发用户名链组成；那咋了只在@就说_那咋了内，并未在本帖承担字面反问。本义标签会把机械用户名命中误算为普通用义。父稿自己的理由已指出不是本帖发出的反问。supports_sense_keys原本为空，可保留。",
+      "parent_lines": [
+        27,
+        27
+      ],
+      "packet_excerpt_line": 199,
+      "status": "proposed_for_parent_review_not_applied",
+      "original_parent_evidence": {
+        "source_id": "5250064595551222",
+        "reading": "本义",
+        "reason": "只在@就说_那咋了的用户名中出现，不是本帖发出的反问。",
+        "supports_sense_keys": []
+      },
+      "source_binding": {
+        "source_id": "5250064595551222",
+        "url": "https://m.weibo.cn/detail/5250064595551222",
+        "published_at": "2025-12-31T15:53:00+00:00",
+        "published_date_shanghai": "2025-12-31",
+        "published_precision": "minute",
+        "frozen_body_sha256": "d1378b5087ab95d6b54d4b5cb4db8df7a4047ec4e6bbc2833764d899f4458a12",
+        "frozen_body_chars": 554,
+        "excerpt_start": 0,
+        "excerpt_end": 554,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt_sha256": "d1378b5087ab95d6b54d4b5cb4db8df7a4047ec4e6bbc2833764d899f4458a12",
+        "excerpt": "//@_零浛暖秋://@_零浛暖秋://@梓青梅玖_://@麻酱鑫猫_://@就说_那咋了://@呓颖的笨蛋小颖酱_://@檐下戏聆風_://@今天冰岛下雪了吗x://@小雨天思绪x://@初见你叫初礼-://@铭哼如鞠JJY://@梓眠鱼酱://@锈蚀礼拜堂_sanlam://@寄瑜与海_://@Yutian_下渝天://@夏之吻_://@夏之吻_://@Fantasy-许衍://@殷殷不姓张7://@kiku与祎://@今天冰岛下雪了吗x://@一纸嘉約_Allen://@怜祎天真://@萌宅泪痣時://@萌宅泪痣時://@萌宅泪痣時://@芝士生煎包Tz_求被翊然翻牌版://@芝士生煎包Tz_求被翊然翻牌版://@芝士生煎包Tz_求被翊然翻牌版://@樱愢霖://@嗦1口小鞠://@樱愢霖://@唯祎是青山_://@银杏树丨与你祎起_://@水原珉兔://@脆脆鯊大王://@淇岛千花://@九序聆渝杓://@ID甜祎咪宅_://@你的极光悖论://@春华秋实_霜花版://@俊俊爱喝咖啡://@悸祎姩_想见祎版://@周呓瑾-求被翻牌版1://@恋绒祎栀://@周呓瑾-求被翻牌版1://@栀栀眠羊ovo://@穎鑫絻丞://@初见你青祎曙光://@比你狂唄://@弗荚一等萌:Repost"
+      }
+    },
+    {
+      "finding_id": "m137-phrase-list-not-dismissal-evidence",
+      "definition_id": "m137",
+      "source_id": "5227028635717958",
+      "severity": "medium",
+      "field": "evidence_reviews.supports_sense_keys",
+      "current": [
+        "dismissal"
+      ],
+      "proposal": [],
+      "reason": "家长只列口头禅那咋了，没有交代被回应质疑或不在乎的具体言语行为。保留引用讨论及梗出现的证明，但不把该行计为弱化质疑/维护立场这一义项的直接支持。另有明确无所谓释义和应援反问可支持dismissal，不影响总状态。",
+      "parent_lines": [
+        26,
+        26
+      ],
+      "packet_excerpt_line": 181,
+      "status": "proposed_for_parent_review_not_applied",
+      "original_parent_evidence": {
+        "source_id": "5227028635717958",
+        "reading": "引用讨论",
+        "reason": "家长列小学生口头禅那咋了，但没有具体被回应的质疑；证明被当口头禅讨论。",
+        "supports_sense_keys": [
+          "dismissal"
+        ]
+      },
+      "source_binding": {
+        "source_id": "5227028635717958",
+        "url": "https://m.weibo.cn/detail/5227028635717958",
+        "published_at": "2025-10-29T02:16:00+00:00",
+        "published_date_shanghai": "2025-10-29",
+        "published_precision": "minute",
+        "frozen_body_sha256": "72c274a7d26c597751a9e769bc8dded7e5b2df95a546dfc748e47483283362ac",
+        "frozen_body_chars": 854,
+        "excerpt_start": 0,
+        "excerpt_end": 600,
+        "excerpt_is_full_frozen_body": false,
+        "excerpt_sha256": "db1d5a91fd7fb1cfc89783eeccb24cc1fec9336ce935e79b275f860dd0b39113",
+        "excerpt": "#一起家庭教育##生活的模样##母婴育儿# 一直觉得小学生界是个神奇的圈子，一旦孩子开始玩什么新梗，你就会迅速发现不同学校的同事家孩子、不同城市的亲戚家孩子、甚至千里之外的网友家孩子都在玩这个梗，传播速度犹如电流穿过电线，噼里啪啦一夜之间就传遍大江南北。总让我疑惑：这些梗都是谁创造的？竟能如此精准投放！来细数数小圆子最近爱玩的梗：在挖掘机里腌萝卜，咿呀咿呀呦～菲菲公主的45码大脚～“刀马～刀马～”魔性舞蹈口头禅“那咋了～”（听得想让人爆火）每个班里都有一个爱表现爱告状的同学，取名strong哥（死装谐音）小众歌曲《please别离去》歌手安竹（不知道什么网络歌手，最近天天哼这个歌，别说还挺好听）猪妞小课堂开课啦～猪妞小课堂，让孩子弯道超车～～（还要捏着着夹子音）你家小孩哥/姐最近在玩什么有趣的梗呢？【对孩子玩梗的处理态度】，我的核心是“尊重天性不纵容，正确引导不打压”，在快乐健康的前提下平衡好包容与规范。1️⃣先观察，不急于制止：先了解孩子玩的是什么梗（是否有低俗、暴力内容），若只是 harmless 的趣味梗（可爱段子、动画台词），可顺其自然，毕竟玩梗也是孩子社交、表达快乐的一种方式，过度干预也会扼杀孩子天性。2️⃣再筛选，划清“底线”：若发现梗包含不礼貌用语、负面价值观（嘲笑他人、传递焦虑等），就会明确告诉孩子“这个梗会让别人不舒服，我们可以换更友好的方式交流”，用具体例子帮他"
+      }
+    },
+    {
+      "finding_id": "m136-phrase-list-not-specific-reaction",
+      "definition_id": "m136",
+      "source_id": "5227740716074914",
+      "severity": "medium",
+      "field": "evidence_reviews.supports_sense_keys",
+      "current": [
+        "reaction"
+      ],
+      "proposal": [],
+      "reason": "教师把666并列在一组热梗清单中，证明表达被提及，不展示用于叫好、应和、赞叹或事件反应。建议保留引用讨论但去掉具体reaction支持键；这与本段m147对同一清单例的保守处理一致。其他互动模板和团播用例继续支持该义，不影响总状态。",
+      "parent_lines": [
+        12,
+        12
+      ],
+      "packet_excerpt_line": 42,
+      "status": "proposed_for_parent_review_not_applied",
+      "original_parent_evidence": {
+        "source_id": "5227740716074914",
+        "reading": "引用讨论",
+        "reason": "教师讨论孩子口头热梗并把666列入清单；支持作为套语被提及，不展示具体一次赞美。",
+        "supports_sense_keys": [
+          "reaction"
+        ]
+      },
+      "source_binding": {
+        "source_id": "5227740716074914",
+        "url": "https://m.weibo.cn/detail/5227740716074914",
+        "published_at": "2025-10-31T01:26:00+00:00",
+        "published_date_shanghai": "2025-10-31",
+        "published_precision": "minute",
+        "frozen_body_sha256": "456ded385d75fc4cc521df8bc385cd02309eea3569fa56ce4c14567a643db5b1",
+        "frozen_body_chars": 187,
+        "excerpt_start": 0,
+        "excerpt_end": 187,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt_sha256": "456ded385d75fc4cc521df8bc385cd02309eea3569fa56ce4c14567a643db5b1",
+        "excerpt": "三年级的孩子没完成我布置的作业，却跟我说:“老师，我记忆很拉的。”网络热梗，小朋友都喜欢，这是一种社交认同，也是孩子们模仿天性的驱使。说，可以。但是说多了的话，会让你语言变得空洞无力。紧跟潮流的同时，不要忘了精准的表达和描述，这是中文的情感和力量。下课后，我记下了他的网络热梗:芭比Q了。YYDS。666。绝绝子。包的，包的。尊嘟假嘟。我嘞个都豆。我真的会谢。我一整个爱住。"
+      }
+    }
+  ],
+  "cross_batch_counts": {
+    "parent_primary_context_instances": 25,
+    "parent_primary_unique_source_ids": 25,
+    "parent_full_frozen_body_instances": 23,
+    "parent_excerpt_only_instances": 2,
+    "recovery_primary_context_instances": 60,
+    "m136_m150_primary_context_instances": 85,
+    "m136_m150_primary_unique_source_ids": 84,
+    "cross_parent_recovery_duplicate_source_ids": [
+      "5227740716074914"
+    ],
+    "supplementary_unique_source_ids": 4,
+    "supplementary_overlap_all_primary_source_ids": [],
+    "m136_m150_with_four_supplementary_unique_source_ids": 88
+  },
+  "retained_judgments": [
+    "m136数值天数与反应套语分开，未核很多人反感比例，合理。",
+    "m137应援反问及词表解释可支持dismissal；性别概括按引述而非群体事实处理，合理。",
+    "m138仅一条自称粗俗夸张句可支持狭义表现性宣言，但不证焦双喜/影片/2006源流；父稿已留边界。",
+    "m139六例是刘耀文/任嘉伦普通技能推广，catalog_only不否定普通用例存在；不加蔡徐坤或鸡你太美关系，合理。",
+    "m140贬评、反对标签和喜爱虚构高冷人设有区分；未见视频的班上strong哥保留不足，合理。"
+  ],
+  "counting_notes": [
+    "本轮可选复核25实例与主任务60实例分开记录，不回写主任务60+4的分母。",
+    "m136和m147共享教师热梗清单source_id，合并15词为85主包实例但84唯一源；四补例均新，合计88，不是89。",
+    "这只是m136–m150范围计数，其他此前批次还有共享来源（例如m144与m108六例），全项目仍须去重。",
+    "独立source_id不等于独立作者证词、有效义项证据或代表性抽样；三建议不用于计算准确率。",
+    "中优先建议是保守区分提及和具体语义的证据强度，不否认这些词可承担该义；最终采纳由父agent另行决定。"
+  ],
+  "parent_modified": false,
+  "production_modified": false,
+  "external_search_or_media_access": false
+}

@@ -1,0 +1,2157 @@
+{
+  "reviewer_kind": "ai_semantic_cross_review",
+  "status": "completed_suggestions_only",
+  "not_applied": true,
+  "review_date_shanghai": "2026-10-29",
+  "review_scope": {
+    "fully_reviewed_definition_ids": [
+      "m071",
+      "m072",
+      "m073",
+      "m074",
+      "m075"
+    ],
+    "targeted_additional_definition_id": "m012",
+    "targeted_source_id": "5357690763346627",
+    "no_source_search_or_external_fetch": true,
+    "no_media_viewed": true,
+    "edge_review_count": 0,
+    "edge_review_deferred_until_complete_view": true
+  },
+  "reading_manifest": {
+    "original_a_entry_ranges": [
+      [
+        6101,
+        6556
+      ]
+    ],
+    "original_a_metadata_ranges": [
+      [
+        1,
+        106
+      ]
+    ],
+    "a_m012_targeted_ranges": [
+      [
+        1134,
+        1163
+      ],
+      [
+        1205,
+        1223
+      ]
+    ],
+    "base_packet_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+    "base_packet_read_ranges": [
+      [
+        1410,
+        1550
+      ],
+      [
+        1551,
+        1693
+      ],
+      [
+        1694,
+        1832
+      ],
+      [
+        1833,
+        1971
+      ],
+      [
+        1972,
+        2111
+      ]
+    ],
+    "additional_reads": [
+      {
+        "file": "artifacts/semantic-review-20261029/a-context-reading.md",
+        "ranges": [
+          [
+            79,
+            84
+          ],
+          [
+            353,
+            358
+          ]
+        ],
+        "purpose": "两个已保存重绑正文，分别30/96字；各含邻接非目标尾片，未算完整额外候选"
+      },
+      {
+        "file": "artifacts/semantic-review-20261029/packet-m001-m015.json",
+        "ranges": [
+          [
+            548,
+            565
+          ]
+        ],
+        "purpose": "同一30字原包及哈希，不新增唯一源"
+      },
+      {
+        "file": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+        "ranges": [
+          [
+            365,
+            382
+          ]
+        ],
+        "purpose": "同一96字原包及哈希，不新增唯一源"
+      },
+      {
+        "file": "artifacts/semantic-review-20261029/parent-extra-reading.md",
+        "ranges": [
+          [
+            239,
+            246
+          ]
+        ],
+        "purpose": "m073既有补例完整93字"
+      },
+      {
+        "file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+        "ranges": [
+          [
+            760,
+            780
+          ]
+        ],
+        "purpose": "同一93字原记录与哈希，不新增唯一源"
+      },
+      {
+        "file": "artifacts/semantic-review-20261029/REVIEW_PROTOCOL.md",
+        "ranges": [
+          [
+            1,
+            53
+          ]
+        ],
+        "purpose": "本轮协议实际读取53行，含更新的关系类型但未据此审23边"
+      }
+    ],
+    "base_context_instances_actually_cross_read": 30,
+    "additional_existing_contexts_actually_cross_read": 3,
+    "unique_target_source_ids_this_audit": 33,
+    "target_context_display_read_instances_including_three_repeat_views": 36,
+    "unique_full_frozen_body_count": 28,
+    "unique_excerpt_only_count": 5,
+    "primary_full_frozen_body_count": 25,
+    "primary_excerpt_only_count": 5,
+    "a_evidence_records_cross_checked": 33,
+    "incidental_neighbor_source_fragments_excluded": 2,
+    "partial_m012_other_record_and_m013_summary_seen_not_cross_checked": true,
+    "not_project_new_sources": true
+  },
+  "method_notes": [
+    "已读A元数据：其本义明示包含常规义、专名、用户名和跨词字串；本报告不将命名差异误报为全局标注错误，而另列occurrence_kind及空/限定义项支持。",
+    "五词的所有summary、senses、boundary_notes、proposed_corrections及32条evidence_reviews均读；另独立核m012第七条，合计33个逐源判断。",
+    "m073两段外部词典摘录只在A保存字段中读取；本次没有重新fetch，不声称独立核验外页或最初来源。",
+    "保留正文大小写、酥服、米且等原字符；不能通过修字或擅加词界制造支持。",
+    "这是另一AI对固定材料的交叉核查，不是独立人类审查、双盲研究或测得准确率。变化建议数、同意数均不构成准确率分母分子。"
+  ],
+  "headline_conclusions": [
+    {
+      "id": "m071",
+      "current": "saved_context_support",
+      "recommended": "saved_context_support",
+      "condition": "仅在network义项同步缩为可见责怪/揶揄称呼后保留，不认证坑人、偷袭或佩服。"
+    },
+    {
+      "id": "m072",
+      "current": "saved_context_support",
+      "recommended": "saved_context_support",
+      "condition": "靠感叹及负面反应形式窄支持，亲属/妈妈替换未证；建议死冯冯单例降不足。"
+    },
+    {
+      "id": "m073",
+      "current": "unresolved",
+      "recommended": "unresolved",
+      "condition": "本地七例均无独立失败义。A保存的词典摘录与本地支持分开；本次未访问或重新验证外页。"
+    },
+    {
+      "id": "m074",
+      "current": "saved_context_support",
+      "recommended": "unresolved",
+      "condition": "词界未决且无其他正例；catalog_only可描述原表来源层，但关键歧义仍在，故优先unresolved。"
+    },
+    {
+      "id": "m075",
+      "current": "unresolved",
+      "recommended": "unresolved",
+      "condition": "不因钱义没有被这组支持而宣称全网不存在；昵称/账户层分离。"
+    },
+    {
+      "id": "m012",
+      "current": "saved_context_support",
+      "recommended": "saved_context_support",
+      "condition": "只确认额外96字引文中的近音自贬用法，不重审其余六条，不等于认证年龄、性行为、起源或全网络义。"
+    }
+  ],
+  "proposed_changes": [
+    {
+      "change_id": "C01",
+      "definition_id": "m071",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "current_value": {
+        "key": "network",
+        "meaning": "出其不意、坑人或不按常理行事者",
+        "usage_function": "责怪、玩笑或佩服"
+      },
+      "proposed_value": {
+        "key": "network",
+        "meaning": "你个老六可作带责怪色彩的网络称呼；被称呼者的具体行为不明。",
+        "usage_function": "可见情绪化称呼/揶揄功能，不能从本例认定坑人、偷袭、出其不意或佩服。"
+      },
+      "reason": "唯一正向例只有称呼与表情，原义项里的行为属性和佩服未获得对应场景支持。",
+      "source_ids": [
+        "5227896286742863"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C02",
+      "definition_id": "m071",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "proposed_corrections",
+        0
+      ],
+      "current_value": {
+        "field": "current_meaning",
+        "proposal": "补调侃坑人/出其不意者，保留排行和名次义区分。",
+        "reason": "本组明确第六男主与金铲铲排名读法。"
+      },
+      "proposed_value": {
+        "field": "current_meaning",
+        "proposal": "补可见的责怪/揶揄称呼功能，与排行和名次义区分；坑人、出其不意和偷袭属性保留待核。",
+        "reason": "你个老六一例不交代实际行为；另外三例是游戏名次或第六男主，不能反向给称呼例补行为。"
+      },
+      "reason": "使修订建议与A自己的具体行为不明边界一致。",
+      "source_ids": [
+        "5227896286742863",
+        "5261286755798021",
+        "5315633412573445",
+        "5358057740834254"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C03",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "current_value": {
+        "key": "family",
+        "meaning": "原表称妈妈的替称，部分生活语境可作亲人称呼",
+        "usage_function": "亲昵/感叹，精确指称待核"
+      },
+      "proposed_value": {
+        "key": "family",
+        "meaning": "原表声称妈妈的替称；本组收拾行李、支持或呼唤句未明确实际关系。",
+        "usage_function": "亲属替称待核，不能由帮忙收行李推断家人或母亲。"
+      },
+      "reason": "帮助收拾行李也可能涉及朋友、同住者等；此处不选任何具体身份。",
+      "source_ids": [
+        "5338094900347259",
+        "5315626698543423",
+        "5260787889209604"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C04",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "senses",
+        2
+      ],
+      "current_value": {
+        "key": "network",
+        "meaning": "以冯冯/老冯代亲属称谓参与辱骂或感叹",
+        "usage_function": "攻击、情绪表达，替换机制待核"
+      },
+      "proposed_value": {
+        "key": "network",
+        "meaning": "冯冯进入我嘞个…的感叹形式或你…飞了的负面反应形式；具体指称及是否替换亲属称谓未决。",
+        "usage_function": "感叹、抱怨/咒骂；不确证亲属、妈妈替换或绕审核机制。"
+      },
+      "reason": "当前meaning直接断言代亲属，超出个别reason已经承认的指称不明。",
+      "source_ids": [
+        "5282673626976195",
+        "5358057607399972"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C05",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "reading"
+      ],
+      "current_value": "网络义",
+      "proposed_value": "不足以判断",
+      "reason": "九字只有死冯冯的负面线索，可能是骂具体昵称，也可能是非常规表达；不足独立判断亲属替称网络义。",
+      "source_ids": [
+        "5226522380338173"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C06",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "supports_sense_keys"
+      ],
+      "current_value": [
+        "network"
+      ],
+      "proposed_value": [],
+      "reason": "不把可辨的负面语气自动升级成已识别的词义/称谓替换。",
+      "source_ids": [
+        "5226522380338173"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C07",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        0,
+        "reason"
+      ],
+      "current_value": "陪伴之旅死冯冯是咒骂构式，是否精确母亲不明。",
+      "proposed_value": "陪伴之旅死冯冯只有负面/咒骂表面线索，冯冯的所指及是否为人名或替称不明；不独立支持亲属替换义。",
+      "reason": "原判断依靠咒骂构式跨到词义；改为保留歧义。",
+      "source_ids": [
+        "5226522380338173"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C08",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        1,
+        "reason"
+      ],
+      "current_value": "我好舒服啊冯冯可能呼人，也可能妈妈替称。",
+      "proposed_value": "原文是我好酥服啊冯冯；可以是在呼唤对象，也可能是套语，身份和妈妈替称均未明。",
+      "reason": "A把原文酥服静默规范化成舒服；作为引文应保留字面，且不补人际关系。",
+      "source_ids": [
+        "5260787889209604"
+      ],
+      "priority": "low",
+      "applied": false
+    },
+    {
+      "change_id": "C09",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        4,
+        "reason"
+      ],
+      "current_value": "老冯冯收拾行李像家人但未明确母亲，不能确定精确指称。",
+      "proposed_value": "我老冯冯给我收拾行李只说明帮忙收拾行李，未交代母亲、家人、朋友等具体关系。",
+      "reason": "去掉像家人的无证偏向，保留不足以判断标签。",
+      "source_ids": [
+        "5338094900347259"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C10",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        5,
+        "reason"
+      ],
+      "current_value": "噪声抱怨后你冯冯飞了，攻击亲属式表达，不认可其事实。",
+      "proposed_value": "噪声抱怨后你冯冯飞了是负面反应/咒骂式表达；可支持非常规表达功能，具体所指及是否亲属替换仍未明确，不当作真实伤害事实。",
+      "reason": "攻击语气不等于被攻击对象必为亲属。",
+      "source_ids": [
+        "5358057607399972"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C11",
+      "definition_id": "m072",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "reading_summary"
+      ],
+      "current_value": "冯冯可能是姓名/亲昵称呼，也在你冯冯飞了和死冯冯中嵌入攻击，老冯冯帮收行李有亲人读法。是否每次代妈妈、具体形近替字历史和避审因果仍不足。",
+      "proposed_value": "冯冯可能是姓名或称呼；我嘞个冯冯吗可见感叹功能，噪声抱怨中的你冯冯飞了可见负面反应。死冯冯短句所指未明；帮收行李不证明亲属关系。妈妈替称、形近替字历史和避审因果仍待核。",
+      "reason": "将摘要的亲人倾向与来源未明分开。",
+      "source_ids": [
+        "5226522380338173",
+        "5282673626976195",
+        "5338094900347259",
+        "5358057607399972"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C12",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reading"
+      ],
+      "current_value": "网络义",
+      "proposed_value": "不足以判断",
+      "reason": "成本价和低一点只能锁定报价话题，不能解释米且的分词/构字；完整冻结30字仍存在语义歧义。",
+      "source_ids": [
+        "5358057544486772"
+      ],
+      "priority": "high",
+      "applied": false
+    },
+    {
+      "change_id": "C13",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "supports_sense_keys"
+      ],
+      "current_value": [
+        "network"
+      ],
+      "proposed_value": [],
+      "reason": "不得通过忽略且、补标点、改字或假设截断来将独立米=钱认作已证。",
+      "source_ids": [
+        "5358057544486772"
+      ],
+      "priority": "high",
+      "applied": false
+    },
+    {
+      "change_id": "C14",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reason"
+      ],
+      "current_value": "跨读m004第六例：安卓游戏账号成本价低一点米且，成本价与低一点支持钱款/价位读法；尾部且字不影响最低限度释读，但非明确数字报价。",
+      "proposed_value": "跨读m004第六例的完整冻结30字有成本价低一点等价位线索，但尾部米且如何成词/切分未明；报价话题不足确认米独立表示钱或元。保留原字符，不删除且、不补标点或假定其他故事。",
+      "reason": "A称尾部且字不影响最低限度释读，恰好跳过了关键未决词界。",
+      "source_ids": [
+        "5358057544486772"
+      ],
+      "priority": "high",
+      "applied": false
+    },
+    {
+      "change_id": "C15",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "support_status"
+      ],
+      "current_value": "saved_context_support",
+      "proposed_value": "unresolved",
+      "reason": "六条基础候选不支持货币义，唯一额外例仍关键词界未决。按A元数据对unresolved的定义，应降级，而非维持saved_context_support。",
+      "source_ids": [
+        "5226062650541641",
+        "5250066261482551",
+        "5282680306141215",
+        "5315648670663089",
+        "5348895471174153",
+        "5358057825764545",
+        "5358057544486772"
+      ],
+      "priority": "high",
+      "applied": false
+    },
+    {
+      "change_id": "C16",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "reading_summary"
+      ],
+      "current_value": "米不仅大米，也有长度单位、姓名/地名构件。原包六例无钱义，但已在m004安卓账号售卖低一点米且中读到货币价位用法，可作有限跨包补证；直播避讳起源未核。",
+      "proposed_value": "基础候选见长度单位、食物名、姓名/地名构件、用户名及哈基米内部字串，没有独立米表示钱的明确用例。m004完整30字虽含成本价低一点，但尾部米且未能切分，不能作为货币义补证；直播避讳起源与年份亦未核。",
+      "reason": "移除已读到货币价位用法的肯定结论。",
+      "source_ids": [
+        "5226062650541641",
+        "5250066261482551",
+        "5282680306141215",
+        "5315648670663089",
+        "5348895471174153",
+        "5358057825764545",
+        "5358057544486772"
+      ],
+      "priority": "high",
+      "applied": false
+    },
+    {
+      "change_id": "C17",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "current_value": {
+        "key": "network",
+        "meaning": "钱、元或交易价位的非正式代称",
+        "usage_function": "报价、交易、消费说明"
+      },
+      "proposed_value": {
+        "key": "network",
+        "meaning": "原表声称钱、元或交易价位的非正式代称；现有已读证据未确认米作为独立词承担该义。",
+        "usage_function": "货币义待核，不能只凭同帖价格词或其他钱字推断。"
+      },
+      "reason": "把原表目标义与本次已获证义项区分。",
+      "source_ids": [
+        "5226062650541641",
+        "5250066261482551",
+        "5282680306141215",
+        "5315648670663089",
+        "5348895471174153",
+        "5358057825764545",
+        "5358057544486772"
+      ],
+      "priority": "high",
+      "applied": false
+    },
+    {
+      "change_id": "C18",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "proposed_corrections",
+        1,
+        "reason"
+      ],
+      "current_value": "仅报价使用不足证明首次创制动机。",
+      "proposed_value": "现有成本价线索尚不足确认独立米=钱，更不能证明直播避讳的首次动机、唯一成因或2022形成时间。",
+      "reason": "原理由仅报价使用暗含货币义已成立，应同步撤回前提。",
+      "source_ids": [
+        "5358057544486772"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C19",
+      "definition_id": "m074",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "proposed_corrections",
+        0,
+        "proposal"
+      ],
+      "current_value": "补长度单位及专名等高频常规读法。",
+      "proposed_value": "补本样本出现的长度单位、食物名及专名构件等常规/词内读法；不由六条机械样本认定各义高频。",
+      "reason": "高频不是这组非代表性样本可以验证的义项频率。",
+      "source_ids": [
+        "5226062650541641",
+        "5282680306141215",
+        "5348895471174153",
+        "5358057825764545"
+      ],
+      "priority": "low",
+      "applied": false
+    },
+    {
+      "change_id": "C20",
+      "definition_id": "m075",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "senses",
+        1
+      ],
+      "current_value": {
+        "key": "nickname",
+        "meaning": "小馒头等作为萌称或账户名称",
+        "usage_function": "亲昵称呼，具体对象依上下文"
+      },
+      "proposed_value": {
+        "key": "nickname",
+        "meaning": "本包明确见含馒头的账户标识；小馒头短句所指不明，萌称解释待核。",
+        "usage_function": "账户命名/标识与真实亲昵称呼分开；不能从用户名断定食品、钱款、身体部位或对象身份。"
+      },
+      "reason": "三条账号名能支持账户标识这一层，不足支持亲昵称呼功能；A原义项合并两者容易使同一key的支持范围虚增。",
+      "source_ids": [
+        "5250066257569123",
+        "5315657864579794",
+        "5358057834152563",
+        "5282681123246064"
+      ],
+      "priority": "medium",
+      "applied": false
+    },
+    {
+      "change_id": "C21",
+      "definition_id": "m012",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "reading_summary"
+      ],
+      "current_value": "出生的正常诞生义占这批大部；交易帖出生周是出+生周切分，另一短句我能出生无法凭字面判畜生替写。辱骂义保留待核，不把攻击语境自动等同。",
+      "proposed_value": "主包按既有判读主要是正常诞生义，出生周有出+生周切分可能，我能出生短句仍无法判畜生替写。另读m018完整转发引文差点又成出生了可支持近音自贬标签；不证明真实性行为、对象年龄、首创或平台避审。",
+      "reason": "现摘要辱骂义保留待核与新增补例已获局部自嘲支持易混读，应明确主包和补例、对人辱骂和自贬之别；本次未重审其余六条原文。",
+      "source_ids": [
+        "5357690763346627"
+      ],
+      "priority": "low",
+      "applied": false
+    },
+    {
+      "change_id": "C22",
+      "definition_id": "m012",
+      "original_file": "artifacts/semantic-review-20261029/review-a.json",
+      "field_path": [
+        "evidence_reviews",
+        6,
+        "reason"
+      ],
+      "current_value": "跨读m018第四例：想以性化方式看对象却看到宝宝牙而自责差点又成出生了，支持畜生近音自贬，不证明真实行为或年龄。",
+      "proposed_value": "跨读m018第四例完整96字：转发链中说话者先有321带枪出巡等性化措辞，看到宝宝牙后说我特么差点又成出生了。成出生在这里是自我负面标签，不是自然降生，可合理支持畜生近音自贬读法；不确认321的全部典故、对象实际年龄、真实行为或外层转发者认同。",
+      "reason": "保留A的窄义支持，同时将判断归于所引话语，不把转发外层作者、人物年龄或行为当事实。",
+      "source_ids": [
+        "5357690763346627"
+      ],
+      "priority": "low",
+      "applied": false
+    }
+  ],
+  "per_source_checks": [
+    {
+      "definition_id": "m071",
+      "source_id": "5227896286742863",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5227896286742863",
+        "reading": "网络义",
+        "reason": "你个老六配生气表情，指人揶揄，具体行为不明。",
+        "supports_sense_keys": [
+          "network"
+        ]
+      },
+      "occurrence_kind": "network_address",
+      "independent_reading": "网络义",
+      "decision": "narrow",
+      "reason": "你个老六和愤怒表情支持情绪化称呼；未说明被称者所做行为，不能扩充偷袭、坑人或佩服。",
+      "related_change_ids": [
+        "C01",
+        "C02"
+      ],
+      "source_binding": {
+        "source_id": "5227896286742863",
+        "url": "https://m.weibo.cn/detail/5227896286742863",
+        "published_at": "2025-10-31T11:44:00+00:00",
+        "published_date_shanghai": "2025-10-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "2262f754a74d36b5dcea94e7850a8fdd627b611d174170f4675133f224eadb00",
+        "frozen_body_chars": 36,
+        "excerpt_start": 0,
+        "excerpt_end": 36,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "(ꐦÒ‸Ó)你个老六  //@武香江_08:1029💜#陈奕恒 四永一#",
+        "matched_literal": "老六",
+        "matched_start": 8,
+        "matched_end": 10,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "2262f754a74d36b5dcea94e7850a8fdd627b611d174170f4675133f224eadb00"
+      }
+    },
+    {
+      "definition_id": "m071",
+      "source_id": "5261286755798021",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5261286755798021",
+        "reading": "本义",
+        "reason": "铲钻一99点与下一把老六，指棋类游戏第六名。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_ordinal",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "钻一99点与下一把老六使游戏名次读法合理，不是实际偷袭者。",
+      "related_change_ids": [
+        "C02"
+      ],
+      "source_binding": {
+        "source_id": "5261286755798021",
+        "url": "https://m.weibo.cn/detail/5261286755798021",
+        "published_at": "2026-01-31T15:06:00+00:00",
+        "published_date_shanghai": "2026-01-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "e3c1ee4b2dd345e06732931ce2a714f556ffd571857c25eb6a4e1510d90daa76",
+        "frozen_body_chars": 23,
+        "excerpt_start": 0,
+        "excerpt_end": 23,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "我要红温了 铲钻一卡99点 下一把就老六了 ​",
+        "matched_literal": "老六",
+        "matched_start": 18,
+        "matched_end": 20,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "e3c1ee4b2dd345e06732931ce2a714f556ffd571857c25eb6a4e1510d90daa76"
+      }
+    },
+    {
+      "definition_id": "m071",
+      "source_id": "5315633412573445",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5315633412573445",
+        "reading": "本义",
+        "reason": "前面几个男主与老六敖尹对照，第六角色。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_character_sequence",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "前面几个男主与老六敖尹指角色次序；帖中攻击情绪不改变目标序数读法，也不核实作品争议。",
+      "related_change_ids": [
+        "C02"
+      ],
+      "source_binding": {
+        "source_id": "5315633412573445",
+        "url": "https://m.weibo.cn/detail/5315633412573445",
+        "published_at": "2026-06-30T14:20:00+00:00",
+        "published_date_shanghai": "2026-06-30",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "a6378bc0406b199f72de2b2db027b1291c630b65d9ebbc4d52608838671862bc",
+        "frozen_body_chars": 162,
+        "excerpt_start": 0,
+        "excerpt_end": 162,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "叠纸给恋与深空出老六敖尹虐待前面几个男主爽死了，不是很多圈外说支持恋与新人抬正叠纸一定会给深空抬特别邂逅，到时候你们男主越来越明显被偷的元素，主线时长被新人占据，甚至到后面被遗忘占据人设被特别邂逅嘲笑，内部恨公开虐恋😊😊深空妹你的特别邂逅来了，接接接，当年玩恋与的苦我要你们都吃到，不是喜欢替老玩家接嘛。给大家接给所有乙游接",
+        "matched_literal": "老六",
+        "matched_start": 8,
+        "matched_end": 10,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "a6378bc0406b199f72de2b2db027b1291c630b65d9ebbc4d52608838671862bc"
+      }
+    },
+    {
+      "definition_id": "m071",
+      "source_id": "5348985726307919",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5348985726307919",
+        "reading": "本义",
+        "reason": "本来老六是转发用户名。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "仅@本来老六；按A声明的宽本义标签保留，空sense引用正确，不作排行或网络人格证据。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5348985726307919",
+        "url": "https://m.weibo.cn/detail/5348985726307919",
+        "published_at": "2026-09-30T15:10:00+00:00",
+        "published_date_shanghai": "2026-09-30",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "0638bd9f171f01ea673a7f0de5aea851178a720847273850b968f7f71147b680",
+        "frozen_body_chars": 65,
+        "excerpt_start": 0,
+        "excerpt_end": 65,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "//@很好看的秋天://@梁冬微博://@刘昕RUC://@东东枪:哈哈哈，太真了。//@轩辕三十一2代://@本来老六:转发微博",
+        "matched_literal": "老六",
+        "matched_start": 58,
+        "matched_end": 60,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "0638bd9f171f01ea673a7f0de5aea851178a720847273850b968f7f71147b680"
+      }
+    },
+    {
+      "definition_id": "m071",
+      "source_id": "5357648195354664",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5357648195354664",
+        "reading": "本义",
+        "reason": "周周清老六是用户名。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "仅@周周清老六；稳了的其他评论不能给用户名内老六补义。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5357648195354664",
+        "url": "https://m.weibo.cn/detail/5357648195354664",
+        "published_at": "2026-10-24T12:52:00+00:00",
+        "published_date_shanghai": "2026-10-24",
+        "published_precision": "minute",
+        "sample_source": "weibo-search/native FEEDS",
+        "frozen_body_sha256": "7a366b2aa6f2f031eea0d2404701369d325a01945a7615f7143c3fea0ae424d0",
+        "frozen_body_chars": 111,
+        "excerpt_start": 0,
+        "excerpt_end": 111,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "稳了//@我有病你有西药吗:稳了//@周周清老六:稳了//@严肃等待六级结果:稳了//@鹅鹅爱吃鹅:稳了//@萌宅绵绵酥:吻了//@叫什么关你猫事:稳了吻了//@春雨惊昼眠:闺蜜你听我说！//@南瓜不开花w:我靠这把稳了！",
+        "matched_literal": "老六",
+        "matched_start": 22,
+        "matched_end": 24,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "7a366b2aa6f2f031eea0d2404701369d325a01945a7615f7143c3fea0ae424d0"
+      }
+    },
+    {
+      "definition_id": "m071",
+      "source_id": "5358057740834254",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5358057740834254",
+        "reading": "本义",
+        "reason": "六七八九男主与下掉老六，明确序数称呼。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_character_sequence",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "六七八九个男主及下掉老六明确序数；不认证游戏运营和作者指控。",
+      "related_change_ids": [
+        "C02"
+      ],
+      "source_binding": {
+        "source_id": "5358057740834254",
+        "url": "https://m.weibo.cn/detail/5358057740834254",
+        "published_at": "2026-10-25T15:59:00+00:00",
+        "published_date_shanghai": "2026-10-25",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "0b3245b24f212deb4d82b3a287c19a091a1e4fe19e07b08b9ac422297f8d06f7",
+        "frozen_body_chars": 162,
+        "excerpt_start": 0,
+        "excerpt_end": 162,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "刷到骡子妈捷豹出来的ui，敬请期待也没删，一想到真的会有六七八九个男主，被恶心到起鸡皮疙瘩，虽然我知道自己是韭菜，但是明晃晃戳破伪装告诉我男主是商品这件事还是让我不寒而栗，叠纸下掉老六确实算挽回大部分玩家的正确方式了，未来也根本不会有多少新人入场，居然能想出靠不停上新男主的拉新举措来维持流水，太下作了这个公司真的是太下作了",
+        "matched_literal": "老六",
+        "matched_start": 90,
+        "matched_end": 92,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "0b3245b24f212deb4d82b3a287c19a091a1e4fe19e07b08b9ac422297f8d06f7"
+      }
+    },
+    {
+      "definition_id": "m072",
+      "source_id": "5226522380338173",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5226522380338173",
+        "reading": "网络义",
+        "reason": "陪伴之旅死冯冯是咒骂构式，是否精确母亲不明。",
+        "supports_sense_keys": [
+          "network"
+        ]
+      },
+      "occurrence_kind": "ambiguous_negative_address",
+      "independent_reading": "不足以判断",
+      "decision": "downgrade_evidence",
+      "reason": "死冯冯可能是咒骂，但九字无对象，不能独立识别词项替换网络义。",
+      "related_change_ids": [
+        "C05",
+        "C06",
+        "C07",
+        "C11"
+      ],
+      "source_binding": {
+        "source_id": "5226522380338173",
+        "url": "https://m.weibo.cn/detail/5226522380338173",
+        "published_at": "2025-10-27T16:45:00+00:00",
+        "published_date_shanghai": "2025-10-28",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "48edaee88aff6d8e303dd89d610fa7250398fdd8caed682a424c890fe3c8929f",
+        "frozen_body_chars": 9,
+        "excerpt_start": 0,
+        "excerpt_end": 9,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "陪伴之旅死冯冯 ​",
+        "matched_literal": "冯冯",
+        "matched_start": 5,
+        "matched_end": 7,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "48edaee88aff6d8e303dd89d610fa7250398fdd8caed682a424c890fe3c8929f"
+      }
+    },
+    {
+      "definition_id": "m072",
+      "source_id": "5260787889209604",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5260787889209604",
+        "reading": "不足以判断",
+        "reason": "我好舒服啊冯冯可能呼人，也可能妈妈替称。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "unresolved_address",
+      "independent_reading": "不足以判断",
+      "decision": "narrow",
+      "reason": "原文酥服应保持；呼唤者关系未知，原不足标签适当。",
+      "related_change_ids": [
+        "C03",
+        "C08"
+      ],
+      "source_binding": {
+        "source_id": "5260787889209604",
+        "url": "https://m.weibo.cn/detail/5260787889209604",
+        "published_at": "2026-01-30T06:03:00+00:00",
+        "published_date_shanghai": "2026-01-30",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "43b58852b02659c3df1c5add5f424d1b10347f9e4768d239aa07507154ba070d",
+        "frozen_body_chars": 7,
+        "excerpt_start": 0,
+        "excerpt_end": 7,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "我好酥服啊冯冯",
+        "matched_literal": "冯冯",
+        "matched_start": 5,
+        "matched_end": 7,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "43b58852b02659c3df1c5add5f424d1b10347f9e4768d239aa07507154ba070d"
+      }
+    },
+    {
+      "definition_id": "m072",
+      "source_id": "5282673626976195",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5282673626976195",
+        "reading": "网络义",
+        "reason": "我嘞个冯冯吗作惊叹框架，非足以认真人名。",
+        "supports_sense_keys": [
+          "network"
+        ]
+      },
+      "occurrence_kind": "exclamatory_slot",
+      "independent_reading": "网络义",
+      "decision": "narrow",
+      "reason": "我嘞个冯冯吗回应往年体育分数，可识别感叹位置，不证明替代妈妈或某个亲属。",
+      "related_change_ids": [
+        "C04",
+        "C11"
+      ],
+      "source_binding": {
+        "source_id": "5282673626976195",
+        "url": "https://m.weibo.cn/detail/5282673626976195",
+        "published_at": "2026-03-31T15:30:00+00:00",
+        "published_date_shanghai": "2026-03-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "c1502ca3819cdbe1d22cc6508a6d86d8588e845348ffad7efa21d3711dfdafdb",
+        "frozen_body_chars": 66,
+        "excerpt_start": 0,
+        "excerpt_end": 66,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "时光机带我回到了过去，你也试试？微博回忆我嘞个冯冯吗去年今日你四笕也是直接考到了31/50全班倒二但是相比模拟考进步了8分的体育成绩",
+        "matched_literal": "冯冯",
+        "matched_start": 23,
+        "matched_end": 25,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "c1502ca3819cdbe1d22cc6508a6d86d8588e845348ffad7efa21d3711dfdafdb"
+      }
+    },
+    {
+      "definition_id": "m072",
+      "source_id": "5315626698543423",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5315626698543423",
+        "reading": "不足以判断",
+        "reason": "支持我冯冯可为姓名或亲人昵称，无母亲明示。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "unresolved_address",
+      "independent_reading": "不足以判断",
+      "decision": "retain",
+      "reason": "支持我冯冯我最好的冯冯可称具体对象，姓名、亲属或其他关系未交代。",
+      "related_change_ids": [
+        "C03"
+      ],
+      "source_binding": {
+        "source_id": "5315626698543423",
+        "url": "https://m.weibo.cn/detail/5315626698543423",
+        "published_at": "2026-06-30T13:53:00+00:00",
+        "published_date_shanghai": "2026-06-30",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "142f224c7cefe91efde849c184701b91975822987d521acb6127a176fbc64719",
+        "frozen_body_chars": 11,
+        "excerpt_start": 0,
+        "excerpt_end": 11,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "支持我冯冯我最好的冯冯",
+        "matched_literal": "冯冯",
+        "matched_start": 3,
+        "matched_end": 5,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "142f224c7cefe91efde849c184701b91975822987d521acb6127a176fbc64719"
+      }
+    },
+    {
+      "definition_id": "m072",
+      "source_id": "5338094900347259",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5338094900347259",
+        "reading": "不足以判断",
+        "reason": "老冯冯收拾行李像家人但未明确母亲，不能确定精确指称。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "unresolved_relationship",
+      "independent_reading": "不足以判断",
+      "decision": "narrow",
+      "reason": "给我收行李不能确认家人或妈妈，去除像家人的偏向。",
+      "related_change_ids": [
+        "C03",
+        "C09",
+        "C11"
+      ],
+      "source_binding": {
+        "source_id": "5338094900347259",
+        "url": "https://m.weibo.cn/detail/5338094900347259",
+        "published_at": "2026-08-31T13:54:00+00:00",
+        "published_date_shanghai": "2026-08-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "4d0da6e01237b5991db79ce991ad009dc9c269f105343a84c924cf12526201aa",
+        "frozen_body_chars": 19,
+        "excerpt_start": 0,
+        "excerpt_end": 19,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "我老冯冯给我收拾行李快把家搬空了… ​",
+        "matched_literal": "老冯",
+        "matched_start": 1,
+        "matched_end": 3,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "4d0da6e01237b5991db79ce991ad009dc9c269f105343a84c924cf12526201aa"
+      }
+    },
+    {
+      "definition_id": "m072",
+      "source_id": "5358057607399972",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5358057607399972",
+        "reading": "网络义",
+        "reason": "噪声抱怨后你冯冯飞了，攻击亲属式表达，不认可其事实。",
+        "supports_sense_keys": [
+          "network"
+        ]
+      },
+      "occurrence_kind": "negative_reaction_slot",
+      "independent_reading": "网络义",
+      "decision": "narrow",
+      "reason": "睡眠噪声抱怨明确负面语气，可保留咒骂式功能，但具体所指与亲属替代未决。",
+      "related_change_ids": [
+        "C04",
+        "C10",
+        "C11"
+      ],
+      "source_binding": {
+        "source_id": "5358057607399972",
+        "url": "https://m.weibo.cn/detail/5358057607399972",
+        "published_at": "2026-10-25T15:59:00+00:00",
+        "published_date_shanghai": "2026-10-25",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "a7a609c37e152629d21b34e9ce2409d9019d1ce5be259e784c38a6e591a829f6",
+        "frozen_body_chars": 30,
+        "excerpt_start": 0,
+        "excerpt_end": 30,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "大家都睡了 明明可以小点声非要搞这么大噪音 你冯冯飞了呀 ​",
+        "matched_literal": "冯冯",
+        "matched_start": 23,
+        "matched_end": 25,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "a7a609c37e152629d21b34e9ce2409d9019d1ce5be259e784c38a6e591a829f6"
+      }
+    },
+    {
+      "definition_id": "m073",
+      "source_id": "5225830533301791",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5225830533301791",
+        "reading": "本义",
+        "reason": "皇杂又在寄生忙中的寄生，非寄=完蛋。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "conventional_compound_in_hostile_text",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "寄生是依附/寄居相关普通复合词的攻击性使用，不等于独立寄=完蛋；不认可群体贬损。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5225830533301791",
+        "url": "https://m.weibo.cn/detail/5225830533301791",
+        "published_at": "2025-10-25T18:55:00+00:00",
+        "published_date_shanghai": "2025-10-26",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "a6ff2ee9effb411fb4f454669e057e1f580acf9f082f14c10b0c342f81dc9b26",
+        "frozen_body_chars": 531,
+        "excerpt_start": 216,
+        "excerpt_end": 531,
+        "excerpt_is_full_frozen_body": false,
+        "excerpt": "战吗战啊 隐身又爱K头致那握手时的 傲娇刚背兽谁说隐身吸血的 不算高手他们说是因为你的狂 才有今天的成就他们说要一直昂这头 强者就该享受那就让我撕破伤口你一样骄纵着 沉湎旧梦谁说业内认可的 就是最猛超威边线刷兵忙宙活只会喊人帮等我们复仇T汪 五冠剥夺光首战百盗全在装 再遇G兔有人藏内战止步十六强 面子尽丢光去吗配吗 这世界赛名额洗吗洗啊 瑞士轮太匆忙全都怪那废物 教练与打野还有联赛对手全 都不够强你的中下又隐又吸你的打野合同短期皇杂又在寄生忙僵尸没有脑子狂水鬼钟爱的冰皇 外战全输光AL只是营销王其它更都是路旁只有全华班最强纯洁又闪光吹吗吹啊 捞批捞我称王配吗配啊 明天又世一上明年换个打野 教练我又狂IG滔博AL全 成陀螺王",
+        "matched_literal": "寄",
+        "matched_start": 436,
+        "matched_end": 437,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "693c68b1b3a6ccf36b18bfbe863cd4978189e49218695a17b790bfcb847e9c36"
+      }
+    },
+    {
+      "definition_id": "m073",
+      "source_id": "5250066256498347",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5250066256498347",
+        "reading": "本义",
+        "reason": "歌词寄封褪墨的灯景绘卷，寄送意象。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_verb_in_quoted_lyric",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "寄封是主题曲歌词中的寄送意象；A已写明歌词，不能误作帖主真的寄出物件。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5250066256498347",
+        "url": "https://m.weibo.cn/detail/5250066256498347",
+        "published_at": "2025-12-31T16:00:00+00:00",
+        "published_date_shanghai": "2026-01-01",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "c391ebc786ef2c525e145680286ff657e3ebdce3e7797ca4816b99fc097446fd",
+        "frozen_body_chars": 513,
+        "excerpt_start": 0,
+        "excerpt_end": 513,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "#广播剧##落槿似宵广播剧#漫播超话沐缘工作室 出品，纸落烟淮原著，现代百合广播剧《落槿似宵》主题曲《逝夏》在网易云和漫播同步上线啦，欢迎收听～                   🎡 彼时风光都刚好 🎡                   🎼故事写至最高潮🎼            🕊 寄封褪墨的灯景绘卷与飞鸟🕊🔗 : 🍎🌸正剧剧情即将上线，敬请期待~🌸🎶制作组🎶策    划：青暮沐cn【沐缘工作室】@青小沐cn 演    唱：北唐柒【沐缘工作室】&恨松【沐缘工作室】@北唐柒 @陈建国欠债八百万 填    词：澜屿toki 美    工 字    幕：青暮沐cn@青小沐cn 题    字：话梅 【沐缘工作室】@爱写字的话梅 混    音：宇子特别感谢：顾宸【沐缘工作室】&尘缘【沐缘工作室】原staff作词: 邶风作曲: 树君编曲: 树君《纸翼》策划：陆敬风作词：邶风作曲：树君编曲：树君演唱：崖雎后期：零小宇【尘韵清魂】美工：阿九题字：邶风封面人物：小沐出品：辞阕渡声工作室-声明- 本作品仅供配音爱好者个人学习、交流，禁止二次修改、二次上传或者用于任何商业用途，转载请注明出处、保留完整剧组信息和声明，谢谢合作！",
+        "matched_literal": "寄",
+        "matched_start": 145,
+        "matched_end": 146,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "c391ebc786ef2c525e145680286ff657e3ebdce3e7797ca4816b99fc097446fd"
+      }
+    },
+    {
+      "definition_id": "m073",
+      "source_id": "5282678900261912",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5282678900261912",
+        "reading": "本义",
+        "reason": "寄雪岑诗赋为用户名。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "仅寄雪岑诗赋用户名，空sense引用正确。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5282678900261912",
+        "url": "https://m.weibo.cn/detail/5282678900261912",
+        "published_at": "2026-03-31T15:50:00+00:00",
+        "published_date_shanghai": "2026-03-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "61ee0266fc4e686000e217fcb6071dec764d84d347553600fe115191b5385962",
+        "frozen_body_chars": 519,
+        "excerpt_start": 160,
+        "excerpt_end": 519,
+        "excerpt_is_full_frozen_body": false,
+        "excerpt": "嘿://@关我毛柿Rosy://@怡怡是世界第一萌://@珉妮-xin://@grr佳rr瑶备考必胜版://@十六吃橙://@兔命不可违://@池浔淮霂://@你今天是不是想我了://@北纬六十一渡舟://@哼头哼脑的炸炸将://@耀碗铭铭酱://@栩愿渝你xy://@下了场薄荷雨wu://@-豚豚馒://@TuToost://@豚恩主义://@泥的薯条要掉惹Eliot://@春知雨眠://@L-琦爱吃菠萝://@YiOuO_喻://@寄雪岑诗赋_想见面://@橘曦鑫猫://@余妗_Yuki://@马老师的猫叫程鑫://@早见婧椿泪://@龚俊的40id://@时七淇呀://@Spring_咚亚寻椿://@刘涛味欢子水蜜桃://@程真真不吃橙子://@小咩桐童妳好onnn://@循环白敬亭://@鸢捌屿://",
+        "matched_literal": "寄",
+        "matched_start": 380,
+        "matched_end": 381,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "2c6eba506ff3e707845dc67efd174baf1a26386a0196cea85383e2aad2932aa3"
+      }
+    },
+    {
+      "definition_id": "m073",
+      "source_id": "5304786817908877",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5304786817908877",
+        "reading": "本义",
+        "reason": "寄于希望为寄予/寄托表达，即使词形有误非失败。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_hope_expression",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "寄于希望可读普通寄托语境，保存于不静默修原文；非失败。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5304786817908877",
+        "url": "https://m.weibo.cn/detail/5304786817908877",
+        "published_at": "2026-05-31T15:59:00+00:00",
+        "published_date_shanghai": "2026-05-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "413f899238ef9d1dd62cbfa994cd1f1883a6df06051f1c0e74eef5a5cbdc5ca1",
+        "frozen_body_chars": 45,
+        "excerpt_start": 0,
+        "excerpt_end": 45,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "jjy#鞠婧祎#jjy#鞠婧祎苏绿夏#\"希望黄昏的温柔能成为你寄于希望的曙光\"@鞠婧祎 ​",
+        "matched_literal": "寄",
+        "matched_start": 31,
+        "matched_end": 32,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "413f899238ef9d1dd62cbfa994cd1f1883a6df06051f1c0e74eef5a5cbdc5ca1"
+      }
+    },
+    {
+      "definition_id": "m073",
+      "source_id": "5343115605181003",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5343115605181003",
+        "reading": "本义",
+        "reason": "把爱寄托在鸡鸭等，为情感寄托。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "conventional_emotional_metaphor",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "把爱寄托在鸡鸭、Joey等是情感寄托；电视剧人物解读不当事实认证。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5343115605181003",
+        "url": "https://m.weibo.cn/detail/5343115605181003",
+        "published_at": "2026-09-14T10:24:00+00:00",
+        "published_date_shanghai": "2026-09-14",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "ffdb3446ed024037e72bff58ac37e396e11791ed165e60ea64cb728c86b9c50b",
+        "frozen_body_chars": 3564,
+        "excerpt_start": 1981,
+        "excerpt_end": 2581,
+        "excerpt_is_full_frozen_body": false,
+        "excerpt": "为他的慰藉，可以不用去面对事实，即，不用争执了。他总是在各种嘲讽，甚至后来问他建议时，他说了经典的“我不擅长提建议，我能嘲讽一下吗”。骨子里是因为，提建议意味着需要负责，负责意味着潜在的争执。Chandler不想要争执。他就是希望“大家都别太把我当真”。因为害怕争执，他不喜欢自己的工作但不敢辞职，连退出健身房都做不到，一着急他就去找Janice，那是他的避风港；Rachel那个霸道女总裁上司Joanna可以逼得他不敢跟她分手。将多余的爱寄托在鸡鸭、Joey和电视剧里海滩女郎身上，明明做着精英级别的职位但从不自夸，以至于朋友中没人知道他是做statistical analysis and data reconfiguration的。他容易被催眠影响，一度简直要变成strong confident woman。他其实是六个人中最聪明的，实际上Phoebe和Joey还都受雇于他给他做过助手以解经济上的燃眉之急，但他也从不会让自己凌驾于其他人之上。他大概就希望一直维持着风平浪静、不需要争执、不需要面对冲突的生活吧。但在与Monica好了之后，他会主动去试图求婚，他可以为了不再与莫妮卡分居两地，直接辞职，从俄城回纽约。主动去跟人家姑娘恳求，希望能够领养别人的孩子，“我希望做个好父亲，而我的妻子已经是个好母亲了，只是还少一个孩子。”那时他如此有担当。往事令他回避。爱令他坚强。最后，坂田银时。和",
+        "matched_literal": "寄",
+        "matched_start": 2201,
+        "matched_end": 2202,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "5274c77faaf8d97cc998178dc361573993193817a8514ce591386e8847c56594"
+      }
+    },
+    {
+      "definition_id": "m073",
+      "source_id": "5358057837563896",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5358057837563896",
+        "reading": "本义",
+        "reason": "云朵揉碎寄往山野信笺为用户名。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "云朵揉碎寄往山野信笺是账户标识，不独立说明词义。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5358057837563896",
+        "url": "https://m.weibo.cn/detail/5358057837563896",
+        "published_at": "2026-10-25T15:59:00+00:00",
+        "published_date_shanghai": "2026-10-25",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "85318f6d3c083ef69449c83a50446397a1acc515cf7a8d5b95af136948eb3c47",
+        "frozen_body_chars": 40,
+        "excerpt_start": 0,
+        "excerpt_end": 40,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "//@云朵揉碎寄往山野信笺://@甜鑫彩虹糖_://@我被遗忘在千禧年的夏天:抽",
+        "matched_literal": "寄",
+        "matched_start": 7,
+        "matched_end": 8,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "85318f6d3c083ef69449c83a50446397a1acc515cf7a8d5b95af136948eb3c47"
+      }
+    },
+    {
+      "definition_id": "m073",
+      "source_id": "5281943744676995",
+      "source_kind": "existing_m073_supplement",
+      "a_evidence_record": {
+        "source_id": "5281943744676995",
+        "reading": "本义",
+        "reason": "寄存在海湾国家是储存；虽然末句芭比Q了，不能把寄存的寄当完蛋义，也不能用同帖连近义。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_storage_compound",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "寄存两次指存放；末句芭比Q了不能把前面寄存拆成失败义或证明近义，政治/经济断言未核。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5281943744676995",
+        "url": "https://m.weibo.cn/detail/5281943744676995",
+        "published_at": "2026-03-29T15:09:00+00:00",
+        "published_date_shanghai": "2026-03-29",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "68c967b5ffe80b195ba26c9749325002ed22ddb0d266676cb30671f61444aab9",
+        "frozen_body_chars": 93,
+        "excerpt_start": 0,
+        "excerpt_end": 93,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "鬼子瞎计算的，它把自己下了单的不管运没运回都算进去了。其实有很多是寄存在海湾国家已经运不回了。没办法，鬼子就是大聪明，把油买下后又寄存在海湾国家，为了省几个铜板存储费。这下真要芭比Q了。",
+        "matched_literal": "寄",
+        "matched_start": 33,
+        "matched_end": 34,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+        "source_file_sha256": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19",
+        "excerpt_sha256": "68c967b5ffe80b195ba26c9749325002ed22ddb0d266676cb30671f61444aab9"
+      }
+    },
+    {
+      "definition_id": "m074",
+      "source_id": "5226062650541641",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5226062650541641",
+        "reading": "本义",
+        "reason": "500米跑程，为长度单位。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_length_unit",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "500米是距离，长文只读到给出的434字片段。",
+      "related_change_ids": [
+        "C15",
+        "C16",
+        "C17",
+        "C19"
+      ],
+      "source_binding": {
+        "source_id": "5226062650541641",
+        "url": "https://m.weibo.cn/detail/5226062650541641",
+        "published_at": "2025-10-26T10:18:00+00:00",
+        "published_date_shanghai": "2025-10-26",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "7185ac9835c6f726a0450724de78b3a283c070840c4e91cb5f3c238040d7bb81",
+        "frozen_body_chars": 2693,
+        "excerpt_start": 2259,
+        "excerpt_end": 2693,
+        "excerpt_is_full_frozen_body": false,
+        "excerpt": "时候放弃不就白费了吗？”如雷贯耳、醍醐灌顶，我夏天大中午的跑步，练了这么久，是为了让自己在这一刻放弃吗？绝对不是！这时候腿实在是抬不起来，但意志力还能顶住，咬碎了牙也要让自己顶住。尤其是自己在这个时候算了一下时间，冲起来就有机会跑进310！好不容易遇到“天时、地利、人和”的机会，这是我距离310最近的一回，这时候放弃我肯定会后悔，后面我就咬碎了牙的往前顶。最后一公里，是我从D区出发的路，我太熟悉了；我记得出发前我看到前面还有一个“500米”的牌子，我当时以为是提醒我距离起点500米，现在我才明白，这是提醒我距离终点只有500米！拱门就在眼前，拼尽全力的顶住，冲过终点线那一刻我抬头319整，心里想着稳了。刚停表，手机就收到了短信，我第一眼就看到“净成绩3:09:52”！那一刻，一切都值了。赛后复盘前面啰嗦的够多了，赛后只想说一句话：全马会惩罚每一个不好好训练的人，全马也不会辜负每一个认真训练的人。PB可能会迟到，但肯定不会缺席。共勉！跑步超话#宝鸡马拉松#",
+        "matched_literal": "米",
+        "matched_start": 2479,
+        "matched_end": 2480,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "bc2228cd976ac360c5499f13477c2a88b96eee1e967abdaf74c09cc7538cbd37"
+      }
+    },
+    {
+      "definition_id": "m074",
+      "source_id": "5250066261482551",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5250066261482551",
+        "reading": "本义",
+        "reason": "米露佐佐、小米楂为账户名。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "米露佐佐/小米楂为账户标识，空sense引用正确。",
+      "related_change_ids": [
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "source_binding": {
+        "source_id": "5250066261482551",
+        "url": "https://m.weibo.cn/detail/5250066261482551",
+        "published_at": "2025-12-31T16:00:00+00:00",
+        "published_date_shanghai": "2026-01-01",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "615b2c8cef61e8cec25519283959c2c403b026348445ecc67de0dd0702fd3706",
+        "frozen_body_chars": 402,
+        "excerpt_start": 0,
+        "excerpt_end": 402,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "⁺๑⃙⃘₊—꒰ঌ 2026 ໒꒱ྀི—๑⃙⃘₊⁺时间在倒数 你在左右>ᴗ<@小程吖限定至臻版 @给点低保 @凉哈皮不鸽 @解说林枳委屈屈 #宮脇咲良##我妻善逸##雾切响子# ▹  新年零点 幸福起点ᵔ ıllıııllıl ♪@怜绵雨中泪痕 @萌逼降泠 @哽咽的情书折断在返潮的夏季 @忘却誓言_ @瑕疵爱_ @米露佐佐 @Greydmery 明年比今年会更更更更更好！☆*:.｡. o(≧▽≦)o @L0st_P4r4d1s3 @波上暝烟低 @小鼠厨TvT @你眼中有场未完的落雪_ @雨是初雪的泪 @小诺斑比OvO @不要诋毁队友谢谢 @不雨柚 @闲味焦糖 @十四蚀- @小米楂zz @杂技厨 @纸信圈回家 @清舟沉雨聆 @幼驯染秒天降 @绵绵抹茶青 @矛矛牌鸡蛋黄 @不见曜灵 @程吧啦你很有名 @你却嬷着一个万人公 @如果可爱坏点也没关系叭 @残夜凛月 @雪耶小羊糕 @FragransSoda",
+        "matched_literal": "米",
+        "matched_start": 157,
+        "matched_end": 158,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "615b2c8cef61e8cec25519283959c2c403b026348445ecc67de0dd0702fd3706"
+      }
+    },
+    {
+      "definition_id": "m074",
+      "source_id": "5282680306141215",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5282680306141215",
+        "reading": "本义",
+        "reason": "米线、玉米等食物名，非货币。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "ordinary_food_compounds",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "命中米线并见玉米等菜单词，不能断言都等同大米或作钱义。",
+      "related_change_ids": [
+        "C15",
+        "C16",
+        "C17",
+        "C19"
+      ],
+      "source_binding": {
+        "source_id": "5282680306141215",
+        "url": "https://m.weibo.cn/detail/5282680306141215",
+        "published_at": "2026-03-31T15:56:00+00:00",
+        "published_date_shanghai": "2026-03-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "8dc9ddf390a451f139cfd18b6f419e411be20743722401f47e534287dbbbce79",
+        "frozen_body_chars": 552,
+        "excerpt_start": 0,
+        "excerpt_end": 552,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "李煜东超话 lyd#李煜东 四代唯一all白# lyd#李煜东 四代神颜吉他手#  你掉一滴泪，我吃螺蛳粉＋酸辣粉＋炸鸡腿＋虾饺＋牛肉粉丝汤＋麻辣烫＋烤鱿鱼＋馄饨＋肉末粉丝＋龙虾＋炸酱面＋螃蟹＋鸭脖＋可乐＋肠粉＋虾饺＋烤肉＋火锅＋鸡柳卷饼＋肯德基＋必胜客＋麦当劳＋过桥米线＋宫爆鸡丁＋红烧肉＋炒鱿鱼＋麻婆豆腐＋脆皮鸡拌饭＋绿豆雪糕＋酱香米线＋火鸡面＋小酥肉＋火腿肠＋蟹柳＋滑蛋饭＋凉皮凉面＋肥牛卷＋香菜面＋牛肉芝士煲＋西梅小铁＋青提小铁＋卷面皮＋酱香饼＋水果捞＋可乐鸡翅＋鱼香肉丝＋酸菜鱼＋鱿鱼卷饼＋肉末茄子＋炸酱面＋鸭血豆腐＋麻辣香锅＋临沂炒鸡＋鱼粉＋橙汁＋雪碧＋烧烤＋牛排＋烤鱼＋花甲米线＋砂锅米线＋兰州拉面＋热干面＋刀削面＋沙茶面＋油泼面＋燥子面＋冷面＋饺子＋抄手＋馄饨＋云吞＋汤圆＋干锅＋冒菜＋串串香＋烤鸭＋乌鸡山药汤＋玉米排骨汤＋红烧肉＋梅菜扣肉＋酸辣土豆丝＋猪肉炖粉条＋糖醋鱼＋葱爆羊肉＋芙蓉虾＋白灼虾＋清蒸大闸蟹＋一品锅＋松鼠鳜鱼＋鸭血粉丝汤＋水煮肉片＋毛血旺＋小龙虾＋辣椒炒肉＋白切鸡＋红烧狮子头＋龙井虾仁＋佛跳墙＋冰红茶＋面线糊＋回锅肉＋石花膏＋四果汤＋炸浮果＋鸡蛋汉堡＋黄豆炖猪蹄＋清蒸鱼＋牛肉羹＋烧肉粽＋土笋冻十蚵仔煎＋胡辣汤＋梅菜扣肉饼＋手抓饼@TF家族-李煜东LYD_Dong",
+        "matched_literal": "米",
+        "matched_start": 135,
+        "matched_end": 136,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "8dc9ddf390a451f139cfd18b6f419e411be20743722401f47e534287dbbbce79"
+      }
+    },
+    {
+      "definition_id": "m074",
+      "source_id": "5315648670663089",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5315648670663089",
+        "reading": "本义",
+        "reason": "哈基米构词片段，后文钱不把米拆成货币义。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "substring_in_other_expression",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "米在哈基米内部，后面5000块钱不改变词界；只排除独立米钱，未审哈基米完整义。",
+      "related_change_ids": [
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "source_binding": {
+        "source_id": "5315648670663089",
+        "url": "https://m.weibo.cn/detail/5315648670663089",
+        "published_at": "2026-06-30T15:21:00+00:00",
+        "published_date_shanghai": "2026-06-30",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "e35fb7a60f4eb2a6ac08b2f9b8793d22121149aa2fa68e84d21b08d8a3792c45",
+        "frozen_body_chars": 123,
+        "excerpt_start": 0,
+        "excerpt_end": 123,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "//@冰镇青梅果:plq的温良阳光哈基米坤续吧，爱耀祖的老登还得看他什么脸色了? 高孝没孝好就直接说一个小孩是“废了”就不cs是吧，喜欢给优绩主义🕰️🔟教育拉磨的好勾下辈子也投胎到这种家庭里赤你的爱史去//@冰镇青梅果:那还说啥了去要5000块钱",
+        "matched_literal": "米",
+        "matched_start": 19,
+        "matched_end": 20,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "e35fb7a60f4eb2a6ac08b2f9b8793d22121149aa2fa68e84d21b08d8a3792c45"
+      }
+    },
+    {
+      "definition_id": "m074",
+      "source_id": "5348895471174153",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5348895471174153",
+        "reading": "本义",
+        "reason": "纳米比亚为地名内部字串。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "proper_name_component",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "纳米比亚内部字串，不是纳米长度单位、更不是钱；A literal义项包括专名构件，不算独立米义证据。",
+      "related_change_ids": [
+        "C15",
+        "C16",
+        "C17",
+        "C19"
+      ],
+      "source_binding": {
+        "source_id": "5348895471174153",
+        "url": "https://m.weibo.cn/detail/5348895471174153",
+        "published_at": "2026-09-30T09:12:00+00:00",
+        "published_date_shanghai": "2026-09-30",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "a1b1ea96017e07cb99484190a101a59ac8b60ed99930c2b2db52a41c0b71a665",
+        "frozen_body_chars": 1363,
+        "excerpt_start": 0,
+        "excerpt_end": 600,
+        "excerpt_is_full_frozen_body": false,
+        "excerpt": "时光写稿（二十二）我是什么样的人我究竟是什么我的存在、发展、变化究竟是什么我的结果出来了吗我什么时候开花我什么时候看见你我什么时候和你在一起我的头发我的发夹我的发际线后移了我的眼睛已经开始喷水了我的鼻子我的脸上的壁纸我的嘴巴我的耳朵要炸了吗我的天哪我的缅怀之情我对未来的规划是什么我是真的我是你的我是男的女的老的少的难受的教士的我是天主教堂我是天灾军团我是要塞我是腰带我是药店我是纳米比亚的独立日我是杜丽蓉的哥哥的钓鱼竿我是天蝎座我是那个意思吗我是那个正在换鞋子的小姑娘我什么都不是？我只是一种理所当然的灰色的迷茫的或者秘密的想法？我什么都不是？我只是轻轻地走在路上我轻轻地走在这一颗地球之上就好像一只小蚂蚁一样无声无息地在一棵树上爬着谁会知道我谁会在意我谁会在乎我谁能美丽我谁会丑陋我谁抽掉了我的灵魂谁吃光了我的血肉谁给我堆了一个雪人谁把我的零食全都撒在了地上谁给我勇气谁给我带来了运气谁使我出现了孕期谁在我的大地上插上了一杆飘扬的旗帜谁在宣发谁在旋转谁在一直亲吻我的额头谁在一直抚摸着我的柔软的飘渺谁在一直刺激着我的僵硬的存在的虚无我的希望我的希望之上我的缝隙我的方向我的分享欲我的风险评估我的记性我的绩效考核系数我的洗漱用品都在那里了吗谁能知道谁能听得懂谁能躲得过电台那边的电塔上的红灯已经熄灭了这意味着什么或许它早就该熄灭了它已经没有存在的价值了或者说，相关的替代技术早就已经突飞猛进了它不应",
+        "matched_literal": "米",
+        "matched_start": 191,
+        "matched_end": 192,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "ea754f633883d2074562950583d6f929e8e37702d40ba49346207635a79470d5"
+      }
+    },
+    {
+      "definition_id": "m074",
+      "source_id": "5358057825764545",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5358057825764545",
+        "reading": "本义",
+        "reason": "篮球运动员米切尔为姓名。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "proper_name_component",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "米切尔姓名内部字串；文章标题不能证明人物事件细节。",
+      "related_change_ids": [
+        "C15",
+        "C16",
+        "C17",
+        "C19"
+      ],
+      "source_binding": {
+        "source_id": "5358057825764545",
+        "url": "https://m.weibo.cn/detail/5358057825764545",
+        "published_at": "2026-10-25T15:59:00+00:00",
+        "published_date_shanghai": "2026-10-25",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "e1e26eda953b2d52dd8ee37ac21adec955ef8ee5088c05969916e6af3b105587",
+        "frozen_body_chars": 59,
+        "excerpt_start": 0,
+        "excerpt_end": 59,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "发布了头条文章：《詹姆斯创生涯最大逆转纪录，赛后拥抱哈登米切尔》  O詹姆斯创生涯最大逆转纪录，赛后拥抱哈登米切尔 ​",
+        "matched_literal": "米",
+        "matched_start": 28,
+        "matched_end": 29,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "e1e26eda953b2d52dd8ee37ac21adec955ef8ee5088c05969916e6af3b105587"
+      }
+    },
+    {
+      "definition_id": "m074",
+      "source_id": "5358057544486772",
+      "source_kind": "existing_m004_rebinding",
+      "a_evidence_record": {
+        "source_id": "5358057544486772",
+        "reading": "网络义",
+        "reason": "跨读m004第六例：安卓游戏账号成本价低一点米且，成本价与低一点支持钱款/价位读法；尾部且字不影响最低限度释读，但非明确数字报价。",
+        "supports_sense_keys": [
+          "network"
+        ]
+      },
+      "occurrence_kind": "ambiguous_token_boundary_in_price_context",
+      "independent_reading": "不足以判断",
+      "decision": "downgrade_evidence",
+      "reason": "完整30字中米且词界未决。成本价低一点只说明价格话题，无权忽略且字来选定独立货币词。",
+      "related_change_ids": [
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18"
+      ],
+      "source_binding": {
+        "source_id": "5358057544486772",
+        "url": "https://m.weibo.cn/detail/5358057544486772",
+        "published_at": "2026-10-25T15:58:00+00:00",
+        "published_date_shanghai": "2026-10-25",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "27a78d30347eac3372c22d241db5b392d0c4b88000e23d11aea2e592eb55e11d",
+        "frozen_body_chars": 30,
+        "excerpt_start": 0,
+        "excerpt_end": 30,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "荣耀茶话会超话 安卓v 0场次无丑小裸成本价低一点米且 ​",
+        "matched_literal": "安卓",
+        "matched_start": 9,
+        "matched_end": 11,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m001-m015.json",
+        "source_file_sha256": "b683ed6da9a79bc080cef87e3dcc047a8848eb5368e97c0ac2fc2a7e4f206c5c",
+        "excerpt_sha256": "27a78d30347eac3372c22d241db5b392d0c4b88000e23d11aea2e592eb55e11d",
+        "cross_review_target_binding": {
+          "literal": "米",
+          "start": 26,
+          "end": 27,
+          "does_not_replace_original_packet_match": true
+        }
+      }
+    },
+    {
+      "definition_id": "m075",
+      "source_id": "5226707209683545",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5226707209683545",
+        "reading": "本义",
+        "reason": "领馒头吃有食用动词，未见钱指称；人物故事是否戏谑不改变此限制。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "food_use_in_possible_joke",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "领馒头吃为食品表达，是否戏仿人物不影响无钱指称的结论。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5226707209683545",
+        "url": "https://m.weibo.cn/detail/5226707209683545",
+        "published_at": "2025-10-28T04:59:00+00:00",
+        "published_date_shanghai": "2025-10-28",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "a312b2159e7e244467522bd03b0f45de5a38ad8c0e1db44996bb9c704fd0ba45",
+        "frozen_body_chars": 21,
+        "excerpt_start": 0,
+        "excerpt_end": 21,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "这个太吱殿下就这样天天与民同乐排队领馒头吃",
+        "matched_literal": "馒头",
+        "matched_start": 18,
+        "matched_end": 20,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "a312b2159e7e244467522bd03b0f45de5a38ad8c0e1db44996bb9c704fd0ba45"
+      }
+    },
+    {
+      "definition_id": "m075",
+      "source_id": "5250066257569123",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5250066257569123",
+        "reading": "本义",
+        "reason": "馒头味的汽水等为账户名。",
+        "supports_sense_keys": [
+          "nickname"
+        ]
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "narrow",
+      "reason": "馒头味的汽水只是账号，nickname只能指账户标识部分，不能当亲昵称呼或食品事实。",
+      "related_change_ids": [
+        "C20"
+      ],
+      "source_binding": {
+        "source_id": "5250066257569123",
+        "url": "https://m.weibo.cn/detail/5250066257569123",
+        "published_at": "2025-12-31T16:00:00+00:00",
+        "published_date_shanghai": "2026-01-01",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "9ca3817b5942083ed9b06c3624516b00a4a5300925d9326348fbfe6d1cef26e7",
+        "frozen_body_chars": 386,
+        "excerpt_start": 0,
+        "excerpt_end": 386,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "希望这一次烟花绽放的同时，爱也随之降临૮(˶ᵔᵕᵔ˶)ა@吕小雨Rain @TF家族-张桂源 &@TF家族-陈奕恒Jonathan同频的瞬间，我们永恒^_^@你在狗叫啥_ @揪你猪咪 @雾桂栀耿-Foguaryu 许愿我们都要顺顺利利@馒头味的汽水 @养个小Jo @馒妹天才少女  @椿祺小耿 @我们桂恒_ @痕桠函悸_Zack @Silence_长安旧梦 @Sponge海绵- @耿国最强女将 @爸妈卖腐我卖萌_ @哼仔波纹喵Jonathan @狸花猫u_ @残骨骸身 @哼_别抢我桂少 @源分多奕点昂 @yuan牵heng手 @小耿你别跑 @絮恒雨巷 @暖雾耿痣_ @-萱萱o- @小耿不想醒 @奕汁奇酱u @哼哼初夏_ @桂恒味左博文 @七加一等鱼小柒 @别碰我家哥妹 @-桔耿星 @卫枝-少女叽 @哼絮祈恒 @喝一口奶椰子 @折樱织春Ensoleile @哼咪忆源",
+        "matched_literal": "馒头",
+        "matched_start": 118,
+        "matched_end": 120,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "9ca3817b5942083ed9b06c3624516b00a4a5300925d9326348fbfe6d1cef26e7"
+      }
+    },
+    {
+      "definition_id": "m075",
+      "source_id": "5282681123246064",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5282681123246064",
+        "reading": "不足以判断",
+        "reason": "转发链小馒头可能萌称，但原图缺失，所指不明。",
+        "supports_sense_keys": []
+      },
+      "occurrence_kind": "referent_missing",
+      "independent_reading": "不足以判断",
+      "decision": "retain",
+      "reason": "转发链末小馒头原图缺失，不能确定人、食品、身体部位或钱。",
+      "related_change_ids": [
+        "C20"
+      ],
+      "source_binding": {
+        "source_id": "5282681123246064",
+        "url": "https://m.weibo.cn/detail/5282681123246064",
+        "published_at": "2026-03-31T15:59:00+00:00",
+        "published_date_shanghai": "2026-03-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "bb37fce72a18bb541784c866b4a2dd5b8439d9cd087b989d4503e17f6c645959",
+        "frozen_body_chars": 204,
+        "excerpt_start": 0,
+        "excerpt_end": 204,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "啊啊啊//@风吹草嘀见牛羊:妈呀//@崔英宰-Jaetime:库存呀//@申惟SHINYU_HeartOcean:？//@-甜橙美学-:？艹//@萝渽苠:？//@SAKUYA-EnergeticPeech:啊啊啊//@纯白恋曲:？啊啊啊啊啊//@起司笨耶貓:哎呦我糙//@芒果小懒与妹宝:我靠啊啊啊啊//@赖伟明好酷:哎呦我去//@恋兔幼曲:啊啊啊啊//@大事不妙先睡觉:啊啊啊啊//@沪上第一娇娇女:小馒头",
+        "matched_literal": "馒头",
+        "matched_start": 202,
+        "matched_end": 204,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "bb37fce72a18bb541784c866b4a2dd5b8439d9cd087b989d4503e17f6c645959"
+      }
+    },
+    {
+      "definition_id": "m075",
+      "source_id": "5315657864579794",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5315657864579794",
+        "reading": "本义",
+        "reason": "极品馒头片为用户名。",
+        "supports_sense_keys": [
+          "nickname"
+        ]
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "narrow",
+      "reason": "极品馒头片是用户名，不推出被指对象或亲昵语气。",
+      "related_change_ids": [
+        "C20"
+      ],
+      "source_binding": {
+        "source_id": "5315657864579794",
+        "url": "https://m.weibo.cn/detail/5315657864579794",
+        "published_at": "2026-06-30T15:57:00+00:00",
+        "published_date_shanghai": "2026-06-30",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "7102cc016afff5f8de7b3c439d652a10650c9954b20b207a1a8db06725ed3137",
+        "frozen_body_chars": 115,
+        "excerpt_start": 0,
+        "excerpt_end": 115,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "//@邮递员ydy哈哈://@男续狗命://@-A忧郁烤冷面://@极品馒头片://@雾都酱板鸭://@_數學菜雞://@京畿道训狗师://@就欺负汤圆://@小鼻出气筒://@冰狗不狗冰://@小猫凯特莉://@安吉拉美鼻:真的",
+        "matched_literal": "馒头",
+        "matched_start": 36,
+        "matched_end": 38,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "7102cc016afff5f8de7b3c439d652a10650c9954b20b207a1a8db06725ed3137"
+      }
+    },
+    {
+      "definition_id": "m075",
+      "source_id": "5338126328792689",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5338126328792689",
+        "reading": "本义",
+        "reason": "零食促销小馒头为食品。",
+        "supports_sense_keys": [
+          "literal"
+        ]
+      },
+      "occurrence_kind": "food_item_with_explicit_price",
+      "independent_reading": "本义",
+      "decision": "retain",
+      "reason": "小馒头为促销食品，元作价钱单位；正好显示价钱主题与目标词货币义是两回事。",
+      "related_change_ids": [],
+      "source_binding": {
+        "source_id": "5338126328792689",
+        "url": "https://m.weibo.cn/detail/5338126328792689",
+        "published_at": "2026-08-31T15:59:00+00:00",
+        "published_date_shanghai": "2026-08-31",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "e341c4f7fd2312e73bd8317db085e8fbf0f016faf1b8b0c922e702b400bf76d1",
+        "frozen_body_chars": 143,
+        "excerpt_start": 0,
+        "excerpt_end": 143,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "【零食任选专区C】天然世家山楂棒溶豆等 原价160元，券后价【49元】 【零食任选C区】天然世家山楂棒/牛肉肠/鳕鱼肠/棒棒糖/米饼/溶豆等多款可混搭！拍8件仅49元，含赠到手11件！单件低至4.4元！ 【拍】      【零食任选专区C】天然世家成语古诗小饼干小馒头溶溶豆米饼果泥 ​",
+        "matched_literal": "馒头",
+        "matched_start": 132,
+        "matched_end": 134,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "e341c4f7fd2312e73bd8317db085e8fbf0f016faf1b8b0c922e702b400bf76d1"
+      }
+    },
+    {
+      "definition_id": "m075",
+      "source_id": "5358057834152563",
+      "source_kind": "base_candidate",
+      "a_evidence_record": {
+        "source_id": "5358057834152563",
+        "reading": "本义",
+        "reason": "馒头福上有格调为账户名；正文粗俗也不使馒头成为钱。",
+        "supports_sense_keys": [
+          "nickname"
+        ]
+      },
+      "occurrence_kind": "username_only",
+      "independent_reading": "本义",
+      "decision": "narrow",
+      "reason": "馒头福上有格调是用户名；相邻性化粗话不能给用户名内馒头补身体/钱含义。",
+      "related_change_ids": [
+        "C20"
+      ],
+      "source_binding": {
+        "source_id": "5358057834152563",
+        "url": "https://m.weibo.cn/detail/5358057834152563",
+        "published_at": "2026-10-25T15:59:00+00:00",
+        "published_date_shanghai": "2026-10-25",
+        "published_precision": "minute",
+        "sample_source": "weibo-year/date-search",
+        "frozen_body_sha256": "9ecb9c7d89c3f0190fcbba67260ebb5dd92058662e2a73a28adb5fbe5c069a34",
+        "frozen_body_chars": 68,
+        "excerpt_start": 0,
+        "excerpt_end": 68,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "会吃里扒外，因为能吃到这种的都是美女想吃谁都可以约出来//@馒头福上有格调:我会吃几把外//@猪性美://@疯批美人之孔雀与鸡:转发微博",
+        "matched_literal": "馒头",
+        "matched_start": 30,
+        "matched_end": 32,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m061-m075.json",
+        "source_file_sha256": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+        "excerpt_sha256": "9ecb9c7d89c3f0190fcbba67260ebb5dd92058662e2a73a28adb5fbe5c069a34"
+      }
+    },
+    {
+      "definition_id": "m012",
+      "source_id": "5357690763346627",
+      "source_kind": "existing_m018_rebinding",
+      "a_evidence_record": {
+        "source_id": "5357690763346627",
+        "reading": "网络义",
+        "reason": "跨读m018第四例：想以性化方式看对象却看到宝宝牙而自责差点又成出生了，支持畜生近音自贬，不证明真实行为或年龄。",
+        "supports_sense_keys": [
+          "network"
+        ]
+      },
+      "occurrence_kind": "self_deprecating_label_in_repost_quote",
+      "independent_reading": "网络义",
+      "decision": "retain_with_scope",
+      "reason": "成出生的名词式自我贬评、差点/又及前后转折足以排除自然降生读法，畜生近音解释合理；宝宝牙非未成年身份证据，不推真实行为或外层作者认同。",
+      "related_change_ids": [
+        "C21",
+        "C22"
+      ],
+      "source_binding": {
+        "source_id": "5357690763346627",
+        "url": "https://m.weibo.cn/detail/5357690763346627",
+        "published_at": "2026-10-24T15:41:00+00:00",
+        "published_date_shanghai": "2026-10-24",
+        "published_precision": "minute",
+        "sample_source": "weibo-search/native FEEDS",
+        "frozen_body_sha256": "38401c59f1185c338533882e271c540246b55102619c62bbbface06e8e5308b0",
+        "frozen_body_chars": 96,
+        "excerpt_start": 0,
+        "excerpt_end": 96,
+        "excerpt_is_full_frozen_body": true,
+        "excerpt": "我最喜欢的少女妈妈//@媛孝女怎么你了:嗯嗯//@5u3uuuoO:呼//@泡泡园公主裙:本来看她坐在那里摇曳生姿的差点想321带枪出巡了结果她下一秒又露出宝宝牙我才惊觉我特么差点又成出生了。",
+        "matched_literal": "公主",
+        "matched_start": 41,
+        "matched_end": 43,
+        "selection_is_semantic_judgement": false,
+        "source_file": "artifacts/semantic-review-20261029/packet-m016-m030.json",
+        "source_file_sha256": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f",
+        "excerpt_sha256": "38401c59f1185c338533882e271c540246b55102619c62bbbface06e8e5308b0",
+        "cross_review_target_binding": {
+          "literal": "出生",
+          "start": 92,
+          "end": 94,
+          "does_not_replace_original_packet_match": true
+        }
+      }
+    }
+  ],
+  "original_five_definition_bindings": {
+    "m071": {
+      "id": "m071",
+      "name": "老六",
+      "aliases": [
+        "老六"
+      ],
+      "category": "网络亚文化",
+      "mechanism": "游戏/直播用语",
+      "period": "2021",
+      "original_meaning": "排行第六(字面)",
+      "current_meaning": "爱阴人、偷袭的人",
+      "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+      "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+      "provenance": {
+        "file": "150个梗.xlsx",
+        "sheet": "网络梗汇总表",
+        "row": 73
+      },
+      "editor": "",
+      "notes": [
+        "原表存在同名记录，保留各自释义与来源行；频率不可按同名条目累加。"
+      ]
+    },
+    "m072": {
+      "id": "m072",
+      "name": "冯冯（老冯）",
+      "aliases": [
+        "冯冯（老冯）",
+        "冯冯",
+        "老冯"
+      ],
+      "category": "谐音与缩写",
+      "mechanism": "冯被当成\"妈\"的通假字（形近+避讳），绕审核骂人",
+      "period": "2024–2025",
+      "original_meaning": "普通姓氏/人名",
+      "current_meaning": "代指\"妈妈\"；\"老冯\"\"冯了个福\"\"冯虚御风\"= 骂人的妈",
+      "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+      "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+      "provenance": {
+        "file": "150个梗.xlsx",
+        "sheet": "网络梗汇总表",
+        "row": 74
+      },
+      "editor": "",
+      "notes": []
+    },
+    "m073": {
+      "id": "m073",
+      "name": "寄",
+      "aliases": [
+        "寄"
+      ],
+      "category": "谐音与缩写",
+      "mechanism": "GG(game over)的谐音",
+      "period": "2020",
+      "original_meaning": "邮寄/寄送",
+      "current_meaning": "死、完蛋了",
+      "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+      "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+      "provenance": {
+        "file": "150个梗.xlsx",
+        "sheet": "网络梗汇总表",
+        "row": 75
+      },
+      "editor": "",
+      "notes": []
+    },
+    "m074": {
+      "id": "m074",
+      "name": "米",
+      "aliases": [
+        "米"
+      ],
+      "category": "网络亚文化",
+      "mechanism": "直播间避讳\"钱\"",
+      "period": "2022",
+      "original_meaning": "大米",
+      "current_meaning": "钱、元",
+      "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+      "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+      "provenance": {
+        "file": "150个梗.xlsx",
+        "sheet": "网络梗汇总表",
+        "row": 76
+      },
+      "editor": "",
+      "notes": []
+    },
+    "m075": {
+      "id": "m075",
+      "name": "馒头",
+      "aliases": [
+        "馒头"
+      ],
+      "category": "网络亚文化",
+      "mechanism": "直播间避讳\"钱\"（和\"米\"同源）",
+      "period": "2023",
+      "original_meaning": "一种面食",
+      "current_meaning": "钱",
+      "risk_note": "词条包含多种用义；是否低俗、贬损或攻击必须结合具体语境，不以命中词语直接判定。",
+      "source_status": "用户整理资料 · 外部来源尚待逐条核验",
+      "provenance": {
+        "file": "150个梗.xlsx",
+        "sheet": "网络梗汇总表",
+        "row": 77
+      },
+      "editor": "",
+      "notes": []
+    }
+  },
+  "input_sha256": {
+    "artifacts/semantic-review-20261029/review-a.json": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "artifacts/semantic-review-20261029/packet-m061-m075.json": "bf9b659f443ca9d821c2eedea1908007dab7d106982c824eafbbc2d63081e2c3",
+    "artifacts/semantic-review-20261029/packet-m001-m015.json": "b683ed6da9a79bc080cef87e3dcc047a8848eb5368e97c0ac2fc2a7e4f206c5c",
+    "artifacts/semantic-review-20261029/packet-m016-m030.json": "46ee39d2a2c88800979aa8f56e7249ab6a5ab066682527356398ae780fffb06f",
+    "artifacts/semantic-review-20261029/parent-extra-contexts.json": "019a897584f936b678887f268f26e8594e20ac0de6a5a48bd73da9e2b3793f19",
+    "artifacts/semantic-review-20261029/a-context-reading.md": "d7c61a15785309b84cfda8bd22bd0b2547a988d188563a2d297e78795a961d2b",
+    "artifacts/semantic-review-20261029/parent-extra-reading.md": "e8985f24fd34a5af21a32ae7d324b7f28fa6573d9d10dd8d4903499acec2f435",
+    "artifacts/semantic-review-20261029/REVIEW_PROTOCOL.md": "26f6772ca8763adc783f3cf8730e2445f4831de6b9859641eaf92b0e57f40f7b"
+  },
+  "validation": {
+    "all_five_a_evidence_lists_covered_in_original_order": true,
+    "all_33_context_ids_unique_within_this_audit": true,
+    "all_28_full_frozen_body_hashes_match": true,
+    "all_33_excerpt_lengths_and_original_match_offsets_valid": true,
+    "all_22_change_current_values_match_original_a_fields": true,
+    "rebindings_preserve_original_android_and_princess_match": true,
+    "all_inputs_unchanged_before_save": true,
+    "no_finished_reviews_modified": true,
+    "only_this_report_written": true
+  },
+  "limits": [
+    "5条长文仅审已给片段，未读其余原文；完整冻结标志也不等于源站无截断。",
+    "m012只审指定补例与A有关文字，未重做其余六条证据或全部原定义。",
+    "不从用户名确认指称或态度，不从价格话题确认每个邻字的货币义，不从宝宝牙确认年龄。",
+    "22项建议仅记录未应用，A及其他完成稿保持原样。",
+    "23条边未取得完整view，0条被本报告审定；不得借本报告当全部边通过。"
+  ]
+}

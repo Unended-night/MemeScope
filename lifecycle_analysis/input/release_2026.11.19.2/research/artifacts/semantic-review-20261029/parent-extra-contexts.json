@@ -1,0 +1,928 @@
+{
+  "format": "hypothesis-directed-contexts-v1",
+  "prepared_at": "2026-10-29T03:24:55.179169+08:00",
+  "source_bundle_sha256": "5adfe9e963a66840d352034b537139db94c6b12a38b18c2df69fc818d2c38fd1",
+  "request_sha256": "2780b278b9ab289306a77340dec8a05d79289d05b6afdbfa007694d6e997fba4",
+  "warning": "Contains filters are deliberate hypothesis-oriented retrieval, not evidence of meaning or a representative sample. Interpret every context separately. Counts describe literal filters only.",
+  "results": [
+    {
+      "request": {
+        "definition_id": "m001",
+        "contains_any": [
+          "说话",
+          "回复",
+          "模板",
+          "聊天"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查机械言行义，排除游戏电脑和技术术语"
+      },
+      "name": "人机",
+      "aliases": [
+        "人机"
+      ],
+      "mechanical_candidate_posts": 71,
+      "first_matched_literal_counts": {
+        "人机": 71
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5227062573138800",
+          "url": "https://m.weibo.cn/detail/5227062573138800",
+          "published_at": "2025-10-29T04:31:00+00:00",
+          "published_date_shanghai": "2025-10-29",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "68b3a957fffacf3e261fcc827a38ce091ff31077b95852c8053156cd0fefad58",
+          "frozen_body_chars": 563,
+          "excerpt_start": 0,
+          "excerpt_end": 563,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "《迟来的深情：她嫌脏了》郁禾 林以深已完结《迟来的深情：她嫌脏了》郁禾 林以深热门小说全目录//完整版)全文阅读笔趣阁→书名：《迟来的深情：她嫌脏了》郁禾 林以深→主角：郁禾  林以深全文请到公#众#号【时一文学】发个 林以深 ，就行了　　就算她真的闹大，难堪的只有“爬床逼婚”“拆散有情人”的自己！　　下午。　　郁禾收拾了自己的东西，不想再等林以深发话。　　她赶在五点前到了无人机飞行控制赛现场。　　有沈佳笑的邀请函，她进入的十分顺利。　　运气很好，刚进去就碰上了被围成一圈的贺西承。　　男人看到她，表情顿时冷下来，当做没看到继续跟界内人聊天。　　郁禾无措地看着，终究没上前打扰。　　自己四处逛了逛，这个赛事很大，来了不少界内大人物。　　贺西承作为创新科技最年轻的一匹黑马，风头正盛。　　郁禾挺为他高兴的。　　过了将近半小时，郁禾体力没有以前好，不得已坐下来缓缓。　　眼前多了双皮鞋，她抬头看到贺西承，黑着俊脸瞪着她，“呦？小宝钏不挖野菜了？要改行了？”第12章：你只是个只会洗衣做饭的家庭主妇　　“对不起……”郁禾忽然眼眶有些热。　　贺西承一下子气不打一处来，可又见不得郁禾这幅样子，“有什么好对不起的，你垄断三年野菜地，去跟祖师奶道歉还差不多。”　　郁禾又想哭又想笑。全文请到公#众#号【时一文学】发个 林以深 ，就行了",
+          "matched_literal": "人机",
+          "matched_start": 189,
+          "matched_end": 191,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5250066257568617",
+          "url": "https://m.weibo.cn/detail/5250066257568617",
+          "published_at": "2025-12-31T16:00:00+00:00",
+          "published_date_shanghai": "2026-01-01",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "4addbbba3fe7dc8c8ad1457c9a311e1c8789eb18b810f3a9bb55f4255e7a4aff",
+          "frozen_body_chars": 128,
+          "excerpt_start": 0,
+          "excerpt_end": 128,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "＝长安🐾 更多称呼有待解锁｜不要瞎叫▪ 个人博 主页什么都有 不对任何负责 慎重关注▪ 一切线下图频及产出严禁二改二传 使用需授权▪社恐人机脾气烂 感恩遇见 感谢包容▪不要试图从任何人口中了解我 请自行前往📦如您想问：O网页链接 博主不会说话但欢迎您来 ​",
+          "matched_literal": "人机",
+          "matched_start": 68,
+          "matched_end": 70,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5303935716824643",
+          "url": "https://m.weibo.cn/detail/5303935716824643",
+          "published_at": "2026-05-29T07:38:00+00:00",
+          "published_date_shanghai": "2026-05-29",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "f7aab0cdef2dd3e02fd5ffc28bfbd11b93ee799f0d5cf24aeb6f1683a6b71516",
+          "frozen_body_chars": 3623,
+          "excerpt_start": 2068,
+          "excerpt_end": 2668,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "斗部时代与自行战斗部时代两个大的时代。惯性战斗部，包括过去所说的冷兵器和热兵器，射出去一支箭，和发射一颗子弹，都是靠惯性飞到敌方目标，依靠动能对敌人造成杀伤，表面看起来冷兵器和热兵器确实跨了一个很大的时代，但其实它们的区别就是初速不一样。出现热兵器以后，其实射程并没增加多少，子弹射程也就几百米，多的能到1000米已经算比较远了，其实是同属于惯性战斗部时代。但现在已进入第二个武器时代——自行战斗部时代，战斗部可以自己飞，包括火箭、导弹、无人机、无人艇等。一个最大变化就是射程出现了数量级的提升，现在的导弹全球都可以打到，打到几千公里很平常。自行战斗部时代意味着各兵种都具备自行武器，哪个兵种都可以发射无人机，可以从坦克上发射，也可以单兵发射，海军也可以发射，空军也可以发射，甚至中国军队的无人机都可以发射无人机。惯性战斗部时代，火炮能打40公里就已经接近极限，射程有限导致要集结杀伤力就必须集结起兵力，那就都得有一个集中的基地，一个大兵营，这也导致日本式偷袭的前提可以成立。但当自行战斗部武器射程达到几千公里后，想要集结杀伤力可以不需要集结兵力，甚至一个重装合成营可以分散在几千公里的范围内，向敌方同时发起攻击，可以对一个目标进行重大杀伤。Ｈ）伊朗卫国战争已经提供这样的案例，也就是几个单兵就能发一架甚至多架无人机，当然，伊朗的通信能力和其他能力较弱，还缺乏防御美以空袭的能力，但中国不存在这些问题",
+          "matched_literal": "人机",
+          "matched_start": 2288,
+          "matched_end": 2290,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5358057410269755",
+          "url": "https://m.weibo.cn/detail/5358057410269755",
+          "published_at": "2026-10-25T15:58:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "4b2f5ee41bb3ddd67a5525d5796682be375b293dd3175b9fb6b8913f7e474773",
+          "frozen_body_chars": 40,
+          "excerpt_start": 0,
+          "excerpt_end": 40,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "虽然这人说话很人机但我喜欢这句🥰🥰🥰配上我今天刚换的称号简直完美呐🥰🥰🥰🥰🥰 ​",
+          "matched_literal": "人机",
+          "matched_start": 7,
+          "matched_end": 9,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m005",
+        "contains_any": [
+          "人",
+          "人生",
+          "生活",
+          "模板",
+          "说话"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查人的模板化义，不能只取预制菜字面命中"
+      },
+      "name": "预制／预制人",
+      "aliases": [
+        "预制／预制人",
+        "预制",
+        "预制人"
+      ],
+      "mechanical_candidate_posts": 310,
+      "first_matched_literal_counts": {
+        "预制": 304,
+        "预制人": 6
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5227582983245264",
+          "url": "https://m.weibo.cn/detail/5227582983245264",
+          "published_at": "2025-10-30T14:59:00+00:00",
+          "published_date_shanghai": "2025-10-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "8bb33af1c58a2b946a4f38c1ce0f2a4576c53eb60dc8760fcac5221e75cea77b",
+          "frozen_body_chars": 586,
+          "excerpt_start": 0,
+          "excerpt_end": 586,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "南京‼️一生必吃的米其林徽菜🥢正宗又好吃  在南京吃徽菜我只会选择这家！在奥体中心内开了16年的宝藏徽菜-梦都会，今年还入选米其林餐厅，有点厉害👍  步入堂内一步一景，一整个徽派建筑风格，民国风和西洋风相结合，十分的时髦😍店内还提供免费旗袍供顾客拍照打卡📷  室外还有个超大草坪可以举办小型party！806包间美到失语😭蛮适合家庭聚餐、生日聚会、商务宴请！  店内能吃到地道的徽州美味，所有菜品都是现点现做，非预制👌烤鸭都是都是当日现烤大厨现片的！  花雕熟醉罗氏虾嗦一口虾头，满满的虾膏🦐虾肉紧致Q弹，带着迷人的花雕酒香，入口鲜甜，一口就爱上！ 黄山臭鳜鱼 端上桌热气腾腾♨️闻起来微微发臭，发酵后的鱼肉呈蒜瓣状🐟入口鲜嫩弹牙，咸香醇厚在舌尖炸开，越吃越香十分上头😋  小青龙麻婆豆腐鲜嫩的小青龙跟嫩滑的豆腐融为一体，入口麻辣鲜香，用来拌饭直接香迷糊了🤤  泾县红烧黑猪肉色泽红润，浓油赤酱，黑猪肉入口肥而不腻、瘦而不柴，满嘴都是山野的丰腴～  芜湖虾籽面🍜舌尖上的中国同款美食，色白汤清味浓，小刀面筋道爽口，每一口都是极致的鲜美～餐后来一份入口即化的祁门红茶奶冻好满足😌  🏠梦都会(奥体中心店) 📍江东中路222号奥体中心体育馆内13号柱#微博兴趣创作计划##大声安利本地美食##城市味蕾战##同城种草#吃透南京超话#亿点曝光计划# 2南京·梦都会(奥体中心店)",
+          "matched_literal": "预制",
+          "matched_start": 206,
+          "matched_end": 208,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5304785213331636",
+          "url": "https://m.weibo.cn/detail/5304785213331636",
+          "published_at": "2026-05-31T15:53:00+00:00",
+          "published_date_shanghai": "2026-05-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "a20c76d3a731727e6ea0fb81d246dd0435e1a9251d8e0c6418007d446226e898",
+          "frozen_body_chars": 395,
+          "excerpt_start": 0,
+          "excerpt_end": 395,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "五月是很幸福的一个月在五月的第一天 一天里见了四个老老朋友回广州后赶上了4k家的第一次开火然后开始了我的毕业旅行 去了三年前就想去的贵阳夜郎谷第一次看到漫天飘雪白茫茫穿了在香格里拉没穿成的藏服看到了高考完在福州看的三星堆的原展然后是飞回广州赶上了和高中同学们的毕业照并且在两天后也成功和猪姐拍上了毕业照以及在上班前紧急预制了一组照片然后是第一次进入职场生活第一次挑战多线程的工作 很幸运地有好搭子以及一个很好的带教和工作氛围周末毕业照也迎接了久违的一家人回归在见面的一天半里涌起了无数个熟悉的回忆整理完毕业照片后在工作的第二周收到了yy的毕业来信又一次在毕业季落泪 这次是因为真的要分别五月的倒数第二天 自己创造了双休又跟一家人们见了面第一次六连坐和好朋友的毕业演唱会我的本科生涯就在这一场场盛大的狂欢里走向尾声最后一天动手做了一桌菜 和见一面少一面的朋友们在我舒适的鬼屋里畅聊五月 很幸福",
+          "matched_literal": "预制",
+          "matched_start": 159,
+          "matched_end": 161,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5357589405108212",
+          "url": "https://m.weibo.cn/detail/5357589405108212",
+          "published_at": "2026-10-24T08:58:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "e2daaf3683fec90bd5cf39626e87cec971a33657900e144e7921b9579232aac3",
+          "frozen_body_chars": 34,
+          "excerpt_start": 0,
+          "excerpt_end": 34,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "天气好好早上醒来打开账单惊呆了布里奶酪配苹果滋味惊人煎蛋也要预制的人",
+          "matched_literal": "预制",
+          "matched_start": 30,
+          "matched_end": 32,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5358056051576348",
+          "url": "https://m.weibo.cn/detail/5358056051576348",
+          "published_at": "2026-10-25T15:52:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "0ba14727eb8bce56f6a9bd053115cf554882ab27bd962609868deb5634bfa93c",
+          "frozen_body_chars": 70,
+          "excerpt_start": 0,
+          "excerpt_end": 70,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "#速写蚂拉松# @自在涂形堂 day1 预制菜 一会听录播去全蚂加油。。。虽然第一天就放弃了 ​​​重发一条，发现day1只需要两个人体 ​",
+          "matched_literal": "预制",
+          "matched_start": 20,
+          "matched_end": 22,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m002",
+        "contains_any": [
+          "唐完了",
+          "唐氏",
+          "你真唐",
+          "太唐",
+          "唐人"
+        ],
+        "max_contexts": 4,
+        "purpose": "寻找限定义项证据，同时注意唐人也可能正常指称"
+      },
+      "name": "唐／唐人",
+      "aliases": [
+        "唐／唐人",
+        "唐",
+        "唐人",
+        "唐完了"
+      ],
+      "mechanical_candidate_posts": 22,
+      "first_matched_literal_counts": {
+        "唐人": 11,
+        "唐": 11
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5227959699899173",
+          "url": "https://m.weibo.cn/detail/5227959699899173",
+          "published_at": "2025-10-31T15:56:00+00:00",
+          "published_date_shanghai": "2025-10-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "2b9afde4ddca5fe71c333e3683b02097a2e2ea80847c22c4afedbacf67d92758",
+          "frozen_body_chars": 480,
+          "excerpt_start": 0,
+          "excerpt_end": 480,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "曼谷是我一直想去却没有去的地方。但，宝宝去了，就当我也去了。透过他的镜头，我们捕捉到了曼谷的变幻美丽、风情万种，感受到了她的独特魅力。曾在普吉岛呆了一星期，吹海风、看日出、日落，品尝刚刚捕捞上岸的海鲜，逛唐人街，芭东看人妖秀，livehouse听歌，街头小店喝咖啡，吃新鲜榴莲。人生是没有限定的，记忆也是。有些记忆像是倒在掌心的水，不论你摊开或紧握，终究还是会从指缝间逝去。而有些记忆进入到深处，沉淀。虽然同属佛教国家，我不喜佛教的发源地-印度，独爱泰国。最早可能是因为Bie宝，也可能因为它的恬淡安静，可能是对拉玛九世的崇敬，可能是国民高度爆棚的幸福感。泰国星暹传媒2017年曾播过一个秒拍【人生真正价值】。很钦佩在生活的暴雨中始终微笑着、努力着的、信仰朴素的底层民众。为了家人、爱、梦想付出努力，坚持下去，我们就拥有了最珍贵的东西。有人说，没有什么美能抵得上一颗纯净仁爱的心。这也许就是我们爱上泰国的原因吧！佛把这颗心赐给每个人，有人日日勤拂拭，心自然澄澈、明净。但也有人让它蒙上了灰。今晚星星真美，因为，有一朵看不见的花，在我们心里绽放。2衢州 查看图片",
+          "matched_literal": "唐人",
+          "matched_start": 102,
+          "matched_end": 104,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5271437363649607",
+          "url": "https://m.weibo.cn/detail/5271437363649607",
+          "published_at": "2026-02-28T15:21:00+00:00",
+          "published_date_shanghai": "2026-02-28",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "97ebd4202b9b97ca3a8f83c0897acfb0b9e7f139a39ddd051b43fc37dbef1710",
+          "frozen_body_chars": 992,
+          "excerpt_start": 0,
+          "excerpt_end": 600,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "《照夜白图》 唐．韩干纸本 长卷 水墨 | 30.8x34cm作品\"照夜白\"是唐玄宗李隆基的坐骑，图绘此马系一木桩上，昂首嘶鸣，四蹄腾骧，似欲挣脱缰索，焦躁的神情体现得淋漓尽致。此图用笔简练，线条纤细有劲，马身微加渲染，雄骏神态已表现出来。据考证，马的头、颈、前身为真迹，而后半身为后人补笔，马尾巴已不存。 不同于鬃毛的飘逸，画中的骏马并没有尾巴。有专家认为《照夜白图》已并非全是韩干的亲笔了。画面从脖颈往左的躯干部分已经残破，现存的只是后人的补笔，最明显的地方是后内侧马脚被挡住的地方没有相连性，此说可资参考。唐马的特征，大约是四蹄与马尾很短、身躯浑圆饱满，尤其重视以隽劲的线条，描绘骏马健硕的曲线，表现出唐人雄强遒劲、丰腴为上的审美。这一时期，驰骋疆场、冲锋陷阵是骏马最重要的使命；即便是王公贵胄用于游赏交通的马匹，同样也流淌战马的血统，雍容华贵之间，依然足见硕壮的体态、英武的身姿。这是现存最早的鞍马卷轴画，由中唐画马名手所描绘，是唐玄宗的爱马，照夜白。天宝三年，国势昌隆，时人爱马成风。是年，玄宗获得大宛进贡的两匹宝马，其中一匹身白似雪，夜中映如白昼，遂得名照夜白。雪虬轻骏步如飞，一练腾光透月旗。应笑穆王抛万乘，踏风鞭露向瑶池。——陆龟蒙为了表达对宝马的喜爱，玄宗效仿曾祖太宗，也请画师记录神骏的英姿，留下《照夜白图》。幅中，骏马鬃毛飞动、嘶鸣昂首，姿态间充满动势与张力；栓系骏马的木桩用墨",
+          "matched_literal": "唐",
+          "matched_start": 7,
+          "matched_end": 8,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5315646796603558",
+          "url": "https://m.weibo.cn/detail/5315646796603558",
+          "published_at": "2026-06-30T15:13:00+00:00",
+          "published_date_shanghai": "2026-06-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "99b17707471b0b4c2a133f228cb51c35df3ac619041ee512545aff23c25fc194",
+          "frozen_body_chars": 8823,
+          "excerpt_start": 0,
+          "excerpt_end": 600,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "《天机经》与太公学、列子逐句对勘补遗及双重吸收模式比较研究绪论：对勘的学术前提与《天机经》的文献性质《天机经》，全称《阴符天机经》，一卷，原不题撰人，盖为唐人所撰。底本出自《正统道藏》太清部，又见于《云笈七签》卷十五。篇首叙文称“圣人将欲施为，必先观天道之盈虚，后执而行之，举事应机，则无遗策”，是为全篇要旨。正文分十九节，诠释《阴符经》名词经义，谓圣人治国用兵处世，皆应以心统物，细察天人之兆，把握进退之时。书中颇引《易传》《老子》及孔明、太公注《阴符》之语。本文在前两轮对勘基础上，从《天机经》每一句原文出发，全面补充太公学与列子的对应内容，并从12个主题综合交叉深化认知，最终比较《阴符经》与《天机经》吸收太公学与列子之异同。上编：《天机经》与太公学、列子逐句对勘补遗第一章·叙曰《天机经》原文：叙曰：有机而无其人者败，有其人而无其道者败。故《易》曰：即鹿无虞，惟入子林，中君子几，不如舍往吝。故圣人观其时而用其符，应其机而制其事，故能运生杀于掌内，成功业于天下者也。《易》曰：君子藏器于身，待时而动。是以圣人保之于灵台，以观机变。卷之则自胜，舒之则胜人，察之则无形，用之则不极。《易》曰：阴阳不测之谓神。而阴符象之矣。故圣人不测之符，陶均天下而元所归怨矣。夫天为地主，道为德君，故圣人奉地而法天，立德而行道，举天道而为经首，明地以奉之。《易》曰：乃顺承天，待时而动。是故圣人将欲施为，必先观天",
+          "matched_literal": "唐人",
+          "matched_start": 77,
+          "matched_end": 79,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5358057605564854",
+          "url": "https://m.weibo.cn/detail/5358057605564854",
+          "published_at": "2026-10-25T15:59:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "3b2533e9dff1bc7a6c63afc2bf3b564ce266eee90fa7c84478bf564a37a7d6e9",
+          "frozen_body_chars": 5097,
+          "excerpt_start": 2479,
+          "excerpt_end": 3079,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "，与陈代周弘正“博物知玄象，善占候”并传授“孤虚遁甲”于吴明彻的知识实践，属于同一“方术—技术”谱系。两者的连续性证明：南朝道教的“知识性”存在，主要不是通过哲学命题的创造，而是通过技术性知识的积累与传授而实现的。## 维度八：江东—吴会作为天师道“传教区”的区域结构陈寅恪“天师道与滨海地域”的经典命题，在齐、陈两代的区域道教地理中获得了具体印证。“吴会诸郡，实为天师道之传教区”，三吴及海边之际“信之逾甚”。南齐高逸传中的褚伯玉为吴郡钱唐人，顾欢为吴郡盐官人，其道教实践与隐逸选择均植根于吴会的地方社会网络。陈代“纯粹哲学道家”的确证人物中，全缓为吴郡钱唐人，顾越为吴郡盐官人，“世有乡校，由是顾氏多儒学”，张讥的弟子网络中最重要的节点陆元明亦为吴郡人。这一地理分布的重合提示：齐、陈之间，吴会地区既是天师道—道教实践的地方基地，也是“三玄”章句学术的地方网络所在。道教的“实践性”与道家学术的“文本性”在同一区域社会中并行存在，其承载者往往属于同一批地方士族—寒门儒生的社会圈层。## 维度九：南齐“玄儒并存”的官学结构与玄学的制度位置南齐书陆澄传载其“玄不可弃、儒不可缺”的主张，刘宋元嘉年间“玄、儒、文、史”四学并建，玄学是南朝官学的重要学科。王葆玹进一步指出，南朝玄学“仍是独立的、有生命的学问”，一直与儒释道三教并行流传到唐代。南齐的官学结构为“三玄”提供了一个制度性的位置，尽管这一位",
+          "matched_literal": "唐人",
+          "matched_start": 2699,
+          "matched_end": 2701,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m004",
+        "contains_any": [
+          "安卓人",
+          "苹果人",
+          "高端",
+          "低端",
+          "阶层"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查阶层评价与对该标签的讨论，排除单纯系统和游戏服区"
+      },
+      "name": "安卓／安卓人",
+      "aliases": [
+        "安卓／安卓人",
+        "安卓",
+        "安卓人"
+      ],
+      "mechanical_candidate_posts": 7,
+      "first_matched_literal_counts": {
+        "安卓": 5,
+        "安卓人": 2
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5238825770027380",
+          "url": "https://m.weibo.cn/detail/5238825770027380",
+          "published_at": "2025-11-30T15:34:00+00:00",
+          "published_date_shanghai": "2025-11-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "b794ce16b6cf7ce95e2f53c03801d43bf9c15547e87ba98c393c51f7e9b8dbed",
+          "frozen_body_chars": 1641,
+          "excerpt_start": 920,
+          "excerpt_end": 1520,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": " Macbook 机壳供应链，持续拓宽合作领域，目前为其供应 Mac 的金属外壳、Apple Watch 的表带和上盖以及 Apple Vision Pro 外壳等多品类产品。根据 Counterpoint Research 数据，25Q2 和 Q3，苹果 PC 产品出货量增速分别约 13%、 15%，Macbook 因 M4 新品带动销量稳健，在 AI PC 需求的驱动下，公司作为苹果长期合作伙伴，有望从其产品迭代中获得稳定收入增量。安卓端：钛合金中框结构件方面，公司 2023 年起实现量产，已成为三星 S24 Ultra 供应商，随着华为、小米等厂商在高端旗舰机启用钛合金边框，公司或凭借其出色的良率和交付能力进一步开拓市场。折叠屏手机领域，根据 IDC 数据，预计 2025 年全球折叠屏手机市场出货量约 1983 万台，同比增长 6.0%，2025-2029 年复合增长率达到 7.8%，且预计未来五年内中国市场将占比 40%以上。目前，公司为国内安卓客户提供折叠屏金属中框组件产品，有望受益于折叠屏手机增长机遇。盈利预测与评级：我们预计公司 2025-2027 年归母净利润分别为 8.33/10.43/12.27亿元，同比增速分别为 7.95%/25.26%/17.60%，当前股价对应的 PE 分别为59.31/47.35/40.26 倍。我们选取歌尔股份、蓝思科技为可比公司。鉴",
+          "matched_literal": "安卓",
+          "matched_start": 1140,
+          "matched_end": 1142,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5357645553998671",
+          "url": "https://m.weibo.cn/detail/5357645553998671",
+          "published_at": "2026-10-24T12:41:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "fceee0e178d90ab5bc9bcf36e2479aa8a34ae5bbfe4e3e2454a96ddae1b5100e",
+          "frozen_body_chars": 348,
+          "excerpt_start": 0,
+          "excerpt_end": 348,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "iPhoneDuo适配拉胯是不争的事实，估计还要再等至少几个月甚至更长时间，主流App在体验上才不会有明显的断层和割裂，目前我观察到的现象是：#iPhoneDuo破发#①iPhone直板机系列与iPhoneDuo双持的高端群体，已经有用户准备把数据倒回到18Pro上了，因为他们发现Duo暂无法当主力机，包括国内亿万富翁日娃也表示不想要Duo了②华为鸿蒙、国产安卓阵营的想尝鲜苹果折叠的高端用户中，非首批提货的有的已经取消Duo的订单了（连外国佬都有直接晒退单的）③以上2类用户还谈不上实际的损失，最惨的是首发取机iPhoneDuo的用户中，不幸发生屏幕开裂的，她们中有的人还在求助媒体维权…其实我也有一个建议，光靠媒体维权可能效果也有限，不妨也试试向何同学、钟文泽等顶流自媒体诉苦求助，万一呢？",
+          "matched_literal": "安卓",
+          "matched_start": 180,
+          "matched_end": 182,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5357680640397964",
+          "url": "https://m.weibo.cn/detail/5357680640397964",
+          "published_at": "2026-10-24T15:01:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "8cb329cf7f9597f856d066adbd0b5413dcee89266f8d34691c9c629dffbf8395",
+          "frozen_body_chars": 91,
+          "excerpt_start": 0,
+          "excerpt_end": 91,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "我想不起来一个小时前的事情了已经//@你永远得不到的九分女://@福母:我过的安卓人生//@小猫药丸://@我想亲妳嘴角://@villaintt://@努力扮演恶魔的角色:轉發微博",
+          "matched_literal": "安卓人",
+          "matched_start": 39,
+          "matched_end": 42,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5357693139162232",
+          "url": "https://m.weibo.cn/detail/5357693139162232",
+          "published_at": "2026-10-24T15:50:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "6dc10523b909ecf3c1716bba4eca582006c2458714bd991ed2ea97ca127c6d5d",
+          "frozen_body_chars": 1152,
+          "excerpt_start": 390,
+          "excerpt_end": 990,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "。拿K90Max和K90Ultra来说，两款风扇机的？还前后脚发布？除了处理器不同，进风口设计不同，其他方面一模一样？这不瞎胡闹么？去年因为销量压力瞎搞机海，还不如多请流量代言，多装海报。Turbo系列其实可以留着，跟K系列明确错位。但是K系列ProMax+Max+Ultra没必要。最后Turbo系列的Max可以去掉，只留Turbo，尺寸都跟Max一样了，电池也一样，单在处理器上做出定位上的高低搭配没必要。4高通联发科两家的产品线繁复和安卓机产品线繁复，到底谁是因谁是果？芯片厂也一年比一年乱。以前高通8gen2，8gen3好好的，又搞个缩水的8sgen3，8sgen4；联发科9300，9400好好的又搞个9300+，9400+，9400e。现在高通又是8E6，8EE6；联发科9600Pro，9600，9600M，后面还出9600+和9600E，9600s。高通还搞7gen3，7+gen3，7sgen3，联发科8500，8500+，8500Ultra什么的，还搞6系列4系列，这不扯犊子么？下图二，高通这么多型号都还没全列出来。果子这两年也搞了个Pro高低搭配变复杂了，但人家就一个旗舰芯，怎么弄问题都不大。联发科，尤其是高通，生这么多儿子好打架？在存储成本上天的年代，芯片厂不砍手机厂也得砍。5小米红米的平板产品线也给梳理一下，不用跟友商比套壳型号。小米就搞一个系列高低搭配，顶多多弄个S",
+          "matched_literal": "安卓",
+          "matched_start": 610,
+          "matched_end": 612,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m045",
+        "contains_any": [
+          "傻",
+          "辱骂",
+          "谐音",
+          "你个",
+          "是个",
+          "兵种"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查粗口替代或元语言讨论，电竞选手不是粗口证据"
+      },
+      "name": "伞兵",
+      "aliases": [
+        "伞兵"
+      ],
+      "mechanical_candidate_posts": 1,
+      "first_matched_literal_counts": {
+        "伞兵": 1
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5338114173963421",
+          "url": "https://m.weibo.cn/detail/5338114173963421",
+          "published_at": "2026-08-31T15:10:00+00:00",
+          "published_date_shanghai": "2026-08-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "c784ba29dcddf87eb09d1eed79149e2c37f4d3130e459722025de91009d41e1f",
+          "frozen_body_chars": 26,
+          "excerpt_start": 0,
+          "excerpt_end": 26,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "伞兵同事➕三百多万=无敌恶心💩装瞎装傻装无辜无知 ​",
+          "matched_literal": "伞兵",
+          "matched_start": 0,
+          "matched_end": 2,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m049",
+        "contains_any": [
+          "老板",
+          "上班",
+          "打工",
+          "牛马",
+          "职场"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查劳动处境自嘲，游戏内劳作仍需区分"
+      },
+      "name": "帕鲁",
+      "aliases": [
+        "帕鲁"
+      ],
+      "mechanical_candidate_posts": 12,
+      "first_matched_literal_counts": {
+        "帕鲁": 12
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5227734872885613",
+          "url": "https://m.weibo.cn/detail/5227734872885613",
+          "published_at": "2025-10-31T01:03:00+00:00",
+          "published_date_shanghai": "2025-10-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "8e596b611e16c4fa9c701eb3ac13823d609ef2d7f661839932c225e7cb0dbbba",
+          "frozen_body_chars": 772,
+          "excerpt_start": 97,
+          "excerpt_end": 697,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": " 零式首周 无固定主职 ）  可以陪你一起打野/固定队开荒 亲友很少只会偶尔一起打老板队 蛮独狼的  平时都是自己一个人玩  目前长草在钓鱼pvp：战场场次只有九百 路边一条散人 有指就跟 没指就k头逛gai   阵地草原≥cfmy＞碎冰pvx：ulkbzy新月岛都算打完了 烟波 稻穗毕业 基本上除了金蝶装修都玩过 看到喜欢的幻化就会刷刷刷 深宫只有u宫妖宫还没打ff外：其他游戏涉猎较少 买了没玩 喜欢玩联机生存类的（以前玩mc比较多 帕鲁饥荒raft什么的  其实主要是想两个人一起玩 什么类型都可以尝试 fps遇到人倒头就睡）   不玩101三次：03年大学生 ip闽 167  bmi19 声颜一般正常人（可以交换照片 算清秀类型）情绪精神都很稳定 为人和善比较乐观 性格温和 有分享欲  istp  支持pvqq/喜欢挂着语音  不抽烟不喝酒无不良嗜好感觉对上（喜欢）的话会变成高需求型 会粘人需要安全感 有点恋爱脑 也会去约拍约头像什么的 喜欢贴贴连麦 战场高难挖宝到其他游戏或休闲 纯挂机贴贴 刷视频什么的都可   刚接触可能会比较敏感偏被动（怕打扰对方之类的） 但也会主动去找话题希望你：年龄±4内 真诚 对感情认真可以互相主动刚认识有时间一起玩 不是纯pvp人 能一起玩ff/新玩法/其他游戏加分：打高难/性格温柔/声音清脆好听无严重心理精神问题 不养鱼不弧人 有问题直说  涉三",
+          "matched_literal": "帕鲁",
+          "matched_start": 317,
+          "matched_end": 319,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5315431994757418",
+          "url": "https://m.weibo.cn/detail/5315431994757418",
+          "published_at": "2026-06-30T01:00:00+00:00",
+          "published_date_shanghai": "2026-06-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "96531c9a1307e63fbbd4406d19761a87c6ad42f15d1c625172e5b2317818c093",
+          "frozen_body_chars": 319,
+          "excerpt_start": 0,
+          "excerpt_end": 319,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "【Steam折💰】#steam推荐游戏#《Palworld / 幻兽帕鲁》现: ¥75.6💰 (原: ¥108.0💰)折扣: -30%off截止: 特别促销！7 月 10 日截止----------------这不仅仅是一款游戏，更像是一场失控的冒险。你会在广袤的荒野里遇见各种奇妙的生物，它们可以是你并肩作战的伙伴，也可以是替你建造基地、耕作农田的“打工人”。玩法自由得像一张白纸：你可以拿着枪和伙伴一起对抗强敌，也可以窝在营地里研究如何让生产线更高效。世界危险又迷人，白天探索未知区域，晚上点燃篝火烤肉，偶尔还会被突如其来的巨大Boss追得满山跑。没有固定的剧本，但每一分钟都充满惊喜——适合想暂时逃离现实、亲手创造一段荒诞故事的你。",
+          "matched_literal": "帕鲁",
+          "matched_start": 34,
+          "matched_end": 36,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5337995931552142",
+          "url": "https://m.weibo.cn/detail/5337995931552142",
+          "published_at": "2026-08-31T07:21:00+00:00",
+          "published_date_shanghai": "2026-08-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "dde9fc2276f1906e9d8fa4c02d49cc70455e601b70733987910485a7ca80c118",
+          "frozen_body_chars": 66,
+          "excerpt_start": 0,
+          "excerpt_end": 66,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "最近真是废寝忘食，好几天的那年今日都没看了，今天如果有时间一定导出截图，明天上班发一下最近的帕鲁时光幻兽帕鲁减肥法？今天一定早睡 ​",
+          "matched_literal": "帕鲁",
+          "matched_start": 46,
+          "matched_end": 48,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5357648526443443",
+          "url": "https://m.weibo.cn/detail/5357648526443443",
+          "published_at": "2026-10-24T12:53:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "2d40ed50be05746f7c0ea08e420c4707af41cbe7187bd270fa1d1dbc1c935dc8",
+          "frozen_body_chars": 409,
+          "excerpt_start": 160,
+          "excerpt_end": 409,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "没和网友面基过😋诶，插播一句，看到这个又又中心，网上的东百人不都是读“锅包又”的嘛！也就是说，肉肉中心？！！诶，又插播一句，之前在mao附近看到一家肉肉大米，呃，这好像你和糯米的痛店啊！下个月好像有mao的行程，如果我有时间去的话要不要去打卡一下呢……承你吉言，毕业顺利，现在工作也还可以呀！那我现在也祝你工作顺利！偶活的话，这一世也要做大做强、再创辉煌呀！咱下次再见！！！ps：我是文盲，每次你的名字我都不会念你上辈子的时候我私下都是叫你帕鲁的！怎么听起来就很会打工的样子……以后还是叫你肉肉啦！",
+          "matched_literal": "帕鲁",
+          "matched_start": 380,
+          "matched_end": 382,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m028",
+        "also_matches_definition_ids": [
+          "m049"
+        ],
+        "max_contexts": 4,
+        "purpose": "查看牛马与帕鲁同帖的实际指称；同帖本身不证明近义"
+      },
+      "name": "牛马",
+      "aliases": [
+        "牛马"
+      ],
+      "mechanical_candidate_posts": 0,
+      "first_matched_literal_counts": {},
+      "candidate_contexts": []
+    },
+    {
+      "request": {
+        "definition_id": "m083",
+        "also_matches_definition_ids": [
+          "m084"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查先拒后接受是否属于自我打脸，保留普通字面反例"
+      },
+      "name": "打脸",
+      "aliases": [
+        "打脸"
+      ],
+      "mechanical_candidate_posts": 5,
+      "first_matched_literal_counts": {
+        "打脸": 5
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5249954526269549",
+          "url": "https://m.weibo.cn/detail/5249954526269549",
+          "published_at": "2025-12-31T08:36:00+00:00",
+          "published_date_shanghai": "2025-12-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "5a4cc781fd0afc117605feeae3288083cd06459cbe186e0620b52780f6cbcc68",
+          "frozen_body_chars": 266,
+          "excerpt_start": 0,
+          "excerpt_end": 266,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "下午好呀~📚《黄金笼 》by夜很贫瘠 (🌸简体番+七夕番外 番外全)占有🐟️很强的隐忍风批哥哥 x 混血美人病弱钓系弟弟谷壳/年上/微墙纸/He--来看，谷壳经典名著！strong哥的追爱之旅！打脸以及真香现场，前期：你应该找个女人结婚，后期：你只能跟我结婚！前期哥超能装，面对弟弟的告白，表面冷静克制，毫不在意，一巴掌掀翻在地,其实内心疯狂挣扎，自己能把自己逼疯了(真疯，需要吃药的那种）直到看弟弟和别人亲近，装不住了，开始疯出表面，直接把弟弟抓回来关进小嗨屋，弟弟的巴掌打在脸上跟兴奋剂一样。“消气了吗。” “没消气再打...”",
+          "matched_literal": "打脸",
+          "matched_start": 97,
+          "matched_end": 99,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5250063746211445",
+          "url": "https://m.weibo.cn/detail/5250063746211445",
+          "published_at": "2025-12-31T15:50:00+00:00",
+          "published_date_shanghai": "2025-12-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "29c99946f99da52cf645f55d6e2d929df68e8ff95fa4228e40bda63993a88d87",
+          "frozen_body_chars": 350,
+          "excerpt_start": 57,
+          "excerpt_end": 350,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "💞命运开的玩笑，往往是感情的开始： 童星龙马小时候拍广告，对一起工作的搭档“女生”一见钟情💘，念念不忘。十年后重逢，他意外发现一个惊天大秘密：“等等…你是南的？！” 他瞳孔地震当场石化…… 🤓濑名泉水天然呆宅男漫画家，打小拥有一副可爱外表，因家族背景被迫拍婚礼广告假扮女孩，让龙马陷入了十年认知颠覆… 👦一条龙马顶流偶像，对泉水从难以接受“我最讨厌男扮女装”，到无法移开视线经常脑内循环泉水笑容…✅自我攻略达成：30%→100% 💞 🤣真香打脸，迎“南”而上💕。看完不得不感慨一句：白月光的鲨殇力不可小觑！ 🎬：《恋爱舞台 love stage》，古早番📊 全10集，🉑一口气爽快追完～",
+          "matched_literal": "打脸",
+          "matched_start": 277,
+          "matched_end": 279,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5326891995106178",
+          "url": "https://m.weibo.cn/detail/5326891995106178",
+          "published_at": "2026-07-31T15:58:00+00:00",
+          "published_date_shanghai": "2026-07-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "beb3851088a3d56f6577191443863f8dc3de336fad7e6295d6d860c4507e777a",
+          "frozen_body_chars": 138,
+          "excerpt_start": 0,
+          "excerpt_end": 138,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "热门小说推荐超话晚上好：《失忆后没有求生欲》by予树晚歌《穿成反派假少爷，我钓上了男主》by栖无易《三次篡位失败后修罗场了？》by不加葱谢谢《我渣了清冷男主》by耿斜河《驸马打脸真香后》by此年岸上《当炮灰男配捡到剧本》by姜鱼评论999+点👍→丝取自回#热门小说推荐# ​",
+          "matched_literal": "打脸",
+          "matched_start": 88,
+          "matched_end": 90,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5357628915190518",
+          "url": "https://m.weibo.cn/detail/5357628915190518",
+          "published_at": "2026-10-24T11:35:00+00:00",
+          "published_date_shanghai": "2026-10-24",
+          "published_precision": "minute",
+          "sample_source": "weibo-search/native FEEDS",
+          "frozen_body_sha256": "90ed285103d9eecc228543ab680e1aaf777dcd58881e7edd1d5840b63c7ef282",
+          "frozen_body_chars": 1380,
+          "excerpt_start": 548,
+          "excerpt_end": 1148,
+          "excerpt_is_full_frozen_body": false,
+          "excerpt": "肥阿村花vs糙汉，走肾走心，甜蜜过日子文11.《下不来🛏️》作者:啊肥阿小学女老师vs搬运公司糙汉子，相亲梗，日久生情12.《爱过你这件事》作者:啊肥阿温软社畜vs天之骄子，同桌梗，暗恋，久别重逢13.《她想被💤》作者:啊肥阿表面乖乖女实则大胆包租婆vs搬砖糙汉子，女勾男14.《我再也不想当舔狗了》作者:啊瘦阿伪舔狗女vs高冷男神，女追男，校园甜宠文15.《姻缘上天安排的啦》作者:啊瘦阿乡下来的小甜妹vs狗里狗气的城里大少爷，未婚夫妻，打脸真香，追妻火葬场，校园甜宠文16.《勾引被💤》作者:啊瘦阿清冷贫穷想要钓金龟婿的学霸女神vs学渣帅气有钱富二代男，女勾男，校园甜宠文17.《用老公的钱包小奶🐶》作者:啊瘦阿班主任vs两个男同学，1v2，师生恋18.《和死对头上yin之后》作者:啊瘦阿卷王vs学神，双强，人前针锋相对，人后缱绻亲昵，校园甜宠文19.《直不起腰》作者:啊肥阿美女早餐店老板娘vs糙汉子酒吧老板，熟男熟女，极限拉扯20.《和年级第一英年早婚》作者:啊瘦阿迷糊少女vs高冷男神，暗恋，先婚后爱，现言小甜饼21.《想被他💤》作者:啊肥阿软萌妹纸vs消防员糙汉，邻居梗，网恋奔现，都市甜宠文，双处22.《小甜甜》作者:啊肥阿傻子少女vs哥哥兄弟，一见钟情，男套路女，现言甜宠文23.《就是喜欢被他💤》作者:啊肥阿普通女主vs天之骄子，暗恋，p友转正24.《让他深入》作者:啊肥阿妖艳小",
+          "matched_literal": "打脸",
+          "matched_start": 768,
+          "matched_end": 770,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m055",
+        "also_matches_definition_ids": [
+          "m148"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查挖野菜与恋爱过度牺牲的具体对应关系"
+      },
+      "name": "恋爱脑",
+      "aliases": [
+        "恋爱脑"
+      ],
+      "mechanical_candidate_posts": 10,
+      "first_matched_literal_counts": {
+        "恋爱脑": 10
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5227926994034028",
+          "url": "https://m.weibo.cn/detail/5227926994034028",
+          "published_at": "2025-10-31T13:46:00+00:00",
+          "published_date_shanghai": "2025-10-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "3cf90958a6b02936852361bbbe37535cc25ba6620423eaa5a9d647ca5f1ac2ed",
+          "frozen_body_chars": 43,
+          "excerpt_start": 0,
+          "excerpt_end": 43,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "恋爱脑全部都给我发配去挖野菜！#电影小倩#微博VC计划# L常炳禄工作室的微博视频 ​",
+          "matched_literal": "恋爱脑",
+          "matched_start": 0,
+          "matched_end": 3,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5261049307594771",
+          "url": "https://m.weibo.cn/detail/5261049307594771",
+          "published_at": "2026-01-30T23:22:00+00:00",
+          "published_date_shanghai": "2026-01-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "cecf739a6c03b62b8fa9c4c5bf254ff2545d5f8890997d245066d42f554c56b9",
+          "frozen_body_chars": 57,
+          "excerpt_start": 0,
+          "excerpt_end": 57,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "恋爱脑，就是小鸟也得去挖野菜！#动画  #安利  #细思极恐#微博VC计划# Lshcgffshyh的微博视频 ​",
+          "matched_literal": "恋爱脑",
+          "matched_start": 0,
+          "matched_end": 3,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5326736336095850",
+          "url": "https://m.weibo.cn/detail/5326736336095850",
+          "published_at": "2026-07-31T05:39:00+00:00",
+          "published_date_shanghai": "2026-07-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "7de052ddf2bfffac6d7373c80a089c7023dc9c39b0778e4ccaf6f5ca7d18118b",
+          "frozen_body_chars": 19,
+          "excerpt_start": 0,
+          "excerpt_end": 19,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "这慕容清峄挖野菜去吧恋爱脑程度神了 ​",
+          "matched_literal": "恋爱脑",
+          "matched_start": 10,
+          "matched_end": 13,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5348908484267901",
+          "url": "https://m.weibo.cn/detail/5348908484267901",
+          "published_at": "2026-09-30T10:03:00+00:00",
+          "published_date_shanghai": "2026-09-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "474e6b0f3f35b71c237af40a45423cd0eae2a586ce0185faa1d1c70d42701f5f",
+          "frozen_body_chars": 149,
+          "excerpt_start": 0,
+          "excerpt_end": 149,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "我说我想前夫 没说我想亡夫啊而且那是气话，因为我现在爱我老公得要治好恋爱脑只能全切呀我想和老公有以后想好好的，但是大眼一直在整我，我也想让我老公看到我的产出和老公漂亮的现场可是我一想到自己这样像被一个人评价的“挖野菜”我就想哭，我气得鼻子都酸了，我怕不被老公看见怕不被老公肯定所以这些都是气话啊啊啊",
+          "matched_literal": "恋爱脑",
+          "matched_start": 34,
+          "matched_end": 37,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m073",
+        "also_matches_definition_ids": [
+          "m135"
+        ],
+        "max_contexts": 4,
+        "purpose": "查看失败表达的局部可替换性；不推导共同来源"
+      },
+      "name": "寄",
+      "aliases": [
+        "寄"
+      ],
+      "mechanical_candidate_posts": 1,
+      "first_matched_literal_counts": {
+        "寄": 1
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5281943744676995",
+          "url": "https://m.weibo.cn/detail/5281943744676995",
+          "published_at": "2026-03-29T15:09:00+00:00",
+          "published_date_shanghai": "2026-03-29",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "68c967b5ffe80b195ba26c9749325002ed22ddb0d266676cb30671f61444aab9",
+          "frozen_body_chars": 93,
+          "excerpt_start": 0,
+          "excerpt_end": 93,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "鬼子瞎计算的，它把自己下了单的不管运没运回都算进去了。其实有很多是寄存在海湾国家已经运不回了。没办法，鬼子就是大聪明，把油买下后又寄存在海湾国家，为了省几个铜板存储费。这下真要芭比Q了。",
+          "matched_literal": "寄",
+          "matched_start": 33,
+          "matched_end": 34,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m133",
+        "also_matches_definition_ids": [
+          "m139"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查引用或二创语境，不用同帖替代节目来源核验"
+      },
+      "name": "鸡你太美",
+      "aliases": [
+        "鸡你太美"
+      ],
+      "mechanical_candidate_posts": 2,
+      "first_matched_literal_counts": {
+        "鸡你太美": 2
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5293498611011649",
+          "url": "https://m.weibo.cn/detail/5293498611011649",
+          "published_at": "2026-04-30T12:24:00+00:00",
+          "published_date_shanghai": "2026-04-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "93ffc3f7789663e1009d82931c73bfcc532adb35f98e505e30056d388b5faff5",
+          "frozen_body_chars": 103,
+          "excerpt_start": 0,
+          "excerpt_end": 103,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "我拼车拼不齐了呵呵，我要黑化了，我直接拿着篮球唱跳rap午夜惊魂😂去尼玛的烤兔子，不是烤蹄子。去尼玛的nctwash，我什么都不想管。洪水来临，十二星座决定你的庇护所，鸡你太美了，到底要挖什么金矿😂😂😂 ​",
+          "matched_literal": "鸡你太美",
+          "matched_start": 84,
+          "matched_end": 88,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5293545487336230",
+          "url": "https://m.weibo.cn/detail/5293545487336230",
+          "published_at": "2026-04-30T15:30:00+00:00",
+          "published_date_shanghai": "2026-04-30",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "28251aec74e6055b99de62dd25a75b8cfe0757c2e29cd2492a308d5be2f6fa26",
+          "frozen_body_chars": 415,
+          "excerpt_start": 0,
+          "excerpt_end": 415,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "下面给你整20条小黑子专属坤坤语录，梗味拉满、可直接复制： 1. 练习时长两年半，爱坤只爱坤坤半💛2. 鸡你太美，是刻在DNA里的浪漫✨3. 唱跳rap篮球，我是小黑子你记牢🏀4. 中分背带裤，我是ikun你记住👔5. 厉不厉害你坤哥，黑子从不缺排面😎6. 你干嘛～哈哈～哎呦～坤哥驾到别嚣张🙃7. 一坤年的等待，只为坤坤的舞台🔥8. 篮球不一定要打好，爱坤必须要趁早💪9. 只因你太美，所以黑到心不悔💕10. 坤坤一笑，黑子心跳；坤坤一闹，全网尖叫🥰11. 背带裤永不褪色，小黑子永不认输👑12. 坤哥同意二创，黑子狂欢无极限✅13. 他们只是孩子，而我是永远的小黑子😇14. 全网黑又怎样，坤坤依旧是顶流🌟15. 黑坤不黑德，爱坤先爱人❤️16. 运球转身一瞬间，沦陷坤坤一整年🌀17. 绿尸寒退退退，小黑子永相随🚫18. 坤坤的温柔，是黑子的终极救赎🥺19. 两年半的坚持，成就永远的神坤👑20. 生为小黑子，死为坤坤魂！🖤",
+          "matched_literal": "鸡你太美",
+          "matched_start": 52,
+          "matched_end": 56,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    },
+    {
+      "request": {
+        "definition_id": "m116",
+        "also_matches_definition_ids": [
+          "m117"
+        ],
+        "max_contexts": 4,
+        "purpose": "核查成组引用，影片和人物仍需独立来源"
+      },
+      "name": "我要验牌",
+      "aliases": [
+        "我要验牌"
+      ],
+      "mechanical_candidate_posts": 82,
+      "first_matched_literal_counts": {
+        "我要验牌": 82
+      },
+      "candidate_contexts": [
+        {
+          "source_id": "5237040109323673",
+          "url": "https://m.weibo.cn/detail/5237040109323673",
+          "published_at": "2025-11-25T17:18:00+00:00",
+          "published_date_shanghai": "2025-11-26",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "5a7a0caf36b1d95fe89e59774bafdffdf2aa813b09cea6c4b31078202cdb8506",
+          "frozen_body_chars": 28,
+          "excerpt_start": 0,
+          "excerpt_end": 28,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "儿子不知哪看过切片，天天学着腔调：我要验牌。给我擦皮鞋。",
+          "matched_literal": "我要验牌",
+          "matched_start": 17,
+          "matched_end": 21,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5282568246920744",
+          "url": "https://m.weibo.cn/detail/5282568246920744",
+          "published_at": "2026-03-31T08:31:00+00:00",
+          "published_date_shanghai": "2026-03-31",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "e809ee0986efc66cc330001cd10d685f14fe79bd61001b844b67597ce95e7bae",
+          "frozen_body_chars": 12,
+          "excerpt_start": 0,
+          "excerpt_end": 12,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "给我擦皮鞋 我要验牌 ​",
+          "matched_literal": "我要验牌",
+          "matched_start": 6,
+          "matched_end": 10,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5303997150004706",
+          "url": "https://m.weibo.cn/detail/5303997150004706",
+          "published_at": "2026-05-29T11:42:00+00:00",
+          "published_date_shanghai": "2026-05-29",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "94fb06ceaaea3a0c9ed1f8ab2fe8be7890c15203e523877f8da6784d59c9a8dd",
+          "frozen_body_chars": 21,
+          "excerpt_start": 0,
+          "excerpt_end": 21,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "给我擦皮鞋👞，我要验牌[呲牙]@快来一起玩",
+          "matched_literal": "我要验牌",
+          "matched_start": 7,
+          "matched_end": 11,
+          "selection_is_semantic_judgement": false
+        },
+        {
+          "source_id": "5357867104472283",
+          "url": "https://m.weibo.cn/detail/5357867104472283",
+          "published_at": "2026-10-25T03:22:00+00:00",
+          "published_date_shanghai": "2026-10-25",
+          "published_precision": "minute",
+          "sample_source": "weibo-year/date-search",
+          "frozen_body_sha256": "ae4c831688298cabd0c5509d57c98b3f15f028b2df846a340b04839edb67ad0d",
+          "frozen_body_chars": 142,
+          "excerpt_start": 0,
+          "excerpt_end": 142,
+          "excerpt_is_full_frozen_body": true,
+          "excerpt": "前面说“我要验牌”还能勉强绷住，到“给我擦皮鞋”实在是蚌埠住了哈哈哈哈哈，小瓜超得意，而且你们居然真擦啊，连鞋擦都备好了，还好我有好好穿鞋进去没光脚据点首通特殊剧情本来没语音的，就这两句突然来语音了，燕子就是想玩梗，偷牌揭穿之后怎么还要打架清场的，江南西府四大恶霸据点都挺好玩 ​​​",
+          "matched_literal": "我要验牌",
+          "matched_start": 4,
+          "matched_end": 8,
+          "selection_is_semantic_judgement": false
+        }
+      ]
+    }
+  ]
+}

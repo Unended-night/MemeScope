@@ -1,0 +1,39 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ flexDirection: 'column', height: '100%' }}>
+    <Text style={{ fontSize: 16, color: '#3D7BD9', letterSpacing: 1, marginBottom: 4 }}>附录 · 拓展研究 03 / 04</Text>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginBottom: 8 }}>社区结构、桥接节点与时间演化</Text>
+    <Box style={{ width: '100%', height: '1px', background: '#D6DCE5', marginBottom: 18 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 20, height: '250px' }}>
+      <Box style={{ flex: 1, height: '250px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 6, flexDirection: 'column', justifyContent: 'center' }}>
+        <Image src="assets/cooc_fig03.png" style={{ width: '100%', height: '234px', objectFit: 'contain' }} />
+      </Box>
+      <Box style={{ flex: 1, height: '250px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 6, flexDirection: 'column', justifyContent: 'center' }}>
+        <Image src="assets/cooc_fig06.png" style={{ width: '100%', height: '234px', objectFit: 'contain' }} />
+      </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 16, height: '130px', marginTop: 14 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8', marginBottom: 4 }}>共现社区（中等稳定）</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.32 }}>Louvain r1.0 得 13 个社区、模块度 0.205；分辨率 0.8~1.5 间 ARI 0.437~1.000。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8', marginBottom: 4 }}>桥接节点</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.32 }}>介数中心性与参与系数最高：出生、抽象、破防、内卷、人机；结构角色不代表因果传播。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 8, padding: 12, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1E4FA8', marginBottom: 4 }}>月度演化</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.32 }}>相邻月边集 Jaccard 中位 0.305、社区 NMI 中位 0.167；2025-11 为低支持月。</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 0, top: 500, width: '100%', height: '52px', background: '#E8EFF8', borderRadius: 8, padding: '12px 20px' }}>
+      <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>只能称「共现社区」不能称语义社区；低支持月份不把边的出现或消失解释为真实传播变化。</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 0, top: 574, width: '100%', height: '22px', flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#4A5568' }}>MemeScope · 课堂展示 · 附录</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8' }}>附 3 / 4</Text>
+    </Box>
+  </Box>
+</Slide>

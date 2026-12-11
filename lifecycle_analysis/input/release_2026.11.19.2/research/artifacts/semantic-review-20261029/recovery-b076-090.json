@@ -1,0 +1,2719 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "definition_ids": [
+    "m076",
+    "m077",
+    "m078",
+    "m079",
+    "m080",
+    "m081",
+    "m082",
+    "m083",
+    "m084",
+    "m085",
+    "m086",
+    "m087",
+    "m088",
+    "m089",
+    "m090"
+  ],
+  "review_metadata": {
+    "actual_primary_context_instances_read": 88,
+    "unique_primary_source_ids_read": 88,
+    "actual_supplementary_context_instances_read": 4,
+    "unique_supplementary_source_ids_read": 4,
+    "supplementary_source_ids": [
+      "5249954526269549",
+      "5250063746211445",
+      "5326891995106178",
+      "5357628915190518"
+    ],
+    "supplementary_counting_note": "4条m083/m084定向补例按实际片段唯一实例计数；在阅读辅助md与context元数据中重复核对不重复计数，也不因同时涉及两词翻倍。补例单列于supplementary_evidence_reviews，不混进88条包内evidence_reviews。",
+    "sampling_limits": "本AI逐条实际读取REVIEW_PROTOCOL.md和packet-m076-m090.json全部15条原定义及88条候选片段后作判断。数据来自冻结年度68964个唯一真实微博帖子，窗口上海时间2025-10-26至2026-10-25；每词至多6条按日期/ID排序分位机械取样，不是随机或语义代表性样本。片段有截取，完整冻结正文自身也可能平台截断。本审读未读取片段之外的完整微博正文、未打开原链接/图片/视频、未采集或外部搜索。普通字串、用户名、作品名和引用均分辨；同帖、同类别、别名交集不充当关系证据。没有支持不等于全网不存在。saved_context_support仅表示至少一种相关网络扩展有片段支持，不证明起源、全部义项、所述事件真实性或作者真实意图。补例为定向合现样本，不能据此估计频率。",
+    "review_identity": "ai_semantic_reading；非人类专家、非人类独立验证、未测准确率。",
+    "scope": "仅m076-m090；只新增recovery-b076-090前缀产物，未修改catalog、数据库、生产代码、旧review-b或其他agent文件。",
+    "source_packet": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+    "source_packet_sha256": "8356e0016809bc99f3f8f9a78f3af890305cf55a488213da278032ad85c51278",
+    "protocol_sha256": "acadfa36f5c095d3a0eacee63c1e716b7802b038a33fc189f1cc001dc95e9be0",
+    "parts": [
+      "artifacts/semantic-review-20261029/recovery-b076-090-part1.json",
+      "artifacts/semantic-review-20261029/recovery-b076-090-part2.json",
+      "artifacts/semantic-review-20261029/recovery-b076-090-part3.json"
+    ],
+    "validation_note": "所有包内source_id逐条且顺序完整覆盖；主证据和补证据supports_sense_keys均存在；唯一候选两端均为本稿实际已读义项，无跨范围占位目标。结构校验不等于语义准确率。"
+  },
+  "definition_reviews": [
+    {
+      "id": "m076",
+      "reading_summary": "原表以食物名婉称血，包内主要是调味酱与用户名，未见足以落定血之替称的片段。最后一句可能另有所指，但没有被指画面或前文，不能补造血腥语境。",
+      "senses": [
+        {
+          "key": "m076-food",
+          "meaning": "番茄制成的食用酱料。",
+          "usage_function": "指食物、配料及其包装。"
+        },
+        {
+          "key": "m076-blood-pending",
+          "meaning": "原表所列以番茄酱替称血的网络义；本包待核。",
+          "usage_function": "原表认为用于避讳血字；具体动机与范围尚无本包证据。"
+        }
+      ],
+      "boundary_notes": [
+        "用户名含番茄酱不构成血义独立用例。",
+        "缺失前文或图片时，不把用完了自行解释为血。",
+        "2019及避讳机制仅来自原表，未核实；不以同类机制向其他词造边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分列普通酱料义与待核的血之替称。",
+          "reason": "三例明确为饮食/包装，两例为用户名，末例语境不充分。"
+        },
+        {
+          "field": "period",
+          "proposal": "2019保留原记录并标起源时间待核。",
+          "reason": "年度片段不证明最早流行时间。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227953680024346",
+          "reading": "不足以判断",
+          "reason": "仅转发链账号@番茄酱_z含字串，正文是梓渝标签，非独立词项。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5227953680024346",
+            "url": "https://m.weibo.cn/detail/5227953680024346",
+            "published_at": "2025-10-31T15:32:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "bd92b9fcbc283a4fe69e69bbc10e2cc47d4febe3f59f5f9af1c43dbec9857156",
+            "frozen_body_chars": 26,
+            "excerpt_start": 0,
+            "excerpt_end": 26,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "bd92b9fcbc283a4fe69e69bbc10e2cc47d4febe3f59f5f9af1c43dbec9857156"
+          }
+        },
+        {
+          "source_id": "5250063958021260",
+          "reading": "本义",
+          "reason": "问吃的是否为番茄酱和鸡蛋，指食物组合。",
+          "supports_sense_keys": [
+            "m076-food"
+          ],
+          "source_binding": {
+            "source_id": "5250063958021260",
+            "url": "https://m.weibo.cn/detail/5250063958021260",
+            "published_at": "2025-12-31T15:50:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "6df9e702bda9df1ad4211c40848214abfb4c7a229bcef24a1804f3d069f24c27",
+            "frozen_body_chars": 21,
+            "excerpt_start": 0,
+            "excerpt_end": 21,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "6df9e702bda9df1ad4211c40848214abfb4c7a229bcef24a1804f3d069f24c27"
+          }
+        },
+        {
+          "source_id": "5282680280711468",
+          "reading": "不足以判断",
+          "reason": "命中@薯条不能沾番茄酱账号；转发中其他激烈话语不能转移为本词语义或作者意图。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5282680280711468",
+            "url": "https://m.weibo.cn/detail/5282680280711468",
+            "published_at": "2026-03-31T15:56:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1b61bf191bdaf2783c158b51405d8ce2e8187275b0b9a42620439307cb963632",
+            "frozen_body_chars": 111,
+            "excerpt_start": 0,
+            "excerpt_end": 111,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "1b61bf191bdaf2783c158b51405d8ce2e8187275b0b9a42620439307cb963632"
+          }
+        },
+        {
+          "source_id": "5315646020654426",
+          "reading": "本义",
+          "reason": "披萨指南以番茄酱替代奶油白酱，直接说明食用配料。",
+          "supports_sense_keys": [
+            "m076-food"
+          ],
+          "source_binding": {
+            "source_id": "5315646020654426",
+            "url": "https://m.weibo.cn/detail/5315646020654426",
+            "published_at": "2026-06-30T15:10:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "4e14ee169ce959164bd7cd2934c01c95d0acdabaaa083be8cf9dc64fe24058cb",
+            "frozen_body_chars": 554,
+            "excerpt_start": 0,
+            "excerpt_end": 554,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "4e14ee169ce959164bd7cd2934c01c95d0acdabaaa083be8cf9dc64fe24058cb"
+          }
+        },
+        {
+          "source_id": "5338108329466214",
+          "reading": "本义",
+          "reason": "建议糖浆仿照番茄酱小剂量包装，比较日常酱料包装。",
+          "supports_sense_keys": [
+            "m076-food"
+          ],
+          "source_binding": {
+            "source_id": "5338108329466214",
+            "url": "https://m.weibo.cn/detail/5338108329466214",
+            "published_at": "2026-08-31T14:47:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c8a4ebce0a89a617857381ca5f332ea038b541cc933518ab7f6c9ddfc9ff6286",
+            "frozen_body_chars": 66,
+            "excerpt_start": 0,
+            "excerpt_end": 66,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "c8a4ebce0a89a617857381ca5f332ea038b541cc933518ab7f6c9ddfc9ff6286"
+          }
+        },
+        {
+          "source_id": "5358057693645357",
+          "reading": "不足以判断",
+          "reason": "家里番茄酱用完了可作字面解释，但就这么说回指未提供内容，无法确认是否借酱料作比。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5358057693645357",
+            "url": "https://m.weibo.cn/detail/5358057693645357",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "01980228f7fd7e58159232cd175512a6e4e1301baf7202d06c47bf7fd7e71df3",
+            "frozen_body_chars": 12,
+            "excerpt_start": 0,
+            "excerpt_end": 12,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "01980228f7fd7e58159232cd175512a6e4e1301baf7202d06c47bf7fd7e71df3"
+          }
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m077",
+      "reading_summary": "四例围绕饮料或饮酒；一例直接把喝酒改说喝8+1，一例以喝多、酒醒明确对应，支持酒之代称，并非看到算式就一律解释为酒。",
+      "senses": [
+        {
+          "key": "m077-arithmetic",
+          "meaning": "八与一相加的数学表达式。",
+          "usage_function": "表示运算，普通义与谐音代称分开。"
+        },
+        {
+          "key": "m077-alcohol",
+          "meaning": "以8+1指酒；置于喝之后表示喝酒。",
+          "usage_function": "以算式和九/酒谐音作轻松、圈内化替称，不必然为了规避审核。"
+        }
+      ],
+      "boundary_notes": [
+        "八加一得九与酒谐音可解释构词，但2023起源或首创待核。",
+        "饮料并列例独自不排除其他饮品代号，以直接释义和酒醒例交叉限定义项。",
+        "不因同为数字/避讳表达就与其他条目连边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "mechanism",
+          "proposal": "保留八加一=九≈酒的谐音解释，不另断言规避审核。",
+          "reason": "片段支持替称和玩笑说法，不证明平台强制规避。"
+        },
+        {
+          "field": "period",
+          "proposal": "2023标为原表时间、起源待核。",
+          "reason": "本年度用例不证明首见年份。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5250066157667491",
+          "reading": "网络义",
+          "reason": "拟片尾鸣谢把8+1与红牛、白开水、东方树叶归入醒脑抗压组，支持饮品代称；单例不独证酒类。",
+          "supports_sense_keys": [
+            "m077-alcohol"
+          ],
+          "source_binding": {
+            "source_id": "5250066157667491",
+            "url": "https://m.weibo.cn/detail/5250066157667491",
+            "published_at": "2025-12-31T15:59:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "25a640456cfc2008fcfdfd129448678819e380073c6e2c2f03e53309001553fa",
+            "frozen_body_chars": 394,
+            "excerpt_start": 0,
+            "excerpt_end": 394,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "25a640456cfc2008fcfdfd129448678819e380073c6e2c2f03e53309001553fa"
+          }
+        },
+        {
+          "source_id": "5282636249698449",
+          "reading": "引用讨论",
+          "reason": "明确说我们喝酒不说喝酒，我们说喝8+1，直接作词语对应说明；其他圈内项目不证明本词起源。",
+          "supports_sense_keys": [
+            "m077-alcohol"
+          ],
+          "source_binding": {
+            "source_id": "5282636249698449",
+            "url": "https://m.weibo.cn/detail/5282636249698449",
+            "published_at": "2026-03-31T13:01:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "cb9aedc498e4d6514d8c4d62e91cd36dc284cf871eedb2327caa05fe84afae3a",
+            "frozen_body_chars": 516,
+            "excerpt_start": 279,
+            "excerpt_end": 516,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "f41fd37b8eda1a793ca346dffb4a051664a9955f216ef46227b4a4fc9a74adef"
+          }
+        },
+        {
+          "source_id": "5304786819748960",
+          "reading": "网络义",
+          "reason": "花椒小龙虾配着8+1描述餐饮搭配，符合饮酒代称而非算术求值，具体酒种不明。",
+          "supports_sense_keys": [
+            "m077-alcohol"
+          ],
+          "source_binding": {
+            "source_id": "5304786819748960",
+            "url": "https://m.weibo.cn/detail/5304786819748960",
+            "published_at": "2026-05-31T15:59:00+00:00",
+            "published_date_shanghai": "2026-05-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "998ca708990c87503e24e0b2d6f2722cf49dd783e772f5c49349b5cf7393e0d9",
+            "frozen_body_chars": 57,
+            "excerpt_start": 0,
+            "excerpt_end": 57,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "998ca708990c87503e24e0b2d6f2722cf49dd783e772f5c49349b5cf7393e0d9"
+          }
+        },
+        {
+          "source_id": "5358057623132847",
+          "reading": "网络义",
+          "reason": "丈夫8+1喝多了之后接酒醒后，语内直接把代称和醉酒状态联系。",
+          "supports_sense_keys": [
+            "m077-alcohol"
+          ],
+          "source_binding": {
+            "source_id": "5358057623132847",
+            "url": "https://m.weibo.cn/detail/5358057623132847",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/quoted-phrase-probe",
+            "frozen_body_sha256": "3c096550671d8e3eadd50a5b6a67b446b3d30cb9513ec97bcb4ea2adc4d8f807",
+            "frozen_body_chars": 138,
+            "excerpt_start": 0,
+            "excerpt_end": 138,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "3c096550671d8e3eadd50a5b6a67b446b3d30cb9513ec97bcb4ea2adc4d8f807"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m078",
+      "reading_summary": "原表直接释为失业过于绝对。六例均处于医保、工会、公积金或自行缴社保的制度话语；离职、在家不能自动证明反讽。",
+      "senses": [
+        {
+          "key": "m078-employment",
+          "meaning": "较灵活的就业方式及相应参保、缴存身份称呼；具体制度范围依政策而定。",
+          "usage_function": "描述就业方式或办事资格，并非失业同义词。"
+        },
+        {
+          "key": "m078-unemployment-pending",
+          "meaning": "原表所列以灵活就业婉称或反讽失业、缺乏稳定工作；本包未确证。",
+          "usage_function": "若有反讽语境可批评就业表述或自嘲，不由术语出现推定。"
+        }
+      ],
+      "boundary_notes": [
+        "以灵活就业身份参保不等于本人无任何工作。",
+        "政策报道仅作为术语语境，本审读不核验其政策事实。",
+        "2022和统计口径避讳失业的源流待核。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "以普通就业/参保术语为基础，另列特定语境的失业婉称或反讽义待核。",
+          "reason": "六例未明确等同失业，直接等同会误标制度用语。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "统计口径/避讳失业标原表解释待核，不当作每次出现的动机。",
+          "reason": "医保转换和公积金查询无需避讳假设即可理解。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227804998242087",
+          "reading": "本义",
+          "reason": "离职后询问职工医保转为灵活就业参保及余额影响，是办理身份问题。",
+          "supports_sense_keys": [
+            "m078-employment"
+          ],
+          "source_binding": {
+            "source_id": "5227804998242087",
+            "url": "https://m.weibo.cn/detail/5227804998242087",
+            "published_at": "2025-10-31T05:41:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "bd1d59f4ef2b8da71ea376852247e7a0db16496ab7dff414b49793c056c19a8b",
+            "frozen_body_chars": 63,
+            "excerpt_start": 0,
+            "excerpt_end": 63,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "bd1d59f4ef2b8da71ea376852247e7a0db16496ab7dff414b49793c056c19a8b"
+          }
+        },
+        {
+          "source_id": "5261059435006743",
+          "reading": "本义",
+          "reason": "骗保报道提醒灵活就业人员缴生育保险，作为参保人群术语出现。",
+          "supports_sense_keys": [
+            "m078-employment"
+          ],
+          "source_binding": {
+            "source_id": "5261059435006743",
+            "url": "https://m.weibo.cn/detail/5261059435006743",
+            "published_at": "2026-01-31T00:02:00+00:00",
+            "published_date_shanghai": "2026-01-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "2684b51f1d80b3cc4a35b2d80b3c1b4cf1518c066c7af0612dd7ca20e1c22239",
+            "frozen_body_chars": 159,
+            "excerpt_start": 0,
+            "excerpt_end": 159,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "2684b51f1d80b3cc4a35b2d80b3c1b4cf1518c066c7af0612dd7ca20e1c22239"
+          }
+        },
+        {
+          "source_id": "5282674106699680",
+          "reading": "本义",
+          "reason": "长护险说明把退休和灵活就业人员列为覆盖对象，未有讽刺标记。",
+          "supports_sense_keys": [
+            "m078-employment"
+          ],
+          "source_binding": {
+            "source_id": "5282674106699680",
+            "url": "https://m.weibo.cn/detail/5282674106699680",
+            "published_at": "2026-03-31T15:31:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "90edc1a4cca53638239a442def41e7236b54cb384e11d4af7de2c3865afcd4c7",
+            "frozen_body_chars": 251,
+            "excerpt_start": 0,
+            "excerpt_end": 251,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "90edc1a4cca53638239a442def41e7236b54cb384e11d4af7de2c3865afcd4c7"
+          }
+        },
+        {
+          "source_id": "5315637411055651",
+          "reading": "本义",
+          "reason": "与职工并列为公积金缴存查询主体，指制度资格而非隐语。",
+          "supports_sense_keys": [
+            "m078-employment"
+          ],
+          "source_binding": {
+            "source_id": "5315637411055651",
+            "url": "https://m.weibo.cn/detail/5315637411055651",
+            "published_at": "2026-06-30T14:36:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "bcdbf488ebea2760291226b0a67c0fe321ad35bb965d2dc6393a098413f918f9",
+            "frozen_body_chars": 405,
+            "excerpt_start": 3,
+            "excerpt_end": 405,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "9312a0b1869784528b9901911ff5c083ee1fcb62f0cae1a45425c5baa8838078"
+          }
+        },
+        {
+          "source_id": "5338124117875097",
+          "reading": "本义",
+          "reason": "入会指南为未建工会单位或灵活就业者指定申请渠道，是劳动身份说明。",
+          "supports_sense_keys": [
+            "m078-employment"
+          ],
+          "source_binding": {
+            "source_id": "5338124117875097",
+            "url": "https://m.weibo.cn/detail/5338124117875097",
+            "published_at": "2026-08-31T15:50:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "7232abbd98c0e7c80a683697a00167cc789fd6a51d454d93978968aee9b72985",
+            "frozen_body_chars": 226,
+            "excerpt_start": 0,
+            "excerpt_end": 226,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "7232abbd98c0e7c80a683697a00167cc789fd6a51d454d93978968aee9b72985"
+          }
+        },
+        {
+          "source_id": "5358057108539361",
+          "reading": "本义",
+          "reason": "在家可以按灵活就业交社保是缴费方式建议；叹气不够支持失业反讽。",
+          "supports_sense_keys": [
+            "m078-employment"
+          ],
+          "source_binding": {
+            "source_id": "5358057108539361",
+            "url": "https://m.weibo.cn/detail/5358057108539361",
+            "published_at": "2026-10-25T15:57:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "55dafda659b90427f7a769f6c079ed10f1f2683c8eba6df2debf90b9405a2a97",
+            "frozen_body_chars": 15,
+            "excerpt_start": 0,
+            "excerpt_end": 15,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "55dafda659b90427f7a769f6c079ed10f1f2683c8eba6df2debf90b9405a2a97"
+          }
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m079",
+      "reading_summary": "原表指996话语的反讽，但多数片段谈行善因果或好运回馈。把好运称作买设定集的福报是戏谑因果解释，不是加班；周一福报所指未展开。",
+      "senses": [
+        {
+          "key": "m079-blessing",
+          "meaning": "行善或既往付出带来的福气、善果，也可轻松地称好运是所得回报。",
+          "usage_function": "劝善、祝愿、解释好运，严肃信仰与戏谑须结合语境。"
+        },
+        {
+          "key": "m079-overwork-pending",
+          "meaning": "原表所列以福报反讽996、加班等被美化的工作负担；本包待核。",
+          "usage_function": "以褒词反说坏处、批评加班合理化；本包没有明确加班用例。"
+        }
+      ],
+      "boundary_notes": [
+        "福报不都指996，也不一概反讽。",
+        "周一福报可能是工作负担，也可能是当日好事，片段不足消歧。",
+        "马云语句及2019源流未读取外部原文，不宣称核实。",
+        "因果故事只支持词义理解，不代表认可故事因果。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "区分善果/好运回报与特定劳动语境反讽义，避免直接等同加班、996。",
+          "reason": "四例明确劝善，一例庆祝好运，短句周一福报缺工作指向。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "马云996是福报的来源陈述保留原记录并标待核。",
+          "reason": "包内没有原发言或可靠来源正文。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226030144948747",
+          "reading": "本义",
+          "reason": "修口德积攒福报接布施与行善故事，使用善因善果观念，无劳动议题。",
+          "supports_sense_keys": [
+            "m079-blessing"
+          ],
+          "source_binding": {
+            "source_id": "5226030144948747",
+            "url": "https://m.weibo.cn/detail/5226030144948747",
+            "published_at": "2025-10-26T08:09:00+00:00",
+            "published_date_shanghai": "2025-10-26",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "cce6d1630f7ddc7c6f604505d1f5edcd6aa494063a79f55ae213bd843a2fa697",
+            "frozen_body_chars": 1299,
+            "excerpt_start": 337,
+            "excerpt_end": 937,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "161c8f7fa3e97a564cfb2f9218cef7791e0f52e46c90e4ad14c75733ff8e7393"
+          }
+        },
+        {
+          "source_id": "5250063758530412",
+          "reading": "本义",
+          "reason": "把久未见的双黄好运归为买设定集的回报，是戏谑善果框架，不指996。",
+          "supports_sense_keys": [
+            "m079-blessing"
+          ],
+          "source_binding": {
+            "source_id": "5250063758530412",
+            "url": "https://m.weibo.cn/detail/5250063758530412",
+            "published_at": "2025-12-31T15:50:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "3459e9a60c73e7ce6f0e3d75b845ee6284c63ec5ed7052496af3b5c2e1f7b387",
+            "frozen_body_chars": 56,
+            "excerpt_start": 0,
+            "excerpt_end": 56,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "3459e9a60c73e7ce6f0e3d75b845ee6284c63ec5ed7052496af3b5c2e1f7b387"
+          }
+        },
+        {
+          "source_id": "5282679902704291",
+          "reading": "本义",
+          "reason": "默默行善自有福报、岁月温柔以待善意构成正向劝善。",
+          "supports_sense_keys": [
+            "m079-blessing"
+          ],
+          "source_binding": {
+            "source_id": "5282679902704291",
+            "url": "https://m.weibo.cn/detail/5282679902704291",
+            "published_at": "2026-03-31T15:54:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ce3148d6f38bb3e067dac892f29c80b79ecee938a7897f3636320e7af0cb4646",
+            "frozen_body_chars": 112,
+            "excerpt_start": 0,
+            "excerpt_end": 112,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "ce3148d6f38bb3e067dac892f29c80b79ecee938a7897f3636320e7af0cb4646"
+          }
+        },
+        {
+          "source_id": "5315655284819597",
+          "reading": "本义",
+          "reason": "每日行善修心后静待福报自来，把善行和善果对应。",
+          "supports_sense_keys": [
+            "m079-blessing"
+          ],
+          "source_binding": {
+            "source_id": "5315655284819597",
+            "url": "https://m.weibo.cn/detail/5315655284819597",
+            "published_at": "2026-06-30T15:47:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "8828e43d0b38873a0dd2ea52d0e284f6cbabbf65c957e8607358d884c49fe311",
+            "frozen_body_chars": 126,
+            "excerpt_start": 0,
+            "excerpt_end": 126,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "8828e43d0b38873a0dd2ea52d0e284f6cbabbf65c957e8607358d884c49fe311"
+          }
+        },
+        {
+          "source_id": "5338126508625050",
+          "reading": "本义",
+          "reason": "种瓜得瓜、因果轮回解释积累的福报，是付出与回报叙述。",
+          "supports_sense_keys": [
+            "m079-blessing"
+          ],
+          "source_binding": {
+            "source_id": "5338126508625050",
+            "url": "https://m.weibo.cn/detail/5338126508625050",
+            "published_at": "2026-08-31T16:00:00+00:00",
+            "published_date_shanghai": "2026-09-01",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "e9fe0458e163cbeacb1bf64dcece8b3fca4c029c729be54f2c855ce07cf41607",
+            "frozen_body_chars": 103,
+            "excerpt_start": 0,
+            "excerpt_end": 103,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "e9fe0458e163cbeacb1bf64dcece8b3fca4c029c729be54f2c855ce07cf41607"
+          }
+        },
+        {
+          "source_id": "5358057366225223",
+          "reading": "不足以判断",
+          "reason": "讨厌周一但有周一福报未说明福报是什么，转折亦可指补偿性好事，不断言加班反讽。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5358057366225223",
+            "url": "https://m.weibo.cn/detail/5358057366225223",
+            "published_at": "2026-10-25T15:58:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c7358866875e14bb5252e99e747deb029ba61549cedc2b668d1216374705f0a0",
+            "frozen_body_chars": 13,
+            "excerpt_start": 0,
+            "excerpt_end": 13,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "c7358866875e14bb5252e99e747deb029ba61549cedc2b668d1216374705f0a0"
+          }
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m080",
+      "reading_summary": "片段支持考试或选拔成功的比喻，覆盖教师岗位与高考，不应限考公考研。另有近海上岸空间义和用户名误命中；上岸不保证此后开心或脱离一切烦恼。",
+      "senses": [
+        {
+          "key": "m080-land",
+          "meaning": "从水中、水面或船上到岸上。",
+          "usage_function": "描述实际空间移动，不等同船只靠岸。"
+        },
+        {
+          "key": "m080-success",
+          "meaning": "在考试、升学或岗位选拔中成功取得所追求的结果。",
+          "usage_function": "以抵达安全岸边比喻结束备考或竞争状态，用于报喜、祝愿与鼓励。"
+        },
+        {
+          "key": "m080-escape-pending",
+          "meaning": "原表更广的脱离苦海、摆脱困境义，本包未单独验证范围。",
+          "usage_function": "比喻脱困，但考试成功不等于全部生活困境消失。"
+        }
+      ],
+      "boundary_notes": [
+        "教师叙述可知已入职带班，不擅定编制或公务员身份。",
+        "高考上岸超出公务员、研究生；未指明考试时保留类型未知。",
+        "用户名不作独立用例；2021首见时间待核。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "从水上/水中到岸上；船只靠岸并非充分释义。",
+          "reason": "近海释放、上岸卸载桨叶呈现从水域到陆地的动作。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "扩大为考试、升学或岗位选拔成功；脱离苦海为隐喻而非现实保证。",
+          "reason": "有教师考试入职、高考祝愿；考上仍烦躁反驳成功等于全面脱困。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227919284639165",
+          "reading": "网络义",
+          "reason": "笔试、面试、考上后工资和班主任说明岗位考试成功，且明确成功后仍不开心。",
+          "supports_sense_keys": [
+            "m080-success"
+          ],
+          "source_binding": {
+            "source_id": "5227919284639165",
+            "url": "https://m.weibo.cn/detail/5227919284639165",
+            "published_at": "2025-10-31T13:15:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "88770ed9061a94382f5831c4c95b2e12acf29d478e74e1d44a610c49ca9e5754",
+            "frozen_body_chars": 185,
+            "excerpt_start": 0,
+            "excerpt_end": 185,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "88770ed9061a94382f5831c4c95b2e12acf29d478e74e1d44a610c49ca9e5754"
+          }
+        },
+        {
+          "source_id": "5250066211155425",
+          "reading": "网络义",
+          "reason": "资料分析、机构、自习室和考试后祝早日上岸，指备考目标达成；考试类别未明。",
+          "supports_sense_keys": [
+            "m080-success"
+          ],
+          "source_binding": {
+            "source_id": "5250066211155425",
+            "url": "https://m.weibo.cn/detail/5250066211155425",
+            "published_at": "2025-12-31T15:59:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c1ea890ad36a32384b2f76762815a8ed0f4f18800a61d70c2eedc54f0b391bd4",
+            "frozen_body_chars": 1325,
+            "excerpt_start": 903,
+            "excerpt_end": 1325,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "73f8a34d426787d69472af4120428a6fbecfd769b66d01509acc8744e22fefbd"
+          }
+        },
+        {
+          "source_id": "5271447003465238",
+          "reading": "网络义",
+          "reason": "我要上岸与成绩显著并列作愿望，倾向考试成功，具体考试未提供。",
+          "supports_sense_keys": [
+            "m080-success"
+          ],
+          "source_binding": {
+            "source_id": "5271447003465238",
+            "url": "https://m.weibo.cn/detail/5271447003465238",
+            "published_at": "2026-02-28T15:59:00+00:00",
+            "published_date_shanghai": "2026-02-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "0d4937827380584491eb2e2785042dc1db63b7919dc5d3cc7874f92cc42a3024",
+            "frozen_body_chars": 31,
+            "excerpt_start": 0,
+            "excerpt_end": 31,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "0d4937827380584491eb2e2785042dc1db63b7919dc5d3cc7874f92cc42a3024"
+          }
+        },
+        {
+          "source_id": "5304786825513916",
+          "reading": "网络义",
+          "reason": "直接祝自己高考上岸，用比喻表达高考升学成功的期望。",
+          "supports_sense_keys": [
+            "m080-success"
+          ],
+          "source_binding": {
+            "source_id": "5304786825513916",
+            "url": "https://m.weibo.cn/detail/5304786825513916",
+            "published_at": "2026-05-31T16:00:00+00:00",
+            "published_date_shanghai": "2026-06-01",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "83cf0d82e8391c799216d6e502be69ad226580c4c08f6f6f27e1cc5193512495",
+            "frozen_body_chars": 59,
+            "excerpt_start": 0,
+            "excerpt_end": 59,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "83cf0d82e8391c799216d6e502be69ad226580c4c08f6f6f27e1cc5193512495"
+          }
+        },
+        {
+          "source_id": "5338125317707233",
+          "reading": "不足以判断",
+          "reason": "只命中账号@哎呀妈呀快上岸；正文赞美女星，非备考叙述。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5338125317707233",
+            "url": "https://m.weibo.cn/detail/5338125317707233",
+            "published_at": "2026-08-31T15:55:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "b3d4787bd2bfbedd845385660991edef55049e3db64ff914f9902d3fc393bb51",
+            "frozen_body_chars": 29,
+            "excerpt_start": 0,
+            "excerpt_end": 29,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "b3d4787bd2bfbedd845385660991edef55049e3db64ff914f9902d3fc393bb51"
+          }
+        },
+        {
+          "source_id": "5358057812921703",
+          "reading": "本义",
+          "reason": "讨论浮筒、水面、近海释放及上岸卸载桨叶，指设备到岸上的实际移动。",
+          "supports_sense_keys": [
+            "m080-land"
+          ],
+          "source_binding": {
+            "source_id": "5358057812921703",
+            "url": "https://m.weibo.cn/detail/5358057812921703",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "695e1c806e98587be643489ccddf0cbcdc7015b605e91b095121ef64c5bbc353",
+            "frozen_body_chars": 90,
+            "excerpt_start": 0,
+            "excerpt_end": 90,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "695e1c806e98587be643489ccddf0cbcdc7015b605e91b095121ef64c5bbc353"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m081",
+      "reading_summary": "工位、老板警告及节省工作时间后休闲三例支持在工作中暂不处理职责、做别的事；不必等同完全不干活。另有账号/频道名与独立打卡标签，不能反推真实工作行为。",
+      "senses": [
+        {
+          "key": "m081-catch-fish",
+          "meaning": "用手在水里摸捉鱼。",
+          "usage_function": "普通动作义，与职场借喻区分。"
+        },
+        {
+          "key": "m081-slack",
+          "meaning": "在工作等任务时段抽空休闲、分心做别的事，或少投入任务。",
+          "usage_function": "自嘲、同伴玩笑或批评工作投入；不必然指整个工作时段毫无产出。"
+        }
+      ],
+      "boundary_notes": [
+        "用户名和频道名不等同正文在叙述摸鱼。",
+        "每天摸鱼打卡单独标签缺具体工作背景，不据此断言当事人偷懒。",
+        "原表像在水里摸鱼的成因是未核说明；片段不证明2019起源，也不足证明更早表达的派生方向。",
+        "不能因同属职场话题将摸鱼与福报、灵活就业、上岸等连边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "在工作/任务期间休闲或做无关活动，不必然完全不干活。",
+          "reason": "模板提高效率后省时喝奶茶的例子仍完成工作，原定义偏窄且道德判断过重。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "上班不干活像在水里摸鱼标为原表解释待核。",
+          "reason": "三个使用片段说明用义，不提供构词史证据。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226069487781615",
+          "reading": "网络义",
+          "reason": "把看表演作为情绪出口，随后回工位继续摸鱼，明确置于职场休闲框架。",
+          "supports_sense_keys": [
+            "m081-slack"
+          ],
+          "source_binding": {
+            "source_id": "5226069487781615",
+            "url": "https://m.weibo.cn/detail/5226069487781615",
+            "published_at": "2025-10-26T10:45:00+00:00",
+            "published_date_shanghai": "2025-10-26",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "f0d1be1e602acb41efc0338d6c3d22fd3e3869b1476bec3ddcb6781ab2d581b9",
+            "frozen_body_chars": 657,
+            "excerpt_start": 388,
+            "excerpt_end": 657,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "bd36ee602c0432b3f4f125fcaba6fbf74630b36454e7310bfc014c9de0e1c632"
+          }
+        },
+        {
+          "source_id": "5250066069849852",
+          "reading": "网络义",
+          "reason": "追运动员太多而被老板谈话警告，接工作量上升后没空上微博，显示工作中投入追星。",
+          "supports_sense_keys": [
+            "m081-slack"
+          ],
+          "source_binding": {
+            "source_id": "5250066069849852",
+            "url": "https://m.weibo.cn/detail/5250066069849852",
+            "published_at": "2025-12-31T15:59:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "a5a855e1f8d3fc89e38c065cdec97912c695d982fbf1641c64e78214c160b6a8",
+            "frozen_body_chars": 141,
+            "excerpt_start": 0,
+            "excerpt_end": 141,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "a5a855e1f8d3fc89e38c065cdec97912c695d982fbf1641c64e78214c160b6a8"
+          }
+        },
+        {
+          "source_id": "5282680962814121",
+          "reading": "不足以判断",
+          "reason": "命中账号@上班就是为了能摸鱼；正文只是多次影视话题标签，非独立摸鱼用例。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5282680962814121",
+            "url": "https://m.weibo.cn/detail/5282680962814121",
+            "published_at": "2026-03-31T15:59:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "81d6715784a11303bd6b4e7672d372b9e497a034f4411366f00ba988065091ba",
+            "frozen_body_chars": 219,
+            "excerpt_start": 0,
+            "excerpt_end": 219,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "81d6715784a11303bd6b4e7672d372b9e497a034f4411366f00ba988065091ba"
+          }
+        },
+        {
+          "source_id": "5315657883455593",
+          "reading": "不足以判断",
+          "reason": "摸鱼频道夹在一串账号/媒体名和微博正文链接锚文本间，不能视为实际摸鱼活动。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5315657883455593",
+            "url": "https://m.weibo.cn/detail/5315657883455593",
+            "published_at": "2026-06-30T15:57:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "d8997ff38112b448ce6ce48f055e7c0d769d391e7de53d11a789cfd777abb16a",
+            "frozen_body_chars": 237,
+            "excerpt_start": 0,
+            "excerpt_end": 237,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "d8997ff38112b448ce6ce48f055e7c0d769d391e7de53d11a789cfd777abb16a"
+          }
+        },
+        {
+          "source_id": "5338126371520911",
+          "reading": "不足以判断",
+          "reason": "只有每天摸鱼打卡话题，无活动内容或工作场景，最多见到话题名称。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5338126371520911",
+            "url": "https://m.weibo.cn/detail/5338126371520911",
+            "published_at": "2026-08-31T15:59:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "5c1b70df496fa6d553c2d536e7f1b418601e6a25ed9a982eb16fee31a7cce907",
+            "frozen_body_chars": 10,
+            "excerpt_start": 0,
+            "excerpt_end": 10,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "5c1b70df496fa6d553c2d536e7f1b418601e6a25ed9a982eb16fee31a7cce907"
+          }
+        },
+        {
+          "source_id": "5227709443080388",
+          "reading": "网络义",
+          "reason": "报表模板节省工作时间后摸鱼喝奶茶，指任务间休闲而不是放弃全部工作。",
+          "supports_sense_keys": [
+            "m081-slack"
+          ],
+          "source_binding": {
+            "source_id": "5227709443080388",
+            "url": "https://m.weibo.cn/detail/5227709443080388",
+            "published_at": "2025-10-30T23:22:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "048351885059bc6e22d39fa765381612acfb80ed33e0898a16a09426aebf075e",
+            "frozen_body_chars": 1127,
+            "excerpt_start": 228,
+            "excerpt_end": 828,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "67b6412539a99a3997dcbad0ed727423dc502b341489375a02012a726b92be87"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m082",
+      "reading_summary": "原表的围观八卦、看热闹义由批评吃瓜群众的片段支持；多数候选命中账号或拟表情文本。吃瓜是一种围观姿态，不天然保证中立、不参与或无恶意。",
+      "senses": [
+        {
+          "key": "m082-eat-fruit",
+          "meaning": "吃瓜类食物，常可指吃西瓜。",
+          "usage_function": "普通进食描述，本包无明确独立实例。"
+        },
+        {
+          "key": "m082-watch-gossip",
+          "meaning": "关注、围观他人的事件、争议或八卦，看事情进展。",
+          "usage_function": "标示看热闹姿态，也可将旁观者作为评论对象；是否参与传播和态度如何另判。"
+        }
+      ],
+      "boundary_notes": [
+        "吃瓜的空白、大脸吃瓜群众、吃瓜罗伯特均可能是账号/称呼，不能把包含字串当独立动词证据。",
+        "吃瓜.jpg像文字表情，但未看图片且无事件上下文，保留普通动作图像的可能。",
+        "被引述评论批评某类围观者，不证明每个使用吃瓜的人都攻击他人。",
+        "2016及从吃西瓜到围观的源流未核；与摸鱼等不可仅按休闲类连边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "吃瓜类食物，常见为西瓜，避免普通义仅限西瓜。",
+          "reason": "普通动宾字串本身未限定具体瓜种。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "保留围观八卦/看热闹，不附加必然中立或不参与的判断。",
+          "reason": "批评吃瓜群众底线的片段将围观者视为有责任的行动者。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227123820463166",
+          "reading": "不足以判断",
+          "reason": "电竞评论末尾L吃瓜的空白的微博视频为作者/链接锚文本，非正文吃瓜动作。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5227123820463166",
+            "url": "https://m.weibo.cn/detail/5227123820463166",
+            "published_at": "2025-10-29T08:34:00+00:00",
+            "published_date_shanghai": "2025-10-29",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "230ede0c4dc7eb2b32265bd216e73260695d8cc721d146fdf71e95de9a9f7c9e",
+            "frozen_body_chars": 270,
+            "excerpt_start": 40,
+            "excerpt_end": 270,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "4366f6c0a8e3bbb1d6f867a4e6d73f3dd6ba5cc2ac0cb7211f2c8ac77f06ce9e"
+          }
+        },
+        {
+          "source_id": "5250066098948072",
+          "reading": "不足以判断",
+          "reason": "扫除表情转发链仅@大脸吃瓜群众含词，不能确定围观对象。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5250066098948072",
+            "url": "https://m.weibo.cn/detail/5250066098948072",
+            "published_at": "2025-12-31T15:59:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "458e3563ac68eb767a237d51b894a9d4823390ede9b88e94f66e578fdfeb49be",
+            "frozen_body_chars": 53,
+            "excerpt_start": 0,
+            "excerpt_end": 53,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "458e3563ac68eb767a237d51b894a9d4823390ede9b88e94f66e578fdfeb49be"
+          }
+        },
+        {
+          "source_id": "5271447015788052",
+          "reading": "不足以判断",
+          "reason": "第二季会员评论中的@吃瓜罗伯特是账号名；笑一次不自动等于吃瓜义用例。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5271447015788052",
+            "url": "https://m.weibo.cn/detail/5271447015788052",
+            "published_at": "2026-02-28T15:59:00+00:00",
+            "published_date_shanghai": "2026-02-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "447839b5f03be8fe7441e55836dddc7757027ffc4af9d91aa2f540ce1379d7bb",
+            "frozen_body_chars": 30,
+            "excerpt_start": 0,
+            "excerpt_end": 30,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "447839b5f03be8fe7441e55836dddc7757027ffc4af9d91aa2f540ce1379d7bb"
+          }
+        },
+        {
+          "source_id": "5304786601646501",
+          "reading": "不足以判断",
+          "reason": "吃瓜.jpg可能模拟围观表情，也可能描述游戏人物吃瓜画面，未给被围观事件且不打开图片。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5304786601646501",
+            "url": "https://m.weibo.cn/detail/5304786601646501",
+            "published_at": "2026-05-31T15:59:00+00:00",
+            "published_date_shanghai": "2026-05-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "cf936bebcb62cf32b075adcfb16eddb26f5db16cc6900eae991eb4c043a70b5f",
+            "frozen_body_chars": 28,
+            "excerpt_start": 0,
+            "excerpt_end": 28,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "cf936bebcb62cf32b075adcfb16eddb26f5db16cc6900eae991eb4c043a70b5f"
+          }
+        },
+        {
+          "source_id": "5338124559584183",
+          "reading": "网络义",
+          "reason": "引用讨论吃瓜群众的是非感和低级趣味，后续吃瓜的指关注事件的围观者，非食物消费者。",
+          "supports_sense_keys": [
+            "m082-watch-gossip"
+          ],
+          "source_binding": {
+            "source_id": "5338124559584183",
+            "url": "https://m.weibo.cn/detail/5338124559584183",
+            "published_at": "2026-08-31T15:52:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "9e04d580ff5762b439e37eba27d95ef86ddc8fe84965d594b14dd14ba9cfa048",
+            "frozen_body_chars": 113,
+            "excerpt_start": 0,
+            "excerpt_end": 113,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "9e04d580ff5762b439e37eba27d95ef86ddc8fe84965d594b14dd14ba9cfa048"
+          }
+        },
+        {
+          "source_id": "5358057829699634",
+          "reading": "不足以判断",
+          "reason": "有自己的吃瓜罗伯特像账号/角色比附，ltz及所指对象未明，不能拆出独立吃瓜动作。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5358057829699634",
+            "url": "https://m.weibo.cn/detail/5358057829699634",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "fc3a79a78c47444569fc67facb8df7bb856fe2523dd8f17b3558ae9eec625c47",
+            "frozen_body_chars": 20,
+            "excerpt_start": 0,
+            "excerpt_end": 20,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "fc3a79a78c47444569fc67facb8df7bb856fe2523dd8f17b3558ae9eec625c47"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m083",
+      "reading_summary": "本包支持被证据/后来表现反驳，以及自己后来的行为违背先前说法；两者并非都先拒后接受。另需分出打人不打脸俗语里的脸部击打和小说爽点标签。补读两段具体剧情可支持与真香的限定义项近似，不以共现本身造边。",
+      "senses": [
+        {
+          "key": "m083-hit-face",
+          "meaning": "击打脸部。",
+          "usage_function": "普通身体动作，亦进入打人不打脸等劝诫俗语；引用不意味着实际动手。"
+        },
+        {
+          "key": "m083-refutation",
+          "meaning": "某人的说法、判断或自我形象被证据、结果或他人表现反驳而难堪。",
+          "usage_function": "形容驳倒质疑、挫败傲慢，也可作小说反击爽点标签。"
+        },
+        {
+          "key": "m083-self-contradiction",
+          "meaning": "自己后来的言行推翻或违反自己先前的表态、预期。",
+          "usage_function": "自嘲反复改变决定或旁观角色立场反转；未必由拒绝变喜欢。"
+        }
+      ],
+      "boundary_notes": [
+        "打人不打脸属俗语引用，不能当现实暴力事件。",
+        "打脸虐渣推荐标签不独证某段角色改变偏好；小说描述的攻击也不等于博主意图。",
+        "普通击打、他人驳斥及自我反转均不与真香全域等同。",
+        "原表2015未核，网络义的隐喻可解释不等于来源时间已证。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分列外部事实/表现反驳与自我违背先前表态两义，注明其与真香只在先拒后接受上重合。",
+          "reason": "CP期待证实、反复买衣服和补读恋爱剧情涉及不同主语及反转方式。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227929988762052",
+          "reading": "引用讨论",
+          "reason": "老人言列表引用打人不打脸、吃饭不夺碗，保留身体动作及不辱人面子的劝诫，不是网络事实反驳。",
+          "supports_sense_keys": [
+            "m083-hit-face"
+          ],
+          "source_binding": {
+            "source_id": "5227929988762052",
+            "url": "https://m.weibo.cn/detail/5227929988762052",
+            "published_at": "2025-10-31T13:58:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c8fbec8959600019506f727ecd1cfd6ed1a99b7dde78509f4e047b462e9f37a5",
+            "frozen_body_chars": 1328,
+            "excerpt_start": 0,
+            "excerpt_end": 600,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "242104bb0e5e4ac207f21be8179dd816e105c247fdaa1963296582de46409bcf"
+          }
+        },
+        {
+          "source_id": "5250065988062588",
+          "reading": "网络义",
+          "reason": "年底还在打脸自己是自我反转/违背表态的自嘲，未说明先前决定内容，不能加上先拒后爱。",
+          "supports_sense_keys": [
+            "m083-self-contradiction"
+          ],
+          "source_binding": {
+            "source_id": "5250065988062588",
+            "url": "https://m.weibo.cn/detail/5250065988062588",
+            "published_at": "2025-12-31T15:58:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "40a51824c2b16b08183a995046f9d33e8f3a49621aa7e12ccbc79beeceb53c11",
+            "frozen_body_chars": 17,
+            "excerpt_start": 0,
+            "excerpt_end": 17,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "40a51824c2b16b08183a995046f9d33e8f3a49621aa7e12ccbc79beeceb53c11"
+          }
+        },
+        {
+          "source_id": "5293551164593965",
+          "reading": "网络义",
+          "reason": "希望CP当事人用未来关系发展打脸质疑者，意为证伪演戏之说；只是期待，不核实真人关系或AI说法。",
+          "supports_sense_keys": [
+            "m083-refutation"
+          ],
+          "source_binding": {
+            "source_id": "5293551164593965",
+            "url": "https://m.weibo.cn/detail/5293551164593965",
+            "published_at": "2026-04-30T15:53:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "101f310403d6fc968293ce2fb74d5b46887322b471c0ae8ea7723a563e4d923c",
+            "frozen_body_chars": 255,
+            "excerpt_start": 10,
+            "excerpt_end": 255,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "1fa3a462854a8bf3adc79699bfef6ef78af68a99122ab7f27c20513ccb6c9245"
+          }
+        },
+        {
+          "source_id": "5326888898921889",
+          "reading": "网络义",
+          "reason": "先说夏天不再买衣服，随后反复购买并称打脸自己，清楚呈现违背个人计划。",
+          "supports_sense_keys": [
+            "m083-self-contradiction"
+          ],
+          "source_binding": {
+            "source_id": "5326888898921889",
+            "url": "https://m.weibo.cn/detail/5326888898921889",
+            "published_at": "2026-07-31T15:45:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "d9737d8c5aeb98e18dfca0ab4555dfe8dd2f15ac8b6d4af6a9ffa961396e64fc",
+            "frozen_body_chars": 42,
+            "excerpt_start": 0,
+            "excerpt_end": 42,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "d9737d8c5aeb98e18dfca0ab4555dfe8dd2f15ac8b6d4af6a9ffa961396e64fc"
+          }
+        },
+        {
+          "source_id": "5357456533226107",
+          "reading": "引用讨论",
+          "reason": "小说简评以炮灰逆袭、打脸虐渣列爽点，随后说女主反击；支持故事中压倒对手的用法，不单独证明先拒后接受。",
+          "supports_sense_keys": [
+            "m083-refutation"
+          ],
+          "source_binding": {
+            "source_id": "5357456533226107",
+            "url": "https://m.weibo.cn/detail/5357456533226107",
+            "published_at": "2026-10-24T00:10:00+00:00",
+            "published_date_shanghai": "2026-10-24",
+            "published_precision": "minute",
+            "sample_source": "weibo-search/native FEEDS",
+            "frozen_body_sha256": "3327f011c875bf4e63df17b876f3d59c93b7ab5e2295d1fbdd65337b564581a7",
+            "frozen_body_chars": 991,
+            "excerpt_start": 0,
+            "excerpt_end": 600,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "f84f235e071c97973182fb4dfb51a72f6260b6bf60708431f095429788f24ce7"
+          }
+        },
+        {
+          "source_id": "5358057736380415",
+          "reading": "网络义",
+          "reason": "评论围绕证据、当证据不存在和博主挽尊展开，打脸指争论中被反驳或反驳对方；原句没证据打脸了有歧义，施受方向不强定。",
+          "supports_sense_keys": [
+            "m083-refutation"
+          ],
+          "source_binding": {
+            "source_id": "5358057736380415",
+            "url": "https://m.weibo.cn/detail/5358057736380415",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "77b98cb6d38b52b8fd98cc7e78d68d5641ad16fcbe555eceb4b5c7ce62c16cc3",
+            "frozen_body_chars": 53,
+            "excerpt_start": 0,
+            "excerpt_end": 53,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "77b98cb6d38b52b8fd98cc7e78d68d5641ad16fcbe555eceb4b5c7ce62c16cc3"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [
+        {
+          "target_id": "m084",
+          "type": "near_meaning",
+          "source_sense": "m083-self-contradiction",
+          "target_sense": "m084-reversal",
+          "claim": "在明确先拒绝或否定、后来接受或喜欢的叙事中，真香与自我打脸可概括同一立场反转。",
+          "rationale": "补读5249954526269549以打脸以及真香现场紧接前期找女人结婚/后期只能跟我结婚；5250063746211445从最讨厌男扮女装到无法移开视线后称真香打脸。具体前后变化而非简单同帖出现支撑局部近似；本稿已读两端完整条目。",
+          "catalog_basis": [
+            "m083.current_meaning含自我矛盾",
+            "m084.current_meaning含嘴上拒绝、自我打脸"
+          ],
+          "source_ids": [
+            "5249954526269549",
+            "5250063746211445"
+          ],
+          "external_urls": [],
+          "counterexample_or_limit": "打脸可指外部驳斥、违背购物计划或身体击打，未必后来喜欢；真香又可只赞商品好用或食物香。改说自我打脸会弱化接受/喜欢的结局，改说真香会强化它。两例是作品推荐的叙述，不验证作品原文或王境泽起源；书名与标签并列两补例不作核心证据。",
+          "confidence": "medium",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "m084",
+      "reading_summary": "需要分开食物真香、先否定后认可的真香，以及未见先前拒绝的好用/值得赞语。包内商品广告从心动到真香没有拒绝阶段；关于曾经调侃者改观的叙述和两条定向补例支持反转义，但不核实文章中全部事实或起源。",
+      "senses": [
+        {
+          "key": "m084-fragrant",
+          "meaning": "气味香、食物好吃或吃得香的日常赞叹。",
+          "usage_function": "感官或进食评价，不需先有拒绝。"
+        },
+        {
+          "key": "m084-reversal",
+          "meaning": "先前拒绝、否定或不看好，后来接受、喜欢或认可。",
+          "usage_function": "自嘲或调侃立场改变，突出此前表态与后来选择相反。"
+        },
+        {
+          "key": "m084-approval",
+          "meaning": "对非食物对象的好用、好看、划算或体验满意作肯定评价，不必叙明先前拒绝。",
+          "usage_function": "推荐、种草和体验赞叹；不自动归为自我打脸。"
+        }
+      ],
+      "boundary_notes": [
+        "王境泽名场面及2018来自原表，未打开原视频或来源核验。",
+        "被引用的评论真香只支持文章采用这一叙述，不证明人物经历和成绩全部真实。",
+        "标题、拟结尾建议和广告分别是命名、构思与营销，不作现实态度转变事实。",
+        "仅在m083自我反转的受限语境提一条近义候选，未新增反向重复边或衍生来源边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "保留先拒后认可义，另列非食物好用/值得的肯定义，分开日常香味/好吃。",
+          "reason": "耳机广告从一开始心动到体验满意，无拒绝；煲仔饭例是进食赞叹。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "王境泽名场面与2018保留原记录并注明源流待核。",
+          "reason": "本包使用片段与补例均不是该起源的独立史料。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226440820785466",
+          "reading": "引用讨论",
+          "reason": "叙述曾经调侃歌手的人后来刷真香，文字明确用来表示由否定转认可；不核实此宣传叙述的实际发生。",
+          "supports_sense_keys": [
+            "m084-reversal"
+          ],
+          "source_binding": {
+            "source_id": "5226440820785466",
+            "url": "https://m.weibo.cn/detail/5226440820785466",
+            "published_at": "2025-10-27T11:20:00+00:00",
+            "published_date_shanghai": "2025-10-27",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "283fd3afe6c3c502d0d7a77fdde688024c030242fb5e21c6e5c3055f4b47985a",
+            "frozen_body_chars": 979,
+            "excerpt_start": 372,
+            "excerpt_end": 972,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "1a0cafc43a7a49139cbcbdd4654fda21845f032e3ddc5cfe723bd8d8941d7cb3"
+          }
+        },
+        {
+          "source_id": "5250063737029316",
+          "reading": "引用讨论",
+          "reason": "家道中落，她凭一块墨真香了被书名号括起，是影视宣传中的拟题/标题串，未提供谁先拒绝什么。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5250063737029316",
+            "url": "https://m.weibo.cn/detail/5250063737029316",
+            "published_at": "2025-12-31T15:49:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "64dd4371e306c58ea169aff02e66eda34d3f2d54531db44bde7ebe6dd0af1dc8",
+            "frozen_body_chars": 160,
+            "excerpt_start": 0,
+            "excerpt_end": 160,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "64dd4371e306c58ea169aff02e66eda34d3f2d54531db44bde7ebe6dd0af1dc8"
+          }
+        },
+        {
+          "source_id": "5282673683858479",
+          "reading": "本义",
+          "reason": "好久没有看超超吃饭饭了真香直接连着吃饭，可读作吃得香或饭香，未见此前拒绝。",
+          "supports_sense_keys": [
+            "m084-fragrant"
+          ],
+          "source_binding": {
+            "source_id": "5282673683858479",
+            "url": "https://m.weibo.cn/detail/5282673683858479",
+            "published_at": "2026-03-31T15:30:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "eae84c97aed2dfc68659d0321e3189668b924d435a85138b24df0d180ad55a77",
+            "frozen_body_chars": 168,
+            "excerpt_start": 0,
+            "excerpt_end": 168,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "eae84c97aed2dfc68659d0321e3189668b924d435a85138b24df0d180ad55a77"
+          }
+        },
+        {
+          "source_id": "5287943952138502",
+          "reading": "引用讨论",
+          "reason": "以需要把结尾改成打完针后真香吗提出故事修改选项，属于拟写反转的元语言建议，不是实际发生的体验。",
+          "supports_sense_keys": [
+            "m084-reversal"
+          ],
+          "source_binding": {
+            "source_id": "5287943952138502",
+            "url": "https://m.weibo.cn/detail/5287943952138502",
+            "published_at": "2026-04-15T04:32:00+00:00",
+            "published_date_shanghai": "2026-04-15",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "2020fbfd5fc7740734ff2733132d86673729f4645245c72202a161ff3da37033",
+            "frozen_body_chars": 597,
+            "excerpt_start": 349,
+            "excerpt_end": 597,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "7232bd9c79faa0ff60431b706e083e578c3a984e32749e6ac0f97a1edf8a8cc4"
+          }
+        },
+        {
+          "source_id": "5326855349738616",
+          "reading": "网络义",
+          "reason": "耳机广告从官宣心动到戴上真香，接最值得的消费决策，支持体验满意赞语，不支持先拒后用。",
+          "supports_sense_keys": [
+            "m084-approval"
+          ],
+          "source_binding": {
+            "source_id": "5326855349738616",
+            "url": "https://m.weibo.cn/detail/5326855349738616",
+            "published_at": "2026-07-31T13:32:00+00:00",
+            "published_date_shanghai": "2026-07-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "3119a2f8fd581d612c04b44a8c3e1063ead992f548d4f8e59b4d70310ce3c2ba",
+            "frozen_body_chars": 2116,
+            "excerpt_start": 1653,
+            "excerpt_end": 2116,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "d6f07dc2fd708a30ad8176ace508670eb20997973575870cf26d6e880402881f"
+          }
+        },
+        {
+          "source_id": "5358057162801516",
+          "reading": "本义",
+          "reason": "吃完锅巴煲仔饭后说久不吃大米饭真香，直接评价食物味道和满足感。",
+          "supports_sense_keys": [
+            "m084-fragrant"
+          ],
+          "source_binding": {
+            "source_id": "5358057162801516",
+            "url": "https://m.weibo.cn/detail/5358057162801516",
+            "published_at": "2026-10-25T15:57:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "4555fada7e468a62fe71976e7359ce49220af110bebebefe861d93407ea905d5",
+            "frozen_body_chars": 25,
+            "excerpt_start": 0,
+            "excerpt_end": 25,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "4555fada7e468a62fe71976e7359ce49220af110bebebefe861d93407ea905d5"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m085",
+      "reading_summary": "原表有钱人戏称获消费、婚宴语境支持，不都贬义或等同地方恶霸。打土豪分田地在一例被借作看高位者吃瘪的玩笑；账号、漫画标题关键词不能混入富人义用例。",
+      "senses": [
+        {
+          "key": "m085-local-power",
+          "meaning": "地方上有财势的豪强，常带仗势欺人的历史评价。",
+          "usage_function": "历史社会称呼；打土豪分田地可被借来戏说强势者失去优势。"
+        },
+        {
+          "key": "m085-rich",
+          "meaning": "被说成很有钱、消费能力强的人。",
+          "usage_function": "夸张羡慕、打趣或讥讽，褒贬依语境，未必包含粗俗无品味。"
+        }
+      ],
+      "boundary_notes": [
+        "水二爷指称没有额外核验，不判断真实财富或身份。",
+        "迪拜土豪短视频标题是说法，不核验体味、财富等事实，也不把族群作为本词固定指称。",
+        "土豪韩漫可能是站点/栏目或引流词，缺资料不判定为富人义。",
+        "土豪我们做朋友吧及2013源流待核，未因同属人物标签与其他词造边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "有钱人、消费阔绰者的戏称，说明态度可羡慕、调侃或批评。",
+          "reason": "婚宴帖将普通中产与土豪生意人区分，未骂人；生活滋润比较也是打趣。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227911600668787",
+          "reading": "网络义",
+          "reason": "用超级大户、大土豪水二爷比吃喝滋润程度，主要凸显富裕生活；地方豪强历史身份无证据。",
+          "supports_sense_keys": [
+            "m085-rich"
+          ],
+          "source_binding": {
+            "source_id": "5227911600668787",
+            "url": "https://m.weibo.cn/detail/5227911600668787",
+            "published_at": "2025-10-31T12:45:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "0a2ff0cf1b25f4972284766034da153ddc1aee177c0ee1a41840c2b308df46c9",
+            "frozen_body_chars": 80,
+            "excerpt_start": 0,
+            "excerpt_end": 80,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "0a2ff0cf1b25f4972284766034da153ddc1aee177c0ee1a41840c2b308df46c9"
+          }
+        },
+        {
+          "source_id": "5271404191940969",
+          "reading": "不足以判断",
+          "reason": "只出现在@农家夫妇翻身变土豪账号名，其他内容说宠物可爱，不是独立财富称谓。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5271404191940969",
+            "url": "https://m.weibo.cn/detail/5271404191940969",
+            "published_at": "2026-02-28T13:09:00+00:00",
+            "published_date_shanghai": "2026-02-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ffcacb4b4bd70e8bbc55c6a7bb19c1e0d3e778c6e49099fea9b9bcc516aae779",
+            "frozen_body_chars": 187,
+            "excerpt_start": 0,
+            "excerpt_end": 187,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "ffcacb4b4bd70e8bbc55c6a7bb19c1e0d3e778c6e49099fea9b9bcc516aae779"
+          }
+        },
+        {
+          "source_id": "5293500212186981",
+          "reading": "不足以判断",
+          "reason": "土豪韩漫嵌在推销漫画阅览的文章标题/链接中，可能站点或引流称呼，未指明有钱的人。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5293500212186981",
+            "url": "https://m.weibo.cn/detail/5293500212186981",
+            "published_at": "2026-04-30T12:31:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "57789314b13d1ba644df49aefaaa73e506e2e1281b4ae82399cf6ecf1dd29165",
+            "frozen_body_chars": 53,
+            "excerpt_start": 0,
+            "excerpt_end": 53,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "57789314b13d1ba644df49aefaaa73e506e2e1281b4ae82399cf6ecf1dd29165"
+          }
+        },
+        {
+          "source_id": "5315625490841909",
+          "reading": "网络义",
+          "reason": "迪拜土豪喷多种香水的标题以富裕消费者作人物设定，非地方豪强定义；不核实视频人物。",
+          "supports_sense_keys": [
+            "m085-rich"
+          ],
+          "source_binding": {
+            "source_id": "5315625490841909",
+            "url": "https://m.weibo.cn/detail/5315625490841909",
+            "published_at": "2026-06-30T13:48:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "194c52c6efa07632f9fc70333444bd5eecd55e33f893db29a710b4e7feb882e8",
+            "frozen_body_chars": 39,
+            "excerpt_start": 0,
+            "excerpt_end": 39,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "194c52c6efa07632f9fc70333444bd5eecd55e33f893db29a710b4e7feb882e8"
+          }
+        },
+        {
+          "source_id": "5338092818931880",
+          "reading": "引用讨论",
+          "reason": "明确说有种打土豪分田地的幽默感，以历史口号借喻所谓天龙人吃瘪，不是现场分田或普通富人同义复述。",
+          "supports_sense_keys": [
+            "m085-local-power"
+          ],
+          "source_binding": {
+            "source_id": "5338092818931880",
+            "url": "https://m.weibo.cn/detail/5338092818931880",
+            "published_at": "2026-08-31T13:46:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "115afd755363597fc3b42e59fe31c64dd310294277e8b358078190f318cd1bd6",
+            "frozen_body_chars": 126,
+            "excerpt_start": 0,
+            "excerpt_end": 126,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "115afd755363597fc3b42e59fe31c64dd310294277e8b358078190f318cd1bd6"
+          }
+        },
+        {
+          "source_id": "5358046945479278",
+          "reading": "网络义",
+          "reason": "婚宴描述最后说明普通中产家庭、非土豪生意人，以土豪划分较高财富层次。",
+          "supports_sense_keys": [
+            "m085-rich"
+          ],
+          "source_binding": {
+            "source_id": "5358046945479278",
+            "url": "https://m.weibo.cn/detail/5358046945479278",
+            "published_at": "2026-10-25T15:16:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "2a416ca0b0e0567968aa37f7e2f4ff85bf8958667fb79a90a9a3c01f7515aff6",
+            "frozen_body_chars": 109,
+            "excerpt_start": 0,
+            "excerpt_end": 109,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "2a416ca0b0e0567968aa37f7e2f4ff85bf8958667fb79a90a9a3c01f7515aff6"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m086",
+      "reading_summary": "老铁在本包是拉近距离、调侃或反讽的口语称呼，可喊歌手、母亲、读者群体，不限真实男性兄弟。中老铁路包含的是跨词字串老+铁，不是此词。原义只写铁把单字材料义误当完整称呼义。",
+      "senses": [
+        {
+          "key": "m086-close-buddy",
+          "meaning": "原表所列关系铁、亲近朋友或好哥们的称呼；实际亲密程度不能由称呼单独确认。",
+          "usage_function": "表示熟络或认同，具体方言来源及更早用法待核。"
+        },
+        {
+          "key": "m086-address",
+          "meaning": "泛用于对话对象、观众或网友的熟络称呼，未必真有亲密关系。",
+          "usage_function": "拉近距离、逗趣，也可在责备中反讽使用；不固定男性。"
+        }
+      ],
+      "boundary_notes": [
+        "完整词老铁的普通义不能直接等同单字铁；本包未有金属义独立用例。",
+        "中老铁路应按中老/铁路理解，不提取老铁。",
+        "这个老铁回指未看的p3，人物身份待核；只判断称呼功能。",
+        "快手等平台传播与2016起源仅为原表陈述；不由主播/网友称呼机制向其他词造边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "将铁标为原表单字释义，完整称呼的前网络/方言义另待核。",
+          "reason": "铁是材料名不等于老铁；本包所有有效实例为称呼。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "亲近朋友称呼及泛化的对话/受众称呼，可调侃或反讽，不限真实男性兄弟。",
+          "reason": "母子对话、对歌手劝慰与群体老铁们均不要求男性好友关系。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227902524195707",
+          "reading": "网络义",
+          "reason": "转发中责备对方的话尾接老铁你，是带不满的熟络/反讽称呼；不据引用断定当前转发者实际攻击对象。",
+          "supports_sense_keys": [
+            "m086-address"
+          ],
+          "source_binding": {
+            "source_id": "5227902524195707",
+            "url": "https://m.weibo.cn/detail/5227902524195707",
+            "published_at": "2025-10-31T12:09:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c9b540e30187cc42f2848b9018997e719a13309d7e11fb63425b85d66a6d9eca",
+            "frozen_body_chars": 107,
+            "excerpt_start": 0,
+            "excerpt_end": 107,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "c9b540e30187cc42f2848b9018997e719a13309d7e11fb63425b85d66a6d9eca"
+          }
+        },
+        {
+          "source_id": "5250592215927347",
+          "reading": "不足以判断",
+          "reason": "只命中中老铁路的老铁，老属于中国—老挝名称、铁属于铁路，跨词边界字串不是独立老铁。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5250592215927347",
+            "url": "https://m.weibo.cn/detail/5250592215927347",
+            "published_at": "2026-01-02T02:49:00+00:00",
+            "published_date_shanghai": "2026-01-02",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "044121a1dddef044f44442243a7be2874d23408ef7f4045f3e271b53de51eb56",
+            "frozen_body_chars": 2881,
+            "excerpt_start": 2363,
+            "excerpt_end": 2881,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "8f11d755cd5f878fa47db0fb4e349e1a40fbdb376d6eb8fd794276c9b41f56c7"
+          }
+        },
+        {
+          "source_id": "5282680057104012",
+          "reading": "网络义",
+          "reason": "给歌手劝慰后说记住了老铁要天天开心，以熟络语气拉近距离，不能证明私交。",
+          "supports_sense_keys": [
+            "m086-address"
+          ],
+          "source_binding": {
+            "source_id": "5282680057104012",
+            "url": "https://m.weibo.cn/detail/5282680057104012",
+            "published_at": "2026-03-31T15:55:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "c0623077865e54429aa05fdb1613354aeae65089ffd0f475e81787617b240b49",
+            "frozen_body_chars": 152,
+            "excerpt_start": 0,
+            "excerpt_end": 152,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "c0623077865e54429aa05fdb1613354aeae65089ffd0f475e81787617b240b49"
+          }
+        },
+        {
+          "source_id": "5304785790042572",
+          "reading": "网络义",
+          "reason": "自述向母亲纠正物品名称时说那叫八蛋老铁，表明可对女性家人玩笑称呼，不是兄弟身份。",
+          "supports_sense_keys": [
+            "m086-address"
+          ],
+          "source_binding": {
+            "source_id": "5304785790042572",
+            "url": "https://m.weibo.cn/detail/5304785790042572",
+            "published_at": "2026-05-31T15:55:00+00:00",
+            "published_date_shanghai": "2026-05-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "deb5d1dfcfb797a49328e962b0fe78f32b8526ccd6fc684cfbd48fc46a4930e6",
+            "frozen_body_chars": 45,
+            "excerpt_start": 0,
+            "excerpt_end": 45,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "deb5d1dfcfb797a49328e962b0fe78f32b8526ccd6fc684cfbd48fc46a4930e6"
+          }
+        },
+        {
+          "source_id": "5338121749136016",
+          "reading": "网络义",
+          "reason": "p3原来如此是这个老铁以这个指认图中对象，支持泛称人物的功能；没看p3，身份与亲密关系不明。",
+          "supports_sense_keys": [
+            "m086-address"
+          ],
+          "source_binding": {
+            "source_id": "5338121749136016",
+            "url": "https://m.weibo.cn/detail/5338121749136016",
+            "published_at": "2026-08-31T15:41:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "b2c0a69c55d31e8c23de6dd0b33c0af3111d7b2191cbbb460392ae5d04e419fa",
+            "frozen_body_chars": 178,
+            "excerpt_start": 0,
+            "excerpt_end": 178,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "b2c0a69c55d31e8c23de6dd0b33c0af3111d7b2191cbbb460392ae5d04e419fa"
+          }
+        },
+        {
+          "source_id": "5358057670574718",
+          "reading": "网络义",
+          "reason": "吐槽学校title争论后以作罢了老铁们收束，是面向朋友或读者的群体称呼，具体所指开放。",
+          "supports_sense_keys": [
+            "m086-address"
+          ],
+          "source_binding": {
+            "source_id": "5358057670574718",
+            "url": "https://m.weibo.cn/detail/5358057670574718",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "93febfbba0f17230fc8b2b6cb6115b680bc24d5b77c69e5c1cb878b0a6cc2f4f",
+            "frozen_body_chars": 86,
+            "excerpt_start": 0,
+            "excerpt_end": 86,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "93febfbba0f17230fc8b2b6cb6115b680bc24d5b77c69e5c1cb878b0a6cc2f4f"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m087",
+      "reading_summary": "明确例子把事事问人、期待别人代劳的成年人贬为巨婴，短剧文案也拿它概括被长期迁就的人物。电竞改词与圈内短句可能兼为绰号，不能核定特定人物或心理状况；自嘲和用户名另分。",
+      "senses": [
+        {
+          "key": "m087-large-infant",
+          "meaning": "字面上体型很大的婴儿。",
+          "usage_function": "普通组合义，本包没有明确实例，不据此建立医学诊断。"
+        },
+        {
+          "key": "m087-dependent-adult",
+          "meaning": "把成年人评价为过分依赖别人、缺少自理或责任意识、像婴儿需要迁就。",
+          "usage_function": "通常是批评性类比，也可自嘲或作虚构人物标签，不是临床诊断。"
+        },
+        {
+          "key": "m087-nickname-pending",
+          "meaning": "在特定电竞/粉圈话语中可能用作人物绰号或亲昵婴儿化称呼；本包具体指称与态度待核。",
+          "usage_function": "依赖圈内所指的称呼，不能仅凭词面认定真在指责不成熟。"
+        }
+      ],
+      "boundary_notes": [
+        "心智不成熟在此是说话人的评价，不是对被称者的医学或心理事实判断。",
+        "泥塑巨婴、令和巨婴缺所指场景，不把喜欢/自嘲一律判为现实攻击。",
+        "原表注明另有同名条目，但本任务未读取对方定义或ID，暂不提出duplicate_entry；请父agent依据两条原定义再审。",
+        "2018源流未核；不能因为同为贬称把它与其他人物评价词连近义。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "被评价为过度依赖、缺乏自理/责任意识的成年人，说明是类比评价而非诊断。",
+          "reason": "最具体用例批评连手机软件操作也事事求助，泛称心智不成熟过宽。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226528981386425",
+          "reading": "网络义",
+          "reason": "电竞改写歌词把巨婴上单与不思进取、怪教练等贬斥放在一起，呈批评幼稚推责的姿态；具体选手身份及指责真实性不核定。",
+          "supports_sense_keys": [
+            "m087-dependent-adult"
+          ],
+          "source_binding": {
+            "source_id": "5226528981386425",
+            "url": "https://m.weibo.cn/detail/5226528981386425",
+            "published_at": "2025-10-27T17:11:00+00:00",
+            "published_date_shanghai": "2025-10-28",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "5ab0e89787908cb9f691a0a2cb9f45d4bc9919f33dea615d3e8a4f1a14e3d6ce",
+            "frozen_body_chars": 1412,
+            "excerpt_start": 319,
+            "excerpt_end": 919,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "2a28a9be5707d10b17d7f0a4538425eb75d3f9889ae44729ad8865f6d4fe654b"
+          }
+        },
+        {
+          "source_id": "5282667872389074",
+          "reading": "不足以判断",
+          "reason": "老叔好爱泥塑巨婴接漂亮脸蛋，像粉圈昵称/婴儿化想象，缺具体人物与行为，不能认定依赖不成熟义。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5282667872389074",
+            "url": "https://m.weibo.cn/detail/5282667872389074",
+            "published_at": "2026-03-31T15:07:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "4fb03c610251e388715b06936f9c054d60c9cf9de16a83cc278eb413f59d8092",
+            "frozen_body_chars": 25,
+            "excerpt_start": 0,
+            "excerpt_end": 25,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "4fb03c610251e388715b06936f9c054d60c9cf9de16a83cc278eb413f59d8092"
+          }
+        },
+        {
+          "source_id": "5338121971696308",
+          "reading": "不足以判断",
+          "reason": "转发链我是令和巨婴确信及笑声说明自我标签/玩笑，但缺原情境，不能判断是婴儿化还是缺自理的自嘲。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5338121971696308",
+            "url": "https://m.weibo.cn/detail/5338121971696308",
+            "published_at": "2026-08-31T15:41:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "5d25ff079dea2cae343a8ff0af062d12d3f86bde04ba29e3626f9fc97b83a937",
+            "frozen_body_chars": 237,
+            "excerpt_start": 0,
+            "excerpt_end": 237,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "5d25ff079dea2cae343a8ff0af062d12d3f86bde04ba29e3626f9fc97b83a937"
+          }
+        },
+        {
+          "source_id": "5357509310418525",
+          "reading": "网络义",
+          "reason": "明确讨厌什么都问人、要求别人逐步教用豆瓣者，以巨婴批评依赖和索取帮助；是文中评价，不是客观诊断。",
+          "supports_sense_keys": [
+            "m087-dependent-adult"
+          ],
+          "source_binding": {
+            "source_id": "5357509310418525",
+            "url": "https://m.weibo.cn/detail/5357509310418525",
+            "published_at": "2026-10-24T03:40:00+00:00",
+            "published_date_shanghai": "2026-10-24",
+            "published_precision": "minute",
+            "sample_source": "weibo-search/native FEEDS",
+            "frozen_body_sha256": "53e328a5699572910bf9426005fc5e5696ee72c348dd2b8758b2b98c17b72619",
+            "frozen_body_chars": 126,
+            "excerpt_start": 0,
+            "excerpt_end": 126,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "53e328a5699572910bf9426005fc5e5696ee72c348dd2b8758b2b98c17b72619"
+          }
+        },
+        {
+          "source_id": "5357586190960575",
+          "reading": "引用讨论",
+          "reason": "短剧简介称多年被女主迁就且继续纠缠的闺蜜为巨婴，是虚构角色负面标签，不是博主在指认现实人物。",
+          "supports_sense_keys": [
+            "m087-dependent-adult"
+          ],
+          "source_binding": {
+            "source_id": "5357586190960575",
+            "url": "https://m.weibo.cn/detail/5357586190960575",
+            "published_at": "2026-10-24T08:45:00+00:00",
+            "published_date_shanghai": "2026-10-24",
+            "published_precision": "minute",
+            "sample_source": "weibo-search/native FEEDS",
+            "frozen_body_sha256": "5706d26e1f4096d378dcce84ea23e0e763f5e471dd32ff6e57c15fe8291fd137",
+            "frozen_body_chars": 205,
+            "excerpt_start": 0,
+            "excerpt_end": 205,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "5706d26e1f4096d378dcce84ea23e0e763f5e471dd32ff6e57c15fe8291fd137"
+          }
+        },
+        {
+          "source_id": "5358057790114450",
+          "reading": "不足以判断",
+          "reason": "命中@高需求巨婴账号名；好恐怖、恶心到反胃没有展开对象，不作独立巨婴词义证据。",
+          "supports_sense_keys": [],
+          "source_binding": {
+            "source_id": "5358057790114450",
+            "url": "https://m.weibo.cn/detail/5358057790114450",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "bf3e53280013a5d06860c9f9cf12e3eb38db5f1d5ef1b52347329ff47178d811",
+            "frozen_body_chars": 17,
+            "excerpt_start": 0,
+            "excerpt_end": 17,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "bf3e53280013a5d06860c9f9cf12e3eb38db5f1d5ef1b52347329ff47178d811"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m088",
+      "reading_summary": "六例均为历史人物姓名或影视中的对应角色，没有陈独秀你坐下或以姓名夸秀的明确使用。不能把出演这个角色的演员与历史人物混为现实同一人，也不能因含秀字就激活网络义。",
+      "senses": [
+        {
+          "key": "m088-historical-person",
+          "meaning": "历史人物陈独秀的姓名。",
+          "usage_function": "历史论述、文章作者介绍、故居和纪念地指称。"
+        },
+        {
+          "key": "m088-screen-role",
+          "meaning": "影视作品中以历史人物陈独秀为原型的角色。",
+          "usage_function": "评价演员角色履历，指角色而非把演员本人改名。"
+        },
+        {
+          "key": "m088-showy-pending",
+          "meaning": "原表所列以陈独秀称很秀、突出或出格者，常举陈独秀你坐下；本包待核。",
+          "usage_function": "原表认为用人名作戏谑夸赞/调侃；具体态度和起源尚无本包支持。"
+        }
+      ],
+      "boundary_notes": [
+        "历史姓名出现不是网络夸秀；历史叙述中有褒贬也不自动变成梗。",
+        "影视角色与现实人物具原型联系，不因此在词库内造shared_referent边。",
+        "原表写谐音，但展示的是姓名中的秀与评价词秀同字借用，纯谐音机制证据不足。",
+        "2017起源及固定句来源未核；样本未支持不代表该梗全网不存在。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "mechanism",
+          "proposal": "暂记借人名中秀字作评价的文字游戏解释，谐音/最初来源待核。",
+          "reason": "原表的很秀与姓名同字，无独立材料证明必须以谐音解释。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "分列人名、影视角色与待核网络调侃义。",
+          "reason": "六例全部落在人名/角色范围，现义单列很秀会误判历史和影视报道。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5289076853050836",
+          "reading": "本义",
+          "reason": "论述陈独秀等人在新青年拥护民主科学的主张，属历史姓名；不核验全文思想史叙述。",
+          "supports_sense_keys": [
+            "m088-historical-person"
+          ],
+          "source_binding": {
+            "source_id": "5289076853050836",
+            "url": "https://m.weibo.cn/detail/5289076853050836",
+            "published_at": "2026-04-18T07:34:00+00:00",
+            "published_date_shanghai": "2026-04-18",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1efdd39727260568328290fb525d0a1f56dd2ed9bc11d1b14ce3d15613333ccd",
+            "frozen_body_chars": 4379,
+            "excerpt_start": 735,
+            "excerpt_end": 1335,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "6f03c9dd7c22a25fc2aea764611fa90c3d64b57df25390ac8c3648781edab7ba"
+          }
+        },
+        {
+          "source_id": "5347048581760296",
+          "reading": "本义",
+          "reason": "以1915年欧洲七女杰文章作者身份介绍陈独秀，非称赞某网友很秀。",
+          "supports_sense_keys": [
+            "m088-historical-person"
+          ],
+          "source_binding": {
+            "source_id": "5347048581760296",
+            "url": "https://m.weibo.cn/detail/5347048581760296",
+            "published_at": "2026-09-25T06:53:00+00:00",
+            "published_date_shanghai": "2026-09-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "d9bc8d9b7d67ef3ef1ae89d50c49c2c9ad4c91640c7e7968048a743d6d255431",
+            "frozen_body_chars": 190,
+            "excerpt_start": 0,
+            "excerpt_end": 190,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "d9bc8d9b7d67ef3ef1ae89d50c49c2c9ad4c91640c7e7968048a743d6d255431"
+          }
+        },
+        {
+          "source_id": "5351799100017960",
+          "reading": "本义",
+          "reason": "剧本游演出地称陈独秀、陈延年、陈乔年故居旧址，以人名标识历史场所。",
+          "supports_sense_keys": [
+            "m088-historical-person"
+          ],
+          "source_binding": {
+            "source_id": "5351799100017960",
+            "url": "https://m.weibo.cn/detail/5351799100017960",
+            "published_at": "2026-10-08T09:30:00+00:00",
+            "published_date_shanghai": "2026-10-08",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "e5e1e73dcb9ca1ac2a42c7a907ccf0e05025d120669c6644df52286761976895",
+            "frozen_body_chars": 323,
+            "excerpt_start": 0,
+            "excerpt_end": 323,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "e5e1e73dcb9ca1ac2a42c7a907ccf0e05025d120669c6644df52286761976895"
+          }
+        },
+        {
+          "source_id": "5352127628053750",
+          "reading": "本义",
+          "reason": "把觉醒年代中的陈独秀列为于和伟饰演角色，属于影视角色指称，不是网络夸秀。",
+          "supports_sense_keys": [
+            "m088-screen-role"
+          ],
+          "source_binding": {
+            "source_id": "5352127628053750",
+            "url": "https://m.weibo.cn/detail/5352127628053750",
+            "published_at": "2026-10-09T07:15:00+00:00",
+            "published_date_shanghai": "2026-10-09",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "bc0620d95c4f94ceed39345fb20db2630aa59b27cc1e2865a95c6747ba99dfd5",
+            "frozen_body_chars": 1744,
+            "excerpt_start": 174,
+            "excerpt_end": 774,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "83dbc1e35447bb116d3c8ef60e8ee6ade1d73d844d4aa6d8eca9740467474684"
+          }
+        },
+        {
+          "source_id": "5357151876024603",
+          "reading": "本义",
+          "reason": "广州历史地标介绍把陈独秀与其他革命人物并列为旧居住者，指历史人名。",
+          "supports_sense_keys": [
+            "m088-historical-person"
+          ],
+          "source_binding": {
+            "source_id": "5357151876024603",
+            "url": "https://m.weibo.cn/detail/5357151876024603",
+            "published_at": "2026-10-23T04:00:00+00:00",
+            "published_date_shanghai": "2026-10-23",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "a7f46f92c36e5eb8d99f8defd0f5e98354d571f51fd3c151f323146293405ea5",
+            "frozen_body_chars": 225,
+            "excerpt_start": 0,
+            "excerpt_end": 225,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "a7f46f92c36e5eb8d99f8defd0f5e98354d571f51fd3c151f323146293405ea5"
+          }
+        },
+        {
+          "source_id": "5346326784772171",
+          "reading": "本义",
+          "reason": "演员谈合作时列觉醒年代里的鲁迅与陈独秀，说明两人对应角色而非姓名梗。",
+          "supports_sense_keys": [
+            "m088-screen-role"
+          ],
+          "source_binding": {
+            "source_id": "5346326784772171",
+            "url": "https://m.weibo.cn/detail/5346326784772171",
+            "published_at": "2026-09-23T07:04:00+00:00",
+            "published_date_shanghai": "2026-09-23",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "45782bc0744b9f4a28b8bb10a00809aae366ff3f3a464a7bc3b09eda38cff3dc",
+            "frozen_body_chars": 311,
+            "excerpt_start": 0,
+            "excerpt_end": 311,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "45782bc0744b9f4a28b8bb10a00809aae366ff3f3a464a7bc3b09eda38cff3dc"
+          }
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m089",
+      "reading_summary": "多例明确以像祥林嫂一样、逢人诉苦、互相抱怨作类比。多数为承认自身痛苦的自述或对重复倾诉的共情，并非都贬斥别人爱抱怨；文学人物形象不能压缩为道德缺陷。",
+      "senses": [
+        {
+          "key": "m089-literary-character",
+          "meaning": "原表所指鲁迅祝福中的文学人物祥林嫂。",
+          "usage_function": "提及角色或讨论其处境；本任务未阅读小说原文，来源史不另宣称核实。"
+        },
+        {
+          "key": "m089-repeated-lament",
+          "meaning": "以祥林嫂比喻反复向人讲述自己痛苦或不幸的人或状态。",
+          "usage_function": "可批评抱怨，也可自嘲、表达疲惫或共情求理解，不必然认定诉苦者无理。"
+        }
+      ],
+      "boundary_notes": [
+        "人物遭遇与比喻使用不是同一层次，不把文学人物单一化为爱抱怨。",
+        "自述压力只能支持表达功能，不能诊断心理状况或否定痛苦。",
+        "孔乙己+祥林嫂+骆驼祥子为被引述组合标签；仅并列不构成同义、共同来源或成组台词引用边。",
+        "2010s只是原表粗略时期，本文未核最早网络用法。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "比喻反复诉说痛苦/不幸者，说明可用于自嘲与共情，不仅爱抱怨。",
+          "reason": "工作和实验压力自述具体解释为何反复倾诉；上班后理解了祥林嫂明确表达共情。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227818485023664",
+          "reading": "网络义",
+          "reason": "自称每天翻来覆去掰扯处境很差、不想嘟囔却觉得惨，明确以祥林嫂类比反复诉苦。",
+          "supports_sense_keys": [
+            "m089-repeated-lament"
+          ],
+          "source_binding": {
+            "source_id": "5227818485023664",
+            "url": "https://m.weibo.cn/detail/5227818485023664",
+            "published_at": "2025-10-31T06:35:00+00:00",
+            "published_date_shanghai": "2025-10-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1658e1a3112748c55e387c05257a53ce2d44e05f0f888c77d7fdf4810142f36c",
+            "frozen_body_chars": 57,
+            "excerpt_start": 0,
+            "excerpt_end": 57,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "1658e1a3112748c55e387c05257a53ce2d44e05f0f888c77d7fdf4810142f36c"
+          }
+        },
+        {
+          "source_id": "5250065737461140",
+          "reading": "网络义",
+          "reason": "回顾实验环境与流程压力，自述像祥林嫂到处诉说不幸，是对自己倾诉状态的反思而非辱骂他人。",
+          "supports_sense_keys": [
+            "m089-repeated-lament"
+          ],
+          "source_binding": {
+            "source_id": "5250065737461140",
+            "url": "https://m.weibo.cn/detail/5250065737461140",
+            "published_at": "2025-12-31T15:57:00+00:00",
+            "published_date_shanghai": "2025-12-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "49c3d2ed6b55d4ab331c7e787a024cf319932a07f7bac68343b1f77612cc0493",
+            "frozen_body_chars": 628,
+            "excerpt_start": 0,
+            "excerpt_end": 600,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "2b53ab33247bfde1754e515ab3394d696d66dff92d4d0d02e6dc28ffe6d2ddd9"
+          }
+        },
+        {
+          "source_id": "5282671631795453",
+          "reading": "网络义",
+          "reason": "不想恋爱变成两个祥林嫂互相抱怨，把称呼用于双方重复负面倾诉的关系模式。",
+          "supports_sense_keys": [
+            "m089-repeated-lament"
+          ],
+          "source_binding": {
+            "source_id": "5282671631795453",
+            "url": "https://m.weibo.cn/detail/5282671631795453",
+            "published_at": "2026-03-31T15:22:00+00:00",
+            "published_date_shanghai": "2026-03-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "9f5a1adbe12612c132329fe232299aebe2a7bc1a5cd0b54dbb3c4441a2f3e087",
+            "frozen_body_chars": 256,
+            "excerpt_start": 0,
+            "excerpt_end": 256,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "9f5a1adbe12612c132329fe232299aebe2a7bc1a5cd0b54dbb3c4441a2f3e087"
+          }
+        },
+        {
+          "source_id": "5315631994117410",
+          "reading": "引用讨论",
+          "reason": "转述别人自称孔乙己+祥林嫂+骆驼祥子，主体讨论骆驼祥子，并未解释祥林嫂承担哪种特征；仅可确认文学角色名被引用，不足支持本词具体诉苦义。",
+          "supports_sense_keys": [
+            "m089-literary-character"
+          ],
+          "source_binding": {
+            "source_id": "5315631994117410",
+            "url": "https://m.weibo.cn/detail/5315631994117410",
+            "published_at": "2026-06-30T14:14:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "6eac1ecf63d612b530107d89c7a8f0a58b2ae45762993edb0362789e2009cdd4",
+            "frozen_body_chars": 985,
+            "excerpt_start": 0,
+            "excerpt_end": 600,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "3f90cdd1f50bebdc36070d70832def6137c9ba9323d18b3416910e451e396b56"
+          }
+        },
+        {
+          "source_id": "5338109458780944",
+          "reading": "网络义",
+          "reason": "直接解释上班后理解祥林嫂逢人诉苦，因为自己也把每位朋友当吐槽观众，兼具共情和自比。",
+          "supports_sense_keys": [
+            "m089-repeated-lament"
+          ],
+          "source_binding": {
+            "source_id": "5338109458780944",
+            "url": "https://m.weibo.cn/detail/5338109458780944",
+            "published_at": "2026-08-31T14:52:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "98223d3dc867dae92a2726169b343fc860a153aafff9e5eb50a156af8eb59d3d",
+            "frozen_body_chars": 76,
+            "excerpt_start": 0,
+            "excerpt_end": 76,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "98223d3dc867dae92a2726169b343fc860a153aafff9e5eb50a156af8eb59d3d"
+          }
+        },
+        {
+          "source_id": "5358056229571202",
+          "reading": "网络义",
+          "reason": "班主任压力自述以如同祥林嫂逢人讲痛苦开头，又说连时间都没有，表达想倾诉的疲惫，不核定实际频次。",
+          "supports_sense_keys": [
+            "m089-repeated-lament"
+          ],
+          "source_binding": {
+            "source_id": "5358056229571202",
+            "url": "https://m.weibo.cn/detail/5358056229571202",
+            "published_at": "2026-10-25T15:53:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "363cb6b6567526b1b38beb794f88164a24d42955e3129ac2c19b75365ab9d7e7",
+            "frozen_body_chars": 108,
+            "excerpt_start": 0,
+            "excerpt_end": 108,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "363cb6b6567526b1b38beb794f88164a24d42955e3129ac2c19b75365ab9d7e7"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m090",
+      "reading_summary": "本包的氪金已用于穿搭消费、追星投入和粉丝付费能力的宣传标签，不仅是游戏充值。没有具体游戏或直播打赏交易片段，不能由氪金TOP核定充值金额、排行或谁出钱。",
+      "senses": [
+        {
+          "key": "m090-game-payment-pending",
+          "meaning": "原表所列给游戏充值或付费取得虚拟内容/权益；本包无直接游戏消费实例，独立语境待核。",
+          "usage_function": "网络付费术语，不是氪和金两种物质的普通组合；具体起源待核。"
+        },
+        {
+          "key": "m090-spending",
+          "meaning": "在消费、爱好或追星等领域投入金钱。",
+          "usage_function": "以游戏化语气概括购买/付费投入，不一定是充值，也不必然高额。"
+        },
+        {
+          "key": "m090-fan-metric",
+          "meaning": "粉圈文案以氪金概括付费支持、消费转化或相关投入能力，具体口径不明。",
+          "usage_function": "用于人气氪金双TOP、商业价值氪金TOP之类宣传比较，不构成已核财务指标。"
+        }
+      ],
+      "boundary_notes": [
+        "原表原义花钱充值本身已经是网络付费释义，不凭单字臆造自然科学义。",
+        "氪金很多才表达高投入，词本身不保证高额；没有主播打赏实例，购物给主播相关商家付款也不等于直接打赏。",
+        "人气与氪金是并列维度，不因此建立词间同义关系；财富称呼土豪与花钱行为氪金也非同义。",
+        "日语課金的具体借词路径与2016起源未独立核实。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分列游戏充值/付费与扩展到消费、追星投入的义项；另注明粉圈氪金指标口径需语境核实。",
+          "reason": "有效片段谈VIP穿搭客户及无需控评打榜和付费支持的追模特体验，超出游戏与主播充钱。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "日语課金来源保留原表陈述并标词源待核。",
+          "reason": "本包为使用语境，没有词源或传入路径材料。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226239096783448",
+          "reading": "网络义",
+          "reason": "带货文案说氪金很多的VIP大客户理解整体穿搭，指购买/付费投入，不是游戏充值；不核验其教学营销主张。",
+          "supports_sense_keys": [
+            "m090-spending"
+          ],
+          "source_binding": {
+            "source_id": "5226239096783448",
+            "url": "https://m.weibo.cn/detail/5226239096783448",
+            "published_at": "2025-10-26T21:59:00+00:00",
+            "published_date_shanghai": "2025-10-27",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "f12f24788c432d4dde75d3ec8ff4ff437ecee3207dd969dc153baf086012e224",
+            "frozen_body_chars": 518,
+            "excerpt_start": 0,
+            "excerpt_end": 518,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "f12f24788c432d4dde75d3ec8ff4ff437ecee3207dd969dc153baf086012e224"
+          }
+        },
+        {
+          "source_id": "5261299140534824",
+          "reading": "引用讨论",
+          "reason": "人气氪金双top只出现于宣传话题，显示付费支持维度的口号但无具体行为或口径，不能核定金额、主体和排名。",
+          "supports_sense_keys": [
+            "m090-fan-metric"
+          ],
+          "source_binding": {
+            "source_id": "5261299140534824",
+            "url": "https://m.weibo.cn/detail/5261299140534824",
+            "published_at": "2026-01-31T15:55:00+00:00",
+            "published_date_shanghai": "2026-01-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "1f2ce7e9808361eae833524f91b7f15574e3e98b49cd7ec17bd8aad41c4e1977",
+            "frozen_body_chars": 156,
+            "excerpt_start": 0,
+            "excerpt_end": 156,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "1f2ce7e9808361eae833524f91b7f15574e3e98b49cd7ec17bd8aad41c4e1977"
+          }
+        },
+        {
+          "source_id": "5293541698045427",
+          "reading": "网络义",
+          "reason": "说做模特粉丝无需控评打榜、更不用氪金改命，紧接杂志代言无KPI，明确指不必以金钱支持偶像事业。",
+          "supports_sense_keys": [
+            "m090-spending"
+          ],
+          "source_binding": {
+            "source_id": "5293541698045427",
+            "url": "https://m.weibo.cn/detail/5293541698045427",
+            "published_at": "2026-04-30T15:15:00+00:00",
+            "published_date_shanghai": "2026-04-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "ae5bd54a7388d04d84dc34137a9ab31d8c1efeb4bafb927b1b0d48b0b953c4ab",
+            "frozen_body_chars": 889,
+            "excerpt_start": 422,
+            "excerpt_end": 889,
+            "excerpt_is_full_frozen_body": false,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "ef833b340d1fc243706af719992c2423276ff10b888ba0453ba7c028b77387c9"
+          }
+        },
+        {
+          "source_id": "5315657458786407",
+          "reading": "引用讨论",
+          "reason": "人气氪金双TOP在话题和正文赞语中重复，是将付费支持当优势的粉圈宣传，不证明所谓双第一。",
+          "supports_sense_keys": [
+            "m090-fan-metric"
+          ],
+          "source_binding": {
+            "source_id": "5315657458786407",
+            "url": "https://m.weibo.cn/detail/5315657458786407",
+            "published_at": "2026-06-30T15:56:00+00:00",
+            "published_date_shanghai": "2026-06-30",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "95466136a9236a83c04b736e304e2c53c6dac5aad09d768739b091be3c46c1db",
+            "frozen_body_chars": 118,
+            "excerpt_start": 0,
+            "excerpt_end": 118,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "95466136a9236a83c04b736e304e2c53c6dac5aad09d768739b091be3c46c1db"
+          }
+        },
+        {
+          "source_id": "5338123739336819",
+          "reading": "引用讨论",
+          "reason": "商业价值氪金TOP位于封面专辑售罄等标签串中，语境指付费购买能力的宣传，不能当作真实销量账目。",
+          "supports_sense_keys": [
+            "m090-fan-metric"
+          ],
+          "source_binding": {
+            "source_id": "5338123739336819",
+            "url": "https://m.weibo.cn/detail/5338123739336819",
+            "published_at": "2026-08-31T15:49:00+00:00",
+            "published_date_shanghai": "2026-08-31",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "60d0eb782f630f69b5e10ecad49aa40ae2cb313c530d38132476a06c3b2766ce",
+            "frozen_body_chars": 259,
+            "excerpt_start": 0,
+            "excerpt_end": 259,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "60d0eb782f630f69b5e10ecad49aa40ae2cb313c530d38132476a06c3b2766ce"
+          }
+        },
+        {
+          "source_id": "5358057832059740",
+          "reading": "引用讨论",
+          "reason": "抒情应援正文后再次列商业价值氪金TOP，属于复制式身份/宣传标签，而非报告本帖发生充值。",
+          "supports_sense_keys": [
+            "m090-fan-metric"
+          ],
+          "source_binding": {
+            "source_id": "5358057832059740",
+            "url": "https://m.weibo.cn/detail/5358057832059740",
+            "published_at": "2026-10-25T15:59:00+00:00",
+            "published_date_shanghai": "2026-10-25",
+            "published_precision": "minute",
+            "sample_source": "weibo-year/date-search",
+            "frozen_body_sha256": "0a115b46a1c8dae5a82edfc4f23acc7c742f17d7daf35a5f03ae5660ae30a370",
+            "frozen_body_chars": 213,
+            "excerpt_start": 0,
+            "excerpt_end": 213,
+            "excerpt_is_full_frozen_body": true,
+            "packet_path": "artifacts/semantic-review-20261029/packet-m076-m090.json",
+            "excerpt_sha256": "0a115b46a1c8dae5a82edfc4f23acc7c742f17d7daf35a5f03ae5660ae30a370"
+          }
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    }
+  ],
+  "supplementary_evidence_reviews": [
+    {
+      "source_id": "5249954526269549",
+      "definition_ids": [
+        "m083",
+        "m084"
+      ],
+      "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+      "url": "https://m.weibo.cn/detail/5249954526269549",
+      "published_at": "2025-12-31T08:36:00+00:00",
+      "frozen_body_sha256": "5a4cc781fd0afc117605feeae3288083cd06459cbe186e0620b52780f6cbcc68",
+      "frozen_body_chars": 266,
+      "excerpt_start": 0,
+      "excerpt_end": 266,
+      "reading": "引用讨论",
+      "reason": "黄金笼推荐先用打脸以及真香现场，随后明说前期让弟弟找女人、后期只能跟哥哥结婚，具体反转支持两词局部近似；后文巴掌打在脸上另属击打，不拿它证明近义。",
+      "supports_sense_keys": [
+        "m083-self-contradiction",
+        "m084-reversal"
+      ]
+    },
+    {
+      "source_id": "5250063746211445",
+      "definition_ids": [
+        "m083",
+        "m084"
+      ],
+      "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+      "url": "https://m.weibo.cn/detail/5250063746211445",
+      "published_at": "2025-12-31T15:50:00+00:00",
+      "frozen_body_sha256": "29c99946f99da52cf645f55d6e2d929df68e8ff95fa4228e40bda63993a88d87",
+      "frozen_body_chars": 350,
+      "excerpt_start": 57,
+      "excerpt_end": 350,
+      "reading": "引用讨论",
+      "reason": "恋爱舞台推荐从最讨厌男扮女装、难以接受写到无法移开视线，再称真香打脸；同一角色先拒后喜欢而非单纯并列是关系依据，不核验作品原文。",
+      "supports_sense_keys": [
+        "m083-self-contradiction",
+        "m084-reversal"
+      ]
+    },
+    {
+      "source_id": "5326891995106178",
+      "definition_ids": [
+        "m083",
+        "m084"
+      ],
+      "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+      "url": "https://m.weibo.cn/detail/5326891995106178",
+      "published_at": "2026-07-31T15:58:00+00:00",
+      "frozen_body_sha256": "beb3851088a3d56f6577191443863f8dc3de336fad7e6295d6d860c4507e777a",
+      "frozen_body_chars": 138,
+      "excerpt_start": 0,
+      "excerpt_end": 138,
+      "reading": "引用讨论",
+      "reason": "只列书名驸马打脸真香后，与多本推荐书并列，无先后态度或情节，不足支持具体近义主张。",
+      "supports_sense_keys": []
+    },
+    {
+      "source_id": "5357628915190518",
+      "definition_ids": [
+        "m083",
+        "m084"
+      ],
+      "source_file": "artifacts/semantic-review-20261029/parent-extra-contexts.json",
+      "url": "https://m.weibo.cn/detail/5357628915190518",
+      "published_at": "2026-10-24T11:35:00+00:00",
+      "frozen_body_sha256": "90ed285103d9eecc228543ab680e1aaf777dcd58881e7edd1d5840b63c7ef282",
+      "frozen_body_chars": 1380,
+      "excerpt_start": 548,
+      "excerpt_end": 1148,
+      "reading": "引用讨论",
+      "reason": "姻缘上天安排的啦介绍中以打脸真香和追妻火葬场、校园甜宠并列标签，提示套路但未展开前后态度，弱于前两例，不作候选核心证据。",
+      "supports_sense_keys": []
+    }
+  ]
+}

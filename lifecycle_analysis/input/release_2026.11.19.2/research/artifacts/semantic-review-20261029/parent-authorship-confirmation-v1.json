@@ -1,0 +1,35 @@
+{
+  "accepted": true,
+  "original_author": "ai-A",
+  "source_review": "recovery-b121-135.json",
+  "source_review_sha256": "8a94afb42358ecd3755e774deeb5d66d21adc8e1ad1a893002fa6dc4eb294f80",
+  "relation_ids": [
+    "rel-p20",
+    "rel-p22",
+    "rel-p23"
+  ],
+  "confirmation_message": {
+    "confirmed_by": "本A会话，实际写作者本人确认",
+    "artifact": "artifacts/semantic-review-20261029/recovery-b121-135.json",
+    "proposal_pairs": [
+      [
+        "m123",
+        "m116"
+      ],
+      [
+        "m124",
+        "m002"
+      ],
+      [
+        "m129",
+        "m045"
+      ]
+    ],
+    "actual_author": "ai-A-original-proposal",
+    "note": "恢复15词及这3项提案确由本会话分批手写并编译，不是C会话；文件名前缀b不表示作者B。此为实际创作记录确认，不是本轮自审其语义内容。"
+  },
+  "confirmation_artifact": "cross-c076-120-part3.json",
+  "confirmation_artifact_sha256": "37a030b257486efe68169398cf4448684fdf95e0ea2b54980f38e6fba3f683fd",
+  "parent_disposition": "保留现有ai-A-original-proposal归属；文件名前缀不是作者判断依据，不修改任何关系内容。",
+  "human_expert_validation": false
+}

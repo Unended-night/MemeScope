@@ -1,0 +1,1516 @@
+{
+  "reviewer_kind": "ai_semantic_reading",
+  "definition_ids": [
+    "m121",
+    "m122",
+    "m123",
+    "m124",
+    "m125",
+    "m126",
+    "m127",
+    "m128",
+    "m129",
+    "m130",
+    "m131",
+    "m132",
+    "m133",
+    "m134",
+    "m135"
+  ],
+  "review_metadata": {
+    "authorship": "AI语义恢复研读，不是人类专家审阅；新判断独立于冻结A稿。",
+    "assigned_definitions": 15,
+    "primary_context_instances_read": 84,
+    "primary_unique_source_ids": 84,
+    "supplementary_context_instances_read": 7,
+    "supplementary_unique_source_ids": 7,
+    "evidence_review_instances": 91,
+    "all_unique_source_ids": 91,
+    "zero_context_definitions": [
+      "m126"
+    ],
+    "supplementary_bindings": [
+      {
+        "definition_id": "m123",
+        "source_id": "5237040109323673",
+        "url": "https://m.weibo.cn/detail/5237040109323673"
+      },
+      {
+        "definition_id": "m123",
+        "source_id": "5282568246920744",
+        "url": "https://m.weibo.cn/detail/5282568246920744"
+      },
+      {
+        "definition_id": "m123",
+        "source_id": "5303997150004706",
+        "url": "https://m.weibo.cn/detail/5303997150004706"
+      },
+      {
+        "definition_id": "m123",
+        "source_id": "5357867104472283",
+        "url": "https://m.weibo.cn/detail/5357867104472283"
+      },
+      {
+        "definition_id": "m133",
+        "source_id": "5293498611011649",
+        "url": "https://m.weibo.cn/detail/5293498611011649"
+      },
+      {
+        "definition_id": "m133",
+        "source_id": "5293545487336230",
+        "url": "https://m.weibo.cn/detail/5293545487336230"
+      },
+      {
+        "definition_id": "m135",
+        "source_id": "5281943744676995",
+        "url": "https://m.weibo.cn/detail/5281943744676995"
+      }
+    ],
+    "read_scope": "packet-m121-m135.json全部84候选；parent-extra-reading.md的m073/m135一例、m133两例、m116/m117四例作为m123重绑定。",
+    "classification_scope": "本义亦含专名、账户名、普通比喻和跨词命中，具体reason说明；引用讨论不等于作者认同；saved_context_support只确认部分相关用法，绝非全部释义/史源。",
+    "sampling_limit": "机械日期分位候选及定向补例不能外推语义频率；source_id不同也可能复用同一转发模板。",
+    "external_access": "本恢复任务无新搜索、网页、微博、视频、媒体访问；未把既有A外证扩大为本15词历史证明。",
+    "frozen_A_sha256": "1235857cd039b62b9cc42e7ecab06009a893ce2231fede96075bdc5fdc821923",
+    "history_limit": "未实际核读原始来源的电影/歌曲/主播/学者首创、首次年份及传播规模均未证；catalog_basis只是待审词表命题。",
+    "cross_group_target_binding": "catalog:...是明确暂定义项描述；主审需对齐真实目标sense key，candidate不自动变为可展示已验证边。"
+  },
+  "definition_reviews": [
+    {
+      "id": "m121",
+      "reading_summary": "原表把OpenClaw昵称误放在龙虾原义，漏掉动物/食物本义，并混入工作内耗比喻。本包四例清楚谈食物、一例账户名，末句龙虾可不可以是军团所指不明，均不能证实AI工具或职场缺氧叙事。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "龙虾、小龙虾等动物及食材称名",
+          "usage_function": "饮食、动物指称"
+        },
+        {
+          "key": "ai_tool",
+          "meaning": "原表声称以龙虾称OpenClaw、以养龙虾称部署使用AI工具",
+          "usage_function": "工具昵称/操作隐喻；本包未证"
+        },
+        {
+          "key": "worker",
+          "meaning": "原表声称比喻工作内耗、被动挣扎",
+          "usage_function": "职场自嘲；本包未证"
+        }
+      ],
+      "boundary_notes": [
+        "小龙虾用户名并非该帖实际谈动物或AI。",
+        "军团可能是游戏、人群或系统名，不能为获得AI用例强作解释。",
+        "部署工具与劳动者处境是不同义项；同属打工话题不能连牛马或帕鲁。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "先写动物/食物本义，将OpenClaw昵称移至待核网络义。",
+          "reason": "2000块龙虾、只吃几个、家宴与饮食消费是本包明确通常用法。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "将图标昵称链、2026传播和缺氧职场比喻分开标待核。",
+          "reason": "未读取工具原始资料或该职场叙事的实际语境，不把两者拼成已知链条。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227555915307228",
+          "reading": "本义",
+          "reason": "价格、厨师宰杀和美食明确指锦绣大龙虾食材。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5250062229969335",
+          "reading": "本义",
+          "reason": "小龙虾仅嵌在糖醋排骨等组成的账户名，正文为抒情转发。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5282679316025223",
+          "reading": "本义",
+          "reason": "减重、克制只吃几个，明确食物。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5304786469523248",
+          "reading": "本义",
+          "reason": "小龙虾与榴莲流水席、家人相聚，为餐食。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5338125581683367",
+          "reading": "本义",
+          "reason": "面包节之后吃小龙虾及消费金额，饮食享受叙事。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5358057592721526",
+          "reading": "不足以判断",
+          "reason": "龙虾可不可以是军团无上下文，不能确定实体或隐喻义。",
+          "supports_sense_keys": []
+        }
+      ],
+      "support_status": "unresolved",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m122",
+      "reading_summary": "原表说由明星言论扩展成收入不高者自嘲及反优越感标签，六例没有相应人物或收入语境。食物义明确，酸黄瓜单独出现及最爱酸黄瓜不足排除昵称/角色读法。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "腌制黄瓜食品",
+          "usage_function": "配餐、口味和食物比较"
+        },
+        {
+          "key": "network",
+          "meaning": "原表声称普通人/收入较低者的自嘲标签，亦用于反讽公众人物优越感",
+          "usage_function": "身份评价；本包未证"
+        }
+      ],
+      "boundary_notes": [
+        "普通消费者抱怨涨价不自动使其餐中的酸黄瓜成为阶层标签。",
+        "不能用酸味联想柠檬精，或用收入低联想韭菜建立近义关系。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "mechanism",
+          "proposal": "闫学晶直播、剪辑传播和标签转义作为待核来源主张保留。",
+          "reason": "本包没有这位人物、相应台词或元语言说明；没有访问原视频。"
+        },
+        {
+          "field": "period",
+          "proposal": "约2026年1月标为原表待核，不以2025食物例驳倒或证成梗时间。",
+          "reason": "同形食物先存不说明网络扩展的形成时间。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227838284503364",
+          "reading": "本义",
+          "reason": "双吉多加酸黄瓜i是用户名，转发是代言话题。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5238827882906815",
+          "reading": "本义",
+          "reason": "芝士酸黄瓜热狗指食品，不是收入身份。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5271357018608164",
+          "reading": "本义",
+          "reason": "抱怨汉堡缩水并把肉饼与酸黄瓜片厚薄比较，仍是食物。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5304758894334986",
+          "reading": "不足以判断",
+          "reason": "仅酸黄瓜三字，无图片和语境，不能判人物标签或食品实指。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5338071714758747",
+          "reading": "本义",
+          "reason": "双吉去酱去酸黄瓜是汉堡配料要求。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5358057082588080",
+          "reading": "不足以判断",
+          "reason": "最爱酸黄瓜偏好句可能说食物，仍缺具体对象，不能确认收入自嘲。",
+          "supports_sense_keys": []
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m123",
+      "reading_summary": "我要验牌已从查牌句式被移用于身份、次数或展示的质疑玩笑，本包有小弟弟还是小妹妹及4次的明确非牌局框架。给我擦皮鞋一句可识别台词式复诵，但不凭并列证实原片、演员和翻红年份。 四条定向补例单列；其中儿童学腔调和游戏特设语音是成组模仿的明确文字线索。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "要求查验扑克牌或牌局内容",
+          "usage_function": "游戏内查验"
+        },
+        {
+          "key": "network",
+          "meaning": "借验牌框架要求核实身份、内容或说法",
+          "usage_function": "质疑、起哄、玩笑索证"
+        },
+        {
+          "key": "quotation",
+          "meaning": "将我要验牌作为固定台词复诵或模仿",
+          "usage_function": "二创引用；特定原片待核"
+        }
+      ],
+      "boundary_notes": [
+        "身份核实玩笑可能含性别化/身体化暗示，但没图不能断言要求暴露身体。",
+        "三国杀一例包含游戏名称，不能简单把所有牌局相关的验牌都归泛化义。",
+        "与给我擦皮鞋的单句相连不能独立验证历史同源；本次不提shared_origin。",
+        "补例可支持paired_quotation；这只是观察到的成组引用关系，不是对原电影、角色或首创年份的外部验证。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "将万能质疑句式改为可作戏谑性核验诉求，区分真实游戏查验与非牌局挪用。",
+          "reason": "几条仅起哄或索看，未必真较真、不服气，更未必与AA有关。"
+        },
+        {
+          "field": "period",
+          "proposal": "1991原片和2023翻红标为待核，并注明m116给2025翻红的表内差异。",
+          "reason": "两个表内时间不一致；晚期用例不能裁定最初翻红节点。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226324482329498",
+          "reading": "不足以判断",
+          "reason": "原转发求图二团的安利，作者喊我要验牌但图缺失，只有句式，不能确定想核验什么。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5271301746854594",
+          "reading": "引用讨论",
+          "reason": "给我擦皮鞋，我要验牌整句台词式连说，无实际打牌场景，记录复诵而不反推原电影。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5293271551050408",
+          "reading": "网络义",
+          "reason": "小弟弟还是小妹妹指向身份/性别玩笑核验，不是查扑克牌。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5315191845422180",
+          "reading": "网络义",
+          "reason": "扯衣服后用引号喊我要验牌，是展示场景中的戏谑索看，具体身体或性别意图无图不判。",
+          "supports_sense_keys": [
+            "network",
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5337657501549189",
+          "reading": "网络义",
+          "reason": "4次、吕一最多的疑问后要求验牌，针对次数说法索证；到底什么事件未明。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5358030581402880",
+          "reading": "不足以判断",
+          "reason": "三国杀、炸弹猫并列，可能游戏题名、口号或实际查验，不能确认非牌局引申。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5237040109323673",
+          "reading": "引用讨论",
+          "reason": "补例：家长明说儿子看过切片并天天学着腔调连说我要验牌、给我擦皮鞋，支持成组模仿，不知道原切片出处。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5282568246920744",
+          "reading": "引用讨论",
+          "reason": "补例：两句直接连写，无额外来源叙述，仅说明共同复诵，单独不足证历史同源。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5303997150004706",
+          "reading": "引用讨论",
+          "reason": "补例：两句连说并有鞋表情、笑脸和@邀玩，可作成组玩笑，但未交代原片。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5357867104472283",
+          "reading": "引用讨论",
+          "reason": "补例：描述游戏据点本来无语音，唯独两句突然有语音，且有真的擦鞋、偷牌揭穿情节，明确把这一组表达移入游戏演出；不验证最早电影来源。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": [
+        {
+          "target_id": "m116",
+          "type": "duplicate_entry",
+          "source_sense": "network",
+          "target_sense": "catalog:m116:current_meaning（检查核验子义，待键对齐）",
+          "claim": "两个原表条目重复收录我要验牌的核验玩笑义。",
+          "rationale": "同词形且一条说检查核验挑漏洞，一条说要求证据/验证真实性；这是资料重叠识别，非起源验证。",
+          "catalog_basis": [
+            "m123.name: 我要验牌",
+            "m123.current_meaning: 泛指不服气、要较真、要求展示证据或验证真实性的万能质疑句式，也可用于朋友AA、日常争论等场景。",
+            "m123.mechanism: 电影《赌侠2：上海滩赌圣》中\"法国赌神\"的魔性法式中文腔和浮夸表演被网友翻出二次创作；游戏圈\"验牌\"场景进一步强化其\"要求核验、较真\"的用法。",
+            "m116.name: 我要验牌",
+            "m116.current_meaning: 整活口头禅，检查、核验、挑漏洞，搭配“给我擦皮鞋”连用",
+            "m116.mechanism: 赌侠 2 台词，三国杀玩家翻红，全网二创"
+          ],
+          "source_ids": [
+            "5293271551050408",
+            "5337657501549189"
+          ],
+          "external_urls": [],
+          "counterexample_or_limit": "两个资料的翻红年代不同；本义查牌和泛化核验需分义，不因重复条目相加频数或自动删除。",
+          "confidence": "high",
+          "status": "candidate"
+        },
+        {
+          "target_id": "m117",
+          "type": "paired_quotation",
+          "source_sense": "quotation",
+          "target_sense": "catalog:m117:current_meaning（擦皮鞋台词模仿义，待键对齐）",
+          "claim": "我要验牌与给我擦皮鞋在两条有显式模仿/配音线索的冻结文本中作为一组被引用或移用。",
+          "rationale": "一条明说孩子看切片、学腔调，另一条说明游戏只为这两句加入语音并安排擦鞋情节；超出只有同帖或清单并列的弱证据。",
+          "catalog_basis": [
+            "m123.name: 我要验牌",
+            "m123.current_meaning: 泛指不服气、要较真、要求展示证据或验证真实性的万能质疑句式，也可用于朋友AA、日常争论等场景。",
+            "m123.mechanism: 电影《赌侠2：上海滩赌圣》中\"法国赌神\"的魔性法式中文腔和浮夸表演被网友翻出二次创作；游戏圈\"验牌\"场景进一步强化其\"要求核验、较真\"的用法。",
+            "m117.name: 给我擦皮鞋",
+            "m117.current_meaning: 抽象玩梗，夸张装逼、挑衅的搞笑台词",
+            "m117.mechanism: 出自赌侠 2，和“我要验牌”配套台词"
+          ],
+          "source_ids": [
+            "5237040109323673",
+            "5357867104472283"
+          ],
+          "external_urls": [],
+          "counterexample_or_limit": "仅支持已读文本中的成组引用，不接受原表电影、年份和唯一源流断言；仍为candidate，目标义项键待主审对齐。",
+          "confidence": "high",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "m124",
+      "reading_summary": "与m002共享唐这一词形及原表的疾病借称义，但本包六例实际都是朝代、书名、人名和唐扬炸鸡，没有唐完了或骂人用法。独立读本包后不能借A的词表比较替代语境支持。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "唐朝及唐字在书名、人名、食品名中的常规构件",
+          "usage_function": "历史、专名与食物指称"
+        },
+        {
+          "key": "network",
+          "meaning": "原表声称用唐借指愚蠢/离谱的人或行为，带疾病污名联想",
+          "usage_function": "贬评或自嘲；本包未证"
+        }
+      ],
+      "boundary_notes": [
+        "姓唐、唐纳德的译名构件与唐朝均不能解释为疾病攻击。",
+        "识别疾病污名话语不认可其把疾病等同愚蠢的前提。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "除朝代外列人名、译名和唐扬食物名为必要排除项。",
+          "reason": "本包多数命中不为朝代本身，单字歧义极高。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "传播群体、形成时间和唐氏借称链注明待核；不将每次命中判为侮辱。",
+          "reason": "本包六例无目标侮辱用法。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226063364100561",
+          "reading": "本义",
+          "reason": "新唐书是史书名，唐指朝代，欧阳修传记不是骂人。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5250066252040490",
+          "reading": "本义",
+          "reason": "唐纳德特朗普为人名译写；文本虽谈头脑，也不能把相邻概念当唐的侮辱义。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5282680828858777",
+          "reading": "本义",
+          "reason": "赞美女艺人唐艺昕，为姓名。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5315658311273726",
+          "reading": "本义",
+          "reason": "韩愈（唐）是诗人朝代标注。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5348998141446052",
+          "reading": "本义",
+          "reason": "唐艺昕超话和@姓名，仍为具名艺人。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5358057790898727",
+          "reading": "本义",
+          "reason": "餐饮评价中的唐扬炸鸡是食品名称，非愚蠢指称。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": [
+        {
+          "target_id": "m002",
+          "type": "duplicate_entry",
+          "source_sense": "network",
+          "target_sense": "network",
+          "claim": "m124与m002在唐的原表疾病借称义上资料重复。",
+          "rationale": "双方名称及当前义显式重叠；高把握仅针对表内资料重复，不代表该网络义已有本包证据。",
+          "catalog_basis": [
+            "m124.name: 唐",
+            "m124.current_meaning: 意为\"蠢、傻、离谱、操作下饭\"，常与\"唐完了\"等连用，带有明显侮辱性，属于以疾病骂人的烂梗。",
+            "m124.mechanism: 作为侮辱性网络用语被青少年和社交平台传播，将\"唐\"与\"唐氏综合征\"联系起来，用来形容愚蠢、离谱的人或行为，因用疾病骂人而被视为烂梗。",
+            "m002.name: 唐／唐人",
+            "m002.current_meaning: 特定语境中辱骂他人愚蠢、迟钝或行为异常，具有残障污名化性质；正常用法仍存在。",
+            "m002.mechanism: 截短“唐氏综合征”名称，以疾病标签攻击他人的智力、外貌或行为。"
+          ],
+          "source_ids": [],
+          "external_urls": [],
+          "counterexample_or_limit": "唐人还可历史/华人常规指称，不能两条全义合并；主包无网络例，不能由重复记录生成使用频率或临床判断。",
+          "confidence": "high",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "m125",
+      "reading_summary": "原表把句式理解成对当前土味内容的嫌弃，但多例是在太高级、离谱或不熟悉的话语中请求切回更平常可接受的内容，也有说农村频道挺不错的肯定趣称。频道转换是比喻，具体农村指哪类圈层需上下文。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "切换电视到农村/农业频道的请求",
+          "usage_function": "设备操作，本包未明确出现"
+        },
+        {
+          "key": "network",
+          "meaning": "把话题或内容风格比作频道，戏谑请求转到较平常、熟悉、可接受的一档",
+          "usage_function": "降低理解/接受门槛、表达不适或调侃内容风格"
+        }
+      ],
+      "boundary_notes": [
+        "农村不应被定义为天然低级、荒诞或只有低素质内容。",
+        "哥嫂文学的具体CP及身份背景不明，不能仅凭句式推断性取向对照。",
+        "前几条源ID不同但复用同一转发语句，非多个独立创作事件。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "补充请求从过于高级、超出熟悉范围的内容切回普通频道；不等同这画面太土。",
+          "reason": "家庭饭局谈逻辑哲学大模型后明确说太高级了，能不能转到农村频道，与原表方向不一致。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "CCTV7和2019起点先标待核，不从频道一词反推特定电视来源。",
+          "reason": "六例均无央视或频道编号，无法确定历史来源。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226381053267248",
+          "reading": "网络义",
+          "reason": "转发哥嫂文学后问咋转到农村频道，评价内容类型而非实际遥控器操作；具体类型无图不定。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5240611919626916",
+          "reading": "网络义",
+          "reason": "每次看到这种觉得农村频道也挺不错，为内容风格的正向趣称，不是统一贬土。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5242082819053631",
+          "reading": "网络义",
+          "reason": "好女孩/真善美赞语转发同一农村频道挺不错句，继续肯定而非嫌弃；与上例共享转发来源。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5276782144260708",
+          "reading": "网络义",
+          "reason": "转平民频道、这我能看到吗、离谱像AI等串联请求，显示回到普通可接受内容的频道比喻。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5295546839335427",
+          "reading": "不足以判断",
+          "reason": "单句帮我转到农村频道没有对象，既可能真切台也可能玩梗，不能强判。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5347073458178624",
+          "reading": "网络义",
+          "reason": "家庭聚餐话题转哲学大模型后嫌太高级、好压抑，请转农村频道，明示日常话语门槛而非电视操作。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m126",
+      "reading_summary": "本包冻结字面命中0、candidate_contexts空。仅能分析原表把宫斗剧情泛化为现实心机的主张，不能认定整句换我我也宫斗已在职场/校园普遍使用，也无法验证约2022形成。",
+      "senses": [
+        {
+          "key": "literal_frame",
+          "meaning": "换我我也表示置身同一条件时愿作相同行为；宫斗指宫廷争斗叙事",
+          "usage_function": "对剧情/处境的假设认同，构词解释非实证用例"
+        },
+        {
+          "key": "network",
+          "meaning": "原表声称用宫斗话术调侃现实社交中的心机应对",
+          "usage_function": "认同、自嘲、戏谑；当前未证"
+        }
+      ],
+      "boundary_notes": [
+        "0候选不意味着该表达不存在，只表示当前冻结别名检索没有可读实例。",
+        "不得拿别处只有宫斗二字的正文冒充整句例证。",
+        "换我我也的认同可能仍针对古装剧情，不能从短语字面直接跳到职场泛化。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "区分宫斗一词的基础义与换我我也宫斗整句的假设认同框架。",
+          "reason": "原表只定义中心名词，不能代替整句释义。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "将职场、校园、社交泛化全部保留为待核提案。",
+          "reason": "本包没有任何语境，不能认证适用域。"
+        },
+        {
+          "field": "period",
+          "proposal": "约2022标为原表未核时间。",
+          "reason": "无实际例句或源流资料。"
+        }
+      ],
+      "evidence_reviews": [],
+      "support_status": "unresolved",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m127",
+      "reading_summary": "奶茶饮用本义之外，本包确有免单营销标签、情侣内容标题、对季节浪漫消费的批评和第一碗狗粮的玩笑对照。证据支持季节消费仪式/关怀符号被引用讨论，不证明首创红包金额、从情侣扩展的先后或必为烂梗。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "秋季喝的第一杯奶茶",
+          "usage_function": "饮品与时序描述"
+        },
+        {
+          "key": "ritual",
+          "meaning": "把秋天首杯奶茶作为关心、浪漫或被惦记的季节性符号",
+          "usage_function": "亲密仪式、玩笑与价值评议"
+        },
+        {
+          "key": "marketing",
+          "meaning": "作为固定活动名/营销话题使用的秋季奶茶表达",
+          "usage_function": "推广、内容标签、吸引注意"
+        },
+        {
+          "key": "content_title",
+          "meaning": "将固定表达用作视频等内容标题",
+          "usage_function": "内容命名/引述；不证明实际赠饮或商业投放"
+        }
+      ],
+      "boundary_notes": [
+        "单独带热门标签不证明正文谈情侣送奶茶，更不能证明作者实际收到了饮品。",
+        "被指廉价或过度营销是说话者评价，不把消费价格决定浪漫价值当客观定义。",
+        "与奶茶相关的胖/恋爱脑标签不可凭话题共现连边。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "period",
+          "proposal": "2020-09-01与机制中的秋分前后不一致，均先标待核，不编造精确首次日期。",
+          "reason": "表内时间粒度及节点矛盾，晚期候选无法裁定。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "52元红包、首次热搜及传播先后需原始资料；烂梗评价与语义说明分离。",
+          "reason": "当前支持营销与浪漫符号被使用/批评，不支持整条历史叙事。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227863550200448",
+          "reading": "引用讨论",
+          "reason": "固定话题与淘宝闪购奶茶免单并列，支持营销标签，不证明实际第一杯饮用。",
+          "supports_sense_keys": [
+            "marketing"
+          ]
+        },
+        {
+          "source_id": "5260731547390217",
+          "reading": "引用讨论",
+          "reason": "列为双人vlog标题，关联CP内容，但标题本身不证明送奶茶情节。",
+          "supports_sense_keys": [
+            "content_title"
+          ]
+        },
+        {
+          "source_id": "5281780850494396",
+          "reading": "引用讨论",
+          "reason": "绘本推广末尾附与主体无关的奶茶标签；仅记录话题标签使用，不凭此确定具体投放动机或赠饮仪式。",
+          "supports_sense_keys": [
+            "marketing"
+          ]
+        },
+        {
+          "source_id": "5313441109642085",
+          "reading": "本义",
+          "reason": "秋天的第一杯奶茶12345只是用户名，正文调侃萌物。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5338098997139117",
+          "reading": "网络义",
+          "reason": "没喝首杯奶茶却吃首碗狗粮，借季节期待对照围观情侣甜蜜，兼有食品字面双关。",
+          "supports_sense_keys": [
+            "ritual",
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5358031598523057",
+          "reading": "引用讨论",
+          "reason": "将奶茶列为国产浪漫并嫌便宜，直接评议这一浪漫消费符号，而非单记饮食。",
+          "supports_sense_keys": [
+            "ritual"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m128",
+      "reading_summary": "已见猪妞小课堂的夹子音套话模仿、猪妞表情包称名、萌称与账户名；没有明确把任意会玩梗者都叫猪妞的例子。AI生成荷兰猪、翅膀、火鸡面等具体角色源流未由正文确认。",
+      "senses": [
+        {
+          "key": "affectionate",
+          "meaning": "以猪妞/小猪妞亲昵地称某人或萌物",
+          "usage_function": "亲近、萌化称呼，具体对象依语境"
+        },
+        {
+          "key": "meme_character",
+          "meaning": "猪妞作为表情包形象或小课堂套话的名称",
+          "usage_function": "引用、模仿、粉丝喜爱"
+        },
+        {
+          "key": "generic_person",
+          "meaning": "原表声称泛指脑洞大、会玩梗的抽象达人",
+          "usage_function": "人物风格标签；本包未证"
+        }
+      ],
+      "boundary_notes": [
+        "称萌不等于证明AI制作、荷兰猪物种或特定创作者。",
+        "本包首例是梗列表，只支持各个被举例表达出现，不证明它们同源或互相衍生。",
+        "小猪妞未必女性、真人或幼猪，缺图不硬判。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "优先分开亲昵称呼、特定表情包/套话称名，抽象达人泛称保持待核。",
+          "reason": "没有任何明确行为描述可支持一概会玩梗的人标签。"
+        },
+        {
+          "field": "period",
+          "proposal": "约2025年11月不能作为所有猪妞梗首次出现；冻结元数据2025-10-29已有猪妞小课堂模仿记录。",
+          "reason": "source 5227028635717958日期已读；它仅给该套话不晚于此时的记录，不证明同一AI角色首创日期。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "AI荷兰猪、翅膀、仙女下凡、火鸡面等细节逐项待核。",
+          "reason": "六例正文未给相应图像或生产来源，不以原表补图。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227028635717958",
+          "reading": "引用讨论",
+          "reason": "家长列孩子常模仿猪妞小课堂并说明夹子音，确有套话引用；多个梗并列不代表同源。",
+          "supports_sense_keys": [
+            "meme_character"
+          ]
+        },
+        {
+          "source_id": "5250066248896415",
+          "reading": "网络义",
+          "reason": "新年朋友@名单中猪妞榜为亲昵社交分组，未描述脑洞/AI角色。",
+          "supports_sense_keys": [
+            "affectionate"
+          ]
+        },
+        {
+          "source_id": "5282675493702267",
+          "reading": "不足以判断",
+          "reason": "仅我家小猪妞，可见亲昵措辞但对象可能人、宠物或角色，不能定具体扩展。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5304786102521706",
+          "reading": "引用讨论",
+          "reason": "明确最喜欢的猪妞表情包、支持制图原创，支持图像名称；未见原图不判AI或物种。",
+          "supports_sense_keys": [
+            "meme_character"
+          ]
+        },
+        {
+          "source_id": "5338106662491407",
+          "reading": "网络义",
+          "reason": "好可爱、喜欢猪妞、圆咕隆咚的狗构成萌物称呼，文本所用物种也不统一，不能锁荷兰猪。",
+          "supports_sense_keys": [
+            "affectionate"
+          ]
+        },
+        {
+          "source_id": "5358057031734028",
+          "reading": "本义",
+          "reason": "东北猪妞饲养员为转发用户名，结尾另一话题与其词义无关。",
+          "supports_sense_keys": []
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m129",
+      "reading_summary": "六条与A组m045候选相同，已按本包独立复读：五条是电竞选手名称/相关话题，一条是蒲公英种子的伞状飞行比喻，没有明确粗口替写。不能因表内把别名说成侮辱就污名化正常使用。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "空降兵兵种及借伞下降/飘飞的常规形象比喻",
+          "usage_function": "军事或文学描写"
+        },
+        {
+          "key": "player",
+          "meaning": "电竞选手伞兵/Paraboy的网名",
+          "usage_function": "人物、赛事、粉丝话题"
+        },
+        {
+          "key": "network",
+          "meaning": "原表声称作为SB/傻逼的语音或首字母关联替写",
+          "usage_function": "侮辱替称；本包未证"
+        }
+      ],
+      "boundary_notes": [
+        "蒲公英小伞兵是中性/浪漫比喻，不是所有比喻都为网络粗口。",
+        "电竞选手名字可出现在攻击帖子，但仍需证明被用作粗口而非专名。",
+        "疾病/兵种等来源风险与一次用例是否有害要分开。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "增加选手专名和正常比喻排除项，粗口义列待核分支。",
+          "reason": "全部六例均可按正常指称理解。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "不把规避敏感词认作唯一已证动机；多方批评需具体报道。",
+          "reason": "没有原帖在解释创制动机，也未在本轮访问外部报道。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227956169346894",
+          "reading": "本义",
+          "reason": "伞兵paraboy超话附日期，选手专名。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5261271524967850",
+          "reading": "本义",
+          "reason": "蒲公英的小伞兵将空中旅行，是种子飘飞的文学比喻。",
+          "supports_sense_keys": [
+            "literal"
+          ]
+        },
+        {
+          "source_id": "5282680955732639",
+          "reading": "本义",
+          "reason": "伞兵廿四驭风行为人物生日式话题，未见粗口句法；与同包选手话题一致。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5304785579806172",
+          "reading": "本义",
+          "reason": "JDG伞兵联赛淘汰破2900及恭喜，赛事战绩和选手名。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5338119643861234",
+          "reading": "本义",
+          "reason": "paraboy超话夸乖、呆萌，仍为选手指称。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        },
+        {
+          "source_id": "5358057817380023",
+          "reading": "本义",
+          "reason": "paraboy超话和日期名，正常粉丝记录。",
+          "supports_sense_keys": [
+            "player"
+          ]
+        }
+      ],
+      "support_status": "catalog_only",
+      "external_evidence": [],
+      "relation_candidates": [
+        {
+          "target_id": "m045",
+          "type": "duplicate_entry",
+          "source_sense": "network",
+          "target_sense": "network",
+          "claim": "m129与m045重复记载伞兵的粗口替写主张。",
+          "rationale": "名称和原表当前义一致，且同包六源完全重叠；只说明资料重复，不能用重复提升粗口义证据。",
+          "catalog_basis": [
+            "m129.name: 伞兵",
+            "m129.current_meaning: 被部分网友用作\"傻逼\"的谐音替代，带有侮辱性和贬义，因污名化军人兵种已被多方批评。",
+            "m129.mechanism: 部分网民为规避敏感词，用\"伞兵\"代替\"傻逼\"，属于侮辱性谐音替代词，因污名化军人兵种而引发争议和批评。",
+            "m045.name: 伞兵",
+            "m045.current_meaning: 特定网络语境中借“SB”缩写替代粗口“傻逼”以规避审查；因严重污名化军人荣誉，经专项整治后已大幅减少，但仍有零星变体遗留。",
+            "m045.mechanism: 借拼音首字母缩写“SB”的巧合，将受人尊敬的军事兵种名称异化为粗口替代词。"
+          ],
+          "source_ids": [],
+          "external_urls": [],
+          "counterexample_or_limit": "候选语境支持选手/文学比喻，不支持该粗口义；不自动合并所有专名、本义和侮辱义。",
+          "confidence": "high",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "m130",
+      "reading_summary": "两例奥利给直接与加油互释，支持鼓励义；两例实际上是人物奥利+介词给跨词命中，一例用户名，一例所指不明。样本没有标题写法奥里给本身，不能仅靠alias表确认所有变写同源。",
+      "senses": [
+        {
+          "key": "network",
+          "meaning": "奥利给作为加油、给力的鼓励表达",
+          "usage_function": "自勉、祝愿、打气"
+        },
+        {
+          "key": "name_boundary",
+          "meaning": "人物名奥利与给字偶然相邻形成奥利给字串",
+          "usage_function": "普通人物叙事，不是独立表达"
+        }
+      ],
+      "boundary_notes": [
+        "奥利给淑元发微信应切为奥利/给淑元，不是喊加油。",
+        "本轮实际见奥利给拼写；奥里给、奥力给的使用和形式关系不可只凭表内别名证明。",
+        "不得从末尾给字连到m100给的gay/口头禅义。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "name",
+          "proposal": "显示实际样本写法奥利给，奥里给作为原表变写待核并保留原记录。",
+          "reason": "六个候选均由奥利给别名命中，没有奥里给正文例。"
+        },
+        {
+          "field": "original_meaning",
+          "proposal": "给力哦倒装与拳皇音译分为互相竞争的待核来源说法，不能合并为确定原义。",
+          "reason": "本轮只证明鼓励用法，没有对应原语音、游戏原片或主播首创资料。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "黄春生传播、主流媒体引用和2019节点标明未外核。",
+          "reason": "加油例不能反推特定传播者及起始年份。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227852230295928",
+          "reading": "不足以判断",
+          "reason": "牛牛奥利给迷你小黄油短句对象不明，可能游戏话题或玩笑，不能确定鼓励。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5250014001497456",
+          "reading": "网络义",
+          "reason": "怀孕生娃带娃后自勉明年继续加油奥利给，直接支持鼓励义。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5271358470883089",
+          "reading": "网络义",
+          "reason": "加油加油转发回应奥利给，为同一鼓励功能的显式呼应。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5293496179363904",
+          "reading": "本义",
+          "reason": "小方奥利给是用户名，正文讨论收藏检索，并非喊口号。",
+          "supports_sense_keys": []
+        },
+        {
+          "source_id": "5326882193020794",
+          "reading": "本义",
+          "reason": "奥利给淑元送奖杯/颁奖后解释奥利安抚淑元，确认奥利是人名，给为动作介词/动词。",
+          "supports_sense_keys": [
+            "name_boundary"
+          ]
+        },
+        {
+          "source_id": "5358056672332008",
+          "reading": "本义",
+          "reason": "奥利给他发微信与后文奥利离开照应，为人名+给，不是鼓励词。",
+          "supports_sense_keys": [
+            "name_boundary"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m131",
+      "reading_summary": "本组六例均把city放进中文正反问句，评价海滩照、共享单车转场、艺人或车辆造型；两条还借Citywalk拆词玩笑。它不要求对象真在城市，更非每例都真询问对方意见。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "英语city指城市",
+          "usage_function": "英语名词基础义，本包不以此独立实指"
+        },
+        {
+          "key": "network",
+          "meaning": "把city形容词化并套入不字正反问，戏谑评价时尚、洋气、都市感或风格",
+          "usage_function": "求评价、自夸、广告赞美、反讽和语言游戏"
+        }
+      ],
+      "boundary_notes": [
+        "海滩或骑车也可被这么问，不能当城市地理分类。",
+        "City不City不知道、反正Walk了是拆词双关，不直接否定时尚或确认徒步热潮词源。",
+        "保保熊、姐姐、长城及2024-07-01是表内历史说法，本包均未证。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "补充问句可为自答、反讽或拆词玩笑，不仅是认真询问时髦程度。",
+          "reason": "答案是city、city不知道反正walk了展示不同语用功能。"
+        },
+        {
+          "field": "period",
+          "proposal": "精确2024-07-01及原视频台词先标待核。",
+          "reason": "没有访问原视频或来源报道。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5238801708615205",
+          "reading": "网络义",
+          "reason": "问海滩照city不city，是照片风格评价，无需海滩属于城市。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5250040282745239",
+          "reading": "网络义",
+          "reason": "跨年骑共享单车转场被戏谑问city，评价活动氛围而非城市有无。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5304714860167797",
+          "reading": "网络义",
+          "reason": "city不知道但walk累了，拆Citywalk作玩笑，强调走累。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5304785968564017",
+          "reading": "网络义",
+          "reason": "City不知道反正Walk了同样拆词调侃，不能补造照片中的时尚特征。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5326887972766086",
+          "reading": "网络义",
+          "reason": "赵露思话题下自问自答city，正向风格评价；具体造型未展示。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5357992761624986",
+          "reading": "网络义",
+          "reason": "车辆造型与土味SUV对照，明确把City当好看、有设计感的赞语。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m132",
+      "reading_summary": "本包的内卷已用于KPI/减重压力、证明自己的消耗、市场同质竞争、参数竞赛和优绩焦虑。支持泛化评价用法，不意味着每例都符合严格收益递减模型，也不能凭广告断言产品真打破竞争。",
+      "senses": [
+        {
+          "key": "academic",
+          "meaning": "原表所指结构内部精细化而缺少相应发展收益的学术概念",
+          "usage_function": "理论分析，具体学术史待核"
+        },
+        {
+          "key": "competition",
+          "meaning": "对资源争夺、同质比较或不断加码的竞争状态的批评性称呼",
+          "usage_function": "职场、学习、市场压力评价"
+        },
+        {
+          "key": "broad_pressure",
+          "meaning": "较宽泛地把自我施压、证明自己或被比较裹挟的消耗称内卷",
+          "usage_function": "自省、心理表达或宣传修辞"
+        }
+      ],
+      "boundary_notes": [
+        "普通努力、提升能力或技术创新不因出现竞争即应被归内卷。",
+        "被说内卷不证明经济上实测收益/努力比下降，个体感受与宏观指标分开。",
+        "和内耗、焦虑或摸鱼并列不自动成近义或反义。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "original_meaning",
+          "proposal": "将由格尔茨提出改为原表归因待学术史核查，区分术语提出、学者使用与网络传播。",
+          "reason": "本轮未读学术原文或历史资料；不能将单一人名归因当已证事实。"
+        },
+        {
+          "field": "current_meaning",
+          "proposal": "保留过度/低效竞争核心，并注明语境可泛化为自我压力，勿定义一切内部竞争。",
+          "reason": "参数竞赛、市场差异化与情绪自省用法不完全同一。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "2020爆红及因滥用被视烂梗分列待核历史/评价，不作为词义必然属性。",
+          "reason": "本包提供晚期用法，无早期传播频次或价值共识证据。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226069487781615",
+          "reading": "网络义",
+          "reason": "KPI、减重卷到摆烂及反内卷情绪出口，指不断加码的压力叙事。",
+          "supports_sense_keys": [
+            "competition",
+            "broad_pressure"
+          ]
+        },
+        {
+          "source_id": "5261291629319136",
+          "reading": "网络义",
+          "reason": "劝不再证明或内卷、转向自我富养，泛指向外求认可的消耗；未给行业竞争事实。",
+          "supports_sense_keys": [
+            "broad_pressure"
+          ]
+        },
+        {
+          "source_id": "5293546829775444",
+          "reading": "网络义",
+          "reason": "差异化设计打破市场内卷为汽车宣传，指竞争同质化，并非已证产业成效。",
+          "supports_sense_keys": [
+            "competition"
+          ]
+        },
+        {
+          "source_id": "5315652890135707",
+          "reading": "网络义",
+          "reason": "能量密度内卷、参数内卷对照安全信任，明确批单维指标竞赛；广告数字真实性未核。",
+          "supports_sense_keys": [
+            "competition"
+          ]
+        },
+        {
+          "source_id": "5338123145843116",
+          "reading": "网络义",
+          "reason": "上学疲惫与优绩主义、内卷焦虑相联，是学习比较压力的自述，不能据性化玩笑判断心理诊断。",
+          "supports_sense_keys": [
+            "competition",
+            "broad_pressure"
+          ]
+        },
+        {
+          "source_id": "5358056282263240",
+          "reading": "网络义",
+          "reason": "文旅宣传借打破内卷、破局出圈夸传播差异化，属竞争评价修辞，非实测效率。",
+          "supports_sense_keys": [
+            "competition"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m133",
+      "reading_summary": "已见围绕蔡徐坤的梗名讨论、重复音节/歌词式二创、反梗话术反转和将其形象移作CP代号。本人是否每次攻击艺人、歌曲演出史是否准确都不可由命中直接推断；两条补例也只是篮球唱跳等混编或语录清单。",
+      "senses": [
+        {
+          "key": "quotation",
+          "meaning": "鸡你太美作为固定声音/字串被唱念、复制、改写或讨论",
+          "usage_function": "二创、情绪玩笑、元语言讨论"
+        },
+        {
+          "key": "cai_association",
+          "meaning": "以鸡你太美这一梗关联蔡徐坤或相关二创形象",
+          "usage_function": "艺人话题识别、恶搞或对恶搞的评议"
+        },
+        {
+          "key": "extended_mapping",
+          "meaning": "把该梗形象借给其他人、角色或CP成员作代号",
+          "usage_function": "圈内比喻和人物配对玩笑，所指依上下文"
+        }
+      ],
+      "boundary_notes": [
+        "提到梗不等于作者正在侮辱；反梗长文结尾也可能故意复梗反转。",
+        "篮球、唱跳rap、坤坤等清单只展示联想词群，不证明每个短语出自同一原片。",
+        "原表说泛讽过度包装流量明星，本包只明确一个艺人关联和含混的圈内映射，未证明广泛类别标签。",
+        "冻结宣传传记含很多年份/演出/榜单断言，均只是说话者陈述，不能升级为本审外源证实。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "分开梗名讨论、唱念二创、艺人关联和迁移映射，不把全体用例都定为恶意攻击流量明星。",
+          "reason": "小说形象偏正面的讨论、音节拼贴和CP类比语用不同。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "SWIN-S歌词、节目表演、听错链、篮球剪辑及2019节点均需独立原始来源；本包仅表明有人如此叙述或混用。",
+          "reason": "未在本轮访问音乐/节目原片，粉丝传记与复制清单不足证完整史源。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5226440820785466",
+          "reading": "引用讨论",
+          "reason": "人物传记明确蔡徐坤与鸡你太美恶搞相联，支持谈论对象；叙述中2019等年代及音乐成绩未独立核查。",
+          "supports_sense_keys": [
+            "cai_association",
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5271079298008345",
+          "reading": "引用讨论",
+          "reason": "评娱乐小说经常提梗但本人形象偏正面，区分符号提及与人物贬损，非作者直接骂艺人。",
+          "supports_sense_keys": [
+            "cai_association",
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5304779719054901",
+          "reading": "引用讨论",
+          "reason": "仅重复鸡你太美两次，支持固定音节复诵，缺对象不能判攻击或特定音乐史。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5326679439312589",
+          "reading": "引用讨论",
+          "reason": "先作反霸凌道德谴责，结尾却再次喊鸡你太美，可能反梗话术反转；不将整段当稳定作者立场。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5348832028394678",
+          "reading": "引用讨论",
+          "reason": "负能开场后大段音节变形、篮球鸡和无关词汇拼贴，是二创复制文本，不能逐句实义或同源。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5358056856358947",
+          "reading": "网络义",
+          "reason": "我家的91被比为鸡你太美跟奶龙谈恋爱，明确符号人物化/CP映射，实际成员身份缺失。",
+          "supports_sense_keys": [
+            "extended_mapping"
+          ]
+        },
+        {
+          "source_id": "5293498611011649",
+          "reading": "引用讨论",
+          "reason": "补例：拼车不齐的发泄后混编篮球唱跳rap、星座、鸡你太美等，属情绪化梗拼贴，不是原节目成组台词证据。",
+          "supports_sense_keys": [
+            "quotation"
+          ]
+        },
+        {
+          "source_id": "5293545487336230",
+          "reading": "引用讨论",
+          "reason": "补例：自称20条小黑子坤坤语录，鸡你太美在清单中被关联坤坤；清单并列不证明共同来源，也不接受其中坤哥同意二创的事实断言。",
+          "supports_sense_keys": [
+            "quotation",
+            "cai_association"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m134",
+      "reading_summary": "六条均为同一个生气颜文字加你个老六模板，周边只换日期/艺人标签。可识别调侃称呼，却没有任何偷袭、坑队友或阴险行为内容，不能把模板六次当六个不同语义场景。",
+      "senses": [
+        {
+          "key": "address",
+          "meaning": "以你个老六作带佯怒或调侃语气的称呼句式",
+          "usage_function": "玩笑埋怨、模板化评论"
+        },
+        {
+          "key": "specific_gamer",
+          "meaning": "原表声称称非常规行动、伏击或不配合的玩家",
+          "usage_function": "游戏评价；本包未直接证实"
+        }
+      ],
+      "boundary_notes": [
+        "颜文字可以是表演性生气，不证明实际愤怒或被称者阴险。",
+        "m016老六包含排名、角色排行等本义，本句式不能和其全义直接合并。",
+        "该包第六项日期排序看似不按源ID顺序，但依原包顺序读取/绑定，不自行丢弃或改序。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "保留调侃称呼构式，阴险等特征改为部分语境指控，不是命中即可认定。",
+          "reason": "本组六条没有被评行为，只有固定表情模板。"
+        },
+        {
+          "field": "original_meaning",
+          "proposal": "原表第六人游戏解释与整句你个老六称呼句法分开，并标来源待核。",
+          "reason": "六条并非游戏描述，不能验证具体FPS定位。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "CS:GO及主播首创、约2020扩散均待核。",
+          "reason": "模板复用只证明晚期使用，不证明历史方向。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227896286742863",
+          "reading": "网络义",
+          "reason": "生气颜文字加你个老六转发陈奕恒日期帖，为揶揄模板；被评行为未见。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5238736973202252",
+          "reading": "网络义",
+          "reason": "同一模板仅转发日期换成11.30，未出现偷袭或排名信息。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5249977053874658",
+          "reading": "网络义",
+          "reason": "微博之夜期待剧集话题旁套同一称呼模板，不是游戏战术解释。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5282343019610159",
+          "reading": "网络义",
+          "reason": "人物配对标签加同一模板，支持戏谑称呼，具体指哪一人不明。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5326653430437174",
+          "reading": "网络义",
+          "reason": "人物标签和制作人称号旁复用同句，不能从气脸推断其阴险。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        },
+        {
+          "source_id": "5227940602447938",
+          "reading": "网络义",
+          "reason": "与首例近乎相同模板和10.29转发，source_id不同不等于新的意义情境。",
+          "supports_sense_keys": [
+            "address"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    },
+    {
+      "id": "m135",
+      "reading_summary": "本包完了与芭比Q并置及收益回吐语境直接支持要糟/完蛋的评价。Q/q两种写法在同一完了框架出现；举报话题的幸灾乐祸不证明指控事实。另补例有寄存和芭比Q，但寄只是普通储存义，绝不当两梗共现的近义证据。",
+      "senses": [
+        {
+          "key": "literal",
+          "meaning": "原表将BBQ展开为barbecue烧烤及其近音写法",
+          "usage_function": "食品/烧烤本义，此处来源说明待核"
+        },
+        {
+          "key": "network",
+          "meaning": "完了、要糟、事情可能失败或陷入麻烦",
+          "usage_function": "自嘲、担忧、起哄或幸灾乐祸"
+        }
+      ],
+      "boundary_notes": [
+        "短句能够辨识固定失败框架，不代表能知道具体失败事件或严重程度。",
+        "收益亏损风险与举报热搜都是发帖者评价，不验证财务结果或被指控者行为。",
+        "寄存普通义与芭比Q失败义同帖不支持寄=失败，也不支持共同来源。",
+        "已读A词典记录寄失败义，但那不足证芭比Q的源流，本次不扩引为该词外证。"
+      ],
+      "proposed_corrections": [
+        {
+          "field": "current_meaning",
+          "proposal": "补要糟/可能出事的预期评价，不限于已经失败。",
+          "reason": "之前涨得多不然真要芭比Q了明确是假设的损失风险。"
+        },
+        {
+          "field": "mechanism",
+          "proposal": "无赖电音吃鸡、燃烧瓶场景、首段音频及2021–2022链条注明待核。",
+          "reason": "本轮未读取原视频或报道，完了同句不能独立证明首创事件。"
+        }
+      ],
+      "evidence_reviews": [
+        {
+          "source_id": "5227465773678677",
+          "reading": "网络义",
+          "reason": "完了芭比Q并置为失败感叹；视频未读，不推具体游戏场景。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5260834638399693",
+          "reading": "网络义",
+          "reason": "收益回吐一半但此前涨得多，不然真要芭比Q了，明确风险/要糟评价。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5282469695984040",
+          "reading": "网络义",
+          "reason": "在实名举报话题下笑称芭比q了，表达对他人出事的起哄；不确认指控。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5315544917218787",
+          "reading": "网络义",
+          "reason": "完了，芭比q了同位复述，明确完蛋义，小写不改变该功能。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5347888852633014",
+          "reading": "网络义",
+          "reason": "单独芭比q了符合固定完蛋感叹框架，但无对象，不能判断实际发生何事。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5358054574654245",
+          "reading": "网络义",
+          "reason": "出现这句话就是药芭比Q了，药在此似要的同音字，预判要出事；前句未给，具体事件不判。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        },
+        {
+          "source_id": "5281943744676995",
+          "reading": "网络义",
+          "reason": "补例：指责货物滞留海湾运不回后说这下真要芭比Q了，支持困境预判；前文寄存只能是储存，不作为寄的网络义证据。",
+          "supports_sense_keys": [
+            "network"
+          ]
+        }
+      ],
+      "support_status": "saved_context_support",
+      "external_evidence": [],
+      "relation_candidates": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "started_at": "2026-11-06T06:02:28.029205+00:00",
+  "mode": "bounded_diagnostic_no_import_no_gate_clear",
+  "task_id": "be50aac1ac63acac-0000009373",
+  "thread_id": "3553901119",
+  "before_checkpoint_sha256": "adc17bbf3770a56b0be8391ed60a39b98d0e3db0909ec006c8069ff5dbef8e66",
+  "requests": [
+    {
+      "at": "2026-11-06T06:02:38.655288+00:00",
+      "route": "/c/s/pc/sync",
+      "method": "GET",
+      "http_status": 200,
+      "response_sha256": "dd53b3988811c3ab1a957d11bed7d6bcfbe26666b526b693f46cfb196846481c",
+      "api_error_code": "0",
+      "messages": {}
+    },
+    {
+      "at": "2026-11-06T06:02:41.781707+00:00",
+      "route": "/c/f/pb/page_pc",
+      "method": "POST",
+      "http_status": 200,
+      "response_sha256": "7d2a8e6bfbf6e924c35c2be45cf1b6014f8aae58c33b0c117980772ae959eb0d",
+      "api_error_code": "28",
+      "messages": {
+        "error_msg": "您浏览的主题已不存在，去看看其他贴子吧"
+      },
+      "stop_reason": "platform_api_error",
+      "platform": true,
+      "api_error_markers": [
+        "not_found"
+      ]
+    }
+  ],
+  "automatic_retries": 0,
+  "homepage": {
+    "status": 200,
+    "same_origin": true,
+    "challenge": null
+  },
+  "result": "stopped_on_observed_response",
+  "reason": "platform_api_error",
+  "platform": true,
+  "after_checkpoint_sha256": "adc17bbf3770a56b0be8391ed60a39b98d0e3db0909ec006c8069ff5dbef8e66",
+  "checkpoint_unchanged": true,
+  "finished_at": "2026-11-06T06:02:42.368841+00:00"
+}
