@@ -1015,7 +1015,7 @@ button:disabled{opacity:.55}
 .search-field:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .catalog-toolbar{flex-wrap:wrap}
 .select-field select{width:auto;min-width:124px;min-height:40px;font-size:13px}
-.sort-select{width:110px;font-size:13px}
+.sort-select{width:auto;min-width:152px;max-width:100%;font-size:13px}
 .catalog-jump{margin:0 0 22px;display:flex;justify-content:flex-end}
 .annual-panel{scroll-margin-top:80px}
 .example-caption,.result-label{font-size:13px;color:var(--muted);line-height:1.8}
@@ -1029,7 +1029,17 @@ button:disabled{opacity:.55}
 .analysis-input-wrap textarea:focus{outline:0}
 .keyboard-hint{flex-wrap:wrap;line-height:1.8;gap:8px}
 .guide-intro{font-size:13px}
-.analysis-status{font-size:12px;white-space:normal}
+.analysis-status{font-size:12px;white-space:normal;margin-top:0}
+.analysis-workbench .input-bottom{justify-content:flex-end}
+.analysis-options{margin:14px 0 18px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);min-width:0}
+.analysis-options>summary{padding:12px 0;min-height:44px;color:var(--accent);font-size:13px;cursor:pointer}
+.analysis-options>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.analysis-options .ce-review-optin{margin:0 0 14px;overflow-wrap:anywhere}
+.analysis-options .ce-review-optin input{flex-shrink:0}
+.analysis-workbench .analysis-loading{margin:20px 0 0;padding:18px 0;color:var(--muted);font-size:14px}
+.keyboard-hint>span:last-child{white-space:nowrap}
+.keyboard-hint>span:first-child svg{flex-shrink:0}
+.label-guide .guide-item:last-child{margin-bottom:0}
 .graph-stage,.graph-panel{background:var(--panel)}
 .graph-grid{display:none}
 .graph-node-tooltip{position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);pointer-events:none;z-index:2;display:block;padding:7px 10px;border:1px solid var(--border);border-radius:4px;background:var(--panel);color:var(--text);font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}

@@ -23,13 +23,14 @@ export default function AnnotationPage({ revision }: { revision: number }) {
   const [normal,normalHostile,meme,memeHostile] = selected?.cells ?? data.cells
   const groups = [{name:'正常语义', neutral:normal, hostile:normalHostile}, {name:'梗化使用', neutral:meme, hostile:memeHostile}]
   return <section className="ann">
+    <p className="ann-source">以下统计来自库内既有标记，尚未经独立人工核验。</p>
     <div className="ann-summary">
-      <article><span><Layers size={17}/> 已标注记录</span><strong>{number(total)}</strong><small>覆盖全部语料的 {percent(total,data.total)}</small></article>
-      <article><span><MessagesSquare size={17}/> 梗化使用</span><strong>{percent(c+d,total)}</strong><small>{number(c+d)} 条记录</small></article>
-      <article><span><ShieldAlert size={17}/> 恶意表达</span><strong>{percent(b+d,total)}</strong><small>{number(b+d)} 条记录</small></article>
+      <article><span><Layers size={17}/> 已有标记记录</span><strong>{number(total)}</strong><small>覆盖全部语料的 {percent(total,data.total)}</small></article>
+      <article><span><MessagesSquare size={17}/> 梗化标记占比</span><strong>{percent(c+d,total)}</strong><small>{number(c+d)} 条记录</small></article>
+      <article><span><ShieldAlert size={17}/> 恶意标记占比</span><strong>{percent(b+d,total)}</strong><small>{number(b+d)} 条记录</small></article>
     </div>
     <div className="ann-layout">
-    <section className="ann-chart ann-rank"><header><div><h2><BarChart3 size={20}/> 热门检索词</h2><p>按样本中各检索词的已标注记录数排名。</p></div>
+    <section className="ann-chart ann-rank"><header><div><h2><BarChart3 size={20}/> 检索词样本量</h2><p>按样本中各检索词的已标注记录数排名。</p></div>
       <div className="ann-switch" aria-label="显示名次">{[5,10].map(n=><button key={n} aria-pressed={limit===n} onClick={()=>{setLimit(n);if(!data.terms.slice(0,n).some(t=>t.term===focus))setFocus('')}}>前 {n}</button>)}</div></header>
       {terms.length ? <Chart height={80+terms.length*40} label="热门词样本量横向柱状图" onClick={v=>setFocus(String(v.name))} option={{
         ...chartBase, grid:{left:8,right:64,top:20,bottom:10,containLabel:true},
@@ -40,13 +41,13 @@ export default function AnnotationPage({ revision }: { revision: number }) {
           data:terms.map(t=>({value:t.samples,itemStyle:{color:t.term===focus?'#15534f':'#408e83'}}))}]
       }}/> : <p>暂无已标注的检索词。</p>}
     </section>
-    <section className="ann-chart"><header><div><h2>热门词标注比例</h2><p>两项比例均以该词的已标注记录数为分母。</p></div></header>
+    <section className="ann-chart"><header><div><h2>词条标记比例</h2><p>两项比例均以该词的已标注记录数为分母。</p></div></header>
       <Chart height={80+terms.length*40} label="热门词梗化率与恶意率分组柱状图" onClick={v=>setFocus(String(v.name))} option={{
         ...chartBase, color:['#488e84','#c17b56'],legend:{top:3,right:8},grid:{left:8,right:40,top:44,bottom:10,containLabel:true},
         tooltip:{...chartBase.tooltip,valueFormatter:(n:number)=>n+'%'},
         xAxis:{type:'value',min:0,max:100,interval:25,axisLabel:{formatter:'{value}%'},splitLine:{lineStyle:{type:'dashed',color:'#dfe6e4'}}},
         yAxis:{type:'category',inverse:true,data:terms.map(t=>t.term),axisTick:{show:false},axisLine:{show:false}},
-        series:[{name:'梗化率',indices:[2,3]},{name:'恶意率',indices:[1,3]}].map(({name,indices})=>({
+        series:[{name:'梗化标记',indices:[2,3]},{name:'恶意标记',indices:[1,3]}].map(({name,indices})=>({
           name,type:'bar',barMaxWidth:9,itemStyle:{borderRadius:[0,3,3,0]},data:terms.map(t=>Number((100*(t.cells[indices[0]]+t.cells[indices[1]])/t.samples).toFixed(1)))
         }))
       }}/>

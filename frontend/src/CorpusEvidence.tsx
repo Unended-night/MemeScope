@@ -225,9 +225,9 @@ export function CorpusRelationCandidates({ leftId, rightId }: { leftId: string; 
   const pairRead = useApi<Pairs>(open && summary ? `/evidence/cooccurrence?${evidenceQuery(DEFAULT, { left_id: leftId, right_id: rightId, snapshot_id: summary.snapshot_id, limit: '6' })}` : null, retry)
   const data = sameEvidenceScope(pairRead.data, DEFAULT, summary?.snapshot_id) ? pairRead.data : null
   return <details className="ce-pair" onToggle={event => setOpen(event.currentTarget.open)}>
-<summary tabIndex={0}>另读贴吧统计共现（不改变已接受关系）</summary>
+<summary tabIndex={0}>查看贴吧同文共现</summary>
 <ReadState loading={summaryRead.loading || pairRead.loading} error={summaryRead.error || pairRead.error} retry={() => setRetry(n => n + 1)} />{data && !summaryRead.error && !pairRead.error && !summaryRead.loading && !pairRead.loading && <>
 <FrozenNote data={data} />
 <p>同一正文候选 {evidenceNumber(data.pair_summary?.shared_records)} 条；涉及讨论串 {evidenceNumber(data.pair_summary?.supporting_threads)} 个。</p>
-<p className="ce-note">{data.pair_summary?.same_form_overlap && '包含同词形 / 同位置重叠，不能算独立双词共用证据。'}共现只是统计候选，不证明同义、起源或因果；零共现不反驳既有语义关系，不向图中自动加边。</p>{data.examples.length ? data.examples.map(record => <OriginalRecord key={record.record_id} record={record} />) : <p className="ce-note">没有可展示的同正文共现原句，不补造双端证据。</p>}</>}</details>
+{Boolean(data.pair_summary?.same_form_overlap) && <p className="ce-note">包含同词形或同位置重叠。</p>}{data.examples.length ? data.examples.map(record => <OriginalRecord key={record.record_id} record={record} />) : <p className="ce-note">暂无同文原句。</p>}</>}</details>
 }

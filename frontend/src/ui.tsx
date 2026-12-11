@@ -10,10 +10,10 @@ import type { Label } from './types'
 
 echarts.use([LineChart, BarChart, PieChart, GraphChart, TooltipComponent, GridComponent, LegendComponent, CanvasRenderer])
 export const LABELS: Record<Label, { title: string; short: string; description: string }> = {
-  normal: { title: '普通表达', short: '普通', description: '词语在当前句子中使用本义，没有明确用梗证据。' },
-  benign_meme: { title: '无害用梗', short: '无害', description: '非攻击性的网络表达，包含玩笑与自嘲，不等于有害。' },
-  harmful: { title: '有害表达', short: '有害', description: '存在粗俗、贬低或攻击性的可观察用法。' },
-  uncertain: { title: '语境不足', short: '不确定', description: '缺少充分上下文，不对真实意图作推断。' },
+  normal: { title: '普通表达', short: '普通', description: '词语的本义或普通用法。' },
+  benign_meme: { title: '无害用梗', short: '无害', description: '玩笑、自嘲等非攻击性网络表达。' },
+  harmful: { title: '有害表达', short: '有害', description: '带有粗俗、贬低或攻击性的用法。' },
+  uncertain: { title: '语境不足', short: '不确定', description: '需要更多前后文才能判断。' },
 }
 // Categorical chart colors retain meaning; the application accent is ink blue.
 export const COLORS = ['#2b5c80', '#326d68', '#805d18', '#874c39', '#526d43', '#486885', '#78614f', '#626b34']

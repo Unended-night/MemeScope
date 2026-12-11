@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import ts from 'typescript'
 
-const files = ['api.ts', 'useCatalogReads.ts', 'Annual.tsx', 'Catalog.tsx']
+const files = ['word-introductions.ts', 'api.ts', 'useCatalogReads.ts', 'Annual.tsx', 'Catalog.tsx']
 const sources = Object.fromEntries(await Promise.all(files.map(async name => [name, await fs.readFile(new URL(`../src/${name}`, import.meta.url), 'utf8')])))
 const compiled = Object.fromEntries(files.map(name => [name, ts.transpileModule(sources[name], { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText]))
 const nodes = node => node == null || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(nodes) : [node, ...nodes(node.props?.children)]
@@ -49,6 +49,7 @@ function mount(initialMode = 'real') {
     new Function('require', 'exports', 'window', 'fetch', 'setTimeout', 'clearTimeout', compiled[name])(dependency => { assert.ok(dependency in modules, dependency); return modules[dependency] }, exports, window, fetch, window.setTimeout, window.clearTimeout)
     return exports
   }
+  modules['./word-introductions'] = load('word-introductions.ts')
   modules['./api'] = load('api.ts')
   const gate = load('useCatalogReads.ts')
   modules['./useCatalogReads'] = { useCatalogReads(...args) { reads = gate.useCatalogReads(...args); return reads } }
@@ -127,7 +128,7 @@ test('catalog trend reserves space for full axis labels without abbreviating cou
     body.overview = { ...body.overview, series, total_posts: 1 }
     await h.resolve(mode === 'real' ? 1 : 0, body)
     assertSnapshot(h, body); assert.equal(h.dataRequests().length, 1)
-    const chart = nodes(h.tree).find(n => n.type === 'chart' && n.props.label === '当前数据集每日梗提及趋势')
+    const chart = nodes(h.tree).find(n => n.type === 'chart' && n.props.label === '当前数据集每日词形出现趋势')
     assert.ok(chart)
     assert.equal(chart.props.option.grid.containLabel, true, 'ECharts must include tick labels in the available canvas')
     assert.equal(chart.props.option.yAxis.axisLabel.fontSize, 12)

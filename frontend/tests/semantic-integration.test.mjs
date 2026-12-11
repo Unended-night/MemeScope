@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import ts from 'typescript'
 
-const files = ['api.ts', 'ui.tsx', 'SemanticReview.tsx', 'SemanticReviewIntegration.tsx', 'Atlas.tsx', 'Catalog.tsx', 'Analysis.tsx']
+const files = ['word-introductions.ts', 'api.ts', 'ui.tsx', 'SemanticReview.tsx', 'SemanticReviewIntegration.tsx', 'Atlas.tsx', 'Catalog.tsx', 'Analysis.tsx']
 const sources = Object.fromEntries(await Promise.all(files.map(async name => [name, await fs.readFile(new URL(`../src/${name}`, import.meta.url), 'utf8')])))
 const compiled = Object.fromEntries(files.map(name => [name, ts.transpileModule(sources[name], { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText]))
 const nodes = value => value == null || typeof value !== 'object' ? [] : Array.isArray(value) ? value.flatMap(nodes) : [value, ...nodes(value.props?.children)]
@@ -40,6 +40,7 @@ function mount(entry = 'Atlas.tsx', exportName = 'default', initialProps = {}, w
     new Function('require', 'exports', 'window', 'document', 'fetch', compiled[name])(dependency => { assert.ok(dependency in modules, dependency); return modules[dependency] }, exports, window, document, fetch)
     return exports
   }
+  modules['./word-introductions'] = load('word-introductions.ts')
   modules['./api'] = load('api.ts'); modules['./ui'] = load('ui.tsx'); modules['./SemanticReview'] = load('SemanticReview.tsx'); modules['./SemanticReviewIntegration'] = load('SemanticReviewIntegration.tsx')
   const exports = entry === 'SemanticReviewIntegration.tsx' ? modules['./SemanticReviewIntegration'] : load(entry)
   function flush() {
@@ -138,18 +139,21 @@ test('demo and mismatched graph modes never expose real reviews, counts or edges
 test('2D edge click and keyboard list open the same canonical evidence; no overview fetch', async () => {
   const h = mount(); await h.resolve(0, graph({ links: [edge(), edge({ id: 'pending', status: 'pending' })] }))
   assert.deepEqual(h.requests.map(request => request.url), ['/api/graph?data_mode=real'])
+  assert.equal(h.query('details').find(item => item.props.className === 'semantic-list-panel').props.open, undefined)
   let chart = h.find(h.modules['./ui'].Chart)
   assert.equal(chart.props.option.series[0].links.length, 1)
   assert.equal(chart.props.option.tooltip.renderMode, 'richText')
   assert.ok(!chart.props.option.tooltip.formatter({ dataType: 'edge', data: { name: '<img onerror=alert(1)>' } }).includes('<img'))
   chart.props.onClick({ dataType: 'edge', data: chart.props.option.series[0].links[0] }); h.flush()
   let panel = h.find(h.modules['./SemanticReview'].RelationEvidencePanel); assert.equal(panel.props.relation.id, 'ab')
-  h.find(h.modules['./ui'].Modal).props.onClose(); h.flush(); h.click('查看逐边证据')
+  h.find(h.modules['./ui'].Modal).props.onClose(); h.flush(); h.click('词a — 局部语义近似 — 词b')
   panel = h.find(h.modules['./SemanticReview'].RelationEvidencePanel); assert.equal(panel.props.relation.id, 'ab')
   assert.equal(h.query('option').filter(item => item.props.value === 'z').length, 1); h.unmount()
 })
 test('3D click handles mutated endpoint objects using canonical unmutated source records', async () => {
   const h = mount('Atlas.tsx', 'default', {}, true), original = graph(); await h.resolve(0, original)
+  assert.ok(h.find(h.modules['./ui'].Chart), '2D is the default even with WebGL')
+  h.click('3D')
   const force = h.find('forcegraph'); assert.ok(force)
   const link = force.props.graphData.links[0]; link.source = { id: 'a', x: 8 }; link.target = { id: 'b', z: 9 }
   force.props.onLinkClick(link); h.flush()
@@ -160,7 +164,7 @@ test('3D click handles mutated endpoint objects using canonical unmutated source
 test('actual relation checkbox removes edge, neighbors and open evidence together but keeps nodes', async () => {
   const h = mount('Atlas.tsx', 'default', { focusId: 'a' }); await h.resolve(0, graph())
   assert.equal(h.query('ul').find(item => item.props.className === 'semantic-neighbors').props.children.length, 1)
-  h.click('查看这条关系的证据')
+  h.click('关系详情')
   const label = h.query('label').find(item => text(item) === '局部语义近似'); assert.ok(label)
   nodes(label).find(item => item.type === 'input').props.onChange({ target: { checked: false } }); h.flush()
   assert.equal(h.find(h.modules['./ui'].Chart).props.option.series[0].links.length, 0)
@@ -172,9 +176,9 @@ test('full-review dialog is explicit, compact node review is bound to its id, or
   const h = mount('Atlas.tsx', 'default', { focusId: 'a' }); await h.resolve(0, graph())
   assert.equal(h.find(h.modules['./SemanticReview'].WordReviewPanel).props.compact, true)
   assert.equal(h.find(h.helpers.LoadedWordReview), undefined)
-  const original = h.query('details').find(item => text(item).includes('待审原资料'))
+  const original = h.query('details').find(item => text(item).includes('原词表资料'))
   assert.ok(original); assert.equal(original.props.open, undefined); assert.ok(text(original).includes('旧表a'))
-  h.click('完整逐义研读与证据'); assert.equal(h.find(h.helpers.LoadedWordReview).props.id, 'a'); h.unmount()
+  h.click('完整词义与来源'); assert.equal(h.find(h.helpers.LoadedWordReview).props.id, 'a'); h.unmount()
 })
 test('unknown graph payload keeps original nodes but does not repeat old methodology or fake summaries', async () => {
   const h = mount('Atlas.tsx', 'default', { focusId: 'a' }); await h.resolve(0, graph({ review_meta: undefined, methodology: '旧类别邻接伪结论' }))
@@ -207,7 +211,7 @@ test('demo full review never issues HTTP; ready, absent and wrong-id word payloa
   const input = { id: 'a', mode: 'real', meta }
   const good = h.helpers.EmbeddedWordReview({ ...input, review: word('a') }); assert.ok(nodes(good).some(item => item.type === h.modules['./SemanticReview'].WordReviewPanel))
   for (const review of [null, word('b'), { ...word('a'), senses: [] }, { ...word('a'), support_status: 'accepted' }]) {
-    const result = h.helpers.EmbeddedWordReview({ ...input, review }); assert.ok(!nodes(result).some(item => item.type === h.modules['./SemanticReview'].WordReviewPanel)); assert.ok(text(result).includes('缺失、格式异常或词条ID不匹配'))
+    const result = h.helpers.EmbeddedWordReview({ ...input, review }); assert.ok(!nodes(result).some(item => item.type === h.modules['./SemanticReview'].WordReviewPanel)); assert.ok(text(result).includes('此词条资料暂不可用'))
   }
   h.unmount()
 })
@@ -224,11 +228,40 @@ test('unmount aborts full review and late completion cannot render; revisions qu
   const count = h.renders.length; h.unmount(); assert.ok(h.requests[1].options.signal.aborted)
   await h.resolve(1, { review: word('a'), review_meta: meta }); assert.equal(h.renders.length, count)
 })
-test('review status consolidates source disclosure and retains frozen statistical boundaries', () => {
+test('dictionary editing proposals live only in the original-material tab and never cross IDs', async () => {
+  const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a' })
+  const review = { ...word('a'), proposed_corrections: [{ field: 'current_meaning', proposal: '保留普通用法', reason: '来源中的例句' }] }
+  await h.resolve(0, detail('a', { review }))
+  const panel = id => nodes(h.tree).find(item => item.props?.id === `word-detail-panel-${id}`)
+  assert.equal(panel('original').props.hidden, true)
+  assert.ok(text(panel('original')).includes('保留普通用法'))
+  assert.ok(!text(panel('review')).includes('保留普通用法'))
+  h.update({ id: 'b' })
+  await h.resolve(1, detail('b', { review }))
+  assert.ok(!text(panel('original')).includes('保留普通用法'))
+  h.unmount()
+})
+
+test('analysis starts with compact options and no empty history or scanning decoration', () => {
+  const h = mount('Analysis.tsx', 'default', { initialText: '', llmConfigured: false })
+  const options = h.query('details').find(item => item.props.className === 'analysis-options')
+  assert.ok(options)
+  assert.equal(options.props.open, undefined)
+  assert.equal(nodes(options).find(item => item.type === 'summary').props.tabIndex, 0)
+  assert.equal(h.query('input').find(item => item.props.type === 'checkbox').props.disabled, true)
+  assert.ok(!text(h.tree).includes('本次记录'))
+  assert.ok(!text(h.tree).includes('什么上下文有帮助'))
+  assert.deepEqual(h.query('option').map(text), ['自动选择', '模型分析', '规则匹配'])
+  assert.equal(h.requests.length, 0)
+  h.unmount()
+})
+
+test('review status retains sample scope and checksum without internal process disclaimers', () => {
   const h = helperHarness(), result = h.helpers.ReviewStatus({ mode: 'real', meta }), output = text(result)
-  for (const expected of ['2025-10-29', '2026-10-28', 'Asia/Shanghai', '20', 'SHA256', '图距仅布局', '不是消歧语义频率', '未训练实时识别模型']) assert.ok(output.includes(expected), expected)
+  for (const expected of ['2025-10-29', '2026-10-28', 'Asia/Shanghai', '20', 'SHA256', '词形命中帖数', '颜色对应词表分类']) assert.ok(output.includes(expected), expected)
+  assert.doesNotMatch(output, /不能推断|不回退|未训练实时识别模型|合同/)
   assert.equal(nodes(result).find(item => item.type === 'summary').props.tabIndex, 0)
-  assert.ok(text(h.helpers.ReviewStatus({ mode: 'real' })).includes('状态未知')); h.unmount()
+  assert.ok(text(h.helpers.ReviewStatus({ mode: 'real' })).includes('暂时无法获取资料状态')); h.unmount()
 })
 test('catalog detail uses its existing response, isolates original material and exposes reviewed evidence', async () => {
   const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a' }); await h.resolve(0, detail())
@@ -316,7 +349,7 @@ test('only explicit opt-in sends true and a valid empty reference result stays v
   h.click('识别句子含义'); assert.equal(JSON.parse(h.requests[0].options.body).use_reviewed_examples, true)
   await h.resolve(0, { engine: 'llm', model: 'mock-only', warning: '测试渲染夹具', overall_label: 'normal', summary: '仅测试界面，不是真实模型结果', matches: [], request_id: 'mock', reviewed_examples: { enabled: true, snapshot_id: 'ev1-synthetic', status: 'empty', reviewer_kind: 'ai_semantic_reading', examples: [], methodology: '非人工金标', prompt_version: 'meaning-v1.1-reviewed' } })
   assert.ok(h.query('summary').some(node => text(node).includes('本次参考资料 · 0 条')))
-  assert.ok(text(h.tree).includes('未补造例句')); h.unmount()
+  assert.ok(text(h.tree).includes('暂无适用的参考片段')); h.unmount()
 })
 test('rule mode never sends a previously checked reference authorization', () => {
   const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })

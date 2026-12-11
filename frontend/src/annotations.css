@@ -1,4 +1,5 @@
 .ann{--teal:#17796f;--warm:#be6343;color:#193c3b;font-variant-numeric:tabular-nums}
+.ann .ann-source{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 .ann-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:14px;margin-bottom:20px}
 .ann-summary article,.ann-chart{border-radius:18px;border:1px solid #dae6e2;background:#fff;padding:clamp(18px,2.5vw,32px)}
 .ann-summary article{display:grid;gap:8px;background:#f0f7f4}.ann-summary article:first-child{background:#164a47;color:white}.ann-summary article:last-child{background:#fbf3ed;color:#82462f}
