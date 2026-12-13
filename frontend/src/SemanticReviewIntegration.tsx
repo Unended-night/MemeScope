@@ -31,7 +31,7 @@ export function EmbeddedWordReview({ id, mode, review, meta }: { id: string; mod
   }
   return <div className="semantic-integration">
     {validWordReview(review, id) ? <WordReviewPanel review={review} />
-      : <p className="semantic-warning" role="status">此词条资料暂不可用，可查看原词表。</p>}
+      : <p className="semantic-warning" role="status">此词条资料暂不可用。</p>}
   </div>
 }
 

@@ -28,7 +28,7 @@ function mount(focusId) {
   const jsx = (type, props) => typeof type === 'function' ? type(props) : { type, props }
   const modules = {
     react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' },
-    './CommunityCanvas': { default: 'canvas', edgeColor: { 共现: '#fff' } }, './Select': { default: 'select' },
+    './CommunityCanvas': { default: 'canvas', communityColor: () => '#123456', edgeColor: { 共现: '#fff' } }, './Select': { default: 'select' },
     './api': { useApi(path) { assert.equal(path, '/community-graph'); return { data: graph } }, safeUrl: url => url },
     './ui': {}, './community.css': {},
   }
@@ -57,6 +57,16 @@ test('atlas only requests the community graph and has no research panel or globa
   assert.equal(page.get('canvas').edges.length, 21)
   page.click('查看词条和原句 ↗')
   assert.deepEqual(page.opened, ['m001'])
+})
+
+test('overview has no permanent sidebar and community buttons focus the map', () => {
+  const page = mount(null)
+  assert.ok(!page.all().some(n => n.type === 'aside'))
+  const panel = graph.panels[0]
+  page.click(panel.name)
+  assert.equal(page.get('canvas').nodes.length, panel.count)
+  page.click(panel.name)
+  assert.equal(page.get('canvas').nodes.length, graph.nodes.length)
 })
 
 test('grouped definitions still open their own dictionary entries', () => {

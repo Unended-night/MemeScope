@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { safeUrl, useApi } from './api'
 import { ErrorState, Loading } from './ui'
-import CommunityCanvas, { edgeColor, type GraphEdge } from './CommunityCanvas'
+import CommunityCanvas, { communityColor, edgeColor, type GraphEdge } from './CommunityCanvas'
 import { adjacent, compareRelations, defaults, filteredGraph, matchingEntry, nestedForms, relationText, type Dataset } from './communityModel'
 import Select from './Select'
 import './community.css'
@@ -23,6 +23,8 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
   const [filters, setFilters] = useState(defaults)
   const [query, setQuery] = useState('')
   const [miss, setMiss] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const extraCount = [filters.scope, filters.group, filters.source, filters.mechanism, filters.year].filter(Boolean).length
   const [neighbors, setNeighbors] = useState(false)
   const [selected, setSelected] = useState(focusId)
   const [relation, setRelation] = useState<GraphEdge | null>(null)
@@ -63,34 +65,32 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
       <Select aria-label="关系类型" value={filters.kind} onChange={e => change('kind', e.target.value)}><option value="">全部关系</option>{options(Object.keys(edgeColor))}</Select>
       <Select aria-label="社区" value={filters.community} onChange={e => change('community', e.target.value)}><option value="">全部社区</option>{data.panels.map(p => <option key={p.group} value={p.group}>{p.name} · {p.count}</option>)}</Select>
       <Select aria-label="共现下限" disabled={!!filters.kind && filters.kind !== '共现'} value={filters.threshold} onChange={e => change('threshold', e.target.value)}>{[5,15,30,60].map(v => <option key={v} value={v}>共现 ≥ {v} 帖</option>)}</Select>
-      <button className="button secondary" type="button" onClick={() => { locate(null); setQuery('') }}>重置</button>
+      <button className="button secondary" type="button" aria-expanded={expanded} aria-controls="community-extra" onClick={() => setExpanded(!expanded)}>{expanded ? '收起筛选' : '更多筛选'}{extraCount > 0 && ` (${extraCount})`}</button>
+      <button className="text-link" type="button" onClick={() => { locate(null); setQuery(''); setExpanded(false) }}>重置</button>
     </form>
     {miss && <p role="status">未找到匹配的词条或人物。</p>}
-    <details className="community-extra"><summary>更多筛选 {[filters.scope, filters.group, filters.source, filters.mechanism, filters.year].some(Boolean) && ' · 已筛选'}</summary>
-      <div className="community-bar">
+    <div id="community-extra" hidden={!expanded} className="community-bar community-extra">
         <Select aria-label="节点范围" value={filters.scope} onChange={e => change('scope', e.target.value)}><option value="">全部节点</option><option value="risk">负面义项候选及邻居</option><option value="external">补录节点及邻居</option></Select>
         <Select aria-label="成因类别" value={filters.group} onChange={e => change('group', e.target.value)}><option value="">全部成因</option>{options(data.nodes.map(n => n.originalGroup || ''))}</Select>
         <Select aria-label="来源场景" value={filters.source} onChange={e => change('source', e.target.value)}><option value="">全部来源场景</option>{options(data.records.map(r => r.source))}</Select>
         <Select aria-label="传播机制" value={filters.mechanism} onChange={e => change('mechanism', e.target.value)}><option value="">全部传播机制</option>{options(data.records.flatMap(r => r.mechanisms))}</Select>
         <Select aria-label="记录年份" value={filters.year} onChange={e => change('year', e.target.value)}><option value="">全部年份</option><option value="2025">2025 年</option><option value="2026">2026 年</option></Select>
-      </div>
-    </details>
-    <div className="community-key"><strong aria-live="polite">{nodes.length} 个节点 · {edges.length} 条关系</strong>
-      {Object.entries(edgeColor).map(([kind,color]) => <span key={kind}><i style={{ background: color }} />{kind} {edges.filter(e => e[2] === kind).length}</span>)}<span>金点：补录　红圈：负面义项候选</span>
     </div>
-    <p className="community-sample">主图共现 · 微博、贴吧 · 2025.10.26–2026.10.25 · 79,624 篇主帖</p>
-    <div className="community-body">
+    <div className="community-key"><strong aria-live="polite">{nodes.length} 个节点 · {edges.length} 条关系</strong>
+      {Object.entries(edgeColor).map(([kind,color]) => <span key={kind}><i style={{ background: color }} />{kind} {edges.filter(e => e[2] === kind).length}</span>)}<span><i className="gold-node" />补录节点</span><span><i className="risk-node" />负面义项候选</span>
+    </div>
+    <div className={`community-body ${relation || node || entry ? 'inspecting' : ''}`}>
       {nodes.length ? <CommunityCanvas {...{ nodes, edges, panels, target }} selectedNodeId={selected} selectedRelation={relation} onSelectNode={id => select(id)} onSelectRelation={setRelation} /> : <p role="status">没有符合条件的节点，请调整筛选。</p>}
-      <aside className="community-detail" key={relation ? relation.join('|') : selected}>
+      {(relation || node || entry) && <aside className="community-detail" key={relation ? relation.join('|') : selected}>
+        <button className="community-close" aria-label="关闭详情" onClick={() => { setNeighbors(false); select(null, true) }}>×</button>
         {relation ? <>
-          <button className="community-link" onClick={() => select(selected, true)}>← 返回</button>
+          {selected && <button className="community-link" onClick={() => select(selected, true)}>返回词条</button>}
           <h2>{nodeLink(relation[0])} · {relation[2]} · {nodeLink(relation[1])}</h2>
           <p>{support(relation)}</p>
           {nestedNote ? <p><span className="nested-form">词形嵌套</span>{nestedNote}</p> : <p>{relationText(relation)}</p>}
           {relation[2] === '共现' && relation[6] != null && <small>标准化共现权重：{relation[6]}</small>}
           {href && <a className="community-link" href={href} target="_blank" rel="noreferrer">查看公开来源 ↗</a>}
         </> : node ? <>
-          <button className="community-link" onClick={() => { setNeighbors(false); select(null, true) }}>← 返回社区</button>
           <h2>{node.name}</h2><small>{node.external ? '补录' : node.id} · {data.panels.find(p => p.group === node.community)?.name}{node.candidate && ' · 负面义项候选'}</small>
           {node.originalGroup && <small>原主导成因：{node.originalGroup}</small>}
           <p>{node.description}</p>{entry && <><p>{entry.cause}</p><small>{entry.source} · {entry.mechanisms.join(' / ')}</small></>}
@@ -108,11 +108,19 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
           <h2>{entry.name}</h2><p>{entry.current}</p><p>{entry.cause}</p><small>此词条没有独立节点。</small>
           {data.nodes.filter(n => n.grouped?.some(r => r.id === entry.id)).map(n => <button key={n.id} className="community-link" onClick={() => locate(n.id)}>查看同名合并节点 · {n.name}</button>)}
           <button className="community-link" onClick={() => onMeme(entry.id)}>查看词条和原句 ↗</button>
-        </> : <>
-          <h2>成因社区</h2><p>点击节点看词义，点击连线看依据。</p>
-          {panels.map(p => <details key={p.group}><summary>{p.name} · {p.count}</summary>{nodes.filter(n => n.community === p.group).map(n => <button className="community-link" key={n.id} onClick={() => select(n.id, true)}>{n.name}</button>)}</details>)}
-        </>}
-      </aside>
+        </> : null}
+      </aside>}
     </div>
+    <div className="community-groups" role="group" aria-label="成因社区">
+      <strong>成因社区</strong>
+      {data.panels.map(p => {
+        const active = filters.community === String(p.group)
+        return <button key={p.group} aria-label={p.name} aria-pressed={active} onClick={() => change('community', active ? '' : String(p.group))}>
+          <i style={{ background: communityColor(p.group) }} />{p.name}<span>{p.count}</span>
+        </button>
+      })}
+    </div>
+    {filters.community && <div className="community-members">{nodes.map(n => <button className="community-link" key={n.id} onClick={() => select(n.id, true)}>{n.name}</button>)}</div>}
+    <p className="community-sample">主图共现 · 微博、贴吧 · 2025.10.26–2026.10.25 · 79,624 篇主帖</p>
   </section>
 }

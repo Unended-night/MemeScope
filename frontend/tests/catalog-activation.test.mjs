@@ -37,7 +37,7 @@ function mount(initialMode = 'real') {
   const window = { setTimeout(fn, delay) { const id = ++timerId; timers.set(id, { fn, delay }); return id }, clearTimeout(id) { timers.delete(id) }, addEventListener() {}, removeEventListener() {} }
   const fetch = (url, options) => new Promise((resolve, reject) => requests.push({ url, options, resolve, reject }))
   const jsx = (type, props) => ({ type, props })
-  const modules = { './Select': { default: 'select' }, './WorkspaceTabs': { default: 'workspace-tabs' }, './TiebaAnnual': { default: 'tieba-annual' }, './catalog-workspace.css': {}, react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' },
+  const modules = { './Select': { default: 'select' }, './WorkspaceTabs': { default: 'workspace-tabs' }, './AnnotationPage': { default: 'annotation-page' }, './ZhihuAnnual': { default: 'zhihu-annual' }, './TiebaAnnual': { default: 'tieba-annual' }, './catalog-workspace.css': {}, react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' },
     'lucide-react': new Proxy({}, { get: (_, key) => `icon-${String(key)}` }),
     './ui': { Loading: 'loading', EmptyState: 'empty', ErrorState: 'error', Chart: 'chart', ModeBadge: 'badge', SectionTitle: 'title', TextLink: 'textlink', Modal: 'modal', chartBase: {}, COLORS: ['violet'] },
     './AnnualMonthlyEvidence': { default: 'monthly-evidence' }, './annual.css': {},

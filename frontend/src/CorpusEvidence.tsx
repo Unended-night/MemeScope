@@ -1,7 +1,7 @@
 import WorkspaceTabs from './WorkspaceTabs'
 import Select from './Select'
 import { useState } from 'react'
-import { ArrowDownToLine, ArrowUpRight, RefreshCw } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { exportJson, number, safeUrl, useApi } from './api'
 import type { DataMode } from './types'
 import './corpus-evidence.css'
@@ -37,7 +37,7 @@ export function evidenceSegments(text: string, hits: Hit[]) {
   for (const hit of valid) { if (hit.start < offset) continue; output.push({ text: chars.slice(offset, hit.start).join(''), hit: false }, { text: hit.term, hit: true }); offset = hit.end }
   output.push({ text: chars.slice(offset).join(''), hit: false }); return output
 }
-function FrozenNote({ data }: { data: Envelope }) { return <p className="ce-note">数据时间 {data.window.start} — {data.window.end}（上海）；快照 <code>{data.snapshot_id}</code>。整理时间：{data.source_read_finished_at}。</p> }
+function FrozenNote({ data }: { data: Envelope }) { return <p className="ce-note">统计范围：{data.window.start} — {data.window.end}（上海时间）</p> }
 function ReadState({ loading, error, retry }: { loading: boolean; error: string; retry: () => void }) { return loading ? <p className="ce-note" role="status">正在读取原句资料…</p> : error ? <div className="ce-error" role="alert">
 <p>{error}</p>
 <button className="button secondary small-button" onClick={retry}>重试读取</button>
@@ -78,15 +78,10 @@ function EvidenceBrowser({ onAnalyze, fixedId }: { onAnalyze: (text: string, con
   const data = sameEvidenceScope(read.data, filters) ? read.data : null
   const items = data?.items.filter(item => !query || `${item.meme_id} ${item.name}`.toLocaleLowerCase().includes(query.toLocaleLowerCase())).sort((a, b) => (b.matched_records ?? -1) - (a.matched_records ?? -1) || a.meme_id.localeCompare(b.meme_id)) || []
   return <section className={`ce-browser ${fixedId ? '' : 'panel'}`} aria-label={fixedId ? '词条原句' : '原句检索'}>
-<div className="workspace-heading"><div><h2>{fixedId ? '词条原句' : '原句检索'}</h2><p>按平台、记录类型和月份查找原文与上下文。</p></div></div>
 <div className="ce-content">
 <FilterControls filters={filters} months={data?.window.months || []} change={next => { setFilters(next); if (!fixedId) setSelected(null) }} />
-<div className="ce-actions">
-<button className="button secondary small-button" onClick={() => setRetry(n => n + 1)}>
-<RefreshCw size={13} />刷新统计</button>{data && !read.loading && !read.error && !fixedId && <button className="button secondary small-button" onClick={() => exportJson(`memescope-evidence-${data.snapshot_id}.json`, data)}>
-<ArrowDownToLine size={13} />导出当前统计</button>}</div>
 <ReadState loading={read.loading} error={read.error} retry={() => setRetry(n => n + 1)} />{data && !read.loading && !read.error && <>
-<dl className="ce-summary">
+{!fixedId && <dl className="ce-summary">
 <div>
 <dt>语料记录</dt>
 <dd>{number(data.summary.denominator_records)}</dd>
@@ -103,14 +98,14 @@ function EvidenceBrowser({ onAnalyze, fixedId }: { onAnalyze: (text: string, con
 <dt>匹配词条</dt>
 <dd>{evidenceNumber(data.summary.nonzero_definitions)} / 150</dd>
 </div>
-</dl>
+</dl>}
 {!fixedId && <WorkspaceTabs id="evidence-view" label="原句检索功能" value={view} onChange={setView} compact items={[{ value: 'records', label: '词条与原句' }, { value: 'pairs', label: '同文共现' }]} />}
 {!fixedId && <div role="tabpanel" id="evidence-view-panel-records" aria-labelledby="evidence-view-records" hidden={view !== 'records'}>
 <label className="ce-search">搜索词条<input value={query} onChange={event => setQuery(event.target.value)} placeholder="例如：m001、人机" />
 </label>
 <div className="ce-table-wrap" tabIndex={0} aria-label="150原定义字面候选表">
 <table>
-<caption>当前范围的词条 · {items.length} / 150</caption>
+<caption>当前范围的词条 · {items.length} / 150{data.summary.sample_status === 'no_sample' && ' · — 表示没有样本，0表示样本内未匹配'}</caption>
 <thead>
 <tr>
 <th scope="col">词条</th>

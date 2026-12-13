@@ -6,11 +6,4 @@
 .semantic-relation-item{margin:10px 0;border:1px solid var(--border);border-radius:6px;background:var(--panel);overflow-wrap:anywhere}
 .semantic-relation-item>summary{padding:11px;color:var(--text);line-height:1.8;cursor:pointer;font-size:12px}
 .semantic-relation-item>.semantic-review{border:0;border-top:1px solid var(--border);border-radius:0 0 6px 6px}
-.semantic-integration summary:focus-visible,.word-corrections>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.semantic-original{min-width:0;max-width:100%;margin:14px 0;border:1px solid var(--border);border-radius:6px;background:var(--panel);overflow-wrap:anywhere}
-.word-corrections{margin-top:18px;border-top:1px solid var(--border);padding-top:6px}
-.word-corrections>summary{cursor:pointer;min-height:44px;padding:12px 0;color:var(--accent);font-size:13px}
-.word-corrections article+article{border-top:1px solid var(--border);margin-top:12px;padding-top:4px}
-.semantic-original-content{padding:0 12px 12px}
-.semantic-original-content h3{font-size:13px;margin:12px 0 6px}
-.semantic-original-content p{white-space:pre-wrap;font-size:12px;line-height:1.9}
+.semantic-integration summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

@@ -103,14 +103,13 @@ test('source ID with reading and reason never becomes an invented link', () => {
   assert.equal(links(html).length, 0)
 })
 
-test('excerpt, frozen metadata and zero offset are shown without claiming full original text', () => {
+test('excerpt keeps date and source link without internal verification fields', () => {
   const html = word(), output = text(html)
   assert.match(output, /保存的正文片段/)
   assert.doesNotMatch(output, /平台可能截断/)
-  assert.match(output, /abc-test-hash/)
-  assert.match(output, /片段起始偏移（原记录）0/)
-  assert.match(output, /片段结束偏移（原记录）22/)
-  assert.match(output, /发表日期（上海）2026-01-01/)
+  assert.doesNotMatch(output, /来源与冻结|abc-test-hash|偏移|发表精度|样本来源标记/)
+  assert.match(output, /2026-01-01/)
+  assert.match(html, /https:\/\/example.test\/post\/1/)
   assert.match(output, /对应义项：测试普通义/)
 })
 

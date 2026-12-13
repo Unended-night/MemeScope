@@ -48,22 +48,14 @@ function Fold({ title, children }: { title: string; children: ReactNode }) {
 }
 function SavedEvidence({ context }: { context: SavedContext }) {
   const body = hasText(context.excerpt)
-  const metadata = [
-    ['发表时间（原记录）', context.published_at], ['发表日期（上海）', context.published_date_shanghai],
-    ['发表精度', context.published_precision], ['样本来源标记', context.sample_source],
-    ['完整冻结正文 SHA256', context.frozen_body_sha256], ['完整冻结正文字符数', context.frozen_body_chars],
-    ['片段起始偏移（原记录）', context.excerpt_start], ['片段结束偏移（原记录）', context.excerpt_end],
-  ].filter(([, value]) => value !== undefined && value !== null && value !== '')
   return <div className="sr-evidence">
-    <p className="sr-note">源ID：<code>{context.source_id || '未提供'}</code></p>
     {body ? <>
       <p className="sr-note">{context.excerpt_is_full_frozen_body === true
         ? '保存的正文全文'
         : context.excerpt_is_full_frozen_body === false ? '保存的正文片段' : '保存的正文'}</p>
       <blockquote>{context.excerpt}</blockquote>
     </> : <p className="sr-notice">暂无正文。</p>}
-    <SourceLink url={context.url} label="打开语境来源" />
-    {metadata.length > 0 && <Fold title="来源与冻结校验信息"><dl className="sr-facts">{metadata.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></Fold>}
+    <div className="sr-source">{context.published_date_shanghai && <time>{context.published_date_shanghai}</time>}<SourceLink url={context.url} label="打开语境来源" /></div>
   </div>
 }
 function ExternalEvidenceList({ evidence }: { evidence: ExternalEvidence[] }) {
@@ -104,7 +96,7 @@ function WordDetails({ review }: { review: WordReview }) {
         {item.context && item.context.source_id === item.source_id ? <SavedEvidence context={item.context} />
           : <p className="sr-notice">{item.context ? '来源记录不匹配，正文暂不可用。' : '暂无已附正文。'}</p>}
         <Fold title="例句解读"><p>{reviewText(item.reading) || '暂无解读。'}</p>{item.reason && <p>{reviewText(item.reason)}</p>}
-          <p className="sr-note">来源编号：{item.source_id}</p>
+          {!item.context && <p className="sr-note">来源编号：{item.source_id}</p>}
           <p className="sr-note">对应义项：{item.supports_sense_keys?.map(key => reviewText(review.senses?.find(sense => sense.key === key)?.meaning) || key).join('；') || '未注明'}</p>
         </Fold>
       </article>) : <p className="sr-note">暂无原句记录。</p>}

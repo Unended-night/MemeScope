@@ -6,9 +6,19 @@ from collections import Counter, defaultdict
 from datetime import datetime
 
 from . import annual, store
+from .read_cache import ProjectionCache, disk_projection
+
+_REPORT_CACHE = ProjectionCache(maxsize=1)
 
 
 def report():
+    key = ('zhihu-annual-v1', annual.START.isoformat(), annual.END.isoformat())
+    path = store.ROOT / 'artifacts' / 'read-cache' / 'zhihu-annual.json'
+    return _REPORT_CACHE.get(key, store._statistics_signature,
+                             lambda: disk_projection(path, key, store._statistics_signature, _build_report))
+
+
+def _build_report():
     month_slices = annual.months()
     month_by_day = {}
     for month in month_slices:
@@ -24,12 +34,13 @@ def report():
     item_occurrences: Counter[tuple[str, str]] = Counter()
     source_hits: set[tuple[str, str, str, int, int]] = set()
     with store.READ_MATERIALIZATION_LOCK, sqlite3.connect(store.DB_PATH.resolve().as_uri() + '?mode=ro', uri=True, timeout=5) as con:
-        rows = con.execute('''SELECT r.id, r.source_id, r.published_at, r.metadata,
-                                     h.meme_id, h.start, h.end
-                              FROM records r LEFT JOIN hits h ON h.record_id=r.id
-                              WHERE r.data_mode='real' AND r.platform='zhihu' AND r.kind='post'
-                              ORDER BY r.source_id, r.id, h.meme_id, h.start, h.end''')
-        for record_id, source_id, published_at, metadata, meme_id, start, end in rows:
+        # Read each post's metadata once, not once per hit. Both reads share
+        # the same SQLite snapshot, including posts without any hits.
+        con.execute('BEGIN')
+        records = {}
+        rows = con.execute('''SELECT id, source_id, published_at, metadata FROM records
+                              WHERE data_mode='real' AND platform='zhihu' AND kind='post' ''')
+        for record_id, source_id, published_at, metadata in rows:
             day = annual.published_day({'published_at': published_at, 'metadata': metadata})
             month = month_by_day.get(day)
             if month is None:
@@ -37,8 +48,15 @@ def report():
             source = source_id or record_id
             sample_sources[month].add(source)
             sample_days.add(day.isoformat())
-            if meme_id is None:
+            records[record_id] = (month, source)
+
+        hits = con.execute('''SELECT h.record_id, h.meme_id, h.start, h.end
+                              FROM records r JOIN hits h ON h.record_id=r.id
+                              WHERE r.data_mode='real' AND r.platform='zhihu' AND r.kind='post' ''')
+        for record_id, meme_id, start, end in hits:
+            if record_id not in records:
                 continue
+            month, source = records[record_id]
             hit = (month, source, meme_id, start, end)
             if hit in source_hits:
                 continue

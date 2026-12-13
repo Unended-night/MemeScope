@@ -30,7 +30,7 @@ function mount(entry, exportName, initialProps = {}) {
   const jsx = (type, props, key) => ({ type, props, key })
   const markers = new Proxy({}, { get: (_, key) => `marker-${String(key)}` })
   const modules = {
-    './comparison.css': {}, './Select': { default: 'select' }, './WorkspaceTabs': { default: 'workspace-tabs' }, './TiebaAnnual': { default: 'tieba-annual' }, './catalog-workspace.css': {},
+    './comparison.css': {}, './Select': { default: 'select' }, './WorkspaceTabs': { default: 'workspace-tabs' }, './AnnotationPage': { default: 'annotation-page' }, './ZhihuAnnual': { default: 'zhihu-annual' }, './TiebaAnnual': { default: 'tieba-annual' }, './catalog-workspace.css': {},
     react: { ...hooks, lazy: () => 'chart-canvas', Suspense: 'suspense' }, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' }, 'react-dom': { createPortal: value => value }, 'lucide-react': markers,
     './semantic-review.css': {}, './semantic-integration.css': {}, './CorpusEvidence': { CorpusEvidencePanel: 'corpus-evidence', CorpusWordEvidence: 'corpus-word-evidence', CorpusRelationCandidates: 'corpus-pair-evidence' },
     './Annual': { default: 'annual' }, './useCatalogReads': { useCatalogReads: () => ({ catalog: { data: null, loading: true, error: '' }, overview: { data: null }, onAnnualUpdated() {} }) },
@@ -121,27 +121,25 @@ test('ready, absent and wrong-id word payloads stay distinct without a second re
   h.unmount()
 })
 
-test('dictionary editing proposals live only in the original-material tab and never cross IDs', async () => {
+test('dictionary drawer omits worksheet proposals and statistics even when supplied', async () => {
   const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a' })
   const review = { ...word('a'), proposed_corrections: [{ field: 'current_meaning', proposal: '保留普通用法', reason: '来源中的例句' }] }
   await h.resolve(0, detail('a', { review }))
   const panel = id => nodes(h.tree).find(item => item.props?.id === `word-detail-panel-${id}`)
-  assert.equal(panel('original').props.hidden, true)
-  assert.ok(text(panel('original')).includes('保留普通用法'))
-  assert.ok(!text(panel('review')).includes('保留普通用法'))
+  assert.equal(panel('original'), undefined)
+  assert.equal(panel('stats'), undefined)
+  assert.ok(!text(h.tree).includes('保留普通用法'))
   h.update({ id: 'b' })
   await h.resolve(1, detail('b', { review }))
-  assert.ok(!text(panel('original')).includes('保留普通用法'))
+  assert.ok(!text(h.tree).includes('保留普通用法'))
   h.unmount()
 })
 
 test('analysis starts with compact options and no empty history or scanning decoration', () => {
   const h = mount('Analysis.tsx', 'default', { initialText: '', llmConfigured: false })
-  const options = h.query('details').find(item => item.props.className === 'analysis-options')
-  assert.ok(options)
-  assert.equal(options.props.open, undefined)
-  assert.equal(nodes(options).find(item => item.type === 'summary').props.tabIndex, 0)
-  assert.equal(h.query('input').find(item => item.props.type === 'checkbox').props.disabled, true)
+  assert.equal(h.query('details').length, 0)
+  assert.equal(h.query('input').some(item => item.props.type === 'checkbox'), false)
+  assert.doesNotMatch(text(h.tree), /用法分类|运行同句对比|配置 API 后|请求编号/)
   assert.ok(!text(h.tree).includes('本次记录'))
   assert.ok(!text(h.tree).includes('什么上下文有帮助'))
   assert.deepEqual(h.query('option').map(text), ['自动选择', '模型分析', '规则匹配'])
@@ -155,12 +153,8 @@ test('catalog detail uses its existing response, isolates original material and 
   assert.equal(h.find(h.helpers.EmbeddedWordReview).props.review.id, 'a'); assert.equal(h.find(h.helpers.ReviewedRelations).props.links[0].id, 'ab')
   const panel = id => nodes(h.tree).find(item => item.props?.id === `word-detail-panel-${id}`)
   assert.equal(panel('review').props.hidden, false)
-  assert.equal(panel('original').props.hidden, true)
-  assert.ok(text(panel('original')).includes('旧表a')); assert.ok(text(panel('original')).includes('原始工作表中保存的词条资料'))
   const tabs = h.query('workspace-tabs')[0]
-  tabs.props.onChange('original'); h.flush()
-  assert.equal(panel('original').props.hidden, false); assert.equal(panel('review').props.hidden, true)
-  assert.equal(panel('stats').props.hidden, true)
+  assert.deepEqual(tabs.props.items.map(item => item.label), ['词义与用法', '原句与上下文'])
   tabs.props.onChange('examples'); h.flush()
   assert.equal(h.find(h.modules['./CorpusEvidence'].CorpusWordEvidence).props.id, 'a')
   assert.equal(h.requests.length, 1); h.unmount()
@@ -172,10 +166,10 @@ test('catalog wrong-id result is withheld; id switch cancels old detail', async 
   await h.resolve(1, detail('b')); assert.equal(h.find(h.helpers.EmbeddedWordReview), undefined)
   await h.resolve(2, detail('c')); assert.equal(h.find(h.helpers.EmbeddedWordReview).props.id, 'c'); h.unmount()
 })
-test('legacy catalog sample links also reject credentials and active schemes', async () => {
+test('removed statistics samples no longer render legacy links', async () => {
   const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a' }), urls = ['https://user:secret@example.test/x', 'javascript:alert(1)', 'https://example.test/safe']
   await h.resolve(0, detail('a', { examples: urls.map(url => ({ url, text: '引用并非攻击', platform: 'wb', published_at: '2026-01-01', data_mode: 'real' })) }))
-  assert.deepEqual(h.query('a').map(item => item.props.href), ['https://example.test/safe']); h.unmount()
+  assert.equal(h.query('a').length, 0); h.unmount()
 })
 test('catalog focus immediately requests detail even while the catalog is loading', async () => {
   const page = mount('Catalog.tsx', 'default', { focusId: 'a', clearFocus() {} })
@@ -204,8 +198,8 @@ test('catalog detail offers an explicit retry after a failed lookup', async () =
 test('catalog analysis forwards the saved context without an extra request', async () => {
   const calls = [], h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a', onAnalyze: (...args) => calls.push(args) })
   await h.resolve(0, detail('a', { examples: [{ text: '你真是人才', context: '朋友真诚夸奖修好的设备', platform: 'wb', data_mode: 'real' }] }))
-  const link = h.query(h.modules['./ui'].TextLink).find(item => text(item) === '分析此句')
-  link.props.onClick()
+  h.query('workspace-tabs')[0].props.onChange('examples'); h.flush()
+  h.find(h.modules['./CorpusEvidence'].CorpusWordEvidence).props.onAnalyze('你真是人才', '朋友真诚夸奖修好的设备')
   assert.deepEqual(calls, [['你真是人才', '朋友真诚夸奖修好的设备']]); assert.equal(h.requests.length, 1); h.unmount()
 })
 test('analysis exposes imported context and submits it only after explicit action', () => {
@@ -234,7 +228,7 @@ test('rule mode never sends a previously checked reference authorization', () =>
   const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })
   h.query('input').find(node => node.props.type === 'checkbox').props.onChange({ target: { checked: true } }); h.flush()
   h.query('select')[0].props.onChange({ target: { value: 'rules' } }); h.flush()
-  assert.equal(h.query('input').find(node => node.props.type === 'checkbox').props.disabled, true)
+  assert.equal(h.query('input').some(node => node.props.type === 'checkbox'), false)
   h.click('识别句子含义'); assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '人才', mode: 'rules' }); h.unmount()
 })
 test('analysis replaces context with each selected input including a text-only one', () => {

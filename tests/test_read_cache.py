@@ -9,7 +9,7 @@ import threading
 
 import pytest
 
-from backend import annual, store
+from backend import annual, store, zhihu_annual
 from backend.read_cache import ProjectionCache, database_sources, source_signature
 
 
@@ -228,6 +228,25 @@ def test_annual_hit_scope_state_and_alias_overlay_do_not_change_catalog_revision
     assert overlay['items'][0]['aliases'] == ['绿茶', '茶茶']
     assert overlay['data_revision'] == pristine['data_revision']
     assert calls == ['all', 'campaign', 'all', 'all']
+
+
+def test_zhihu_report_reuses_projection_until_hits_or_catalog_change(cache_sources, tmp_path, monkeypatch):
+    monkeypatch.setattr(store, 'ROOT', tmp_path)
+    catalog, _ = cache_sources
+    with sqlite3.connect(store.DB_PATH) as writer:
+        writer.execute("UPDATE records SET platform='zhihu', published_at='2026-01-01T00:00:00+08:00'")
+        writer.commit()
+        first = zhihu_annual.report()
+        assert first['summary']['sample_posts'] == first['summary']['occurrences'] == 1
+        assert zhihu_annual.report() == first  # same generation, not a fresh scan
+        writer.execute("INSERT INTO hits VALUES ('real', 'm001', '绿茶', 2, 4)")
+        writer.commit()
+        updated = zhihu_annual.report()
+        assert updated['summary']['occurrences'] == 2
+        assert updated['summary']['matched_records'] == 1
+        catalog[0]['name'] = '更新目录名'
+        store.CATALOG_PATH.write_text(json.dumps(catalog), encoding='utf-8')
+        assert zhihu_annual.report()['items'][0]['name'] == '更新目录名'
 
 
 def test_unstable_annual_returns_null_revision_and_recomputes(cache_sources, monkeypatch):

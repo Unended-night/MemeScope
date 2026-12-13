@@ -43,12 +43,15 @@ export default function App() {
       <div className="sidebar-bottom"><button onClick={() => setSettingsOpen(true)}><Settings2 size={18} />模型设置</button></div>
     </aside>
     <main className="main-shell" id="main-content" tabIndex={-1}>
-      <header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-menu" aria-label="打开导航菜单" onClick={() => setMobileOpen(true)}><Menu size={21} /></button><span>MemeScope</span><span className="breadcrumb-slash">/</span><strong>{selectedPage.label}</strong></div><div className="topbar-actions">{config.error && <span className="api-status" role="status"><span className="tiny-dot offline" />服务连接失败</span>}</div></header>
-      <div className="page-content"><div className="page-top"><div className="page-top-left"><h1>{section === 'catalog' ? '数据分析' : selectedPage.label}</h1><p>{section === 'catalog' ? '浏览词条、年度变化、原句证据与数据标注。' : page === 'atlas' ? '查看网络梗的出处、形成方式和关联关系。' : '结合原句和上下文，查看词语在句中的用法。'}</p></div></div>
+      <div className={`page-content page-${section}`}>
+        <header className="workspace-header">
+          <button className="icon-button mobile-menu" aria-label="打开导航菜单" onClick={() => setMobileOpen(true)}><Menu size={21} /></button>
+          <h1>{selectedPage.label}</h1>
+          {config.error && <span className="api-status" role="status">服务连接失败</span>}
+        </header>
       {section === 'catalog' && <CatalogPage mode="real" revision={revision} initialSection={page === 'annotations' ? 'annotations' : 'library'} focusId={catalogTarget} clearFocus={() => setCatalogTarget(null)} onAtlas={viewAtlas} onAnalyze={analyze} />}
       {page === 'atlas' && <Suspense fallback={<Loading text="正在加载关系图谱" />}><AtlasPage focusId={focusMeme} onMeme={openMeme} /></Suspense>}
       {page === 'analysis' && <AnalysisPage initialText={analysisInput.text} initialContext={analysisInput.context} onMeme={openMeme} onSettings={() => setSettingsOpen(true)} llmConfigured={Boolean(config.data?.configured)} />}
-      <footer className="page-footer"><span>MEMESCOPE</span></footer>
       </div>
     </main>
     {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} onSaved={refreshed} />}
