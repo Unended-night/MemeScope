@@ -14,7 +14,7 @@ export interface Meme {
   stats: { mentions: number; posts: number; interactions: number; heat_score: number | null; trend_pct: number | null; series: Series[]; platforms: Count[]; data_mode: string; coverage_start: string | null; coverage_end: string | null }
 }
 export interface Example { text: string; context: string; platform: string; published_at: string; url: string; kind: 'post' | 'comment'; data_mode: string }
-export interface MemeDetail { meme: Meme; examples: Example[]; relations: SemanticRelation[]; notes?: string[] | string; review?: WordReview | null; review_meta?: ReviewMeta | null }
+export interface MemeDetail { meme: Meme & { graph_id: string | null }; examples: Example[]; relations: SemanticRelation[]; notes?: string[] | string; review?: WordReview | null; review_meta?: ReviewMeta | null }
 export interface Catalog { items: Meme[]; total: number; categories: string[]; data_mode: string; notes?: string[] | string }
 export interface Overview { data_mode: string; total_mentions: number; total_posts: number; total_comments: number; coverage_start: string | null; coverage_end: string | null; series: Series[]; platforms: Count[]; categories: Count[]; top: { id: string; name: string; count: number }[]; methodology: string }
 export interface CatalogWithOverview extends Catalog { overview: Overview }

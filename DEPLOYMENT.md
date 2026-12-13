@@ -65,6 +65,8 @@ pnpm --dir frontend install --frozen-lockfile
 pnpm --dir frontend run build
 ```
 
+图谱和研究图表所需的 `data/research/` 已随源码提供，保留此目录即可，不需要安装或打开成员 HTML。原作归档 `research_originals/` 可从运行环境中省略，离线更新方法见[归档说明](<research_originals/README.md>)。
+
 前端构建结果位于 `frontend/dist/`，由后端提供页面。
 
 ## 配置数据
@@ -73,6 +75,7 @@ pnpm --dir frontend run build
 
 ```text
 data/
+├─ research/                         随源码提供的图谱、研究 JSON 及清单
 ├─ memescope.sqlite3                 业务数据库，包含全部业务表
 ├─ catalog.json                      词条资料
 ├─ catalog_audit.json                词表导入检查

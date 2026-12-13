@@ -47,9 +47,16 @@
 .catalog-workspace .meme-card{padding:20px 10px;min-height:176px;border-radius:0}
 .catalog-workspace .meme-card h3{font-size:22px;font-weight:600}
 .catalog-workspace .meme-card>p{font-size:13px;line-height:1.85}
-.catalog-workspace .meme-card-top{margin-bottom:12px}
+.catalog-workspace .meme-card-top{margin-bottom:12px;width:100%;flex-wrap:wrap}
+.catalog-workspace .definition-count{margin-left:auto;color:var(--accent);font-size:12px;white-space:nowrap}
+.catalog-workspace .pagination{flex-wrap:wrap;gap:10px}
+.detail-body .definition-picker{display:grid;gap:8px;margin-bottom:16px}
+.detail-body .definition-picker button{padding:10px 12px;border-radius:8px;border:1px solid var(--border);text-align:left;line-height:1.65;background:var(--panel);font-size:13px;overflow-wrap:anywhere}
+.detail-body .definition-picker button:is(:hover,[aria-pressed=true]){border-color:var(--accent);background:var(--accent-soft)}
+.detail-body .definition-picker strong{display:block;color:var(--accent);font-weight:600;margin-bottom:3px}
+.detail-body .definition-picker span{color:var(--text)}
 .catalog-workspace .meme-card:hover{background:var(--accent-soft)}
-.catalog-workspace .catalog-meta{margin:10px 0;padding-bottom:13px;border-bottom:1px solid var(--border)}
+.catalog-workspace .catalog-meta{margin:10px 0;padding-bottom:13px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
 .catalog-workspace .insights-column .panel{padding:20px;border-radius:12px}
 .catalog-workspace .chart-caption .mode-badge,.catalog-workspace .catalog-meta .mode-badge{display:none}
 .catalog-workspace .panel-footnote{font-size:12px}

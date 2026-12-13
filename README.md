@@ -52,6 +52,7 @@ MemeScope用于查询网络梗资料、浏览词条关系，以及结合上下�
 ## 文档
 
 - [部署说明](<DEPLOYMENT.md>)：环境、安装、数据配置和启动。
+- [成员成果归档](<research_originals/README.md>)：原作位置、展示数据来源和离线校验方法。正式系统仅读取随源码提供的 `data/research/` 研究快照。
 - [项目结构](<STRUCTURE.md>)：目录、模块、数据库及知识文件。
 - [开发说明](<docs/REPOSITORY.md>)：测试和版本记录。
 - [更新日志](<CHANGELOG.md>)：版本功能与改进。

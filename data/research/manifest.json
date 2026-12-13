@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "sha256": {
+    "community-graph.json": "d471188c3724c14739de1a8cb51c50a1586100563851ef5adc752f920927b1db",
+    "meme-features.json": "e679f2f76594edefaf2eb455194912f033281464e34cce2ff54470b33f981331",
+    "cooccurrence.json": "ff9bec9be93ba391c6c2039b42ab4dbd97ea50788a11e09a99024b4eb2423d83",
+    "monthly-network.json": "94e6ea1ee12790d1fc2e5d7ba37ae7d7e76d0eebd66efb06a5d6baa72d728a75",
+    "representative-curves.json": "7be235068584551b5df474a9bf5a11d53bb6e670fbdb71511544367847ae8f12",
+    "classification.json": "e4f69d4174cb868de493b036787ebf839c72c6cccaefc659cb7b54d8e563ae2d"
+  }
+}

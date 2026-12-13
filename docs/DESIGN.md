@@ -73,7 +73,7 @@ MediaCrawler → 原始导出 → 字段适配 → SQLite records/hits
 
 ## 5. 社区图谱与研究
 
-主图读取 `result/知识图谱.html` 中的数据，保留 11 个社区的布局、183 个节点和 471 条出处、补录、共现及语义关系。可按社区、关系和同帖数筛选，悬停看摘要，点击看右侧详情。
+主图读取 `data/research/community-graph.json`，词条特征取自 `data/research/meme-features.json`。原始 HTML 和 JS 仅在[离线提取](<../research_originals/README.md>)时使用。主图保留 11 个社区的布局、183 个节点和 471 条出处、补录、共现及语义关系。可按社区、关系和同帖数筛选，悬停看摘要，点击看右侧详情。
 
 主图下方提供同帖关系、月度网络、词条特征、代表词曲线和成因分类。同帖网络采用 66,730 篇跨平台主帖，代表词曲线采用 56,328 篇清洗主帖。词典详情另有[逐义研读与关系依据](<SEMANTIC_REVIEW.md>)。
 

@@ -11,7 +11,7 @@ const samples = [
   { title: '本义场景', text: '我出生于2001年，出生地在安徽。' },
   { title: '自嘲场景', text: '我今天又当牛马了，下班只想休息。' },
   { title: '贬损场景', text: '你就是个伞兵，没脑子还乱喷。' },
-  { title: '语境对照', text: '你可真是个人才。', context: '队友连续失误导致比赛失败，说话者在责怪队友，而不是表扬。' },
+  { title: '语境对照', text: '对面是人机吗？', context: '这是游戏训练局，对手由电脑控制。' },
   { title: '引用场景', text: '不要用“神金”来骂别人。' },
 ]
 export default function AnalysisPage({ initialText, initialContext = '', onMeme, onSettings, llmConfigured }: Props) {
@@ -79,7 +79,7 @@ export default function AnalysisPage({ initialText, initialContext = '', onMeme,
         {result.engine === 'rules' && !llmConfigured && <div className="rule-disclaimer"><button onClick={onSettings}>配置模型<ArrowUpRight size={12} /></button></div>}
         <div className={`overall-result ${result.overall_label}`}><div><span className="result-label">本句用法</span><LabelBadge label={result.overall_label} /></div><p>{result.summary}</p></div>
         <div className="highlighted-sentence"><span className="result-label">原句与命中词</span><p><Highlight text={submitted} matches={result.matches} /></p></div>
-        <div className="match-header"><strong>表达线索 <span>{result.matches.length}</span></strong><span>基于当前句子的可观察用法</span></div>
+        <div className="match-header"><strong>表达线索 <span>{result.matches.length}</span></strong><span>{submittedContext ? '结合原句与上下文' : '基于当前句子的可观察用法'}</span></div>
         {result.matches.length ? <div className="match-list">{result.matches.map((match, index) => <div className={`match-card ${match.label}`} key={`${match.meme_id}-${index}`}><div className="match-top"><button onClick={() => onMeme(match.meme_id)}>{match.term}<ArrowUpRight size={14} /></button><LabelBadge label={match.label} /></div><p>{match.meaning}</p><div className="match-reason"><span>判断依据</span><p>{match.reason}</p></div>{match.evidence.length > 0 && <div className="match-evidence">{match.evidence.map((evidence, i) => <span key={i}>“{evidence}”</span>)}</div>}<TextLink onClick={() => onMeme(match.meme_id)}>查看梗定义与使用边界</TextLink></div>)}</div> : <div className="small-empty">暂无匹配词条。</div>}
         <div className="result-bottom"><span>请求编号 {result.request_id}</span><button className="button secondary small-button" onClick={() => exportJson(`memescope-analysis-${result.request_id}.json`, { text: submitted, context: submittedContext, ...result })}><ArrowDownToLine size={14} />导出结果</button></div>
       </div>}

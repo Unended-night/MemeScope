@@ -9,7 +9,7 @@ import re
 import sqlite3
 import threading
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from ipaddress import ip_address
@@ -25,9 +25,11 @@ DB_PATH = DATA / 'memescope.sqlite3'
 # Share only this short read phase with annual._rows, never the aggregations.
 READ_MATERIALIZATION_LOCK = threading.RLock()
 PLATFORMS = {'bili': '哔哩哔哩', 'wb': '微博', 'xhs': '小红书', 'dy': '抖音', 'ks': '快手', 'tieba': '贴吧', 'zhihu': '知乎'}
-METHODOLOGY = ('按导入样本中的词形位置统计出现次数，同名条目分别展示。'
+SHANGHAI = timezone(timedelta(hours=8), 'Asia/Shanghai')
+METHODOLOGY = ('按导入样本中的词形位置统计出现次数，同一记录的相同起止位置只计一次。'
+               '词卡保留各条释义，排行按词卡的别名范围统计，同名或同组只列一项。'
                '含词记录相对指数=100×log(1+含词记录数)/log(1+样本最高含词记录数)。'
-               '时间曲线按发表日期汇总，互动数取自采集时的记录。')
+               '时间曲线按上海时间的发表日期汇总，缺失或无效日期不计入曲线。互动数取自采集时的记录。')
 
 
 def load_catalog():
@@ -391,7 +393,7 @@ def dataset(mode='real', *, statistics_only=False):
 
 _DETAIL_STATISTICS_CACHE = ProjectionCache(maxsize=2)
 _SELECTED_DETAILS = ProjectionCache(maxsize=32)
-_CARD_VERSION = 'catalog-cards-v2'
+_CARD_VERSION = 'catalog-cards-v3'
 
 
 def _detail_cache_key(mode, catalog):
@@ -500,11 +502,27 @@ def canonical_ids(item, catalog):
     return ids
 
 
+def _published_day(value):
+    """Convert aware timestamps; preserve local dates and naive wall times."""
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        if stamp.tzinfo is not None:
+            stamp = stamp.astimezone(SHANGHAI)
+        return stamp.date().isoformat()
+    except (ValueError, OverflowError):
+        return None
+
+
 def _word_stats(records, item_hits, mode):
     # Distinct spans, not duplicate definitions.
     spans = {(h['record_id'], h['start'], h['end']) for h in item_hits}
     rows = [records[rid] for rid in {h['record_id'] for h in item_hits}]
-    dates = Counter(records[rid]['published_at'][:10] for rid, _, _ in spans if records[rid]['published_at'])
+    dates = Counter()
+    for rid, count in Counter(rid for rid, _, _ in spans).items():
+        if day := _published_day(records[rid]['published_at']):
+            dates[day] += count
     plats = Counter(PLATFORMS.get(r['platform'], r['platform']) for r in rows)
     return {'mentions': len(spans), 'matched_records': len(rows), 'posts': sum(r['kind'] == 'post' for r in rows),
             'interactions': sum(r['likes'] + r['comments'] + r['shares'] for r in rows),
@@ -570,19 +588,71 @@ def catalog_with_overview(mode='real'):
                                  lambda: _catalog_projection(mode, True))
 
 
+class _PositionCounts:
+    """Both overview paths supply hits grouped by record, so sets stay small."""
+
+    def __init__(self, catalog):
+        self.groups = {item['id']: frozenset(canonical_ids(item, catalog)) for item in catalog}
+        self.owners = defaultdict(list)
+        for owner, group in self.groups.items():
+            for mid in group:
+                self.owners[mid].append(owner)
+        self.total = 0
+        self.dates = Counter()
+        self.mentions = Counter()
+        self.matched = Counter()
+        self.spans, self.seen, self.words = set(), set(), set()
+        self.previous = None
+
+    def add(self, rid, published, mid, start, end):
+        if rid != self.previous:
+            self.previous = rid
+            self.day = _published_day(published)
+            self.spans.clear()
+            self.seen.clear()
+            self.words.clear()
+        if (start, end) not in self.spans:
+            self.spans.add((start, end))
+            self.total += 1
+            if self.day:
+                self.dates[self.day] += 1
+        for owner in self.owners[mid]:
+            if owner not in self.words:
+                self.matched[owner] += 1
+                self.words.add(owner)
+            if (owner, start, end) not in self.seen:
+                self.mentions[owner] += 1
+                self.seen.add((owner, start, end))
+
+    def ranking(self, by_id, counts):
+        # Use the first catalog definition for identical groups, even if only
+        # a later definition has stored hits. Break frequency ties as before.
+        order = {mid: i for i, mid in enumerate(counts)}
+
+        def key(mid):
+            return -self.mentions[mid], min(order[m] for m in self.groups[mid] if m in order)
+
+        groups, names, top = set(), set(), []
+        for mid in sorted((m for m in by_id if self.mentions[m]), key=key):
+            group, name = self.groups[mid], by_id[mid]['name']
+            if group in groups or name.casefold() in names:
+                continue
+            top.append({'id': mid, 'name': name, 'count': self.mentions[mid]})
+            groups.add(group)
+            names.add(name.casefold())
+            if len(top) == 12:
+                break
+        return top
+
+
 def _card_projection(mode):
-    """Stream the two covering indexes. Only deduplicate spans within one record."""
+    """Stream the two covering indexes, without materializing records or hits."""
     catalog = load_catalog()
     by_id = {item['id']: item for item in catalog}
-    owners = defaultdict(list)
-    for item in catalog:
-        for mid in canonical_ids(item, catalog):
-            owners[mid].append(item['id'])
-    mentions, matched, kinds, dates = Counter(), Counter(), Counter(), Counter()
-    platforms, counts = Counter(), Counter()
+    positions = _PositionCounts(catalog)
+    kinds, platforms, counts = Counter(), Counter(), Counter()
     first_platform, first_hit = {}, {}
-    total, previous = 0, None
-    spans, seen, words = set(), set(), set()
+    previous = None
     with READ_MATERIALIZATION_LOCK, connect() as con:
         con.row_factory = None
         rows = con.execute('''SELECT r.rowid, r.platform, r.kind, r.published_at, h.meme_id, h.start, h.end
@@ -591,7 +661,6 @@ def _card_projection(mode):
         for rid, platform, kind, published, mid, start, end in rows:
             if rid != previous:
                 previous = rid
-                spans.clear(); seen.clear(); words.clear()
                 kinds[kind] += 1
                 name = PLATFORMS.get(platform, platform)
                 platforms[name] += 1
@@ -599,36 +668,23 @@ def _card_projection(mode):
                     first_platform[name] = rid
             if mid is None:
                 continue
-            if published:
-                dates[published[:10]] += 1
             counts[mid] += 1
             if mid not in first_hit or rid < first_hit[mid]:
                 first_hit[mid] = rid
-            if (start, end) not in spans:
-                spans.add((start, end))
-                total += 1
-            for owner in owners[mid]:
-                if owner not in words:
-                    matched[owner] += 1
-                    words.add(owner)
-                if (owner, start, end) not in seen:
-                    mentions[owner] += 1
-                    seen.add((owner, start, end))
+            positions.add(rid, published, mid, start, end)
 
     # The full response breaks ties by record insertion order, then meme ID.
     platforms = Counter({p: platforms[p] for p in sorted(platforms, key=first_platform.get)})
     counts = Counter({m: counts[m] for m in sorted(counts, key=lambda m: (first_hit[m], m))})
-    cats = Counter()
-    for mid, n in counts.items():
-        cats[by_id[mid]['category']] += n
+    matched = positions.matched
     largest = max(matched.values(), default=0)
     cards = []
     for mid, item in by_id.items():
         card = {key: item[key] for key in ('id', 'name', 'category', 'aliases', 'original_meaning', 'current_meaning')}
-        card['stats'] = {'mentions': mentions[mid], 'trend_pct': None,
+        card['stats'] = {'mentions': positions.mentions[mid], 'trend_pct': None,
                          'heat_score': round(100 * math.log1p(matched[mid]) / math.log1p(largest), 1) if matched[mid] else None}
         cards.append(card)
-    return [cards, _summary(mode, total, kinds['post'], kinds['comment'], dates, platforms, cats, counts, by_id)]
+    return [cards, _summary(mode, positions, kinds, platforms, counts, by_id)]
 
 
 def catalog_cards(mode):
@@ -647,23 +703,30 @@ def overview(mode):
 
 
 def _overview(catalog, records, hits, mode):
-    dates = Counter(records[h['record_id']]['published_at'][:10] for h in hits if records[h['record_id']]['published_at'])
+    positions = _PositionCounts(catalog)
+    counts = Counter()
+    for hit in hits:
+        rid, mid = hit['record_id'], hit['meme_id']
+        counts[mid] += 1
+        positions.add(rid, records[rid]['published_at'], mid, hit['start'], hit['end'])
     platforms = Counter(PLATFORMS.get(r['platform'], r['platform']) for r in records.values())
     by_id = {m['id']: m for m in catalog}
-    counts = Counter(h['meme_id'] for h in hits)
-    cats = Counter(by_id[h['meme_id']]['category'] for h in hits)
     kinds = Counter(r['kind'] for r in records.values())
-    total = len({(h['record_id'], h['start'], h['end']) for h in hits})
-    return _summary(mode, total, kinds['post'], kinds['comment'], dates, platforms, cats, counts, by_id)
+    return _summary(mode, positions, kinds, platforms, counts, by_id)
 
 
-def _summary(mode, total, posts, comments, dates, platforms, cats, counts, by_id):
-    return {'data_mode': mode, 'total_mentions': total, 'total_posts': posts, 'total_comments': comments,
+def _summary(mode, positions, kinds, platforms, counts, by_id):
+    # Categories still count stored definition hits, not alias-expanded cards.
+    cats = Counter()
+    for mid, n in counts.items():
+        cats[by_id[mid]['category']] += n
+    dates = positions.dates
+    return {'data_mode': mode, 'total_mentions': positions.total, 'total_posts': kinds['post'], 'total_comments': kinds['comment'],
             'coverage_start': min(dates) if dates else None, 'coverage_end': max(dates) if dates else None,
             'series': [{'date': d, 'count': c} for d, c in sorted(dates.items())],
             'platforms': [{'name': n, 'count': c} for n, c in platforms.items()],
             'categories': [{'name': n, 'count': c} for n, c in cats.items()],
-            'top': [{'id': mid, 'name': by_id[mid]['name'], 'count': c} for mid, c in counts.most_common(12)],
+            'top': positions.ranking(by_id, counts),
             'methodology': METHODOLOGY}
 
 

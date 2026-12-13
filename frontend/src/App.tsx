@@ -22,11 +22,12 @@ export default function App() {
   const [revision, setRevision] = useState(0)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [focusMeme, setFocusMeme] = useState<string | null>(null)
+  const [catalogTarget, setCatalogTarget] = useState<{ id: string; examples: boolean } | null>(null)
   const [analysisInput, setAnalysisInput] = useState({ text: '', context: '' })
   const config = useApi<Config>(page === 'analysis' ? '/config' : null, revision)
   useEffect(() => { const fn = () => setPage(validPage(window.location.hash.replace('#', ''))); window.addEventListener('hashchange', fn); return () => window.removeEventListener('hashchange', fn) }, [])
   const navigate = (next: Page) => { setPage(next); window.location.hash = next; setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
-  const openMeme = (id: string) => { setFocusMeme(id); navigate('catalog') }
+  const openMeme = (id: string, examples = false) => { setCatalogTarget({ id, examples }); navigate('catalog') }
   const viewAtlas = (id?: string) => { setFocusMeme(id || null); navigate('atlas') }
   const analyze = (text: string, context = '') => { setAnalysisInput({ text, context }); navigate('analysis') }
   const refreshed = () => setRevision(value => value + 1)
@@ -49,7 +50,7 @@ export default function App() {
         <button aria-pressed={page === 'catalog'} onClick={() => navigate('catalog')}>梗词典</button>
         <button aria-pressed={page === 'annotations'} onClick={() => navigate('annotations')}>标注结果</button>
       </div>}
-      {page === 'catalog' && <CatalogPage mode="real" revision={revision} focusId={focusMeme} clearFocus={() => setFocusMeme(null)} onAtlas={viewAtlas} onAnalyze={analyze} />}
+      {page === 'catalog' && <CatalogPage mode="real" revision={revision} focusId={catalogTarget?.id ?? null} focusExamples={catalogTarget?.examples} clearFocus={() => setCatalogTarget(null)} onAtlas={viewAtlas} onAnalyze={analyze} />}
       {page === 'atlas' && <Suspense fallback={<Loading text="正在加载关系图谱" />}><AtlasPage focusId={focusMeme} onMeme={openMeme} /></Suspense>}
       {page === 'annotations' && <AnnotationPage revision={revision} />}
       {page === 'analysis' && <AnalysisPage initialText={analysisInput.text} initialContext={analysisInput.context} onMeme={openMeme} onSettings={() => setSettingsOpen(true)} llmConfigured={Boolean(config.data?.configured)} />}

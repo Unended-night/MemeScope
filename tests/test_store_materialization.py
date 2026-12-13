@@ -86,7 +86,7 @@ def test_projection_preserves_complete_outputs_order_and_full_default(isolated_s
     assert json.dumps(actual_overview) == json.dumps(expected_overview)
     assert actual_catalog[0]['stats'] == actual_catalog[1]['stats']
     assert actual_overview['total_mentions'] == 3
-    assert [row['id'] for row in actual_overview['top']] == ['duplicate', 'first', 'beta', 'gamma']
+    assert [row['id'] for row in actual_overview['top']] == ['first', 'beta', 'gamma']
 
 
 @pytest.mark.parametrize('statistics_only', [False, True])

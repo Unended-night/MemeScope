@@ -13,6 +13,8 @@ MemeScope/
 │  ├─ evidence.py                    固定版本证据查询
 │  ├─ reviewed_examples.py           标注试点和研读参考
 │  ├─ semantics.py                   规则与模型分析
+│  ├─ community.py、research.py       读取图谱和研究 JSON，核对版本清单
+│  ├─ annotation_stats.py            库内标记统计
 │  ├─ semantic_review.py             词条研读和关系读取
 │  ├─ crawler.py                     页面采集任务管理
 │  ├─ collection_plan.py             采集计划
@@ -39,6 +41,7 @@ MemeScope/
 ├─ scripts/                          正式运行与数据工具
 │  ├─ start.ps1                      启动应用
 │  ├─ setup_mediacrawler.ps1          安装采集工具
+│  ├─ extract_research_data.py       从归档离线提取或核对展示数据
 │  ├─ build_catalog.py               从工作表构建词表
 │  ├─ compile_semantic_review.py      编译研读结果
 │  ├─ build_evidence_snapshot.py      构建证据数据库
@@ -50,7 +53,11 @@ MemeScope/
 │  └─ audit_*、verify_*、browser_*等  来源核对与验证
 ├─ tests/                            后端、数据库和数据处理测试
 ├─ docs/                             设计、研究方法与实施记录
+├─ research_originals/               成员交付原件，不在应用运行时读取
+│  ├─ zuoyihan/                      result、lifecycle_analysis、complete_data
+│  └─ liyingbao/                     独立图谱及其资源、特征工作簿
 ├─ data/                             业务数据和采集记录
+│  ├─ research/                      展示用六份 JSON 和 SHA256 清单（随源码提供）
 │  ├─ memescope.sqlite3              业务主库
 │  ├─ catalog.json                   原始词表
 │  ├─ catalog_audit.json              词表导入检查

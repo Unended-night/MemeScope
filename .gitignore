@@ -22,12 +22,15 @@ frontend/node_modules/
 frontend/dist/
 external/
 
-# 仅保留应用必需的词表、来源审计和研读覆层。
-# 数据库和研究、采集资料通过 Release 附件分发；运行配置保存在本机。
+# 正式系统依赖的词表、研读资料及可复现的研究 JSON 随源码分发。
+# 主库和采集资料通过 Release 附件分发；运行配置保存在本机。
 /data/*
 !/data/catalog.json
 !/data/catalog_audit.json
 !/data/semantic_review.json
+!/data/research/
+/data/research/*
+!/data/research/*.json
 *.sqlite
 *.sqlite3*
 *.db

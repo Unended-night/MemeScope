@@ -5,6 +5,11 @@ export type Dataset = { nodes: GraphNode[]; edges: GraphEdge[]; panels: GraphPan
 export const defaults = { community: '', kind: '', scope: '', threshold: '5', group: '', source: '', mechanism: '', year: '' }
 export const adjacent = (e: GraphEdge, id: string) => e[0] === id || e[1] === id
 
+export function nestedForms(a: string, b: string) {
+  const [long, short] = a.length > b.length ? [a, b] : [b, a]
+  return short && long !== short && long.includes(short) ? `“${long}”包含“${short}”，一次出现可同时命中两词。` : ''
+}
+
 // The same short explanation appears on hover and in the detail panel.
 export function relationText(edge: GraphEdge) {
   const [, , kind, , claim] = edge

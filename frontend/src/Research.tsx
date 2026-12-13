@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useApi } from './api'
 import { Chart, COLORS, ErrorState, Loading, chartBase } from './ui'
 import Select from './Select'
 import WorkspaceTabs from './WorkspaceTabs'
-import type { Entry } from './communityModel'
+import { nestedForms, type Entry } from './communityModel'
 import './research.css'
 
 type Link = { source: string; target: string; weight: number; trend?: number[] }
@@ -14,7 +14,8 @@ type Report = {
   curves: { id: string; name: string; values: number[] }[]
   models: { name: string; auc: number; low: number; high: number }[]
 }
-type CatalogProps = { records: Entry[]; onLocate: (id: string) => void }
+type EntryActions = { graphIds: Map<string, string>; onLocate: (id: string) => void; onMeme: (id: string) => void }
+type CatalogProps = EntryActions & { records: Entry[] }
 const tabs = [
   { value: 'network', label: '同帖关系' }, { value: 'monthly', label: '月度网络' },
   { value: 'features', label: '词条特征' }, { value: 'curves', label: '代表词曲线' },
@@ -24,32 +25,53 @@ const grid = { top: 16, bottom: 10, left: 6, right: 32, containLabel: true }
 const months = (data: Report) => ({ type: 'category', data: data.monthly.map(row => row.month) })
 const pairKey = (edge: Link) => `${edge.source}:${edge.target}`
 
-export default function Research(props: CatalogProps) {
-  const [tab, setTab] = useState('network')
+export function useResearch() {
   const [retry, setRetry] = useState(0)
   const { data, error } = useApi<Report>('/research', retry)
-  return <section className="panel research" aria-label="研究图表">
+  return { data, error, retry: () => setRetry(retry + 1) }
+}
+
+export default function Research({ report: { data, error, retry }, initialFocus, records, ...actions }: CatalogProps & {
+  report: ReturnType<typeof useResearch>; initialFocus: string
+}) {
+  const [tab, setTab] = useState('network')
+  useEffect(() => {
+    if (!initialFocus) return
+    const section = document.getElementById('community-research')
+    section?.focus({ preventScroll: true })
+    section?.scrollIntoView({ block: 'start' })
+  }, [initialFocus])
+  return <section className="panel research" id="community-research" tabIndex={-1} aria-label="研究图表">
     <WorkspaceTabs compact id="research" label="研究图表" items={tabs} value={tab} onChange={setTab} />
     <div role="tabpanel" id={`research-panel-${tab}`} aria-labelledby={`research-${tab}`}>
-      {tab === 'features' ? <Features {...props} /> : error ? <ErrorState message={error} retry={() => setRetry(retry + 1)} />
+      {tab === 'features' ? <Features records={records} {...actions} /> : error ? <ErrorState message={error} retry={retry} />
         : !data ? <Loading text="正在读取研究数据" />
-        : tab === 'network' ? <Network data={data} />
+        : tab === 'network' ? <Network data={data} initialFocus={initialFocus} {...actions} />
         : tab === 'monthly' ? <Monthly data={data} />
-        : tab === 'curves' ? <Curves data={data} onLocate={props.onLocate} /> : <Models data={data} />}
+        : tab === 'curves' ? <Curves data={data} {...actions} /> : <Models data={data} />}
     </div>
   </section>
 }
 
-function Network({ data }: { data: Report }) {
+function EntryLinks({ id, name, graphIds, onLocate, onMeme, mapLabel = '在主图查看' }: EntryActions & { id: string; name: string; mapLabel?: string }) {
+  return <span className="research-links">
+    {graphIds.has(id) && <button className="community-link" aria-label={mapLabel === '在主图查看' ? `在主图查看：${name} · ${id}` : `${mapLabel}，在主图查看`} onClick={() => onLocate(id)}>{mapLabel} ↑</button>}
+    <button className="community-link" aria-label={`词典查原句：${name} · ${id}`} onClick={() => onMeme(id)}>词典查原句 ↗</button>
+  </span>
+}
+
+function Network({ data, initialFocus, ...actions }: EntryActions & { data: Report; initialFocus: string }) {
   const [threshold, setThreshold] = useState('10')
-  const [focus, setFocus] = useState('')
+  const [focus, setFocus] = useState(initialFocus)
   const [key, setKey] = useState('')
   const [onlyTrend, setOnlyTrend] = useState(false)
   const index = useMemo(() => new Map(data.nodes.map(n => [n.id, n])), [data])
+  const nesting = (edge: Link) => nestedForms(index.get(edge.source)!.name, index.get(edge.target)!.name)
   const label = (id: string) => `${index.get(id)!.name} · ${id}`
   const edges = useMemo(() => data.edges.filter(e => e.weight >= Number(threshold) && (!onlyTrend || e.trend)
     && (!focus || e.source === focus || e.target === focus)).sort((a, b) => b.weight - a.weight || pairKey(a).localeCompare(pairKey(b))), [data, focus, threshold, onlyTrend])
   const selected = edges.find(e => pairKey(e) === key) ?? edges[0]
+  const nestedNote = selected && nesting(selected)
   const ids = useMemo(() => new Set(edges.flatMap(e => [e.source, e.target])), [edges])
   const focusNode = (id: string) => { setKey(''); setFocus(id) }
   const option = useMemo(() => ({
@@ -68,7 +90,7 @@ function Network({ data }: { data: Report }) {
   }), [data, edges, selected, index, ids])
   return <>
     <h2>哪些词常出现在同一篇帖子里？</h2>
-    <p>2025.11–2026.09 · 66,730 篇跨平台主帖。取中心性表前 35 个词条，剔除同名记录之间的连线。</p>
+    <p>同帖网络 · 2025.11–2026.09 · 66,730 篇跨平台主帖。取中心性表前 35 个词条，剔除同名记录之间的连线。</p>
     <div className="research-tools">
       <Select aria-label="同帖词条" value={focus} onChange={e => focusNode(e.target.value)}><option value="">全部词条</option>{data.nodes.map(n => <option key={n.id} value={n.id}>{label(n.id)}</option>)}</Select>
       <Select aria-label="同帖数下限" value={threshold} onChange={e => { setThreshold(e.target.value); setKey('') }}>{[10, 30, 60, 100, 200].map(n => <option key={n} value={n}>至少 {n} 帖</option>)}</Select>
@@ -82,18 +104,22 @@ function Network({ data }: { data: Report }) {
         if (event.dataType === 'edge') setKey(pairKey(event.data as Link))
       }} />
       <div className="research-detail">
-        <h3>{[selected.source, selected.target].map(id => <button key={id} className="community-link" onClick={() => focusNode(id)}>{label(id)}</button>)}</h3>
+        <div className="research-pair">{[selected.source, selected.target].map(id => <div key={id}>
+          <h3><button className="community-link" onClick={() => focusNode(id)}>{label(id)}</button></h3>
+          <EntryLinks id={id} name={index.get(id)!.name} {...actions} />
+        </div>)}</div>
         <p>同帖 {selected.weight} 篇 · 两词分别命中 {index.get(selected.source)!.posts}、{index.get(selected.target)!.posts} 篇</p>
+        {nestedNote && <p><span className="nested-form">词形嵌套</span>{nestedNote}</p>}
         {selected.trend && <Chart label="该组合逐月同帖数" height={140} option={{ ...chartBase, grid, xAxis: months(data), yAxis: { type: 'value' }, series: [{ type: 'line', name: '同帖数', data: selected.trend }] }} />}
         <div className="research-list" aria-label="词条组合，按同帖数降序">{edges.map(edge => <button key={pairKey(edge)} className="community-row" aria-pressed={edge === selected} onClick={() => setKey(pairKey(edge))}>
-          <span>{label(edge.source)} × {label(edge.target)}</span><small>{edge.weight} 帖</small>
+          <span>{label(edge.source)} × {label(edge.target)}</span><small>{nesting(edge) && <span className="nested-form">词形嵌套</span>}{edge.weight} 帖</small>
         </button>)}</div>
       </div>
     </div> : <p role="status">没有符合条件的组合，请降低同帖数或重置筛选。</p>}
   </>
 }
 
-function Features({ records, onLocate }: CatalogProps) {
+function Features({ records, ...actions }: CatalogProps) {
   const [dimension, setDimension] = useState<'source' | 'mechanisms' | 'forms' | 'semantic'>('source')
   const [filter, setFilter] = useState('')
   const groups = new Map<string, Entry[]>()
@@ -115,7 +141,7 @@ function Features({ records, onLocate }: CatalogProps) {
       <Chart label="词条数，点击柱形筛选" height={Math.max(245, rows.length * 30)} onClick={e => setFilter(filter === e.name ? '' : String(e.name))} option={{ ...chartBase, grid,
         xAxis: { type: 'value' }, yAxis: { type: 'category', inverse: true, data: rows.map(([k]) => k), axisLabel: { interval: 0, width: 108, overflow: 'truncate' } },
         series: [{ type: 'bar', name: '词条数', barMaxWidth: 16, label: { show: true, position: 'right' }, data: rows.map(([k, items]) => ({ value: items.length, itemStyle: { color: k === filter ? COLORS[1] : COLORS[0], opacity: !filter || k === filter ? 1 : .4 } })) }] }} />
-      <div className="research-list records">{matches.map(row => <details key={row.id}><summary>{row.name} · {row.id}</summary><p>{row.original} → {row.current}</p><p>{row.cause}</p><button className="community-link" onClick={() => onLocate(row.id)}>在主图查看 ↑</button></details>)}</div>
+      <div className="research-list records">{matches.map(row => <details key={row.id}><summary>{row.name} · {row.id}</summary><p>{row.original} → {row.current}</p><p>{row.cause}</p><EntryLinks id={row.id} name={row.name} {...actions} /></details>)}</div>
     </div>
   </>
 }
@@ -134,14 +160,17 @@ function Monthly({ data }: { data: Report }) {
   </>
 }
 
-function Curves({ data, onLocate }: { data: Report; onLocate: CatalogProps['onLocate'] }) {
+function Curves({ data, ...actions }: EntryActions & { data: Report }) {
   const [id, setId] = useState('')
   const curves = data.curves.filter(c => !id || c.id === id)
   return <>
     <h2>代表词的月度命中率</h2><p>2025.11–2026.09 · 56,328 篇清洗主帖。每月含该词形的帖子数 ÷ 当月主帖数 × 1,000，同帖只计一次。</p>
     <div className="research-tools"><Select aria-label="代表词" value={id} onChange={e => setId(e.target.value)}><option value="">对比全部</option>{data.curves.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></div>
     <Chart label="每千篇主帖的词形命中数" height={310} onClick={e => setId(id ? '' : curves[Number(e.seriesIndex)].id)} option={{ ...chartBase, grid: { ...grid, top: 50 }, legend: { type: 'scroll' }, xAxis: months(data), yAxis: { type: 'value' }, series: curves.map(c => ({ type: 'line', name: c.name, data: c.values, color: COLORS[data.curves.indexOf(c)], emphasis: { focus: 'series' } })) }} />
-    <div className="research-tools">{curves.map(c => { const peak = Math.max(...c.values); return <button key={c.id} className="community-link" onClick={() => onLocate(c.id)}>{c.name} · 峰值 {data.monthly[c.values.indexOf(peak)].month} ↑</button> })}</div>
+    <div className="research-tools">{curves.map(c => {
+      const peakMonth = data.monthly[c.values.indexOf(Math.max(...c.values))].month
+      return <EntryLinks key={c.id} id={c.id} name={c.name} mapLabel={`${c.name} · 峰值 ${peakMonth}`} {...actions} />
+    })}</div>
   </>
 }
 

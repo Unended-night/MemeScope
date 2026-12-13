@@ -1,0 +1,101 @@
+[
+  {
+    "month": "2025-11",
+    "posts": 3512,
+    "nodes": 128,
+    "edges": 1,
+    "low_support": true,
+    "jaccard": null,
+    "normalized": 49
+  },
+  {
+    "month": "2025-12",
+    "posts": 4892,
+    "nodes": 136,
+    "edges": 9,
+    "low_support": false,
+    "jaccard": 0.04,
+    "normalized": 132
+  },
+  {
+    "month": "2026-01",
+    "posts": 5626,
+    "nodes": 135,
+    "edges": 11,
+    "low_support": false,
+    "jaccard": 0.1206,
+    "normalized": 86
+  },
+  {
+    "month": "2026-02",
+    "posts": 5273,
+    "nodes": 139,
+    "edges": 14,
+    "low_support": false,
+    "jaccard": 0.2101,
+    "normalized": 81
+  },
+  {
+    "month": "2026-03",
+    "posts": 6262,
+    "nodes": 138,
+    "edges": 14,
+    "low_support": false,
+    "jaccard": 0.175,
+    "normalized": 63
+  },
+  {
+    "month": "2026-04",
+    "posts": 5861,
+    "nodes": 138,
+    "edges": 10,
+    "low_support": false,
+    "jaccard": 0.2184,
+    "normalized": 105
+  },
+  {
+    "month": "2026-05",
+    "posts": 6213,
+    "nodes": 139,
+    "edges": 14,
+    "low_support": false,
+    "jaccard": 0.2343,
+    "normalized": 111
+  },
+  {
+    "month": "2026-06",
+    "posts": 6362,
+    "nodes": 140,
+    "edges": 15,
+    "low_support": false,
+    "jaccard": 0.2472,
+    "normalized": 64
+  },
+  {
+    "month": "2026-07",
+    "posts": 6702,
+    "nodes": 141,
+    "edges": 14,
+    "low_support": false,
+    "jaccard": 0.232,
+    "normalized": 69
+  },
+  {
+    "month": "2026-08",
+    "posts": 8214,
+    "nodes": 138,
+    "edges": 44,
+    "low_support": false,
+    "jaccard": 0.197,
+    "normalized": 101
+  },
+  {
+    "month": "2026-09",
+    "posts": 7813,
+    "nodes": 143,
+    "edges": 20,
+    "low_support": false,
+    "jaccard": 0.2321,
+    "normalized": 59
+  }
+]

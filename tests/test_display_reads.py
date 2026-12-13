@@ -92,7 +92,7 @@ def test_research_is_separate_from_community_graph():
 
 
 def test_research_does_not_serve_stale_or_incomplete_tables(tmp_path, monkeypatch):
-    path = tmp_path / 'models.csv'
+    path = tmp_path / 'classification.json'
     original = research._PATHS['models'].read_bytes()
     path.write_bytes(original)
     monkeypatch.setitem(research._PATHS, 'models', path)
@@ -100,7 +100,7 @@ def test_research_does_not_serve_stale_or_incomplete_tables(tmp_path, monkeypatc
     first = main.research_charts()
     first['models'].clear()
     assert len(main.research_charts()['models']) == 4
-    path.write_bytes(original.splitlines()[0])
+    path.write_text('[]', encoding='utf-8')
     with pytest.raises(main.HTTPException) as error:
         main.research_charts()
     assert error.value.status_code == 503
@@ -113,8 +113,7 @@ def test_research_does_not_serve_stale_or_incomplete_tables(tmp_path, monkeypatc
 
 
 def test_community_graph_preserves_source_and_catalog_ids():
-    html = community._GRAPH.read_text(encoding='utf-8')
-    original = json.loads(html.split('id="dataset">')[1].split('</script>')[0])
+    original = json.loads(community._GRAPH.read_bytes())
     graph = community.community_graph()
     assert {k: graph[k] for k in original} == original
     assert (len(graph['nodes']), len(graph['edges']), len(graph['panels'])) == (183, 471, 11)
@@ -128,3 +127,21 @@ def test_community_graph_preserves_source_and_catalog_ids():
     assert len(grouped) == 11
     assert all(records[r['id']] == r['name'] and r['id'] not in ids for r in grouped)
     assert len(records.keys() - ids) == 22
+
+
+def test_graph_links_for_cards_and_details(monkeypatch):
+    names = {'m016': '老六', 'm071': '老六', 'm100': '给', 'm074': '米'}
+    items = [dict(id=mid, name=name, category='测试', original_meaning='', current_meaning='',
+                  stats=dict(mentions=1, trend_pct=None, heat_score=1)) for mid, name in names.items()]
+    monkeypatch.setattr(store, 'catalog_cards', lambda mode: (items, {}))
+    monkeypatch.setattr(store, 'detail', lambda mid, mode: {'meme': {'id': mid, 'name': names[mid]}})
+    links = {'m016': 'm016', 'm071': 'm016', 'm100': None, 'm074': None}
+    assert {item['id']: item['graph_id'] for item in main.memes(cards=True)['items']} == links
+    for mid, node in links.items():
+        assert main.meme_detail(mid)['meme']['graph_id'] == node
+    # Broken graph assets should not disable the dictionary.
+    monkeypatch.setattr(community, '_GRAPH', store.ROOT / 'does-not-exist.json')
+    assert all(item['graph_id'] is None for item in main.memes(cards=True)['items'])
+    with pytest.raises(main.HTTPException) as error:
+        main.community_graph()
+    assert error.value.status_code == 503

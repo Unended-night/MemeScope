@@ -6,11 +6,9 @@ import ts from 'typescript'
 const read = path => fs.readFile(new URL(path, import.meta.url), 'utf8')
 const source = await read('../src/communityModel.ts')
 const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
-const { compareRelations, defaults, filteredGraph, matchingEntry, relationText } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
-const html = await read('../../result/知识图谱.html')
-const graph = JSON.parse(html.split('id="dataset">')[1].split('</script>')[0])
-const features = await read('../../meme-knowledge-graph/assets/meme-data.js')
-const records = JSON.parse(features.slice(features.indexOf('=' ) + 1).trim().replace(/;$/, '')).records.map(r => ({ ...r, id: r.id.replace(/^R/, 'm') }))
+const { compareRelations, defaults, filteredGraph, matchingEntry, nestedForms, relationText } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+const graph = JSON.parse(await read('../../data/research/community-graph.json'))
+const records = JSON.parse(await read('../../data/research/meme-features.json'))
 const data = { ...graph, records }
 const view = (filters, neighbor = null) => filteredGraph(data, { ...defaults, ...filters }, neighbor)
 
@@ -21,6 +19,14 @@ test('edge explanations keep the claim without trailing caveats', () => {
     assert.match(relationText(edge), /.+。$/)
     assert.doesNotMatch(relationText(edge), /不等于|不把|不是同义|仅确认|只建立/)
   }
+})
+
+test('nested forms identify a shared literal hit in either order, not homonyms or unrelated words', () => {
+  assert.equal(nestedForms('乐子人', '乐子'), '“乐子人”包含“乐子”，一次出现可同时命中两词。')
+  assert.equal(nestedForms('乐子', '乐子人'), nestedForms('乐子人', '乐子'))
+  assert.equal(nestedForms('你个老六', '老六'), '“你个老六”包含“老六”，一次出现可同时命中两词。')
+  assert.equal(nestedForms('老六', '老六'), '')
+  assert.equal(nestedForms('人机', '乐子人'), '')
 })
 
 test('initial view includes exactly the original four edge types and fixed coordinates', () => {

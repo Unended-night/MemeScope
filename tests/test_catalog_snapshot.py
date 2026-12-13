@@ -158,12 +158,17 @@ def legacy_catalog(catalog, records, hits, mode):
 
 
 def legacy_overview(catalog, records, hits, mode):
-    dates = Counter(records[h['record_id']]['published_at'][:10] for h in hits if records[h['record_id']]['published_at'])
+    # Fixture dates are calendar days; 'first' and 'duplicate' share one
+    # alias group whose stable representative is the first catalog entry.
+    spans = {(h['record_id'], h['start'], h['end']) for h in hits}
+    dates = Counter(records[rid]['published_at'] for rid, _, _ in spans if records[rid]['published_at'])
     platforms = Counter(store.PLATFORMS.get(r['platform'], r['platform']) for r in records.values())
     by_id = {m['id']: m for m in catalog}
-    counts = Counter(h['meme_id'] for h in hits)
+    ranked_spans = dict.fromkeys(('first' if h['meme_id'] == 'duplicate' else h['meme_id'],
+                                  h['record_id'], h['start'], h['end']) for h in hits)
+    counts = Counter(mid for mid, *_ in ranked_spans)
     cats = Counter(by_id[h['meme_id']]['category'] for h in hits)
-    return {'data_mode': mode, 'total_mentions': len({(h['record_id'], h['start'], h['end']) for h in hits}),
+    return {'data_mode': mode, 'total_mentions': len(spans),
             'total_posts': sum(r['kind'] == 'post' for r in records.values()),
             'total_comments': sum(r['kind'] == 'comment' for r in records.values()),
             'coverage_start': min(dates) if dates else None, 'coverage_end': max(dates) if dates else None,

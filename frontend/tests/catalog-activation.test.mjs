@@ -25,7 +25,7 @@ function mount(initialMode = 'real') {
   const requests = [], records = [], timers = new Map(), cleanup = []
   let fiber, child = null, timerId = 0, alive = true, tree, reads, annual, scope = 'all'
   const makeFiber = () => ({ state: [], effects: [], cursor: 0, dirty: false, alive: true })
-  let parent = makeFiber()
+  let parent = makeFiber(), drawer = null, detailTree
   let props = { mode: initialMode, revision: 0, focusId: null, clearFocus() {}, onAtlas() {}, onAnalyze() {} }
   const hooks = {
     useState(initial) { const f = fiber, i = f.cursor++; if (!(i in f.state)) f.state[i] = typeof initial === 'function' ? initial() : initial; return [f.state[i], update => { if (!f.alive) return; const next = typeof update === 'function' ? update(f.state[i]) : update; if (!Object.is(next, f.state[i])) { f.state[i] = next; f.dirty = true } }] },
@@ -41,7 +41,7 @@ function mount(initialMode = 'real') {
     'lucide-react': new Proxy({}, { get: (_, key) => `icon-${String(key)}` }),
     './ui': { Loading: 'loading', EmptyState: 'empty', ErrorState: 'error', Chart: 'chart', ModeBadge: 'badge', SectionTitle: 'title', TextLink: 'textlink', Modal: 'modal', chartBase: {}, COLORS: ['violet'] },
     './AnnualMonthlyEvidence': { default: 'monthly-evidence' }, './annual.css': {},
-    './SemanticReviewIntegration': { EmbeddedWordReview: 'word-review', ReviewedRelations: 'reviewed-relations' },
+    './SemanticReviewIntegration': { EmbeddedWordReview: 'word-review', ReviewedRelations: 'reviewed-relations', reviewReady: () => false },
     './CorpusEvidence': { CorpusEvidencePanel: 'corpus-evidence', CorpusWordEvidence: 'corpus-word-evidence' },
   }
   function load(name) {
@@ -73,12 +73,19 @@ function mount(initialMode = 'real') {
         render(child, () => { annual = modules['./Annual'].useAnnualReport(panel.props.revision, panel.props.onUpdated, scope) })
         commit(child)
       } else { dispose(child); child = null; annual = null }
+      const detail = nodes(tree).find(node => node.type === catalog.MemeDrawer)
+      if (detail) {
+        drawer ??= makeFiber()
+        render(drawer, () => { detailTree = catalog.MemeDrawer(detail.props) })
+        commit(drawer)
+      } else { dispose(drawer); drawer = null; detailTree = null }
       commit(parent)
-    } while (parent.dirty || child?.dirty)
+    } while (parent.dirty || child?.dirty || drawer?.dirty)
     for (const { url, options } of requests) {
       assert.ok(!options.method, 'these reads never write data')
       if (url.startsWith('/api/annual?')) continue
       const request = new URL(url, 'http://localhost')
+      if (/^\/api\/memes\/[^/?]+\?data_mode=/.test(url)) continue
       assert.equal(request.pathname, '/api/memes', 'no standalone overview or fallback request')
       assert.equal(request.searchParams.get('include_overview'), 'true')
     }
@@ -86,6 +93,7 @@ function mount(initialMode = 'real') {
   async function settle() { await new Promise(resolve => setImmediate(resolve)); flush() }
   flush()
   const h = { requests, records, timers,
+    get detailTree() { return detailTree },
     get reads() { return reads }, get annual() { return annual }, get tree() { return tree },
     dataRequests() { return requests.filter(request => !request.url.startsWith('/api/annual?')) },
     update(patch) { props = { ...props, ...patch }; flush() },
@@ -96,7 +104,7 @@ function mount(initialMode = 'real') {
     async reject(index, error = new Error('offline')) { assert.ok(requests[index], `request ${index}`); requests[index].reject(error); await settle() },
     async fire(delay) { const entry = [...timers.entries()].find(([, timer]) => timer.delay === delay); assert.ok(entry, `timer ${delay}`); timers.delete(entry[0]); entry[1].fn(); await settle() },
     remount() { dispose(child); child = null; dispose(parent); parent = makeFiber(); flush() },
-    unmount() { alive = false; dispose(child); dispose(parent); cleanup.forEach(fn => fn()) },
+    unmount() { alive = false; dispose(drawer); dispose(child); dispose(parent); cleanup.forEach(fn => fn()) },
   }
   return h
 }
@@ -120,6 +128,85 @@ function assertLoading(h) {
   assert.ok(nodes(h.tree).some(n => n.type === 'loading'))
   assert.ok(!nodes(h.tree).some(n => n.type === 'chart' || n.type === 'error' || n.type === 'empty'))
 }
+
+const text = node => Array.isArray(node) ? node.map(text).join('') : node != null && typeof node === 'object' ? text(node.props?.children) : String(node ?? '')
+const cards = h => nodes(h.tree).filter(node => node.type?.name === 'MemeCard').map(node => node.type(node.props))
+const names = h => cards(h).map(card => text(nodes(card).find(n => n.type === 'h3')))
+const byClass = (h, name) => nodes(h.tree).find(node => node.props?.className === name)
+const cardBody = names => ({ ...catalogBody('definitions'), total: names.length, catalog_count: names.length,
+  items: names.map((name, index) => ({ name, id: `d${index}`, category: '语义', current_meaning: `解释${index}`, stats: { mentions: 100 - index, trend_pct: null } })) })
+
+test('representative order is local and paginates names without changing stats or the cached response', async () => {
+  const h = mount()
+  const featured = ['人机', '破防', '抽象', '老六', '牛马', '神金', '绿茶', '鸡你太美']
+  const body = cardBody(['给', '米', '抽象', '其他甲', '其他乙', '其他丙', ...featured.toReversed()])
+  await h.resolve(0, body)
+  assert.deepEqual(names(h).slice(0, 8), featured)
+  assert.equal(names(h).length, 12)
+  assert.match(text(cards(h)[2]), /2 条释义/)
+  assert.match(text(cards(h)[2]), /词形出现 98 次/)
+  assert.match(text(byClass(h, 'catalog-meta')), /13 个名称.*14 条释义/)
+  assert.match(text(byClass(h, 'pagination')), /1–12 \/ 13 个名称/)
+  nodes(h.tree).find(n => n.props?.['aria-label'] === '下一页').props.onClick(); h.flush()
+  assert.deepEqual(names(h), ['其他丙'])
+  assert.equal(h.requests.length, 1)
+  assert.equal(body.items[0].name, '给')
+  h.remount(); assertSnapshot(h, body); assert.deepEqual(names(h).slice(0, 8), featured)
+  await h.resolve(1, body)
+  h.change('词条排序', 'heat')
+  assert.deepEqual(names(h).slice(0, 3), ['给', '米', '抽象'])
+  assert.equal(h.requests.length, 2, 'existing heat data can serve either presentation')
+  h.unmount()
+})
+
+const detailBody = (card, graph_id) => ({ meme: { ...card, graph_id, aliases: [], provenance: {} }, examples: [] })
+
+test('search prioritizes the exact name, with a separate detail request per selected definition', async () => {
+  const h = mount()
+  await h.resolve(0, cardBody(['人机']))
+  h.change('搜索梗词条', ' 老六 '); await h.fire(220)
+  const body = cardBody(['你个老六', '老六', '老六'])
+  body.catalog_count = 150
+  await h.resolve(1, body)
+  assert.deepEqual(names(h), ['老六', '你个老六'])
+  assert.match(text(byClass(h, 'catalog-meta')), /“老六” 的搜索结果.*2 个名称.*3 条释义/)
+  assert.match(text(byClass(h, 'stat-grid')), /150词条/)
+  cards(h)[0].props.onClick(); h.flush()
+  assert.equal(h.requests[2].url, '/api/memes/d1?data_mode=real')
+  await h.resolve(2, detailBody(body.items[1], 'd1'))
+  const choices = () => nodes(h.detailTree).filter(n => n.type === 'button' && n.props['aria-pressed'] != null)
+  assert.equal(choices().length, 2)
+  assert.match(text(choices()[1]), /解释2/)
+  choices()[1].props.onClick(); h.flush()
+  assert.equal(h.requests[3].url, '/api/memes/d2?data_mode=real')
+  await h.resolve(3, detailBody(body.items[2], 'd1'))
+  assert.equal(choices()[1].props['aria-pressed'], true)
+  assert.equal(nodes(h.detailTree).find(n => n.type === 'word-review').props.id, 'd2')
+  h.unmount()
+})
+
+test('relation navigation uses the resolved node and never falls back to an unlinked definition', async () => {
+  for (const [name, graphId] of [['给', null], ['米', null], ['绿茶', 'main'], ['人机', 'd0']]) {
+    const h = mount(), visits = []
+    h.update({ onAtlas: id => visits.push(id) })
+    const body = cardBody([name])
+    body.items[0].graph_id = graphId
+    await h.resolve(0, body)
+    cards(h)[0].props.onClick(); h.flush()
+    await h.resolve(1, detailBody(body.items[0], graphId))
+    const action = nodes(h.detailTree).find(n => n.type === 'button' && text(n).includes('探索词条关系'))
+    if (graphId) {
+      assert.ok(action)
+      action.props.onClick(); h.flush()
+      assert.deepEqual(visits, [graphId])
+    } else {
+      assert.equal(action, undefined)
+      assert.match(text(h.detailTree), /分析词条用义/)
+    }
+    assert.equal(h.requests.length, 2)
+    h.unmount()
+  }
+})
 
 test('first paint requests only compact cards and overview, annual is opt-in', async () => {
   const h = mount()

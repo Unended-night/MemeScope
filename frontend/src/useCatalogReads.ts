@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useApi } from './api'
-import type { CatalogWithOverview, DataMode, Meme } from './types'
+import type { CatalogWithOverview, DataMode, MemeDetail } from './types'
 
-export type Card = Pick<Meme, 'id' | 'name' | 'category' | 'original_meaning' | 'current_meaning'> & {
-  stats: Pick<Meme['stats'], 'mentions' | 'trend_pct'>
+export type Card = Pick<MemeDetail['meme'], 'id' | 'graph_id' | 'name' | 'category' | 'original_meaning' | 'current_meaning'> & {
+  stats: Pick<MemeDetail['meme']['stats'], 'mentions' | 'trend_pct'>
 }
 type Snapshot = Omit<CatalogWithOverview, 'items'> & { items: Card[]; catalog_count: number }
 

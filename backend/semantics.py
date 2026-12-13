@@ -83,7 +83,7 @@ LITERAL = {
     '菊花': ['菊花茶', '花园', '盛开', '赏菊', '花瓣', '种植', '植物'],
     '飞舞': ['蝴蝶', '花瓣', '雪花', '旗帜', '翩翩', '飞舞的'],
     '安卓': ['手机', '系统', '开发', '安装', '更新', '应用', '设备'],
-    '人机': ['交互', '接口', '系统', '协同', '工程', '界面'],
+    '人机': ['交互', '接口', '系统', '协同', '工程', '界面', '电脑控制', '电脑操控', '电脑玩家', 'AI控制'],
     '抽象': ['代数', '数学', '哲学', '概念', '抽象类', '面向对象'],
     '二极管': ['电路', '电流', '电压', '导电', '电子', '半导体'],
     '公主': ['王国', '皇室', '国王', '童话', '历史', '王室'],
@@ -101,38 +101,94 @@ LITERAL = {
 }
 
 
+def _ordinary_usage(term, before, after):
+    """Use the construction at this occurrence, not a cue elsewhere in the sentence."""
+    if term == '给' and re.match(r'[\u4e00-\u9fff]{1,6}(?:买|送|带|做|写|打电话|发|讲|准备|订|拿|留)', after):
+        return '“给”引出动作的接受者。', '为某人做事或向某人提供物品。'
+    if term == '米' and re.search(r'(?:袋|斤|公斤|包|碗|粒|淘|煮|蒸|洗|买|卖|送)\s*$', before):
+        return '“米”紧跟粮食量词或买卖、烹饪动作。', '作为粮食的米。'
+    if term == '老六' and re.search(r'(?:排名|排行|排在|排第|家里排|名次是)\s*$', before):
+        return '“老六”紧跟排名或排行表述。', '排在第六位。'
+    return None
+
+
+def _context_reading(term, aliases, context):
+    # Only resolve an ambiguous occurrence. Do not replace a clear reading in the text.
+    def affirmed(pattern):
+        for hit in re.finditer(pattern, context, re.IGNORECASE):
+            prefix = context[max(0, hit.start() - 6):hit.start()]
+            if not re.search(r'(?:不|非|没|没有|别|禁止|反对|不要)(?:是|在|由|是在|是由)?$', prefix):
+                return hit[0]
+        return None
+
+    if term == '人机':
+        if cue := affirmed(r'(?:嘲讽|辱骂|贬低|讽刺)(?:对手|对方|队友|玩家|真人)'):
+            return 'harmful', cue, '用“人机”贬低真人玩家的表现。'
+        if cue := affirmed(r'(?:朋友|好友|队友|熟人)(?:之间|间)?(?:在|互相|一起)?(?:开玩笑|打趣|调侃)'):
+            return 'benign_meme', cue, '用“人机”打趣对方的操作。'
+    for alias in aliases:
+        for literal in LITERAL.get(alias, []):
+            if cue := affirmed(re.escape(literal)):
+                return 'normal', cue, None
+    return None
+
+
 def rule_analysis(text, context=''):
     results = []
+    original_labels = []
     aggressive_terms = {'唐', '唐人', '唐完了', '出生', '飞舞', '伞兵', '傻福', '玉玉症', '神金', '郭楠', '九漏鱼', '依托答辩', '虾头'}
     for m in store.find_matches(text):
         term, item = m['term'], m['item']
-        label, reason, meaning = 'uncertain', '缺少区分本义和网络义的上下文。', '可能是正常义或网络义：' + item['current_meaning']
+        label, reason = 'uncertain', '缺少区分本义和网络义的上下文。'
+        meaning = f"本义：{item['original_meaning']} 网络义：{item['current_meaning']}"
         # Domain and quotation cues belong to this sentence, not every hit in
         # an unrelated sentence elsewhere in the input.
         left = max((text.rfind(mark, 0, m['start']) for mark in '。！？!?；;\n'), default=-1) + 1
         ends = [text.find(mark, m['end']) for mark in '。！？!?；;\n']
         right = min((end for end in ends if end >= 0), default=len(text))
-        full = text[left:right] + '\n' + context
-        metalinguistic = any(p in text[left:right] for p in ['不要用', '别用', '不应使用', '反对污名化', '不能用疾病', '这个词的含义', '词义分析', '禁止辱骂'])
+        sentence = text[left:right]
+        metalinguistic = any(p in sentence for p in ['不要用', '别用', '不应使用', '反对污名化', '不能用疾病', '这个词的含义', '词义分析', '禁止辱骂'])
         aliases = item['aliases']
-        literal_cues = [cue for alias in aliases for cue in LITERAL.get(alias, []) if cue.casefold() in full.casefold()]
-        near = text[max(left, m['start']-12):min(right, m['end']+12)]
-        directed = bool(re.search(r'(你|他|她|这货|对面|队友).{0,7}(就是|是个|真是|个|纯|全是)', near)) or any(c in near for c in ['滚', '废物', '没脑子', '装什么', '蠢', '垃圾', '闭嘴'])
+        literal_cues = [cue for alias in aliases for cue in LITERAL.get(alias, []) if cue.casefold() in sentence.casefold()]
+        before = text[max(left, m['start']-12):m['start']]
+        after = text[m['end']:min(right, m['end']+12)]
+        near = before + term + after
+        ordinary = _ordinary_usage(term, before, after)
+        self_deprecating = term == '牛马' and re.search(r'我们?(?:今天|这周)?[又也还]?(?:就是|真是|是|在当|当|成了)(?:一?[个只])?$', before)
+        directed = re.search(r'(你|他|她|这货|对面|队友).{0,7}(就是|是个|真是|个|纯|全是)', near)
+        insult = any(c in near for c in ['滚', '废物', '没脑子', '装什么', '蠢', '垃圾', '闭嘴'])
         if metalinguistic:
             label, reason, meaning = 'normal', '句子是在讨论或反对这种称呼，而非直接用它攻击他人。', '被引用或讨论的词义；不直接等同于使用其攻击含义。'
-        elif directed and (any(x in near for x in ['滚', '废物', '没脑子', '装什么', '蠢', '垃圾', '闭嘴'])
-                           or (term in aggressive_terms and not literal_cues)):
+        elif ordinary:
+            label = 'normal'
+            reason, meaning = ordinary
+        elif insult or (directed and term in aggressive_terms and not literal_cues
+                        and not (term == '伞兵' and re.search(r'[他她]是个?$', before))):
             label, reason, meaning = 'harmful', '近邻同时出现指向他人的称呼和明显贬损线索。', item['current_meaning']
         elif literal_cues:
             label, reason, meaning = 'normal', '检测到正常领域线索：' + '、'.join(literal_cues[:3]), item['original_meaning']
         elif term == '菊花' and any(x in near for x in ['肛门', '爆菊', '捅', '撅']):
             label, reason, meaning = 'harmful', '近邻出现身体部位/粗俗性暗示线索。', '身体部位的低俗隐喻，而非植物含义。'
-        elif any(x in near for x in ['我今天', '我又', '我是', '我这', '哈哈', '自嘲', '加油', '好朋友', '开玩笑']) and term not in aggressive_terms:
-            label, reason, meaning = 'benign_meme', '出现自我描述、鼓励或玩笑线索，未检测到明确攻击。', item['current_meaning']
-        results.append({k: m[k] for k in ['meme_id', 'term', 'start', 'end']} | {'label': label, 'meaning': meaning, 'evidence': [near], 'reason': reason})
-    overall = 'harmful' if any(m['label'] == 'harmful' for m in results) else 'uncertain' if any(m['label'] == 'uncertain' for m in results) else 'benign_meme' if any(m['label'] == 'benign_meme' for m in results) else 'normal'
+        elif self_deprecating:
+            label, reason, meaning = 'benign_meme', '说话者用“牛马”自称，调侃自己的辛劳。', item['current_meaning']
+        elif any(x in near for x in ['哈哈', '自嘲', '开玩笑', '调侃']) and term not in aggressive_terms:
+            label, reason, meaning = 'benign_meme', '近邻出现自嘲或玩笑线索，未检测到明确攻击。', item['current_meaning']
+        original_labels.append(label)
+        evidence = [near]
+        if context and label == 'uncertain' and (reading := _context_reading(term, aliases, context)):
+            label, cue, meaning = reading
+            meaning = meaning or item['original_meaning']
+            reason = f'仅凭原句难以判断，上下文提供了“{cue}”这一线索。'
+            evidence.append(cue)
+        results.append({k: m[k] for k in ['meme_id', 'term', 'start', 'end']} | {'label': label, 'meaning': meaning, 'evidence': evidence, 'reason': reason})
+    priority = ('normal', 'benign_meme', 'uncertain', 'harmful')
+    original = max(original_labels, key=priority.index, default='normal')
+    overall = max((m['label'] for m in results), key=priority.index, default='normal')
+    summary = '规则预览：' + LABEL_NAMES[overall] + ('。' if results else '。未命中已收录词形。')
+    if original != overall:
+        summary = f'仅原句：{LABEL_NAMES[original]}；补充上下文后：{LABEL_NAMES[overall]}。'
     return {'engine': 'rules', 'model': None, 'warning': None,
-            'overall_label': overall, 'summary': '规则预览：' + LABEL_NAMES[overall] + ('。' if results else '。未命中已收录词形。'), 'matches': results}
+            'overall_label': overall, 'summary': summary, 'matches': results}
 
 
 class ModelMatch(BaseModel):

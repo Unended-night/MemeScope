@@ -101,9 +101,11 @@ def memes(q: str = '', category: str = '', sort: Literal['heat', 'name', 'freque
         items.sort(key=lambda m: (m['stats']['heat_score'] or -1) if sort == 'heat' else m['stats']['mentions'], reverse=True)
     result = {'items': items, 'total': len(items), 'categories': sorted({m['category'] for m in all_items}), 'data_mode': data_mode}
     if cards:
+        graph_ids = community.catalog_links()
         result['catalog_count'] = len(all_items)
         result['items'] = [
             {**{key: item[key] for key in ('id', 'name', 'category', 'original_meaning', 'current_meaning')},
+             'graph_id': graph_ids.get(item['id']),
              'stats': {key: item['stats'][key] for key in ('mentions', 'trend_pct')}}
             for item in items
         ]
@@ -117,6 +119,7 @@ def meme_detail(mid: str, data_mode: Mode = 'real'):
     result = store.detail(mid, data_mode)
     if result is None:
         raise HTTPException(404, '未找到词条')
+    result['meme']['graph_id'] = community.catalog_links().get(mid)
     return result
 
 
@@ -443,7 +446,10 @@ def research_charts():
 
 @app.get('/api/community-graph')
 def community_graph():
-    return community.community_graph()
+    try:
+        return community.community_graph()
+    except (OSError, ValueError, KeyError) as exc:
+        raise HTTPException(503, '社区图谱暂不可用。') from exc
 
 
 @app.get('/api/annotations')

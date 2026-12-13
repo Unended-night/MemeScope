@@ -7,7 +7,8 @@ Three pages: query (catalog and annotations), community map and research, semant
 - GET /api/memes?q=&category=&sort=heat|name|frequency&data_mode=real|demo -> {items:Meme[],total,categories:string[],data_mode}
 - GET /api/memes/{id}?data_mode= -> {meme:Meme,examples:Example[],relations:Link[]}
 - GET /api/overview?data_mode= -> {data_mode,total_mentions,total_posts,total_comments,coverage_start,coverage_end,series:[{date,count}],platforms:[{name,count}],categories:[{name,count}],top:[{id,name,count}],methodology:string}
-- GET /api/memes?cards=true&include_overview=true -> compact cards, filtered total, categories, catalog_count and unfiltered overview from one snapshot.
+- GET /api/memes?cards=true&include_overview=true -> compact cards, filtered total, categories, catalog_count and unfiltered overview from one snapshot. Each compact card and detail `meme` includes `graph_id` (the canonical community node ID, or null if unavailable). `total` counts definitions; the UI groups matching names and applies featured order locally.
+- `overview.total_mentions` counts distinct (record, start, end) spans. `series` uses the same spans with a usable publication date in Shanghai; the ranking uses the same alias groups as individual cards.
 - GET /api/community-graph -> {nodes,edges,panels,records}
 - GET /api/research -> independent research tables and time series
 - GET /api/annotations -> aggregate counts and top queries
