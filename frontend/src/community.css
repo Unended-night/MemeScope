@@ -24,7 +24,7 @@
 .community-detail h2{font-size:19px;margin-bottom:6px}
 .community-detail h3{font-size:15px;margin:16px 0 8px}
 .community-detail>*{display:block;margin-bottom:10px}
-.community-detail details,.community-table{border-bottom:1px solid var(--border);margin:0}
+.community-detail details{border-bottom:1px solid var(--border);margin:0}
 .community-detail p,.community small,.community>details p{color:var(--muted);line-height:1.7}
 .community-link{background:none;color:var(--accent);padding:4px 6px 4px 0;text-align:left}
 .community-link:hover{text-decoration:underline}

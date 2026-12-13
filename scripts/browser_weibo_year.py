@@ -369,11 +369,10 @@ def run_checks(page, diagnostic, output):
         button = page.locator('.sidebar nav button').nth(index)
         expect(button).to_contain_text(name)
         if index == 1:
-            with page.expect_response(lambda r: urlsplit(r.url).path == '/api/community-graph' and r.status == 200), \
-                 page.expect_response(lambda r: urlsplit(r.url).path == '/api/research' and r.status == 200):
+            with page.expect_response(lambda r: urlsplit(r.url).path == '/api/community-graph' and r.status == 200):
                 button.click()
             expect(page.locator('canvas.community-canvas')).to_be_visible()
-            expect(page.get_by_role('region', name='研究图表').get_by_role('heading').first).to_be_visible()
+            expect(page.locator('#community-research, .community-table')).to_have_count(0)
         else:
             button.click()
             expect(page.locator('textarea').first).to_be_visible()
@@ -389,7 +388,7 @@ def run_checks(page, diagnostic, output):
                        'all response sampling quality independently recomputed', 'same-payload quality DOM after stable scopes',
                        '13 month slice ends through 2026-10-25', 'annual report loaded on demand',
                        'scoped JSON download with quality', '15 second post-completion auto-refresh' if running else 'manual refresh',
-                       'mobile no horizontal overflow', 'community map and research'],
+                       'mobile no horizontal overflow', 'community map'],
             'source_example_urls': sources, 'scoped_export': export_check, 'mobile_overflow': overflow}
 
 

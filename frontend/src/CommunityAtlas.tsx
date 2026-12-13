@@ -3,11 +3,10 @@ import { safeUrl, useApi } from './api'
 import { ErrorState, Loading } from './ui'
 import CommunityCanvas, { edgeColor, type GraphEdge } from './CommunityCanvas'
 import { adjacent, compareRelations, defaults, filteredGraph, matchingEntry, nestedForms, relationText, type Dataset } from './communityModel'
-import Research, { useResearch } from './Research'
 import Select from './Select'
 import './community.css'
 
-type Props = { focusId: string | null; onMeme: (id: string, examples?: boolean) => void }
+type Props = { focusId: string | null; onMeme: (id: string) => void }
 const options = (values: string[]) => [...new Set(values)].filter(Boolean).sort((a,b) => a.localeCompare(b, 'zh')).map(v => <option key={v}>{v}</option>)
 const support = (e: GraphEdge) => e[2] === '共现' ? `${e[3]} 篇同帖` : e[3] ? `${e[3]} 条目标词命中` : ''
 
@@ -21,45 +20,27 @@ export default function CommunityAtlas(props: Props) {
 function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
   const byId = useMemo(() => new Map(data.nodes.map(n => [n.id, n])), [data])
   const entries = useMemo(() => new Map(data.records.map(r => [r.id, r])), [data])
-  const graphIds = useMemo(() => {
-    const ids = new Map<string, string>()
-    for (const n of data.nodes) {
-      ids.set(n.id, n.id)
-      for (const g of n.grouped ?? []) ids.set(g.id, n.id)
-    }
-    return ids
-  }, [data])
-  const research = useResearch()
-  const [network, setNetwork] = useState({ id: '', visit: 0 })
-  const researchLink = (id: string) => research.data?.nodes.some(n => n.id === id) &&
-    <button className="community-link" onClick={() => setNetwork(prev => ({ id, visit: prev.visit + 1 }))}>查看同帖研究 ↓</button>
   const [filters, setFilters] = useState(defaults)
   const [query, setQuery] = useState('')
   const [miss, setMiss] = useState(false)
   const [neighbors, setNeighbors] = useState(false)
   const [selected, setSelected] = useState(focusId)
-  const [groupedFocus, setGroupedFocus] = useState<string | null>(null)
   const [relation, setRelation] = useState<GraphEdge | null>(null)
   const [target, setTarget] = useState({ node: byId.get(focusId || '') })
-  const [sort, setSort] = useState('type')
-  const [limit, setLimit] = useState(20)
   const node = byId.get(selected || '')
-  const entry = entries.get(groupedFocus ?? selected ?? '')
+  const entry = entries.get(selected ?? '')
   const neighborOf = neighbors ? selected : null
   const { nodes, edges, panels } = useMemo(() => filteredGraph(data, filters, neighborOf), [data, filters, neighborOf])
   const related = node ? edges.filter(e => adjacent(e, node.id)).sort(compareRelations) : []
-  const sorted = useMemo(() => [...edges].sort(sort === 'name'
-    ? (a,b) => byId.get(a[0])!.name.localeCompare(byId.get(b[0])!.name, 'zh')
-    : compareRelations), [edges, sort, byId])
   const select = (id: string | null, center = false) => {
-    setSelected(id); setGroupedFocus(null); setRelation(null); setMiss(false)
+    setSelected(id); setRelation(null); setMiss(false)
     if (center) setTarget({ node: byId.get(id || '') })
   }
   const change = (key: keyof typeof defaults, value: string) => {
-    setFilters({ ...filters, [key]: value }); setLimit(20); setNeighbors(false); select(null, true)
+    setFilters({ ...filters, [key]: value }); setNeighbors(false); select(null, true)
   }
   const locate = (id: string | null) => {
-    setFilters(defaults); setNeighbors(false); setLimit(20); select(id, true)
+    setFilters(defaults); setNeighbors(false); select(id, true)
   }
   const search = () => {
     if (!query.trim()) return
@@ -68,13 +49,13 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
     else setMiss(true)
   }
   const nesting = (e: GraphEdge) => e[2] === '共现' ? nestedForms(byId.get(e[0])!.name, byId.get(e[1])!.name) : ''
-  const supportLabel = (e: GraphEdge, includeKind = false) => <small>
-    {nesting(e) && <span className="nested-form">词形嵌套</span>}{includeKind && `${e[2]} `}{support(e)}
+  const supportLabel = (e: GraphEdge) => <small>
+    {nesting(e) && <span className="nested-form">词形嵌套</span>}{e[2]} {support(e)}
   </small>
   const nestedNote = relation && nesting(relation)
   const href = relation?.[5] && safeUrl(relation[5])
   const nodeLink = (id: string) => <button className="community-link" onClick={() => select(id, true)}>{byId.get(id)?.name}</button>
-  return <><section className="community panel" id="community-map" tabIndex={-1}>
+  return <section className="community panel" id="community-map">
     <form className="community-bar" onSubmit={e => { e.preventDefault(); search() }}>
       <div><input type="search" list="community-names" aria-label="搜索图谱" placeholder="搜词条、人物或作品" value={query} onChange={e => { setQuery(e.target.value); setMiss(false) }} />
         <datalist id="community-names">{[...data.records, ...data.nodes.filter(n => n.external)].map(n => <option key={n.id} value={`${n.name} · ${n.id}`} />)}</datalist>
@@ -110,24 +91,22 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
           {href && <a className="community-link" href={href} target="_blank" rel="noreferrer">查看公开来源 ↗</a>}
         </> : node ? <>
           <button className="community-link" onClick={() => { setNeighbors(false); select(null, true) }}>← 返回社区</button>
-          <h2>{node.name}</h2><small>{node.external ? '补录' : groupedFocus ?? node.id} · {data.panels.find(p => p.group === node.community)?.name}{node.candidate && ' · 负面义项候选'}</small>
+          <h2>{node.name}</h2><small>{node.external ? '补录' : node.id} · {data.panels.find(p => p.group === node.community)?.name}{node.candidate && ' · 负面义项候选'}</small>
           {node.originalGroup && <small>原主导成因：{node.originalGroup}</small>}
-          {researchLink(groupedFocus ?? node.id)}
-          <p>{groupedFocus ? entry?.current : node.description}</p>{entry && <><p>{entry.cause}</p><small>{entry.source} · {entry.mechanisms.join(' / ')}</small></>}
+          <p>{node.description}</p>{entry && <><p>{entry.cause}</p><small>{entry.source} · {entry.mechanisms.join(' / ')}</small></>}
           {node.nearest && related.some(e => adjacent(e, node.nearest!)) && <p>首选近邻：{nodeLink(node.nearest)}</p>}
           {node.game && <p>{node.game}</p>}
-          {!node.external && <button className="community-link" onClick={() => onMeme(groupedFocus ?? node.id)}>查看词条和原句 ↗</button>}
-          {node.grouped?.map(g => {
-            const other = g.id === groupedFocus ? node : g
-            return <details key={other.id}><summary>并列词条 · {other.name} · {other.id}</summary><p>{other.description}</p>{researchLink(other.id)}<button className="community-link" onClick={() => onMeme(other.id)}>查看词条 ↗</button></details>
-          })}
+          {!node.external && <button className="community-link" onClick={() => onMeme(node.id)}>查看词条和原句 ↗</button>}
+          {node.grouped?.map(g => <details key={g.id}>
+            <summary>并列词条 · {g.name} · {g.id}</summary><p>{g.description}</p>
+            <button className="community-link" onClick={() => onMeme(g.id)}>查看词条 ↗</button>
+          </details>)}
           <button className="button secondary" onClick={() => setNeighbors(!neighbors)}>{neighbors ? '恢复当前范围' : '只看邻居'}</button>
           <h3>直接关系 · {related.length}</h3>
-          {related.map(e => <button className="community-row" key={e.join('|')} onClick={() => setRelation(e)}>{byId.get(e[0] === node.id ? e[1] : e[0])?.name}{supportLabel(e, true)}</button>)}
+          {related.map(e => <button className="community-row" key={e.join('|')} onClick={() => setRelation(e)}>{byId.get(e[0] === node.id ? e[1] : e[0])?.name}{supportLabel(e)}</button>)}
         </> : entry ? <>
           <h2>{entry.name}</h2><p>{entry.current}</p><p>{entry.cause}</p><small>此词条没有独立节点。</small>
           {data.nodes.filter(n => n.grouped?.some(r => r.id === entry.id)).map(n => <button key={n.id} className="community-link" onClick={() => locate(n.id)}>查看同名合并节点 · {n.name}</button>)}
-          {researchLink(entry.id)}
           <button className="community-link" onClick={() => onMeme(entry.id)}>查看词条和原句 ↗</button>
         </> : <>
           <h2>成因社区</h2><p>点击节点看词义，点击连线看依据。</p>
@@ -135,21 +114,6 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
         </>}
       </aside>
     </div>
-    <details className="community-table"><summary>关系列表 · {edges.length}</summary>
-      <Select aria-label="关系排序" value={sort} onChange={e => setSort(e.target.value)}><option value="type">按关系类型</option><option value="name">按名称</option></Select>
-      {sorted.slice(0,limit).map(e => <button className="community-row" key={e.join('|')} onClick={event => { setRelation(e); event.currentTarget.closest('section')?.querySelector('aside')?.scrollIntoView({ block: 'nearest' }) }}>{byId.get(e[0])?.name} · {e[2]} · {byId.get(e[1])?.name}{supportLabel(e)}</button>)}
-      {limit < edges.length && <button className="community-link" onClick={() => setLimit(limit + 20)}>加载更多</button>}
-    </details>
     <details><summary>资料来源</summary><p>主图取自左依晗《网络梗成因社区》，按公开出处、主导成因或游戏传播路径分区。共现按证据库全期同帖词形命中统计，按标准化权重排序。出处和补录关系的目标词命中数取自 2025.11–2026.09 的 56,328 篇清洗主帖。来源场景、机制和记录年份取自《网络梗知识图谱与特征分析》。</p></details>
   </section>
-  <Research key={network.visit} initialFocus={network.id} report={research} records={data.records} graphIds={graphIds} onMeme={id => onMeme(id, true)} onLocate={id => {
-    const mapped = graphIds.get(id) ?? id
-    locate(mapped)
-    if (mapped !== id) setGroupedFocus(id)
-    setQuery(`${entries.get(id)?.name} · ${id}`)
-    const section = document.getElementById('community-map')
-    section?.focus({ preventScroll: true })
-    section?.scrollIntoView({ block: 'start' })
-  }} />
-  </>
 }

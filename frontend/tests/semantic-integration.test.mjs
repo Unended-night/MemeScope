@@ -188,15 +188,6 @@ test('catalog focus immediately requests detail even while the catalog is loadin
   assert.equal(h.find(h.helpers.EmbeddedWordReview).props.id, 'a')
   h.unmount(); page.unmount()
 })
-test('a research citation opens the requested definition directly on its original examples', async () => {
-  const page = mount('Catalog.tsx', 'default', { focusId: 'a', focusExamples: true, clearFocus() {} })
-  const drawer = nodes(page.tree).find(n => n.type?.name === 'MemeDrawer')
-  const h = mount('Catalog.tsx', 'MemeDrawer', drawer.props)
-  await h.resolve(0, detail('a'))
-  assert.equal(h.query('workspace-tabs')[0].props.value, 'examples')
-  assert.equal(h.find(h.modules['./CorpusEvidence'].CorpusWordEvidence).props.id, 'a')
-  h.unmount(); page.unmount()
-})
 test('catalog detail offers an explicit retry after a failed lookup', async () => {
   const h = mount('Catalog.tsx', 'MemeDrawer', { id: 'a' })
   await h.resolve(0, { detail: '未找到词条' }, 404)

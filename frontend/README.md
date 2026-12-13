@@ -30,7 +30,7 @@ pnpm --dir frontend run build
 | `src/App.tsx` | 主导航、页面切换和共享状态。 |
 | `src/Catalog.tsx` | 词条搜索、筛选、详情与样本统计。 |
 | `src/CommunityAtlas.tsx`、`src/CommunityCanvas.tsx` | 固定社区布局的关系图谱。 |
-| `src/Research.tsx`、`src/ChartCanvas.tsx` | 五项研究与按需加载的图表组件。 |
+| `src/ChartCanvas.tsx` | 按需加载的图表组件。 |
 | `src/Analysis.tsx` | 文本、上下文输入和分析结果。 |
 | `src/Annual.tsx`、`src/AnnualMonthlyEvidence.tsx` | 年度样本和月度原句。 |
 | `src/CorpusEvidence.tsx` | 按平台、类型和月份浏览原文与共现。 |

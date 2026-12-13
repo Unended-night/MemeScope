@@ -36,8 +36,8 @@ function groupCards(items: Card[], featured: boolean, query: string) {
   return rows
 }
 
-interface Props { mode: DataMode; revision: number; focusId: string | null; focusExamples?: boolean; clearFocus: () => void; onAtlas: (id?: string) => void; onAnalyze: (text: string, context?: string) => void }
-export default function CatalogPage({ mode, revision, focusId, focusExamples, clearFocus, onAtlas, onAnalyze }: Props) {
+interface Props { mode: DataMode; revision: number; focusId: string | null; clearFocus: () => void; onAtlas: (id?: string) => void; onAnalyze: (text: string, context?: string) => void }
+export default function CatalogPage({ mode, revision, focusId, clearFocus, onAtlas, onAnalyze }: Props) {
   const [section, setSection] = useState<'library' | 'annual' | 'evidence'>('library')
   const [platform, setPlatform] = useState<'wb' | 'tieba'>('wb')
   const [showNotes, setShowNotes] = useState(false)
@@ -51,13 +51,11 @@ export default function CatalogPage({ mode, revision, focusId, focusExamples, cl
   const [page, setPage] = useState(1); const [selected, setSelected] = useState<string | null>(null)
   useEffect(() => { const timeout = setTimeout(() => setDebounced(query.trim()), 220); return () => clearTimeout(timeout) }, [query])
   useEffect(() => setPage(1), [debounced, category, sort, mode])
-  const [examplesTarget, setExamplesTarget] = useState<string | null>(null)
   useEffect(() => {
     if (!focusId) return
     setSelected(focusId)
-    setExamplesTarget(focusExamples ? focusId : null)
     clearFocus()
-  }, [focusId, focusExamples, clearFocus])
+  }, [focusId, clearFocus])
   const [retries, setRetries] = useState(0)
   const featured = sort === 'featured'
   const { catalog, overview, onAnnualUpdated } = useCatalogReads(mode, revision + retries, debounced, category, featured ? 'heat' : sort)
@@ -103,7 +101,7 @@ export default function CatalogPage({ mode, revision, focusId, focusExamples, cl
       <div role="tabpanel" id="annual-platform-panel-tieba" aria-labelledby="annual-platform-tieba" hidden={platform !== 'tieba'}>{section === 'annual' && platform === 'tieba' && <TiebaAnnual onMeme={setSelected} onAnalyze={onAnalyze} />}</div>
     </div>
     <div role="tabpanel" id="catalog-section-panel-evidence" aria-labelledby="catalog-section-evidence" hidden={section !== 'evidence'}>{section === 'evidence' && <CorpusEvidencePanel mode={mode} onAnalyze={onAnalyze} />}</div>
-    {selected && <MemeDrawer id={selected} showExamples={selected === examplesTarget} definitions={definitions} onSelect={setSelected} mode={mode} revision={revision} onClose={() => { setSelected(null); setExamplesTarget(null) }} onAtlas={id => { setSelected(null); onAtlas(id) }} onAnalyze={(text, context) => { setSelected(null); onAnalyze(text, context) }} />}
+    {selected && <MemeDrawer id={selected} definitions={definitions} onSelect={setSelected} mode={mode} revision={revision} onClose={() => setSelected(null)} onAtlas={id => { setSelected(null); onAtlas(id) }} onAnalyze={(text, context) => { setSelected(null); onAnalyze(text, context) }} />}
   </div>
 }
 function catalogSourceUrl(value: string) { const href = safeUrl(value); if (!href) return undefined; const url = new URL(href); return !url.username && !url.password ? href : undefined }
@@ -118,8 +116,8 @@ function introduction(meme: Card) {
 function MemeCard({ meme, count, color, onClick }: { meme: Card; count: number; color: string; onClick: () => void }) {
   return <button className="meme-card" onClick={onClick} style={{ '--card-color': color } as React.CSSProperties}><div className="meme-card-top"><span className="category-tag"><i />{meme.category || '未分类'}</span>{count > 1 && <span className="definition-count">{count} 条释义</span>}<ArrowUpRight size={16} /></div><h3>{meme.name}</h3><p>{introduction(meme)}</p><div className="meme-card-bottom"><span><MessageSquare size={13} />词形出现 {number(meme.stats.mentions)} 次</span>{meme.stats.trend_pct != null && <span className={meme.stats.trend_pct >= 0 ? 'positive' : 'negative'}>{meme.stats.trend_pct >= 0 ? '+' : ''}{meme.stats.trend_pct.toFixed(1)}%</span>}</div></button>
 }
-export function MemeDrawer({ id, showExamples, definitions, onSelect, mode, revision, onClose, onAtlas, onAnalyze }: { id: string; showExamples?: boolean; definitions?: Card[]; onSelect?: (id: string) => void; mode: DataMode; revision: number; onClose: () => void; onAtlas: (id: string) => void; onAnalyze: (text: string, context?: string) => void }) {
-  const [tab, setTab] = useState<'review' | 'examples' | 'original' | 'stats'>(showExamples ? 'examples' : 'review')
+export function MemeDrawer({ id, definitions, onSelect, mode, revision, onClose, onAtlas, onAnalyze }: { id: string; definitions?: Card[]; onSelect?: (id: string) => void; mode: DataMode; revision: number; onClose: () => void; onAtlas: (id: string) => void; onAnalyze: (text: string, context?: string) => void }) {
+  const [tab, setTab] = useState<'review' | 'examples' | 'original' | 'stats'>('review')
   const [retry, setRetry] = useState(0)
   const detail = useApi<MemeDetail>(`/memes/${encodeURIComponent(id)}?data_mode=${mode}`, revision + retry)
   const data = detail.data?.meme?.id === id ? detail.data : null

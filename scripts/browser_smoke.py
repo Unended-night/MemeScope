@@ -46,12 +46,12 @@ def main():
             page.get_by_role('tab', name='年度对比').click()
         expect(page.get_by_role('heading', name='微博年度对比')).to_be_visible()
         expect(page.locator('.annual-selector input')).to_have_count(150)
-        with page.expect_response(lambda r: urlsplit(r.url).path == '/api/community-graph' and r.status == 200), \
-             page.expect_response(lambda r: urlsplit(r.url).path == '/api/research' and r.status == 200):
+        with page.expect_response(lambda r: urlsplit(r.url).path == '/api/community-graph' and r.status == 200):
             page.get_by_role('button', name='图谱与研究 Research').click()
         expect(page.locator('canvas.community-canvas')).to_be_visible()
-        expect(page.get_by_role('region', name='研究图表').get_by_role('heading').first).to_be_visible()
-        page.screenshot(path=str(OUT / 'community-research.png'), full_page=True)
+        expect(page.locator('#community-research, .community-table')).to_have_count(0)
+        assert not any(req.path == '/api/research' for req in requests)
+        page.screenshot(path=str(OUT / 'community-map.png'), full_page=True)
         page.get_by_role('button', name='语境分析 Meaning Analysis').click()
         page.get_by_label('待分析文本').fill('你就是个伞兵，没脑子还乱喷。')
         page.get_by_role('combobox', name='分析引擎').click()
@@ -81,7 +81,7 @@ def main():
     non_abort = [r for r in failed_requests if 'ERR_ABORTED' not in str(r['error'])]
     report = {'url': URL, 'actual_browser': executable, 'mobile_overflow': overflow,
               'page_errors': errors, 'non_abort_failed_requests': non_abort,
-              'checks': ['catalog150/source', 'search', 'detail/escape', 'on-demand annual', 'community map and research',
+              'checks': ['catalog150/source', 'search', 'detail/escape', 'on-demand annual', 'community map',
                          'harmful rule', 'normal rule', 'mobile', 'settings']}
     (OUT / 'browser-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=2))
