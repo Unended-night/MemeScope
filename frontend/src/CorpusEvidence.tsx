@@ -15,8 +15,7 @@ interface EvidenceItem { meme_id: string; name: string; matched_records: Count; 
 interface Envelope { snapshot_id: string; built_at: string; source_read_started_at: string; source_read_finished_at: string; filters: Filters; window: { start: string; end: string; timezone: string; months: { month: string; days: number }[] }; warnings: string[] }
 export interface Summary extends Envelope { summary: { sample_status: 'sampled' | 'no_sample'; denominator_records: number; literal_records: Count; literal_occurrences: Count; record_definition_pairs: Count; nonzero_definitions: Count; quality: Quality }; items: EvidenceItem[] }
 interface Hit { meme_id: string; term: string; start: number; end: number }
-interface SourceContext { kind?: string; source_id?: string; published_date_shanghai?: string | null; within_annual_window?: boolean; receipt_sha256?: string }
-interface EvidenceRecord { record_id: string; source_id: string; thread_key: string; platform: string; role: string; url?: string; published_day: string; collected_at?: string; text: string; context: string; hits: Hit[]; text_sha256: string; context_sha256: string | null; record_sha256: string; quality: Quality; context_sources: SourceContext[]; receipt_sha256s: string[]; metrics: Record<string, number | null> }
+interface EvidenceRecord { record_id: string; platform: string; role: string; url?: string; published_day: string; text: string; context: string; hits: Hit[] }
 interface Examples extends Envelope { meme_id: string; name: string; matched_records: Count; sample_status: 'sampled' | 'no_sample'; selection_method: string; examples: EvidenceRecord[] }
 interface Pair { left_id: string; right_id: string; shared_records: Count; supporting_threads: Count; same_form_overlap: Count }
 interface Pairs extends Envelope { sample_status: 'sampled' | 'no_sample'; items: Pair[]; pair_summary?: Pair; examples: EvidenceRecord[] }
@@ -54,47 +53,14 @@ function FilterControls({ filters, months, change }: { filters: Filters; months:
 </label>
 </div> }
 function OriginalRecord({ record, onAnalyze }: { record: EvidenceRecord; onAnalyze?: (text: string, context?: string) => void }) {
-  const url = evidenceSourceUrl(record.url || ''); const quality = record.quality
-  const notices = [quality.title_only && '仅保存标题', quality.body_incomplete && '正文不完整', quality.context_missing && '缺少上下文', quality.context_truncated && '上下文已在采集时截断'].filter(Boolean)
+  const url = evidenceSourceUrl(record.url || '')
   return <article className="ce-record">
 <div className="ce-source">
 <strong>{PLATFORMS[record.platform] || record.platform} · {ROLES[record.role] || ROLES.unknown}</strong>
-<span>{record.published_day}（上海）</span>
+<span>{record.published_day}</span>
 </div>
-<p className="ce-note">源ID <code>{record.source_id}</code>{notices.length > 0 && `；${notices.join('；')}`}。</p>
-<div className="ce-body" tabIndex={0} aria-label="保存原句全文">{evidenceSegments(record.text, record.hits).map((part, i) => part.hit ? <mark key={i}>{part.text}</mark> : part.text)}</div>{record.context ? <details className="ce-context">
-<summary tabIndex={0}>查看上下文</summary>
-<pre tabIndex={0}>{record.context}</pre>{record.context_sources.map((source, i) => <p className="ce-note" key={i}>上下文源 {source.source_id || '未提供'} · {source.published_date_shanghai || '日期未知'}{source.within_annual_window === false ? ' · 年度范围外' : source.within_annual_window === undefined ? ' · 年度归属未知' : ''}</p>)}</details> : <p className="ce-note">暂无关联上下文。</p>}<div className="ce-actions">{url && <a href={url} target="_blank" rel="noopener noreferrer">打开原来源<ArrowUpRight size={13} />
-</a>}{onAnalyze && <button className="text-link" onClick={() => onAnalyze(record.text, record.context)}>带入原句与上下文识别</button>}</div>
-<details className="ce-integrity">
-<summary tabIndex={0}>来源信息</summary>
-<dl>
-<dt>记录ID</dt>
-<dd>
-<code>{record.record_id}</code>
-</dd>
-<dt>讨论串键</dt>
-<dd>
-<code>{record.thread_key}</code>
-</dd>
-<dt>正文 SHA256</dt>
-<dd>
-<code>{record.text_sha256}</code>
-</dd>
-<dt>上下文 SHA256</dt>
-<dd>
-<code>{record.context_sha256 || '无保存上下文'}</code>
-</dd>
-<dt>记录 SHA256</dt>
-<dd>
-<code>{record.record_sha256}</code>
-</dd>
-<dt>回执 SHA256</dt>
-<dd>{record.receipt_sha256s.length ? record.receipt_sha256s.map(sha => <code key={sha}>{sha}</code>) : '未保存回执哈希'}</dd>
-<dt>保存互动指标</dt>
-<dd>{Object.entries(record.metrics).map(([key, value]) => <span key={key}>{key}：{evidenceNumber(value)}；</span>)}（— 表示未记录）</dd>
-</dl>
-</details>
+<div className="ce-body" tabIndex={0} aria-label="保存原句全文">{evidenceSegments(record.text, record.hits).map((part, i) => part.hit ? <mark key={i}>{part.text}</mark> : part.text)}</div>
+<div className="ce-actions">{url && <a href={url} target="_blank" rel="noopener noreferrer">打开原来源<ArrowUpRight size={13} /></a>}{onAnalyze && <button className="text-link" onClick={() => onAnalyze(record.text, record.context)}>分析这句话</button>}</div>
 </article>
 }
 export function WordExamples({ id, summary, onAnalyze }: { id: string; summary: Summary; onAnalyze?: (text: string, context?: string) => void }) {

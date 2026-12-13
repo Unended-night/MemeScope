@@ -1,4 +1,3 @@
-import Select from './Select'
 import { useState } from 'react'
 import { useApi } from './api'
 import { BarChart3, Layers, MessagesSquare, ShieldAlert } from 'lucide-react'
@@ -31,7 +30,7 @@ export default function AnnotationPage({ revision }: { revision: number }) {
       <article><span><ShieldAlert size={17}/> 恶意标记占比</span><strong>{percent(b+d,total)}</strong><small>{number(b+d)} 条记录</small></article>
     </div>
     <div className="ann-layout">
-    <section className="ann-chart ann-rank"><header><div><h2><BarChart3 size={20}/> 检索词样本量</h2><p>按检索词统计标记齐全的记录数。</p></div>
+    <section className="ann-chart ann-rank"><header><div><h2><BarChart3 size={20}/> 检索词样本量</h2><p>按标记齐全的记录数排序；点击条形查看该词的标记比例。</p></div>
       <div className="ann-switch" aria-label="显示名次">{[5,10].map(n=><button key={n} aria-pressed={limit===n} onClick={()=>{setLimit(n);if(!data.terms.slice(0,n).some(t=>t.term===focus))setFocus('')}}>前 {n}</button>)}</div></header>
       {terms.length ? <Chart height={80+terms.length*40} label="热门词样本量横向柱状图" onClick={v=>setFocus(String(v.name))} option={{
         ...chartBase, grid:{left:8,right:64,top:20,bottom:10,containLabel:true},
@@ -53,9 +52,9 @@ export default function AnnotationPage({ revision }: { revision: number }) {
         }))
       }}/>
     </section>
-    <section className="ann-chart"><header><div><h2>{selected ? selected.term+' · 表达倾向' : '全部样本 · 表达倾向'}</h2><p>{counts ? '条形总长度表示该组的记录数。' : '每组单独计算占比，条形总长度为 100%。'}</p></div>
+    <section className="ann-chart"><header><div><h2>{selected ? selected.term+' · 表达倾向' : '全部样本 · 表达倾向'}</h2><p>{counts ? '条形长度表示记录数。' : '每组分别计算占比，条形总长度为 100%。'}</p></div>
     <div className="ann-switch" aria-label="图表单位">{['组内占比','记录数'].map((s,i)=><button key={s} aria-pressed={counts===Boolean(i)} onClick={()=>setCounts(Boolean(i))}>{s}</button>)}</div></header>
-    <label className="ann-filter">统计范围 <Select aria-label="统计范围" value={selected?.term ?? ''} onChange={e => setFocus(e.target.value)}><option value="">全部样本</option>{terms.map(t => <option key={t.term}>{t.term}</option>)}</Select></label>
+    <div className="ann-filter" role="group" aria-label="统计词条"><span>统计范围</span><button aria-pressed={!selected} onClick={() => setFocus('')}>全部样本</button>{terms.map(term => <button key={term.term} aria-pressed={focus === term.term} onClick={() => setFocus(term.term)}>{term.term}</button>)}</div>
     <Chart height={205} label="非梗化和梗化标记下的恶意标记分布" option={{
       ...chartBase,color:['#488e84','#c17b56'],legend:{right:8,top:4},grid:{top:48,left:8,right:22,bottom:8,containLabel:true},
       tooltip:{...chartBase.tooltip,valueFormatter:(n:number)=>counts?number(n)+' 条':n+'%'},

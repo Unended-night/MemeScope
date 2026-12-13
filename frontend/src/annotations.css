@@ -31,4 +31,27 @@
 @media(max-width:1200px){.ann-layout{grid-template-columns:1fr}}
 @media(max-width:520px){.ann-rank-cols,.ann-rank-line{grid-template-columns:minmax(0,1fr) 45px 45px;gap:5px}.ann-rank-main{grid-template-columns:16px minmax(0,1fr)}}
 .ann-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.ann-layout>.ann-chart:last-child{grid-column:1/-1}.ann-filter{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#49635c;margin-top:12px}.ann-filter .select-control{min-width:150px;max-width:50vw}.ann-filter .select-trigger{font:inherit;color:inherit;padding:8px 10px;min-height:38px}
-@media(max-width:1040px){.ann-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* 标注结果页：统一统计卡片、图表容器与词条筛选方式。 */
+.ann{color:#243a39}
+.ann .ann-source{max-width:760px;margin:0 0 20px;font-size:13px}
+.ann-summary{gap:12px}
+.ann-summary article,.ann-summary article:first-child,.ann-summary article:last-child{background:#fff;color:#294440;border:1px solid #dfe8e4;border-radius:12px;padding:20px 22px;box-shadow:0 3px 14px #173e3908}
+.ann-summary article>span{color:#61736e;font-size:13px}
+.ann-summary article>span svg{color:var(--teal)}
+.ann-summary strong{font-size:clamp(26px,2.5vw,36px);font-weight:650;color:#183f3a;margin:2px 0}
+.ann-summary small{color:#73827e;font-size:12px}
+.ann-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+.ann-layout>.ann-chart:last-child{grid-column:auto}
+.ann-chart{border:1px solid #dfe8e4;border-radius:12px;padding:22px 24px;box-shadow:0 3px 14px #173e3908}
+.ann-chart header{gap:16px}
+.ann h2{font-size:17px;letter-spacing:-.01em}
+.ann p{font-size:12px;line-height:1.7}
+.ann-switch{border-radius:8px;padding:3px}
+.ann-switch button{font-size:12px;padding:7px 11px}
+.ann-filter{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:14px 0 4px;color:#61736e;font-size:12px}
+.ann-filter>span{margin-right:3px}
+.ann-filter button{border:1px solid #dce6e2;border-radius:999px;background:#fff;color:#526963;padding:6px 11px;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ann-filter button:hover,.ann-filter button[aria-pressed=true]{border-color:#7ca99e;background:#edf5f1;color:#20574e}
+.ann-filter button:focus-visible,.ann-switch button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.ann-summary{grid-template-columns:1fr}.ann-summary article{padding:16px}.ann-chart{padding:17px 14px}.ann-chart header{align-items:flex-start}.ann-filter{gap:6px}}
