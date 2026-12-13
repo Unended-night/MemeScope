@@ -1,6 +1,6 @@
 # MemeScope implementation contract
 
-Three pages: query (catalog and annotations), community map and research, semantic analysis. React/TypeScript + FastAPI + SQLite. Source catalog is user's 150个梗.xlsx, do not invent historical provenance. All statistics distinguish real and demo; missing real stats are null, not fake zero heat. Harmful use means vulgar/degrading/attacking use, NOT every internet meme use. Labels: normal, benign_meme, harmful, uncertain.
+Three pages: query (catalog and annotations), community map (navigation label: 图谱与研究), semantic analysis. React/TypeScript + FastAPI + SQLite. Source catalog is user's 150个梗.xlsx, do not invent historical provenance. All statistics distinguish real and demo; missing real stats are null, not fake zero heat. Harmful use means vulgar/degrading/attacking use, NOT every internet meme use. Labels: normal, benign_meme, harmful, uncertain.
 
 ## API (same-origin /api)
 - GET /api/status -> {catalog_count, real_posts, real_comments, demo_posts, demo_comments, llm_configured, source_workbook, crawler:{installed,ready,path,message}}
@@ -10,7 +10,7 @@ Three pages: query (catalog and annotations), community map and research, semant
 - GET /api/memes?cards=true&include_overview=true -> compact cards, filtered total, categories, catalog_count and unfiltered overview from one snapshot. Each compact card and detail `meme` includes `graph_id` (the canonical community node ID, or null if unavailable). `total` counts definitions; the UI groups matching names and applies featured order locally.
 - `overview.total_mentions` counts distinct (record, start, end) spans. `series` uses the same spans with a usable publication date in Shanghai; the ranking uses the same alias groups as individual cards.
 - GET /api/community-graph -> {nodes,edges,panels,records}
-- GET /api/research -> independent research tables and time series
+- GET /api/research -> independent research tables and time series. This endpoint remains available separately; the atlas does not load or display these charts.
 - GET /api/annotations -> aggregate counts and top queries
 - POST /api/analyze {text:string,context?:string,mode:auto|llm|rules} -> {engine:llm|rules,model:string|null,warning:string|null,overall_label:Label,summary:string,matches:Match[],request_id:string}
 - GET /api/config -> {configured:boolean,base_url:string,model:string,has_key:boolean}; no secret returned.
