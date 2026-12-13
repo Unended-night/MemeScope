@@ -17,8 +17,8 @@ type Report = {
 type EntryActions = { graphIds: Map<string, string>; onLocate: (id: string) => void; onMeme: (id: string) => void }
 type CatalogProps = EntryActions & { records: Entry[] }
 const tabs = [
-  { value: 'network', label: '同帖关系' }, { value: 'monthly', label: '月度网络' },
-  { value: 'features', label: '词条特征' }, { value: 'curves', label: '代表词曲线' },
+  { value: 'features', label: '词条特征' }, { value: 'network', label: '同帖关系' },
+  { value: 'monthly', label: '月度网络' }, { value: 'curves', label: '代表词曲线' },
   { value: 'models', label: '成因分类' },
 ]
 const grid = { top: 16, bottom: 10, left: 6, right: 32, containLabel: true }
@@ -34,7 +34,7 @@ export function useResearch() {
 export default function Research({ report: { data, error, retry }, initialFocus, records, ...actions }: CatalogProps & {
   report: ReturnType<typeof useResearch>; initialFocus: string
 }) {
-  const [tab, setTab] = useState('network')
+  const [tab, setTab] = useState(initialFocus ? 'network' : tabs[0].value)
   useEffect(() => {
     if (!initialFocus) return
     const section = document.getElementById('community-research')

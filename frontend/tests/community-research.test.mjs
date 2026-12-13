@@ -58,9 +58,15 @@ function mount(focusId) {
   return { get, opened, sections, render, click(label) { get('button', label).onClick(); render() }, change(label, value) { get('select', label).onChange({ target: { value } }); render() } }
 }
 
+test('research opens on features and keeps the five sections in reading order', () => {
+  const page = mount(null)
+  assert.deepEqual(page.get('tabs').items.map(t => t.label), ['词条特征', '同帖关系', '月度网络', '代表词曲线', '成因分类'])
+  assert.equal(page.get('tabs').value, 'features')
+  assert.match(text(page.get('section', '研究图表').children), /150 条目录记录/)
+})
+
 test('a core map node opens its own network even after switching tabs or filtering the previous visit', () => {
   const page = mount('m001')
-  assert.deepEqual(page.get('tabs').items.map(t => t.label), ['同帖关系', '月度网络', '词条特征', '代表词曲线', '成因分类'])
   page.get('tabs').onChange('monthly'); page.render()
   page.click('查看同帖研究 ↓')
   assert.equal(page.get('tabs').value, 'network')
@@ -97,13 +103,14 @@ test('both endpoints return to the map or open the dictionary without conflating
 
 test('nested forms keep the two source counts distinct in the map and research network', () => {
   const page = mount('m037')
-  assert.ok(text(page.get('section').children).includes('56,328 篇清洗主帖'))
+  assert.match(text(page.get('section').children), /主图共现.*2025\.10\.26–2026\.10\.25.*79,624 篇主帖/)
   assert.ok(text(page.get('aside').children).includes('词形嵌套'))
   const edge = graph.edges.find(([a, b]) => a === 'm037' && b === 'm142')
   page.get('canvas').onSelectRelation(edge); page.render()
   const detail = text(page.get('aside').children)
   assert.match(detail, /143 篇同帖/)
   assert.match(detail, /“乐子人”包含“乐子”/)
+  page.get('tabs').onChange('network'); page.render()
   const research = text(page.get('section', '研究图表').children)
   assert.ok(research.includes('66,730 篇跨平台主帖'))
   assert.ok(research.includes('同帖 291 篇'))
@@ -116,6 +123,7 @@ test('non-core nodes have no dead network action; features and curves can still 
   page.get('tabs').onChange('features'); page.render()
   page.click('词典查原句：老六 · m071')
   page.get('tabs').onChange('curves'); page.render()
+  assert.match(text(page.get('section', '研究图表').children), /56,328 篇清洗主帖/)
   page.click('词典查原句：内卷 · m132')
   assert.deepEqual(page.opened, ['m071', 'm132'])
 })

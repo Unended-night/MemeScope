@@ -97,7 +97,7 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
     <div className="community-key"><strong aria-live="polite">{nodes.length} 个节点 · {edges.length} 条关系</strong>
       {Object.entries(edgeColor).map(([kind,color]) => <span key={kind}><i style={{ background: color }} />{kind} {edges.filter(e => e[2] === kind).length}</span>)}<span>金点：补录　红圈：负面义项候选</span>
     </div>
-    <p className="community-sample">主图共现 · 左依晗《网络梗成因社区》 · 2025.11–2026.09 · 56,328 篇清洗主帖</p>
+    <p className="community-sample">主图共现 · 微博、贴吧 · 2025.10.26–2026.10.25 · 79,624 篇主帖</p>
     <div className="community-body">
       {nodes.length ? <CommunityCanvas {...{ nodes, edges, panels, target }} selectedNodeId={selected} selectedRelation={relation} onSelectNode={id => select(id)} onSelectRelation={setRelation} /> : <p role="status">没有符合条件的节点，请调整筛选。</p>}
       <aside className="community-detail" key={relation ? relation.join('|') : selected}>
@@ -140,7 +140,7 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
       {sorted.slice(0,limit).map(e => <button className="community-row" key={e.join('|')} onClick={event => { setRelation(e); event.currentTarget.closest('section')?.querySelector('aside')?.scrollIntoView({ block: 'nearest' }) }}>{byId.get(e[0])?.name} · {e[2]} · {byId.get(e[1])?.name}{supportLabel(e)}</button>)}
       {limit < edges.length && <button className="community-link" onClick={() => setLimit(limit + 20)}>加载更多</button>}
     </details>
-    <details><summary>资料来源</summary><p>社区按公开出处、主导成因或游戏传播路径划分。共现按同帖词形命中统计，按标准化权重排序。来源场景、机制和记录年份取自《网络梗知识图谱与特征分析》。</p></details>
+    <details><summary>资料来源</summary><p>主图取自左依晗《网络梗成因社区》，按公开出处、主导成因或游戏传播路径分区。共现按证据库全期同帖词形命中统计，按标准化权重排序。出处和补录关系的目标词命中数取自 2025.11–2026.09 的 56,328 篇清洗主帖。来源场景、机制和记录年份取自《网络梗知识图谱与特征分析》。</p></details>
   </section>
   <Research key={network.visit} initialFocus={network.id} report={research} records={data.records} graphIds={graphIds} onMeme={id => onMeme(id, true)} onLocate={id => {
     const mapped = graphIds.get(id) ?? id
