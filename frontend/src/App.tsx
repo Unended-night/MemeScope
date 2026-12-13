@@ -2,7 +2,6 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import { BookOpen, GitBranch, Menu, Orbit, SearchCheck, Settings2, X } from 'lucide-react'
 import { useApi } from './api'
 import type { Page, Config } from './types'
-import AnnotationPage from './AnnotationPage'
 import CatalogPage from './Catalog'
 import AnalysisPage from './Analysis'
 import { SettingsDialog } from './Dialogs'
@@ -11,7 +10,7 @@ import { Loading } from './ui'
 const AtlasPage = lazy(() => import('./CommunityAtlas'))
 
 const pages: { id: Page; label: string; sub: string; icon: typeof BookOpen }[] = [
-  { id: 'catalog', label: '查询', sub: 'Library', icon: BookOpen },
+  { id: 'catalog', label: '数据分析', sub: 'Analysis', icon: BookOpen },
   { id: 'atlas', label: '图谱与研究', sub: 'Research', icon: Orbit },
   { id: 'analysis', label: '语境分析', sub: 'Meaning Analysis', icon: SearchCheck },
 ]
@@ -45,14 +44,9 @@ export default function App() {
     </aside>
     <main className="main-shell" id="main-content" tabIndex={-1}>
       <header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-menu" aria-label="打开导航菜单" onClick={() => setMobileOpen(true)}><Menu size={21} /></button><span>MemeScope</span><span className="breadcrumb-slash">/</span><strong>{selectedPage.label}</strong></div><div className="topbar-actions">{config.error && <span className="api-status" role="status"><span className="tiny-dot offline" />服务连接失败</span>}</div></header>
-      <div className="page-content"><div className="page-top"><div className="page-top-left"><h1>{section === 'catalog' ? (page === 'catalog' ? '梗词典' : '标注结果') : selectedPage.label}</h1><p>{page === 'annotations' ? '查看已有语义与恶意倾向标记的分布。' : page === 'catalog' ? '查找词义、原句和语料中的时间变化。' : page === 'atlas' ? '查看网络梗的出处、形成方式和同帖共现。' : '结合原句和上下文，查看词语在句中的用法。'}</p></div></div>
-      {section === 'catalog' && <div className="query-switch" role="group" aria-label="查询内容">
-        <button aria-pressed={page === 'catalog'} onClick={() => navigate('catalog')}>梗词典</button>
-        <button aria-pressed={page === 'annotations'} onClick={() => navigate('annotations')}>标注结果</button>
-      </div>}
-      {page === 'catalog' && <CatalogPage mode="real" revision={revision} focusId={catalogTarget} clearFocus={() => setCatalogTarget(null)} onAtlas={viewAtlas} onAnalyze={analyze} />}
+      <div className="page-content"><div className="page-top"><div className="page-top-left"><h1>{section === 'catalog' ? '数据分析' : selectedPage.label}</h1><p>{section === 'catalog' ? '浏览词条、年度变化、原句证据与数据标注。' : page === 'atlas' ? '查看网络梗的出处、形成方式和关联关系。' : '结合原句和上下文，查看词语在句中的用法。'}</p></div></div>
+      {section === 'catalog' && <CatalogPage mode="real" revision={revision} initialSection={page === 'annotations' ? 'annotations' : 'library'} focusId={catalogTarget} clearFocus={() => setCatalogTarget(null)} onAtlas={viewAtlas} onAnalyze={analyze} />}
       {page === 'atlas' && <Suspense fallback={<Loading text="正在加载关系图谱" />}><AtlasPage focusId={focusMeme} onMeme={openMeme} /></Suspense>}
-      {page === 'annotations' && <AnnotationPage revision={revision} />}
       {page === 'analysis' && <AnalysisPage initialText={analysisInput.text} initialContext={analysisInput.context} onMeme={openMeme} onSettings={() => setSettingsOpen(true)} llmConfigured={Boolean(config.data?.configured)} />}
       <footer className="page-footer"><span>MEMESCOPE</span></footer>
       </div>

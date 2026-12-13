@@ -1,6 +1,7 @@
 """MemeScope local API and production frontend server."""
 from __future__ import annotations
 import json
+import sqlite3
 from contextlib import asynccontextmanager
 from typing import Literal
 from urllib.parse import urlparse
@@ -10,7 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import annotation_stats, community, research, semantics, store
+from . import annotation_stats, community, research, semantics, store, zhihu_annual
 
 try:
     from . import crawler
@@ -126,6 +127,14 @@ def meme_detail(mid: str, data_mode: Mode = 'real'):
 @app.get('/api/overview')
 def overview(data_mode: Mode = 'real'):
     return store.overview(data_mode)
+
+
+@app.get('/api/annual/zhihu')
+def zhihu_annual_report():
+    try:
+        return zhihu_annual.report()
+    except (OSError, sqlite3.Error) as exc:
+        raise HTTPException(status_code=503, detail='知乎年度数据暂时无法读取。') from exc
 
 
 @app.get('/api/annual')

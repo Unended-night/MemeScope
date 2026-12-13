@@ -1,5 +1,7 @@
+import AnnotationPage from './AnnotationPage'
 import WorkspaceTabs from './WorkspaceTabs'
 import TiebaAnnual from './TiebaAnnual'
+import ZhihuAnnual from './ZhihuAnnual'
 import './catalog-workspace.css'
 import Select from './Select'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -36,10 +38,11 @@ function groupCards(items: Card[], featured: boolean, query: string) {
   return rows
 }
 
-interface Props { mode: DataMode; revision: number; focusId: string | null; clearFocus: () => void; onAtlas: (id?: string) => void; onAnalyze: (text: string, context?: string) => void }
-export default function CatalogPage({ mode, revision, focusId, clearFocus, onAtlas, onAnalyze }: Props) {
-  const [section, setSection] = useState<'library' | 'annual' | 'evidence'>('library')
-  const [platform, setPlatform] = useState<'wb' | 'tieba'>('wb')
+interface Props { mode: DataMode; revision: number; initialSection?: 'library' | 'annotations'; focusId: string | null; clearFocus: () => void; onAtlas: (id?: string) => void; onAnalyze: (text: string, context?: string) => void }
+export default function CatalogPage({ mode, revision, initialSection = 'library', focusId, clearFocus, onAtlas, onAnalyze }: Props) {
+  const [section, setSection] = useState<'library' | 'annual' | 'evidence' | 'annotations'>(initialSection)
+  useEffect(() => setSection(initialSection), [initialSection])
+  const [platform, setPlatform] = useState<'wb' | 'tieba' | 'zhihu'>('wb')
   const [showNotes, setShowNotes] = useState(false)
   const [query, setQuery] = useState(''); const [debounced, setDebounced] = useState('')
   const searchInput = useRef<HTMLInputElement>(null)
@@ -53,6 +56,7 @@ export default function CatalogPage({ mode, revision, focusId, clearFocus, onAtl
   useEffect(() => setPage(1), [debounced, category, sort, mode])
   useEffect(() => {
     if (!focusId) return
+    setSection('library')
     setSelected(focusId)
     clearFocus()
   }, [focusId, clearFocus])
@@ -71,7 +75,7 @@ export default function CatalogPage({ mode, revision, focusId, clearFocus, onAtl
   const stats = [{ icon: BookOpen, label: '收录梗词条', value: data?.catalog_count, unit: '词条', hint: '原始词表 · 按释义分别收录', color: 'blue' }, { icon: MessageSquare, label: '词形出现次数', value: overview.data?.total_mentions, unit: '次', hint: '帖子与评论中的词形匹配', color: 'cyan' }, { icon: Layers3, label: '帖子总数', value: overview.data?.total_posts, unit: '篇', hint: mode === 'real' ? '当前各平台主帖、作品、回答与文章' : '演示帖子语料', color: 'amber' }, { icon: Hash, label: '评论与回复', value: overview.data?.total_comments, unit: '条', hint: '当前库中的评论与回复', color: 'pink' }]
   return <div className="catalog-workspace">
     <div className="stat-grid">{stats.map(({ icon: Icon, label, value, unit, hint, color }) => <div className={`stat-card ${color}`} key={label}><div className="stat-top"><span>{label}</span><span className="stat-icon"><Icon size={18} /></span></div><div className="stat-value">{number(value)}<small>{unit}</small></div><div className="stat-hint"><span className="tiny-dot" />{hint}</div></div>)}</div>
-    <WorkspaceTabs id="catalog-section" label="梗词典功能" value={section} onChange={setSection} items={[{ value: 'library', label: '词条浏览', description: '查词义与相关资料' }, { value: 'annual', label: '年度对比', description: '微博与贴吧的时间变化' }, { value: 'evidence', label: '原句检索', description: '查上下文、共现与标注' }]} />
+    <WorkspaceTabs id="catalog-section" label="数据工作区" value={section} onChange={setSection} items={[{ value: 'library', label: '词条浏览', description: '查词义与相关资料' }, { value: 'annual', label: '年度对比', description: '微博、贴吧与知乎的年度变化' }, { value: 'evidence', label: '原句检索', description: '查原句与共现' }, { value: 'annotations', label: '数据标注', description: '查看已有标注分布' }]} />
     <div role="tabpanel" id="catalog-section-panel-library" aria-labelledby="catalog-section-library" hidden={section !== 'library'}>
     <div className="catalog-layout"><section className="library-panel"><SectionTitle title="词条浏览" action={<button className="text-link" onClick={() => setShowNotes(value => !value)}>词表与统计说明</button>} />
       <div className="catalog-toolbar"><label className="search-field"><Search size={17} /><input ref={searchInput} value={query} onChange={event => setQuery(event.target.value)} placeholder="搜索梗名称、别名或语义…" aria-label="搜索梗词条" /><kbd>/</kbd></label><label className="select-field"><Filter size={14} /><Select value={category} onChange={event => setCategory(event.target.value)} aria-label="梗类别"><option value="">全部类别</option>{data?.categories.map(item => <option value={item} key={item}>{item}</option>)}</Select></label><Select className="sort-select" value={sort} onChange={event => setSort(event.target.value)} aria-label="词条排序"><option value="featured">{debounced ? '同名优先' : '代表词条优先'}</option><option value="heat">含词记录数排序</option><option value="frequency">词形次数排序</option><option value="name">名称排序</option></Select></div>
@@ -96,11 +100,13 @@ export default function CatalogPage({ mode, revision, focusId, clearFocus, onAtl
     </aside></div>
     </div>
     <div role="tabpanel" id="catalog-section-panel-annual" aria-labelledby="catalog-section-annual" hidden={section !== 'annual'}>
-      <WorkspaceTabs id="annual-platform" label="年度对比平台" value={platform} onChange={setPlatform} compact items={[{ value: 'wb', label: '微博' }, { value: 'tieba', label: '贴吧' }]} />
+      <WorkspaceTabs id="annual-platform" label="年度对比平台" value={platform} onChange={setPlatform} compact items={[{ value: 'wb', label: '微博' }, { value: 'tieba', label: '贴吧' }, { value: 'zhihu', label: '知乎' }]} />
       <div role="tabpanel" id="annual-platform-panel-wb" aria-labelledby="annual-platform-wb" hidden={platform !== 'wb'}>{section === 'annual' && platform === 'wb' && mode === 'real' && <AnnualPanel active revision={revision} onMeme={setSelected} onUpdated={onAnnualUpdated} />}</div>
-      <div role="tabpanel" id="annual-platform-panel-tieba" aria-labelledby="annual-platform-tieba" hidden={platform !== 'tieba'}>{section === 'annual' && platform === 'tieba' && <TiebaAnnual onMeme={setSelected} onAnalyze={onAnalyze} />}</div>
+      <div role="tabpanel" id="annual-platform-panel-tieba" aria-labelledby="annual-platform-tieba" hidden={platform !== 'tieba'}>{section === 'annual' && platform === 'tieba' && <TiebaAnnual onMeme={setSelected} />}</div>
+      <div role="tabpanel" id="annual-platform-panel-zhihu" aria-labelledby="annual-platform-zhihu" hidden={platform !== 'zhihu'}>{section === 'annual' && platform === 'zhihu' && <ZhihuAnnual />}</div>
     </div>
     <div role="tabpanel" id="catalog-section-panel-evidence" aria-labelledby="catalog-section-evidence" hidden={section !== 'evidence'}>{section === 'evidence' && <CorpusEvidencePanel mode={mode} onAnalyze={onAnalyze} />}</div>
+    <div role="tabpanel" id="catalog-section-panel-annotations" aria-labelledby="catalog-section-annotations" hidden={section !== 'annotations'}>{section === 'annotations' && <AnnotationPage revision={revision} />}</div>
     {selected && <MemeDrawer id={selected} definitions={definitions} onSelect={setSelected} mode={mode} revision={revision} onClose={() => setSelected(null)} onAtlas={id => { setSelected(null); onAtlas(id) }} onAnalyze={(text, context) => { setSelected(null); onAnalyze(text, context) }} />}
   </div>
 }

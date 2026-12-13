@@ -114,6 +114,5 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
         </>}
       </aside>
     </div>
-    <details><summary>资料来源</summary><p>主图取自左依晗《网络梗成因社区》，按公开出处、主导成因或游戏传播路径分区。共现按证据库全期同帖词形命中统计，按标准化权重排序。出处和补录关系的目标词命中数取自 2025.11–2026.09 的 56,328 篇清洗主帖。来源场景、机制和记录年份取自《网络梗知识图谱与特征分析》。</p></details>
   </section>
 }

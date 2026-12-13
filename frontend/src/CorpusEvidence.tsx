@@ -2,7 +2,7 @@ import WorkspaceTabs from './WorkspaceTabs'
 import Select from './Select'
 import { useState } from 'react'
 import { ArrowDownToLine, ArrowUpRight, RefreshCw } from 'lucide-react'
-import { api, exportJson, number, safeUrl, useApi } from './api'
+import { exportJson, number, safeUrl, useApi } from './api'
 import type { DataMode } from './types'
 import './corpus-evidence.css'
 
@@ -19,7 +19,6 @@ interface EvidenceRecord { record_id: string; platform: string; role: string; ur
 interface Examples extends Envelope { meme_id: string; name: string; matched_records: Count; sample_status: 'sampled' | 'no_sample'; selection_method: string; examples: EvidenceRecord[] }
 interface Pair { left_id: string; right_id: string; shared_records: Count; supporting_threads: Count; same_form_overlap: Count }
 interface Pairs extends Envelope { sample_status: 'sampled' | 'no_sample'; items: Pair[]; pair_summary?: Pair; examples: EvidenceRecord[] }
-interface PilotStatus { snapshot_id: string; candidate_count: number; selected_definition_count: number; eligible_reference_count: number; human_gold_count: number; evaluation_status: string; zero_candidates: string[] }
 const DEFAULT: Filters = { platform: 'tieba', role: 'all', month: 'all' }
 const ROLES: Record<string, string> = { all: '全部类型', post: '主帖', floor: '楼层与评论', preview: '预览回复', unknown: '角色未知' }
 const PLATFORMS: Record<string, string> = { tieba: '贴吧', wb: '微博', all: '贴吧 + 微博' }
@@ -72,21 +71,9 @@ export function WordExamples({ id, summary, onAnalyze }: { id: string; summary: 
 <h4>{data.name} <code>{id}</code> · 含词原句 {evidenceNumber(data.matched_records)} 条</h4>
 <p className="ce-note">以下展示最多6条原句，可带入上下文继续分析。</p>{data.examples.length ? data.examples.map(record => <OriginalRecord key={record.record_id} record={record} onAnalyze={onAnalyze} />) : <p className="ce-note">{data.sample_status === 'no_sample' ? '当前筛选没有保存样本。' : '当前筛选没有该词的原句。'}</p>}</>}</section>
 }
-function PilotPanel({ snapshotId }: { snapshotId: string }) {
-  const [retry, setRetry] = useState(0)
-  const read = useApi<PilotStatus>(`/evidence/pilot?snapshot_id=${encodeURIComponent(snapshotId)}`, retry)
-  const [downloadError, setDownloadError] = useState('')
-  const download = async () => { setDownloadError(''); try { const data = await api<unknown>(`/evidence/review-template?snapshot_id=${encodeURIComponent(snapshotId)}`); exportJson(`memescope-review-${snapshotId}.json`, data) } catch (error) { setDownloadError(error instanceof Error ? error.message : '标注模板未能读取。') } }
-  return <section className="ce-pilot"><h3>标注准备</h3>
-<ReadState loading={read.loading} error={read.error} retry={() => setRetry(n => n + 1)} />{read.data?.snapshot_id === snapshotId && !read.error && <>
-<p>已准备 {number(read.data.candidate_count)} 条待核候选，覆盖 {number(read.data.selected_definition_count)} 个原定义；可核验的参考记录 {number(read.data.eligible_reference_count)} 条。</p>
-<p className="ce-note">已完成人工标注 {number(read.data.human_gold_count)} 条。导出模板可逐条核查用义；同一讨论串与近重复记录已按组划分。</p>
-<button className="button secondary small-button" onClick={() => void download()}>
-<ArrowDownToLine size={14} />导出待审标注模板</button>{downloadError && <p className="ce-error" role="alert">{downloadError}</p>}</>}</section>
-}
 export function CorpusEvidencePanel({ mode, onAnalyze }: { mode: DataMode; onAnalyze: (text: string, context?: string) => void }) { return mode === 'real' ? <EvidenceBrowser onAnalyze={onAnalyze} /> : null }
 function EvidenceBrowser({ onAnalyze, fixedId }: { onAnalyze: (text: string, context?: string) => void; fixedId?: string }) {
-  const [view, setView] = useState<'records' | 'pairs' | 'annotation' | 'info'>('records'); const [filters, setFilters] = useState<Filters>(DEFAULT); const [retry, setRetry] = useState(0); const [query, setQuery] = useState(''); const [selected, setSelected] = useState<string | null>(fixedId || null)
+  const [view, setView] = useState<'records' | 'pairs'>('records'); const [filters, setFilters] = useState<Filters>(DEFAULT); const [retry, setRetry] = useState(0); const [query, setQuery] = useState(''); const [selected, setSelected] = useState<string | null>(fixedId || null)
   const read = useApi<Summary>(`/evidence?${evidenceQuery(filters)}`, retry)
   const data = sameEvidenceScope(read.data, filters) ? read.data : null
   const items = data?.items.filter(item => !query || `${item.meme_id} ${item.name}`.toLocaleLowerCase().includes(query.toLocaleLowerCase())).sort((a, b) => (b.matched_records ?? -1) - (a.matched_records ?? -1) || a.meme_id.localeCompare(b.meme_id)) || []
@@ -117,7 +104,7 @@ function EvidenceBrowser({ onAnalyze, fixedId }: { onAnalyze: (text: string, con
 <dd>{evidenceNumber(data.summary.nonzero_definitions)} / 150</dd>
 </div>
 </dl>
-{!fixedId && <WorkspaceTabs id="evidence-view" label="原句检索功能" value={view} onChange={setView} compact items={[{ value: 'records', label: '词条与原句' }, { value: 'pairs', label: '同文共现' }, { value: 'annotation', label: '标注准备' }, { value: 'info', label: '数据说明' }]} />}
+{!fixedId && <WorkspaceTabs id="evidence-view" label="原句检索功能" value={view} onChange={setView} compact items={[{ value: 'records', label: '词条与原句' }, { value: 'pairs', label: '同文共现' }]} />}
 {!fixedId && <div role="tabpanel" id="evidence-view-panel-records" aria-labelledby="evidence-view-records" hidden={view !== 'records'}>
 <label className="ce-search">搜索词条<input value={query} onChange={event => setQuery(event.target.value)} placeholder="例如：m001、人机" />
 </label>
@@ -150,11 +137,7 @@ function EvidenceBrowser({ onAnalyze, fixedId }: { onAnalyze: (text: string, con
 {selected && <WordExamples key={`${data.snapshot_id}-${selected}-${evidenceQuery(filters)}`} id={selected} summary={data} onAnalyze={onAnalyze} />}
 </div>}
 {fixedId && <WordExamples key={`${data.snapshot_id}-${fixedId}-${evidenceQuery(filters)}`} id={fixedId} summary={data} onAnalyze={onAnalyze} />}
-{!fixedId && <>
-<div role="tabpanel" id="evidence-view-panel-pairs" aria-labelledby="evidence-view-pairs" hidden={view !== 'pairs'}>{view === 'pairs' && <CooccurrenceQueue key={`${data.snapshot_id}-${evidenceQuery(filters)}`} summary={data} onAnalyze={onAnalyze} />}</div>
-<div role="tabpanel" id="evidence-view-panel-annotation" aria-labelledby="evidence-view-annotation" hidden={view !== 'annotation'}>{view === 'annotation' && <PilotPanel key={data.snapshot_id} snapshotId={data.snapshot_id} />}</div>
-<div role="tabpanel" id="evidence-view-panel-info" aria-labelledby="evidence-view-info" hidden={view !== 'info'} className="workspace-info"><h3>数据范围与统计方法</h3><p>按正文词形匹配原始词表，保留同名词条的不同释义。语料总数按记录去重，单个词条的记录可能交叉。主帖、楼层与预览回复可分别筛选；预览回复的完整程度以每条记录标记为准。</p><p>“—”表示当前范围没有样本或未记录该项，0表示样本内未匹配。具体用义可结合原句与上下文判断。</p><FrozenNote data={data} /></div>
-</>}
+{!fixedId && <div role="tabpanel" id="evidence-view-panel-pairs" aria-labelledby="evidence-view-pairs" hidden={view !== 'pairs'}>{view === 'pairs' && <CooccurrenceQueue key={`${data.snapshot_id}-${evidenceQuery(filters)}`} summary={data} onAnalyze={onAnalyze} />}</div>}
 </>}</div>
 </section>
 }
