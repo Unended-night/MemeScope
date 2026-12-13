@@ -190,7 +190,7 @@ def assign_splits(cases, references, bindings):
         case.update(assignments[case['case_id']])
     split_document = {'schema': 'memescope.evidence-splits.v1', 'bindings': bindings, 'groups': groups,
                       'counts': dict(Counter(group['split'] for group in groups)),
-                      'methodology': '固定hash约70/30开发/测试；已审核参考所在连通组整体归参考。规范化去空白/标点、NFKC/casefold，保留字母和数字；不保证语义改写或未知模型训练数据无污染。'}
+                      'methodology': '固定hash约70/30开发/测试；已审核参考所在连通组整体归参考。规范化去空白/标点、NFKC/casefold，保留字母和数字。'}
     assert_no_leakage(cases, references, split_document)
     return split_document
 

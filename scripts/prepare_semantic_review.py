@@ -1,7 +1,6 @@
 """Freeze existing inputs and prepare literal-context packets; no semantic labelling.
 
-This script does not collect, import or open SQLite. The optional graph capture
-only GETs the existing loopback service. Every output is exclusively created.
+This script does not collect, import or open SQLite. Every output is exclusively created.
 """
 from __future__ import annotations
 import argparse
@@ -10,7 +9,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from urllib.request import ProxyHandler, build_opener
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +75,7 @@ def choose_contexts(matches, limit=6):
     return selected
 
 
-def prepare(output, bundle, capture_graph=False):
+def prepare(output, bundle):
     catalog_blob = (ROOT/'data/catalog.json').read_bytes()
     catalog = json.loads(catalog_blob)
     assert len(catalog) == 150 and len({x['id'] for x in catalog}) == 150
@@ -105,14 +103,8 @@ def prepare(output, bundle, capture_graph=False):
             handle.write(blob)
         outputs[name] = {'sha256': digest(blob), 'bytes': len(blob)}
     save('catalog-frozen.json', catalog_blob)
-    for name in ('backend/store.py','frontend/src/Atlas.tsx','scripts/build_catalog.py'):
+    for name in ('backend/store.py','scripts/build_catalog.py'):
         save('baseline-'+name.replace('/','-'), (ROOT/name).read_bytes())
-    if capture_graph:
-        url = 'http://127.0.0.1:8765/api/graph?data_mode=real'
-        with build_opener(ProxyHandler({})).open(url, timeout=45) as response:
-            assert response.status == 200 and response.geturl() == url
-            graph = json.load(response)
-        save('legacy-graph.json', encoded(graph))
     packet, totals = [], []
     for item in catalog:
         annual_item = items[item['id']]
@@ -122,8 +114,7 @@ def prepare(output, bundle, capture_graph=False):
         examples = choose_contexts(found)
         packet.append({'definition': item, 'annual_literal_aliases': annual_item['aliases'],
                        'annual_alias_evidence': annual_item.get('alias_evidence', []),
-                       'frozen_literal_matched_posts': len(found), 'candidate_contexts': examples,
-                       'warning': 'Mechanical literal-context selection, not a semantic label or representative sample. Read full frozen body where needed; the frozen body itself may be a truncated platform extraction.'})
+                       'frozen_literal_matched_posts': len(found), 'candidate_contexts': examples})
         totals.append({'id': item['id'], 'name': item['name'], 'literal_posts': len(found),
                        'candidate_contexts': len(examples),
                        'complete_frozen_bodies_shown': sum(x['excerpt_is_full_frozen_body'] for x in examples)})
@@ -132,7 +123,7 @@ def prepare(output, bundle, capture_graph=False):
             packet = []
         print(item['id'], len(found), len(examples), flush=True)
     assert not packet
-    index = ['# 原150条定义研读索引（来源尚待核查）', '此索引不是新语义结论。原表定义、补充别名及成因陈述都可被质疑；不覆盖原资料。']
+    index = ['# 原表150条定义研读索引']
     for item in catalog:
         index.extend([f'## {item["id"]} {item["name"]}',
                       '本义：'+item['original_meaning'], '网络义：'+item['current_meaning'],
@@ -141,15 +132,14 @@ def prepare(output, bundle, capture_graph=False):
     save('definitions-index.md', '\n\n'.join(index).encode('utf-8'))
     save('packet-summary.json', encoded(totals))
     result = {'format': 'semantic-reading-inputs-v1', 'prepared_at': datetime.now().astimezone().isoformat(),
-              'reviewer_kind': 'ai_semantic_reading_not_independent_human_expert_review',
+              'reviewer_kind': 'ai_semantic_reading',
               'source_bundle': str(bundle.relative_to(ROOT)), 'source_bundle_sha256': digest(bundle_blob),
               'source_cutoff': manifest['generated_at'], 'catalog_sha256': digest(catalog_blob),
               'post_jsonl_sha256': digest(post_blob), 'posts': len(posts), 'definitions': len(catalog),
               'candidate_contexts': sum(x['candidate_contexts'] for x in totals),
               'empty_context_ids': [x['id'] for x in totals if x['candidate_contexts'] == 0],
               'selection_method': 'Six deterministic quantile positions over (Shanghai date, source ID); skip identical bodies and fill from ascending order. No semantic relevance scoring. Some excerpts shortened with exact offsets.',
-              'no_database_access': True, 'no_new_collection': True,
-              'loopback_graph_capture': capture_graph, 'output_files': outputs}
+              'no_database_access': True, 'no_new_collection': True, 'output_files': outputs}
     with (output/'manifest.json').open('xb') as handle:
         handle.write(encoded(result))
     return result
@@ -159,9 +149,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--bundle', type=Path, default=ROOT/'artifacts/weibo-year/20261027-164323-weibo-year.zip')
-    parser.add_argument('--capture-current-graph', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(prepare(args.output.resolve(),args.bundle.resolve(),args.capture_current_graph),ensure_ascii=False,indent=2))
+    print(json.dumps(prepare(args.output.resolve(),args.bundle.resolve()),ensure_ascii=False,indent=2))
 
 if __name__ == '__main__':
     main()

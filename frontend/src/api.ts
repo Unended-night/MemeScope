@@ -5,7 +5,7 @@ export class ApiError extends Error {
 }
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const controller = new AbortController()
-  const timer = window.setTimeout(() => controller.abort(), path === '/analyze' ? 90000 : 20000)
+  const timer = window.setTimeout(() => controller.abort(), path.startsWith('/analyze') || path === '/config/test' ? 90000 : 20000)
   const cancel = () => controller.abort()
   options?.signal?.addEventListener('abort', cancel, { once: true })
   if (options?.signal?.aborted) controller.abort()
@@ -22,7 +22,7 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   } catch (error) {
     if (error instanceof ApiError) throw error
     if (error instanceof DOMException && error.name === 'AbortError') throw new ApiError('请求超时或已取消，请稍后重试。', 0)
-    throw new ApiError('无法连接后端 API，请确认服务已启动。数据不会由前端伪造。', 0)
+    throw new ApiError('无法连接后端 API，请确认服务已启动。', 0)
   } finally { window.clearTimeout(timer); options?.signal?.removeEventListener('abort', cancel) }
 }
 export const post = <T,>(path: string, body: unknown) => api<T>(path, { method: 'POST', body: JSON.stringify(body) })

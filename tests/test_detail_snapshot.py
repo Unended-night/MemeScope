@@ -1,6 +1,6 @@
 """Isolated detail regressions: synthetic catalog/review and temporary SQLite only.
 
-The legacy projection helpers below intentionally freeze the pre-fix assembly;
+The reference projection helpers independently assemble the expected detail;
 expected output must not reuse the new detail/relationship projection helpers.
 """
 from copy import deepcopy
@@ -88,7 +88,6 @@ def legacy_links(document):
         if edge['status'] != 'accepted':
             continue
         link = deepcopy(edge)
-        link.update(weight=1, weight_interpretation='layout_only', evidence=edge['claim'])
         link['evidence_details'] = [deepcopy(evidence[eid]) for eid in edge['evidence_ids'] if evidence[eid]['kind'] == 'saved_context']
         link['external_evidence'] = [deepcopy(evidence[eid]) for eid in edge['evidence_ids'] if evidence[eid]['kind'] == 'external_source']
         link['catalog_evidence'] = [deepcopy(evidence[eid]) for eid in edge['evidence_ids'] if evidence[eid]['kind'] == 'catalog_record']
@@ -176,7 +175,6 @@ def test_detail_reads_one_projected_snapshot_and_matches_legacy(isolated_detail,
     monkeypatch.setattr(store, '_read_dataset', observed_dataset)
     monkeypatch.setattr(store, 'dataset', lambda *a, **kw: pytest.fail('detail must not materialize the full dataset'))
     monkeypatch.setattr(store, 'compute_stats', observed_stats)
-    monkeypatch.setattr(store, 'graph', lambda *a, **kw: pytest.fail('detail must not build a full graph'))
     actual = store.detail(mid, mode)
     wanted = store.canonical_ids(actual['meme'], isolated_detail[0])
     assert calls == [(mode, wanted)]
@@ -207,7 +205,7 @@ def test_detail_reads_one_projected_snapshot_and_matches_legacy(isolated_detail,
 def test_unknown_id_exits_before_dataset_or_review(isolated_detail, monkeypatch, mode, operation):
     def forbidden(*args, **kwargs):
         pytest.fail('unknown ID performed expensive work')
-    for name in ('connect', 'dataset', 'compute_stats', 'graph'):
+    for name in ('connect', 'dataset', 'compute_stats'):
         monkeypatch.setattr(store, name, forbidden)
     monkeypatch.setattr(sr, 'load_review', forbidden)
     assert getattr(store, operation)('unknown', mode) is None
@@ -235,7 +233,7 @@ def test_one_checked_review_snapshot_and_no_unrelated_expansion(isolated_detail,
                 edge_copies.append(value['id'])
         return copy(value)
 
-    def observed_links(document, mid=None):
+    def observed_links(document, mid):
         documents.append(document)
         return expand_links(document, mid)
 
@@ -316,8 +314,7 @@ def test_outputs_isolate_snapshot_relations_review_and_later_requests(isolated_d
     assert isolated_detail[1] == pristine
     assert store.detail('m001', 'real') == expected
     assert store.semantic_detail('m001') == {key: expected[key] for key in ('review', 'review_meta')}
-    graph = store.graph('real')
-    assert [edge for edge in graph['links'] if 'm001' in (edge['source'], edge['target'])] == expected['relations']
+    assert sr.expanded_relations(pristine, 'm001') == expected['relations']
     assert sr.load_review()[0] == pristine
 
 
@@ -325,7 +322,6 @@ def test_projection_does_not_copy_unrelated_edges_or_alias_input(isolated_detail
     document = isolated_detail[1]
     pristine = deepcopy(document)
     expected = legacy_links(document)
-    assert sr.expanded_relations(document) == expected
     assert sr.expanded_relations(document, 'unknown') == []
     assert sr.expanded_relations(None, 'm001') == []
     projected = sr.expanded_relations(document, 'm001')
@@ -348,6 +344,6 @@ def test_later_request_reads_new_publication_and_new_dataset(isolated_detail):
     after = store.detail('m001', 'real')
     assert before['review']['reading_summary'] != after['review']['reading_summary']
     assert after['review']['reading_summary'] == 'New synthetic publication'
-    assert after['relations'][0]['evidence'] == 'New synthetic claim'
+    assert after['relations'][0]['claim'] == 'New synthetic claim'
     assert after['review_meta']['source_snapshot']['sample_posts'] == 4
     assert any(e['text'] == 'changed current example' for e in after['examples'])

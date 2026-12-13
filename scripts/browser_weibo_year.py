@@ -75,7 +75,7 @@ class Diagnostics:
                 row['browser_observed_elapsed_seconds'] = round(self.clock()-started, 3)
             timings.append(row)
         # Same threshold as the monthly QA. A candidate is not proof of timeout:
-        # mode-switch cancellation can also happen near the client GET deadline.
+        # tab-switch cancellation can also happen near the client GET deadline.
         deadline_aborts = [row for row in timings if row.get('error') == 'net::ERR_ABORTED'
                            and row.get('browser_observed_elapsed_seconds', 0) >= 19.5
                            and not row.get('during_teardown')]
@@ -198,18 +198,17 @@ def assert_sampling_quality(body):
 def quality_dom_text(body):
     """Match the deployed number/percentage/null presentation, not live constants."""
     quality = assert_sampling_quality(body)
-    percent = lambda value: '未知' if value is None else f'{value * 100:.2f}%'
+    percent = lambda value: '—' if value is None else f'{value * 100:.2f}%'
+    count = lambda value: '—' if value is None else f'{value:,}'
     lines = [
-        f"缺样日期 {quality['days_without_samples']:,} / {len(body['dates']):,} 天（无已入库样本，不是零微博）；仅有1–5帖日期 {quality['days_with_1_to_5_posts']:,} 天（不含缺样日）。",
-        f"{len(body['months'])}个月片段末日合计样本 {quality['month_slice_end_sample_posts']:,} 条，占所选范围样本 {percent(quality['month_slice_end_sample_share'])}（首尾按部分月片段末日）。",
-        f"有字面证据条目 {quality['items_with_literal_evidence']:,} / {len(body['items']):,}（词形命中，不等于梗义或检索覆盖）。",
+        f"{SCOPES[body['cohort']['scope']]} · 缺样日期 {quality['days_without_samples']:,} 天 · "
+        f"有1–5帖的日期 {quality['days_with_1_to_5_posts']:,} 天 · "
+        f"有词形匹配的词条 {quality['items_with_literal_evidence']:,} / {len(body['items'])}。",
+        f"月末样本合计 {quality['month_slice_end_sample_posts']:,} 条，占比 {percent(quality['month_slice_end_sample_share'])}。",
     ]
-    rows = [f"{row['month']} · {row['end_date']}：" + (
-                '无已入库样本（未知，不是零微博）' if row['sample_posts'] is None else
-                f"{row['sample_posts']:,} 条样本 · 占该月片段 {percent(row['share_of_month'])}")
+    rows = [f"{row['month']} · {row['end_date']}：{count(row['sample_posts'])} 条，占当月 {percent(row['share_of_month'])}"
             for row in quality['month_slice_ends']]
-    return {'heading': f"当前范围采样质量 · {SCOPES[body['cohort']['scope']]}（同一报告快照）",
-            'lines': lines, 'rows': rows}
+    return {'heading': '采样分布', 'lines': lines, 'rows': rows}
 
 
 def check_quality_dom(page, body, output, diagnostic, stage):
@@ -218,44 +217,26 @@ def check_quality_dom(page, body, output, diagnostic, stage):
     expected = quality_dom_text(body)
     assert len(quality['month_slice_ends']) == 13
     assert quality['month_slice_ends'][-1]['end_date'] == '2026-10-25'
-    warning = page.get_by_role('note', name='年度采样偏差警示', exact=True)
+    page.get_by_role('tab', name='数据说明', exact=True).click()
     region = page.get_by_label('当前范围采样质量', exact=True)
-    expect(warning).to_be_visible()
-    expect(warning).to_contain_text('按缺口定向补样并非随机抽样，不代表全微博趋势。')
     expect(region).to_be_visible()
-    detail = region.locator('details')
-    if detail.get_attribute('open') is None:
-        detail.locator('summary').click()
     expect(page.get_by_label('各月片段末日采样质量', exact=True)).to_be_visible()
     # A single DOM evaluation cannot mix old/new scope or refresh renders.
     page.wait_for_function('''expected => {
         const root = document.querySelector('[aria-label="当前范围采样质量"]');
-        return root && root.querySelector(':scope > strong')?.textContent === expected.heading
-            && JSON.stringify([...root.querySelectorAll(':scope > div')].map(n => n.textContent)) === JSON.stringify(expected.lines)
-            && JSON.stringify([...root.querySelectorAll('details li')].map(n => n.textContent)) === JSON.stringify(expected.rows);
+        return root && root.querySelector(':scope > h3')?.textContent === expected.heading
+            && JSON.stringify([...root.querySelectorAll(':scope > p')].map(n => n.textContent)) === JSON.stringify(expected.lines)
+            && JSON.stringify([...root.querySelectorAll('li')].map(n => n.textContent)) === JSON.stringify(expected.rows);
     }''', arg=expected, timeout=10000)
-    rows = region.locator('details li')
+    rows = region.locator('li')
     expect(rows).to_have_count(13)
     expect(rows.last).to_contain_text('2026-10-25')
-    warning.scroll_into_view_if_needed()
-    nonrandom_visible = warning.evaluate('''el => {
-        const node = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.includes('并非随机抽样'));
-        if (!node) return false;
-        const text = '按缺口定向补样并非随机抽样，不代表全微博趋势。';
-        const start = node.textContent.indexOf(text);
-        if (start < 0) return false;
-        const range = document.createRange(); range.setStart(node, start); range.setEnd(node, start + text.length);
-        return [...range.getClientRects()].every(r => r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight);
-    }''')
-    assert nonrandom_visible, 'Non-random sampling warning is not visible in the actual viewport'
-    style = warning.evaluate('el => ({background: getComputedStyle(el).backgroundColor, border: getComputedStyle(el).borderColor})')
     screenshot = output / f'weibo-year-quality-{stage}.png'
-    warning.screenshot(path=str(screenshot))
+    region.screenshot(path=str(screenshot))
     diagnostic.partial_checks.setdefault('sampling_quality_dom', []).append({
         'stage': stage, 'scope': body['cohort']['scope'], 'generated_at': body['generated_at'],
         'sample_posts': body['summary']['sample_posts'], 'quality': quality,
-        'expected_dom': expected, 'nonrandom_warning_visible_in_viewport': nonrandom_visible,
-        'warning_style': style, 'screenshot': str(screenshot)})
+        'expected_dom': expected, 'screenshot': str(screenshot)})
 
 
 def capture_response(response, diagnostic):
@@ -263,6 +244,7 @@ def capture_response(response, diagnostic):
         return
     body = response.json()
     scope = parse_qs(urlsplit(response.url).query).get('cohort', ['all'])[0]
+    assert body['data_mode'] == 'real' and body['platform'] == 'wb'
     assert body['cohort']['scope'] == scope
     assert body['cohort']['all_sample_posts'] == body['cohort']['current_campaign_posts'] + body['cohort']['other_real_posts']
     assert body['summary']['sample_posts'] == body['cohort']['all_sample_posts' if scope == 'all' else 'current_campaign_posts']
@@ -280,59 +262,64 @@ def capture_response(response, diagnostic):
                                  'sampling_quality_recomputed': quality})
 
 
+def choose(page, label, option):
+    page.get_by_role('combobox', name=label, exact=True).click()
+    page.get_by_role('option', name=option, exact=True).click()
+
+
 def run_checks(page, diagnostic, output):
-    api_reads, payloads = diagnostic.api_reads, diagnostic.payloads
+    api_reads = diagnostic.api_reads
     page.on('response', lambda response: capture_response(response, diagnostic))
     page.route('**/*', lambda route: route.continue_() if urlsplit(route.request.url).netloc == urlsplit(URL).netloc else route.abort())
     diagnostic.mark('initial_real_load')
+    page.goto(URL, wait_until='networkidle', timeout=60000)
+    expect(page.get_by_role('button', name='查询 Library')).to_have_attribute('aria-current', 'page')
+    expect(page.get_by_role('heading', name='梗词典', exact=True)).to_be_visible()
+    expect(page.locator('.meme-card')).to_have_count(12)
+    assert not any(annual_response_url(req.url) for req in diagnostic.tracked)
+    diagnostic.mark('annual_activation')
     with page.expect_response(lambda r: annual_response(r, 'all'), timeout=60000) as initial_response:
-        page.goto(URL, wait_until='networkidle', timeout=60000)
-    expect(page.get_by_role('heading', name='微博年度真实样本对比', exact=True)).to_be_visible()
+        page.get_by_role('tab', name='年度对比').click()
+    expect(page.get_by_role('heading', name='微博年度对比', exact=True)).to_be_visible()
     expect(page.locator('.annual-selector input')).to_have_count(150, timeout=45000)
+    page.get_by_role('tab', name='统计明细', exact=True).click()
     expect(page.get_by_role('region', name='150条释义年度月度统计表').locator('tbody tr')).to_have_count(151)
     expect(page.locator('.sidebar nav button')).to_have_count(3)
-    expect(page.get_by_label('年度样本范围', exact=True)).to_have_value('all')
-    expect(page.get_by_label('年度对比指标')).to_have_value('per_1000')
-    expect(page.get_by_label('年度采样偏差警示')).to_be_visible()
-    expect(page.get_by_label('所选范围月度样本分母与来源构成').locator('li')).to_have_count(13)
+    expect(page.get_by_role('combobox', name='年度样本范围')).to_have_text(SCOPES['all'])
+    expect(page.get_by_role('combobox', name='年度对比指标')).to_have_text('每千样本帖含词帖数')
     assert api_reads and api_reads[-1]['items'] == 150 and api_reads[-1]['days'] == 365 and api_reads[-1]['months'] == 13
     panel = page.locator('.annual-panel')
     check_quality_dom(page, initial_response.value.json(), output, diagnostic, 'all-initial')
-    panel.locator('details.annual-detail').first.locator('summary').click()
+    expect(page.get_by_label('所选范围月度样本分母与来源构成').locator('li')).to_have_count(13)
+    page.get_by_role('tab', name='趋势对比', exact=True).click()
     panel.scroll_into_view_if_needed()
     capture_panel(page, panel, output / 'weibo-year-desktop.png')
     diagnostic.mark('metrics_and_coverage')
-    page.get_by_label('年度时间粒度').select_option('day')
-    expect(page.get_by_role('img', name='全部年度真实样本：年度多释义每千样本帖含词帖数逐日对比，未知数据保留空缺')).to_be_visible()
-    page.get_by_label('年度对比指标').select_option('occurrences')
-    expect(page.get_by_role('img', name='全部年度真实样本：年度多释义字面出现次数逐日对比，未知数据保留空缺')).to_be_visible()
-    page.get_by_label('年度时间粒度').select_option('month')
-    page.get_by_label('年度对比指标').select_option('matched_posts')
-    expect(page.get_by_role('img', name='全部年度真实样本：年度多释义含词帖子数月度对比，未知数据保留空缺')).to_be_visible()
-    page.get_by_label('年度对比指标').select_option('per_1000')
-    page.get_by_text('检索覆盖矩阵 · 关键词 × 13月份（与样本数量分开）', exact=True).click()
+    choose(page, '年度时间粒度', '按日')
+    expect(page.get_by_role('img', name='全部年度真实样本：年度多释义每千样本帖含词帖数逐日对比')).to_be_visible()
+    choose(page, '年度对比指标', '字面出现次数')
+    expect(page.get_by_role('img', name='全部年度真实样本：年度多释义字面出现次数逐日对比')).to_be_visible()
+    choose(page, '年度时间粒度', '按月')
+    choose(page, '年度对比指标', '含词帖子数')
+    expect(page.get_by_role('img', name='全部年度真实样本：年度多释义含词帖子数月度对比')).to_be_visible()
+    choose(page, '年度对比指标', '每千样本帖含词帖数')
+    page.get_by_role('tab', name='采集覆盖', exact=True).click()
     coverage = page.get_by_role('region', name='关键词月份检索覆盖表')
     expect(coverage).to_be_visible()
     assert coverage.locator('tbody tr').count() == 143
     coverage.screenshot(path=str(output / 'weibo-year-coverage.png'))
-    page.get_by_text('检索覆盖矩阵 · 关键词 × 13月份（与样本数量分开）', exact=True).click()
-    page.get_by_text('已选释义的真实例帖与来源', exact=True).click()
+    page.get_by_role('tab', name='原句核查', exact=True).click()
     sources = page.locator('.annual-examples a').evaluate_all('(nodes)=>nodes.map(n=>n.href)')
     assert sources and all('weibo.' in url for url in sources)
-    page.get_by_text('已选释义的真实例帖与来源', exact=True).click()
     diagnostic.mark('switch_campaign')
     with page.expect_response(lambda r: annual_response(r, 'campaign'), timeout=45000) as campaign_response:
-        page.get_by_label('年度样本范围', exact=True).select_option('campaign')
-    expect(page.locator('.annual-scope-context strong')).to_have_text(SCOPES['campaign'], timeout=45000)
+        choose(page, '年度样本范围', SCOPES['campaign'])
     expect(page.locator('.annual-selector input')).to_have_count(150)
     campaign_body = campaign_response.value.json()
-    expect(page.locator('.annual-counts > div').nth(3).locator('strong')).to_have_text(
-        f"{campaign_body['summary']['current_campaign_posts']:,} / 0")
+    expect(panel.locator('.annual-overview').first.locator('strong').first).to_have_text(
+        f"{campaign_body['summary']['sample_posts']:,}")
     check_quality_dom(page, campaign_body, output, diagnostic, 'campaign')
-    # Each scope re-mounts the table; close only this specific open detail for a compact capture.
-    detail = panel.locator('details.annual-detail').first
-    if detail.get_attribute('open') is not None:
-        detail.locator('summary').click()
+    page.get_by_role('tab', name='趋势对比', exact=True).click()
     capture_panel(page, panel, output / 'weibo-year-campaign.png')
     diagnostic.partial_checks['campaign_switch'] = True
     diagnostic.mark('campaign_export')
@@ -345,60 +332,48 @@ def run_checks(page, diagnostic, output):
     export_check = {'filename': download.suggested_filename, 'scope': exported['cohort']['scope'],
                     'posts': exported['summary']['sample_posts'], 'sampling_quality_recomputed': assert_sampling_quality(exported)}
     diagnostic.partial_checks['scoped_export'] = export_check
-    diagnostic.mark('campaign_auto_refresh')
-    # Actual scheduled GET after this scope's request settles; no mocked data or sleeps.
+    running = campaign_body['campaign']['status'] == 'running'
+    diagnostic.mark('campaign_auto_refresh' if running else 'campaign_manual_refresh')
     with page.expect_response(lambda r: annual_response(r, 'campaign'), timeout=45000) as refresh_response:
-        pass
+        if not running:
+            page.get_by_role('button', name='刷新样本', exact=True).click()
     check_quality_dom(page, refresh_response.value.json(), output, diagnostic, 'campaign-refresh')
     assert sum(item['cohort']['scope'] == 'campaign' for item in api_reads) >= 2
     campaign_timings = [entry for entry, _ in diagnostic.tracked.values()
                         if annual_response_url(entry['url'], 'campaign')]
     previous, refreshed = campaign_timings[-2:]
     refresh_gap = refreshed['started_elapsed_seconds'] - (previous['started_elapsed_seconds'] + previous['browser_observed_elapsed_seconds'])
-    assert 14 <= refresh_gap <= 20, f'Expected 15s post-completion refresh, observed {refresh_gap:.3f}s'
-    diagnostic.partial_checks['campaign_auto_refresh'] = True
+    if running:
+        assert 14 <= refresh_gap <= 20, f'Expected 15s post-completion refresh, observed {refresh_gap:.3f}s'
+    diagnostic.partial_checks['campaign_auto_refresh'] = running
     diagnostic.partial_checks['campaign_refresh_gap_seconds'] = round(refresh_gap, 3)
     diagnostic.mark('switch_all')
     with page.expect_response(lambda r: annual_response(r, 'all'), timeout=45000) as all_response:
-        page.get_by_label('年度样本范围', exact=True).select_option('all')
-    expect(page.locator('.annual-scope-context strong')).to_have_text(SCOPES['all'], timeout=45000)
+        choose(page, '年度样本范围', SCOPES['all'])
     expect(page.locator('.annual-selector input')).to_have_count(150)
     check_quality_dom(page, all_response.value.json(), output, diagnostic, 'all-return')
-    detail = panel.locator('details.annual-detail').first
-    if detail.get_attribute('open') is not None:
-        detail.locator('summary').click()
     diagnostic.partial_checks['all_campaign_all_switch'] = True
     diagnostic.mark('mobile_layout')
     page.set_viewport_size({'width': 390, 'height': 844})
-    panel.locator('details.annual-denominators summary').click()
     panel.scroll_into_view_if_needed()
     overflow = page.evaluate('document.documentElement.scrollWidth>window.innerWidth+2')
     capture_panel(page, panel, output / 'weibo-year-mobile.png')
-    capture_panel(page, page.get_by_role('note', name='年度采样偏差警示', exact=True), output / 'weibo-year-quality-mobile.png')
+    capture_panel(page, page.get_by_label('当前范围采样质量', exact=True), output / 'weibo-year-quality-mobile.png')
     assert not overflow, 'Annual page overflows narrow viewport'
     diagnostic.partial_checks['mobile_overflow'] = overflow
     page.set_viewport_size({'width': 1600, 'height': 1080})
-    diagnostic.mark('real_to_demo')
-    page.get_by_role('button', name='演示数据', exact=True).click()
-    expect(panel).to_have_count(0)
-    diagnostic.partial_checks['real_to_demo'] = True
-    diagnostic.mark('demo_to_real')
-    with page.expect_response(lambda r: annual_response(r, 'all'), timeout=45000) as real_response:
-        page.get_by_role('button', name='真实数据', exact=True).click()
-    expect(page.locator('.annual-selector input')).to_have_count(150, timeout=45000)
-    check_quality_dom(page, real_response.value.json(), output, diagnostic, 'real-return')
-    diagnostic.partial_checks['real_demo_real'] = True
     diagnostic.mark('three_main_pages')
-    visited = ['梗词典']
-    for index, name, filename in [(1, '关系图谱', 'weibo-year-atlas.png'),
-                                   (2, '语义识别', 'weibo-year-analysis.png')]:
+    visited = ['查询']
+    for index, name, filename in [(1, '图谱与研究', 'weibo-year-atlas.png'),
+                                   (2, '语境分析', 'weibo-year-analysis.png')]:
         button = page.locator('.sidebar nav button').nth(index)
         expect(button).to_contain_text(name)
         if index == 1:
-            with page.expect_response(lambda r: urlsplit(r.url).path == '/api/graph' and r.status == 200, timeout=45000):
+            with page.expect_response(lambda r: urlsplit(r.url).path == '/api/community-graph' and r.status == 200), \
+                 page.expect_response(lambda r: urlsplit(r.url).path == '/api/research' and r.status == 200):
                 button.click()
-            expect(page.get_by_text('正在构建语义网络', exact=True)).to_have_count(0, timeout=45000)
-            expect(page.locator('canvas').first).to_be_visible(timeout=45000)
+            expect(page.locator('canvas.community-canvas')).to_be_visible()
+            expect(page.get_by_role('region', name='研究图表').get_by_role('heading').first).to_be_visible()
         else:
             button.click()
             expect(page.locator('textarea').first).to_be_visible()
@@ -412,8 +387,9 @@ def run_checks(page, diagnostic, output):
                        'default per-1000 and all three metrics', '143 query coverage matrix', 'source links',
                        'all/campaign/all real API switching', 'cohort examples and monthly denominators',
                        'all response sampling quality independently recomputed', 'same-payload quality DOM after stable scopes',
-                       '13 expanded month slice ends through 2026-10-25', 'visible non-random sampling note',
-                       'scoped JSON download with quality', '15 second post-completion auto-refresh', 'mobile no horizontal overflow', 'real-demo isolation'],
+                       '13 month slice ends through 2026-10-25', 'annual report loaded on demand',
+                       'scoped JSON download with quality', '15 second post-completion auto-refresh' if running else 'manual refresh',
+                       'mobile no horizontal overflow', 'community map and research'],
             'source_example_urls': sources, 'scoped_export': export_check, 'mobile_overflow': overflow}
 
 

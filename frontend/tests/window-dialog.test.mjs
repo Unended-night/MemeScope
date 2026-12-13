@@ -130,7 +130,7 @@ test('create requires explicit consent, valid dates and available preview, sends
   h.change(h.input('时间窗结束日期'), '2026-10-24'); h.change(consent(h), true); h.click('创建并启动一个批次'); await h.settle()
   assert.deepEqual(posts(h), [{ method: 'POST', path: '/crawler/windows', body: { limit: 30, start_date: '2026-09-25', end_date: '2026-10-24', risk_acknowledged: true } }])
   assert.equal(consent(h).props.checked, false); assert.equal(h.jobTimers.length, 0)
-  assert.match(text(h.tree), /本批次已结束（不代表时间窗完整）/)
+  assert.match(text(h.tree), /时间窗批次 · 本批次已结束/)
   h.flush(); h.click('刷新预览与报告（仅 GET）'); assert.equal(posts(h).length, 1)
 })
 
@@ -178,18 +178,18 @@ test('unknown/null wordform metrics and unqueried observations stay unknown; cou
   const pendingRow = h.all.find(node => node.type === 'tr' && text(node).startsWith('未查主词') && text(node).includes('未检索'))
   assert.ok(pendingRow); assert.equal(nodes(pendingRow).filter(node => node.type === 'td')[2].props.children, '未检索')
   const statsRow = h.all.find(node => node.type === 'tr' && text(node) === '未查主词—/未知—/未知—/未知'); assert.ok(statsRow)
-  assert.match(content, /总体频率：—\/未知/); assert.match(content, /字面词形命中不等于用梗，也不等于有害表达/)
-  assert.match(content, /第一阶段保存帖子及互动快照/); assert.match(content, /评论正文补充是独立阶段/)
-  assert.ok(!/零热度|热度为\s*0/.test(content.replace('未检索不是零热度', '')))
+  assert.match(content, /样本分母：8 篇已导入、日期有效的去重观察帖子/); assert.match(content, /每千样本帖含词帖数/)
+  assert.match(content, /本批次保存帖子及互动快照/); assert.match(content, /评论正文另行采集/)
+  assert.doesNotMatch(content, /不代表|不等于|无法估计|零热度|热度为\s*0/)
   assert.equal(h.all.filter(node => node.type === 'div' && node.props.className === 'window-table-scroll').length, 3)
 })
 
-test('visible exhaustion, repeat and unusable responses remain explicitly incomplete and never auto-retry', () => {
+test('visible exhaustion, repeat and unusable responses keep distinct statuses and never auto-retry', () => {
   for (const status of ['visible_results_ended', 'review', 'risk_stopped']) {
     const h = mount({ initial: makeReport({ status, first_round_complete: true, queries: [query('结束主词', 'visible_end', { pages_scanned: 2 }), query('重复主词', 'repeat_stopped', { pages_scanned: 2 }), query('失败主词', 'unusable_response', { pages_scanned: 1 })] }) })
     h.change(consent(h), true); assert.equal(h.button('手动继续一个批次').props.disabled, true); h.click('手动继续一个批次')
-    assert.match(text(h.tree), /仅可见列表已耗尽 · 非完整覆盖/); assert.match(text(h.tree), /重复页已停止 · 非完整覆盖/); assert.match(text(h.tree), /响应不可用 · 需核查/)
-    assert.match(text(h.tree), /首轮主词均已尝试检索；仍不代表所有页面或时间窗完整/); assert.equal(posts(h).length, 0)
+    assert.match(text(h.tree), /可见结果已结束/); assert.match(text(h.tree), /遇到重复页，已停止/); assert.match(text(h.tree), /响应不可用 · 需核查/)
+    assert.match(text(h.tree), /首轮检索结束，每个主词均已检索至少一页/); assert.equal(posts(h).length, 0)
   }
 })
 
@@ -236,7 +236,7 @@ test('redundant same-id selection preserves report and consent without POST', ()
   const h = mount({ initial: makeReport() }); h.change(consent(h), true)
   const selection = h.all.find(node => node.type === 'select' && node.props['aria-label'] === '选择已有时间窗')
   assert.equal(selection.props.value, 'window-1'); h.change(selection, 'window-1')
-  assert.ok(h.all.some(node => node.props?.['aria-label'] === '时间窗不完整覆盖报告'))
+  assert.ok(h.all.some(node => node.props?.['aria-label'] === '时间窗采集报告'))
   assert.equal(consent(h).props.checked, true); assert.equal(posts(h).length, 0)
 })
 
@@ -246,7 +246,7 @@ test('candidate counts and saved UTC date examples are visible but missing earli
   assert.match(content, /已核验搜索页2/); assert.ok(!content.includes('搜索分页请求'))
   assert.match(content, /实际返回去重候选148/); assert.match(content, /窗口外候选（逐词合计）148/)
   assert.match(content, /可见列表已结束主词0 \/ 30/); assert.match(content, /请求未确认页1/)
-  assert.match(content, /不是整月覆盖率/); assert.match(content, /不从帖子 ID 推测日期/)
+  assert.match(content, /已核验搜索页按已确认提交的页面计数/); assert.match(content, /日期来自 API 返回的发表时间/)
   const oldRow = h.all.find(node => node.type === 'tr' && text(node).startsWith('早期缺日期主词') && text(node).includes('未留存日期样例'))
   assert.ok(oldRow); const oldCells = nodes(oldRow).filter(node => node.type === 'td')
   assert.equal(oldCells[0].props.children, '—/未知'); assert.equal(oldCells[1].props.children, '—/未知'); assert.equal(oldCells[3].props.children, '146')

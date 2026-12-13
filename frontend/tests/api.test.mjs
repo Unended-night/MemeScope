@@ -36,7 +36,7 @@ test('non-JSON proxy response cannot masquerade as successful API data', async (
 
 test('network failure explicitly reports absence of fabricated data', async () => {
   globalThis.fetch = async () => { throw new TypeError('failed to fetch') }
-  await assert.rejects(() => api('/overview'), /数据不会由前端伪造/)
+  await assert.rejects(() => api('/overview'), /无法连接后端 API/)
 })
 
 test('external cancellation aborts the effective request signal', async () => {

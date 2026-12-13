@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import semantics, store
+from . import annotation_stats, community, research, semantics, store
 
 try:
     from . import crawler
@@ -34,6 +34,7 @@ async def lifespan(app):
 
 app = FastAPI(title='MemeScope', version='1.0.0', lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost', 'testserver'])
+
 Mode = Literal['real', 'demo']
 Platform = Literal['bili', 'wb', 'xhs', 'dy', 'ks', 'tieba', 'zhihu']
 
@@ -81,8 +82,10 @@ def status():
 
 @app.get('/api/memes')
 def memes(q: str = '', category: str = '', sort: Literal['heat', 'name', 'frequency'] = 'heat', data_mode: Mode = 'real',
-          include_overview: bool = False):
-    if include_overview:
+          include_overview: bool = False, cards: bool = False):
+    if cards:
+        all_items, overview = store.catalog_cards(data_mode)
+    elif include_overview:
         all_items, overview = store.catalog_with_overview(data_mode)
     else:
         all_items = store.catalog_with_stats(data_mode)
@@ -97,6 +100,13 @@ def memes(q: str = '', category: str = '', sort: Literal['heat', 'name', 'freque
     else:
         items.sort(key=lambda m: (m['stats']['heat_score'] or -1) if sort == 'heat' else m['stats']['mentions'], reverse=True)
     result = {'items': items, 'total': len(items), 'categories': sorted({m['category'] for m in all_items}), 'data_mode': data_mode}
+    if cards:
+        result['catalog_count'] = len(all_items)
+        result['items'] = [
+            {**{key: item[key] for key in ('id', 'name', 'category', 'original_meaning', 'current_meaning')},
+             'stats': {key: item['stats'][key] for key in ('mentions', 'trend_pct')}}
+            for item in items
+        ]
     if include_overview:
         result['overview'] = overview
     return result
@@ -180,7 +190,7 @@ def _reviewed_product_response(operation, snapshot_id):
             return {**operation(manifest['snapshot_id']), 'snapshot_id': manifest['snapshot_id']}
         except reviewed_examples.Unavailable as exc:
             raise evidence.EvidenceError(503, 'reviewed_examples_unavailable',
-                                         '旧AI研读参考或待人工标注资料暂不可用；不会自动生成或冒充空结果。') from exc
+                                         '旧AI研读参考或待人工标注资料暂不可用。') from exc
 
     return _evidence_response(read_product)
 
@@ -195,11 +205,6 @@ def corpus_evidence_pilot(snapshot_id: str | None = None):
 def corpus_evidence_review_template(snapshot_id: str | None = None):
     from . import reviewed_examples
     return _reviewed_product_response(reviewed_examples.template, snapshot_id)
-
-
-@app.get('/api/graph')
-def graph(data_mode: Mode = 'real'):
-    return store.graph(data_mode)
 
 
 @app.get('/api/semantic-review/{mid}')
@@ -228,10 +233,20 @@ async def analyze(body: AnalysisInput):
     except ValueError as exc:
         from .reviewed_examples import Unavailable
         if isinstance(exc, Unavailable):
-            raise HTTPException(503, '旧AI研读参考资料暂不可用；未调用模型、未回落到规则预览。') from exc
+            raise HTTPException(503, '旧AI研读参考资料暂不可用。') from exc
         raise HTTPException(409, str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(502, str(exc)) from exc
+
+
+@app.post('/api/analyze/compare')
+async def compare_analysis(body: AnalysisInput):
+    if not body.text.strip() or not body.context.strip():
+        raise HTTPException(422, '对比需要原句和上下文。')
+    try:
+        return await semantics.compare(body.text, body.context)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 
 class ConfigInput(BaseModel):
@@ -251,6 +266,16 @@ def set_config(body: ConfigInput):
         return semantics.save_config(body.base_url, body.model, body.api_key)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+
+
+@app.post('/api/config/test')
+async def test_model_config(body: ConfigInput):
+    try:
+        return await semantics.test_connection(body.base_url, body.model, body.api_key)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(502, str(exc)) from exc
 
 
 class ImportInput(BaseModel):
@@ -408,33 +433,22 @@ def window_startup_review(cid: str, body: WindowResumeInput):
         raise HTTPException(409, str(exc)) from exc
 
 
+@app.get('/api/research')
+def research_charts():
+    try:
+        return research.report()
+    except (OSError, ValueError, KeyError) as exc:
+        raise HTTPException(503, '研究图表暂不可用。') from exc
+
+
+@app.get('/api/community-graph')
+def community_graph():
+    return community.community_graph()
+
+
 @app.get('/api/annotations')
 def annotation_counts():
-    with store.connect() as db:
-        columns = {r['name'] for r in db.execute('pragma table_info(records)')}
-        if not {'is_meme', 'is_malicious'} <= columns:
-            return {'total': db.execute('select count(*) from records').fetchone()[0], 'cells': [0]*4, 'terms': []}
-        groups = db.execute('select is_meme,is_malicious,count(*) from records group by is_meme,is_malicious').fetchall()
-        terms = db.execute("""
-            SELECT trim(query) AS term, count(*) AS samples,
-                   sum(is_meme = 0 AND is_malicious = 0) AS ordinary,
-                   sum(is_meme = 0 AND is_malicious = 1) AS ordinary_hostile,
-                   sum(is_meme = 1 AND is_malicious = 0) AS meme,
-                   sum(is_meme = 1 AND is_malicious = 1) AS meme_hostile
-            FROM records
-            WHERE is_meme IN (0, 1) AND is_malicious IN (0, 1) AND trim(query) <> ''
-            GROUP BY trim(query)
-            ORDER BY samples DESC, term ASC LIMIT 10
-        """).fetchall()
-    cells = [0]*4
-    total = 0
-    for meme, malicious, count in groups:
-        total += count
-        if meme in (0,1) and malicious in (0,1):
-            cells[2*meme + malicious] = count
-    return {'total': total, 'cells': cells,
-            'terms': [{'term': row['term'], 'samples': row['samples'], 'cells': list(row)[2:]}
-                      for row in terms]}
+    return annotation_stats.counts()
 
 
 FRONTEND = store.ROOT / 'frontend' / 'dist'

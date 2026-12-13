@@ -24,7 +24,7 @@ def bundle(tmp_path):
                            for row in catalog]
     readings = [{'id': row['id'], 'reading_summary': '合成结构样本，不是有效语义判断。',
                  'senses': [{'key': 's1', 'meaning': '合成释义', 'usage_function': '结构测试'}],
-                 'boundary_notes': ['不可用于真实图谱'], 'proposed_corrections': [],
+                 'boundary_notes': ['合成测试边界'], 'proposed_corrections': [],
                  'support_status': 'unresolved', 'external_evidence_ids': [],
                  'evidence_reviews': [{'source_id': 'synthetic-only', 'evidence_id': 'ctx-test',
                                        'reading': 'synthetic', 'reason': '只检查字段绑定',
@@ -60,27 +60,30 @@ def checked(bundle):
     return sr.validate_review(document, catalog, hashlib.sha256(catalog_path.read_bytes()).hexdigest())
 
 
-def graph(bundle, mode='real'):
-    return sr.build_graph(mode, catalog_path=bundle[2], review_path=bundle[3])
+def load(bundle):
+    return sr.load_review(review_path=bundle[3], catalog_path=bundle[2])
 
 
-def test_valid_graph_keeps_isolated_and_zero_nodes(bundle):
-    result = graph(bundle)
-    assert len(result['nodes']) == 3 and len(result['links']) == 1
-    assert result['nodes'][1]['literal_posts'] == 0
-    assert result['review_meta']['isolated_nodes'] == 1
-    assert result['links'][0]['weight'] == 1
-    assert result['links'][0]['weight_interpretation'] == 'layout_only'
-    assert result['links'][0]['source_sense_label'] == '合成释义'
-    assert result['links'][0]['evidence_details'][0]['source_id'] == 'synthetic-only'
+def test_reviewed_relations_preserve_claim_senses_and_context(bundle):
+    document, meta = load(bundle)
+    assert meta['status'] == 'ready'
+    relation, = sr.expanded_relations(document, 'm001')
+    assert relation['claim'] == bundle[1]['relations'][0]['claim']
+    assert relation['source_sense_label'] == relation['target_sense_label'] == '合成释义'
+    assert relation['evidence_details'][0]['source_id'] == 'synthetic-only'
+    assert set(relation) == set(bundle[1]['relations'][0]) | {
+        'source_sense_label', 'target_sense_label', 'evidence_details', 'external_evidence', 'catalog_evidence'}
+    assert sr.expanded_relations(document, 'm003') == []
+    assert sr.expanded_word_review(document, 'm003')['id'] == 'm003'
 
 
 @pytest.mark.parametrize('status', ['candidate', 'pending', 'rejected', 'downgraded'])
 def test_nonaccepted_relations_are_withheld(bundle, status):
     bundle[1]['relations'][0]['status'] = status
     bundle[4]()
-    assert graph(bundle)['links'] == []
-    assert graph(bundle)['review_meta']['relation_decisions'] == {status: 1}
+    document, meta = load(bundle)
+    assert meta['status'] == 'ready'
+    assert sr.expanded_relations(document, 'm001') == []
 
 
 def test_same_form_edge_has_both_original_records(bundle):
@@ -94,8 +97,7 @@ def test_same_form_edge_has_both_original_records(bundle):
 
 def test_no_auto_alias_or_category_links(bundle):
     bundle[1]['relations'] = []
-    bundle[4]()
-    assert graph(bundle)['links'] == []  # m001/m003 share alias; all three share category.
+    assert sr.expanded_relations(checked(bundle), 'm001') == []  # m001/m003 share alias; all three share category.
 
 
 @pytest.mark.parametrize('mutation', [
@@ -130,47 +132,39 @@ def test_reject_inconsistent_or_unreviewed_structure(bundle, mutation):
 
 
 def test_missing_review_fails_closed(bundle, tmp_path):
-    result = sr.build_graph('real', catalog_path=bundle[2], review_path=tmp_path/'missing.json')
-    assert len(result['nodes']) == 3 and result['links'] == []
-    assert result['review_meta']['status'] == 'unavailable'
-    assert all(node['literal_posts'] is None for node in result['nodes'])
+    document, meta = sr.load_review(review_path=tmp_path/'missing.json', catalog_path=bundle[2])
+    assert document is None and meta['status'] == 'unavailable'
 
 
 def test_catalog_hash_mismatch_fails_closed(bundle):
     bundle[1]['catalog_sha256'] = '0' * 64
     bundle[4]()
-    result = graph(bundle)
-    assert result['review_meta']['status'] == 'invalid' and not result['links']
+    document, meta = load(bundle)
+    assert document is None and meta['status'] == 'invalid'
 
 
 def test_invalid_json_fails_closed(bundle):
     bundle[3].write_text('{broken', encoding='utf-8')
-    assert graph(bundle)['review_meta']['status'] == 'invalid'
-
-
-def test_demo_never_exposes_real_review_evidence(bundle):
-    result = graph(bundle, 'demo')
-    assert result['review_meta']['status'] == 'real_only'
-    assert result['links'] == [] and all('review' not in node for node in result['nodes'])
-    assert 'synthetic-only' not in json.dumps(result)
+    document, meta = load(bundle)
+    assert document is None and meta['status'] == 'invalid'
 
 
 def test_explicit_publication_is_ready_and_load_returns_a_copy(bundle):
-    loaded, meta = sr.load_review(bundle[3], bundle[2])
+    loaded, meta = load(bundle)
     assert meta['status'] == 'ready'
     assert loaded['publication'] == bundle[1]['publication']
     loaded['publication']['status'] = 'mutated'
-    assert sr.load_review(bundle[3], bundle[2])[1]['status'] == 'ready'
+    assert load(bundle)[1]['status'] == 'ready'
 
 
 def test_explicit_empty_authority_can_publish_zero_edges(bundle):
     bundle[1]['relations'] = []
     bundle[1]['compiler_audit']['original_decision_document'] = {'relations': []}
     bundle[4]()
-    result = graph(bundle)
-    assert result['review_meta']['status'] == 'ready'
-    assert result['links'] == [] and len(result['nodes']) == 3
-    assert result['review_meta']['isolated_nodes'] == 3
+    document, meta = load(bundle)
+    assert meta['status'] == 'ready'
+    assert sr.expanded_relations(document, 'm001') == []
+    assert document['definition_reviews'] == bundle[1]['definition_reviews']
 
 
 @pytest.mark.parametrize('stamp', [
@@ -180,7 +174,7 @@ def test_explicit_empty_authority_can_publish_zero_edges(bundle):
 def test_publication_accepts_valid_offset_timestamps(bundle, stamp):
     bundle[1]['publication']['published_at'] = stamp
     bundle[4]()
-    assert graph(bundle)['review_meta']['status'] == 'ready'
+    assert load(bundle)[1]['status'] == 'ready'
 
 
 @pytest.mark.parametrize('mutation', [
@@ -229,32 +223,25 @@ def test_nonfinal_publication_fails_closed_even_when_structure_is_valid(bundle, 
     mutation(bundle[1])
     assert checked(bundle) is bundle[1]  # Structural validation must still serve offline staging checks.
     bundle[4]()
-    loaded, meta = sr.load_review(bundle[3], bundle[2])
+    loaded, meta = load(bundle)
     assert loaded is None and meta['status'] == 'invalid'
     assert '发布' in meta['message']
-    result = graph(bundle)
-    assert len(result['nodes']) == 3 and result['links'] == []
-    assert all(node['literal_posts'] is None and 'review' not in node for node in result['nodes'])
-    demo = graph(bundle, 'demo')
-    assert demo['review_meta']['status'] == 'real_only'
-    assert demo['links'] == [] and all('review' not in node for node in demo['nodes'])
-    assert 'synthetic-only' not in json.dumps(demo)
+    assert sr.expanded_relations(loaded, 'm001') == []
 
 
 def test_final_filename_does_not_authorize_unpublished_review(bundle, tmp_path):
     bundle[1].pop('publication')
     final_path = tmp_path / 'compiler-staging-hash-final.json'
     final_path.write_text(json.dumps(bundle[1], ensure_ascii=False), encoding='utf-8')
-    result = sr.build_graph('real', review_path=final_path, catalog_path=bundle[2])
-    assert result['review_meta']['status'] == 'invalid' and result['links'] == []
-    assert all(node['literal_posts'] is None for node in result['nodes'])
+    document, meta = sr.load_review(review_path=final_path, catalog_path=bundle[2])
+    assert document is None and meta['status'] == 'invalid'
 
 
 def test_publication_is_rechecked_after_cached_structural_validation(bundle):
-    assert graph(bundle)['review_meta']['status'] == 'ready'
+    assert load(bundle)[1]['status'] == 'ready'
     bundle[1]['compiler_audit']['staging_only'] = True
     bundle[4]()
-    assert graph(bundle)['review_meta']['status'] == 'invalid'
+    assert load(bundle)[1]['status'] == 'invalid'
 
 
 def test_expanded_word_preserves_original_document(bundle):
@@ -263,12 +250,3 @@ def test_expanded_word_preserves_original_document(bundle):
     result['senses'][0]['meaning'] = 'changed output'
     assert bundle[1]['definition_reviews'][0]['senses'][0]['meaning'] == '合成释义'
     assert sr.expanded_word_review(bundle[1], 'missing') is None
-
-
-def test_graph_output_does_not_mutate_cached_review(bundle):
-    result = graph(bundle)
-    result['links'][0]['evidence_details'][0]['excerpt'] = 'mutated output'
-    result['nodes'][0]['review']['senses'][0]['meaning'] = 'mutated output'
-    again = graph(bundle)
-    assert again['links'][0]['evidence_details'][0]['excerpt'].startswith('这是合成证据')
-    assert again['nodes'][0]['review']['senses'][0]['meaning'] == '合成释义'

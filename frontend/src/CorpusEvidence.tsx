@@ -22,7 +22,7 @@ interface Pair { left_id: string; right_id: string; shared_records: Count; suppo
 interface Pairs extends Envelope { sample_status: 'sampled' | 'no_sample'; items: Pair[]; pair_summary?: Pair; examples: EvidenceRecord[] }
 interface PilotStatus { snapshot_id: string; candidate_count: number; selected_definition_count: number; eligible_reference_count: number; human_gold_count: number; evaluation_status: string; zero_candidates: string[] }
 const DEFAULT: Filters = { platform: 'tieba', role: 'all', month: 'all' }
-const ROLES: Record<string, string> = { all: '全部类型', post: '主帖', floor: '楼层与评论', preview: '预览回复', unknown: '角色未核实' }
+const ROLES: Record<string, string> = { all: '全部类型', post: '主帖', floor: '楼层与评论', preview: '预览回复', unknown: '角色未知' }
 const PLATFORMS: Record<string, string> = { tieba: '贴吧', wb: '微博', all: '贴吧 + 微博' }
 export const evidenceNumber = (value: Count | undefined) => value === null || value === undefined ? '—' : number(value)
 export function evidenceSourceUrl(value: string) {
@@ -55,10 +55,10 @@ function FilterControls({ filters, months, change }: { filters: Filters; months:
 </div> }
 function OriginalRecord({ record, onAnalyze }: { record: EvidenceRecord; onAnalyze?: (text: string, context?: string) => void }) {
   const url = evidenceSourceUrl(record.url || ''); const quality = record.quality
-  const notices = [quality.title_only && '仅保存标题', quality.body_incomplete && '正文不完整', quality.context_missing && '缺少保存上下文', quality.context_truncated && '上下文已在采集时截断', quality.unknown_role && '回复角色未核实'].filter(Boolean)
+  const notices = [quality.title_only && '仅保存标题', quality.body_incomplete && '正文不完整', quality.context_missing && '缺少上下文', quality.context_truncated && '上下文已在采集时截断'].filter(Boolean)
   return <article className="ce-record">
 <div className="ce-source">
-<strong>{PLATFORMS[record.platform] || record.platform} · {ROLES[record.role] || '角色未核实'}</strong>
+<strong>{PLATFORMS[record.platform] || record.platform} · {ROLES[record.role] || ROLES.unknown}</strong>
 <span>{record.published_day}（上海）</span>
 </div>
 <p className="ce-note">源ID <code>{record.source_id}</code>{notices.length > 0 && `；${notices.join('；')}`}。</p>
@@ -89,7 +89,7 @@ function OriginalRecord({ record, onAnalyze }: { record: EvidenceRecord; onAnaly
 <dd>
 <code>{record.record_sha256}</code>
 </dd>
-<dt>回执 SHA256（不同于正文）</dt>
+<dt>回执 SHA256</dt>
 <dd>{record.receipt_sha256s.length ? record.receipt_sha256s.map(sha => <code key={sha}>{sha}</code>) : '未保存回执哈希'}</dd>
 <dt>保存互动指标</dt>
 <dd>{Object.entries(record.metrics).map(([key, value]) => <span key={key}>{key}：{evidenceNumber(value)}；</span>)}（— 表示未记录）</dd>

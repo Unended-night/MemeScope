@@ -79,6 +79,9 @@ def snapshot(tmp_path, monkeypatch):
 
 def test_scope_counts_duplicate_spans_and_unknown_role(snapshot):
     result = evidence.summary(platform='all')
+    assert '关键词检索' in result['methodology']['sampling']
+    assert result['methodology']['literal_match_method'] == evidence.MATCH_METHOD
+    assert '不是' not in str(result['warnings']) + str(result['methodology'])
     stats = result['summary']
     assert stats['denominator_records'] == 7
     assert stats['literal_records'] == 6
@@ -164,6 +167,7 @@ def test_original_text_sha_context_and_metrics(snapshot):
 
 def test_pairs_only_same_record_and_distinct_threads(snapshot):
     pair = evidence.cooccurrence(platform='all', snapshot_id=snapshot['id'], left_id='m001', right_id='m002')
+    assert '同一条正文' in pair['notice']
     assert pair['pair_summary']['shared_records'] == 2
     assert pair['pair_summary']['supporting_threads'] == 2
     assert pair['pair_summary']['semantic_status'] == 'unreviewed'

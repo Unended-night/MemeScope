@@ -12,9 +12,8 @@ from .collection_plan import LIMITS
 
 LOCAL = timezone(timedelta(hours=8))
 WINDOWS = store.DATA / 'crawler' / 'windows'
-WARNING = ('这是关键词条件检索样本，不是微博全站数据库或全站频率。仅先采帖子文本及互动快照，评论文本后续小样本补充。'
-           '每批最多12次API请求、间隔至少15秒；不按每词固定条数截齐，首轮结束不是整月完成。'
-           '平台拒绝/验证停止且不重试；无可校验响应的传输中断须人工授权复核，仅允许原页重发一次。')
+WARNING = ('按关键词检索微博帖子，保存帖子文本及互动快照。每批最多12次API请求，间隔至少15秒。'
+           '遇到平台拒绝或验证时停止且不重试；传输中断且无可校验响应时，须经人工授权复核，原页最多重发一次。')
 CLOSED_QUERY = {'visible_end', 'repeat_stopped', 'unusable_response'}
 
 
@@ -330,7 +329,8 @@ def report(state):
                          'wordform_occurrences': occurrence_value,
                          'sample_per_1000': round(count/denominator*1000, 3) if denominator and query['pages_scanned'] and count_value is not None else None,
                          'daily_observed_records': [{'date': day, 'count': n} for day, n in sorted(daily.items())]})
-    return {k: state[k] for k in ['id', 'status', 'start_date', 'end_date', 'time_zone', 'created_at', 'source_count', 'query_count', 'warning', 'ordering', 'native_date_filter_verified']} | {
+    return {k: state[k] for k in ['id', 'status', 'start_date', 'end_date', 'time_zone', 'created_at', 'source_count', 'query_count', 'ordering', 'native_date_filter_verified']} | {
+        'warning': WARNING,
         'jobs': state['jobs'], 'last_job_status': state.get('last_job_status'),
         'last_job_message': state.get('last_job_message'),
         'unconfirmed_pages': int(bool(state.get('inflight'))),
@@ -346,7 +346,7 @@ def report(state):
         'unimported_observed_posts': len(wanted)-denominator, 'queries': query_reports,
         'window_complete': False,
         'statistics': {'sample_denominator_posts': denominator, 'per_term': per_term, 'global_frequency': None,
-                       'methodology': '分母N为本时间窗已导入、去重的关键词条件检索帖子合集；每千样本帖含词帖数=1000×records_with_wordform/N，不是每千词词频或全站频率。仅返回短文本，长文/详情未请求，普通词义、别名遗漏、可见性、排序、未知日期和分页截尾均有偏差；词形命中非梗义/有害性判断。未检索、无分母或零值证据不充分时不生成频率。'}
+                       'methodology': '分母N为本时间窗内已导入的去重微博帖子数，按检索返回的短文本匹配词形。每千样本帖含词帖数＝1000×含词形帖子数÷N。未检索、缺少分母或零值待核实时，频率显示为未知。'}
     }
 
 

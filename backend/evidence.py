@@ -108,7 +108,7 @@ def require_snapshot(snapshot_id: str | None = None):
     except EvidenceError:
         raise
     except FileNotFoundError as exc:
-        raise EvidenceError(503, 'snapshot_missing', '尚无完整的离线证据快照，不显示伪造的零统计。') from exc
+        raise EvidenceError(503, 'snapshot_missing', '尚无完整的离线证据快照，请先构建快照。') from exc
     except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error) as exc:
         raise EvidenceError(503, 'snapshot_invalid', '证据快照不完整、格式不兼容或不可读。') from exc
 
@@ -123,7 +123,12 @@ def _base(manifest, filters):
     return {'schema_version': SCHEMA_VERSION, 'snapshot_id': manifest['snapshot_id'], 'status': 'ready',
             'built_at': manifest['built_at'], 'source_read_started_at': manifest['source_read_started_at'],
             'source_read_finished_at': manifest['source_read_finished_at'], 'filters': filters,
-            'window': manifest['window'], 'methodology': manifest['methodology'], 'warnings': manifest['warnings']}
+            'window': manifest['window'],
+            'methodology': {**manifest['methodology'],
+                            'denominator': '所选范围内日期有效的真实记录去重数，包含未命中的上下文记录。角色未知的记录计入全部类型。',
+                            'evidence_scope': '统计已保存并通过位置校验的正文词形匹配。',
+                            'sampling': '样本来自关键词检索已返回的页面，例句按快照内的排序展示。'},
+            'warnings': ['首尾月按年度范围内的天数统计。', '展示已保存的纯文本，原句和回执的 SHA 分别记录。']}
 
 
 def _load_cube(con, filters):
@@ -279,7 +284,7 @@ def cooccurrence(platform='tieba', role='all', month='all', limit=20, snapshot_i
                 pair['same_form_overlap'] = bool(pair['same_form_overlap'])
                 pair['semantic_status'] = 'unreviewed'
         result = {**_base(manifest, filters), 'status': 'statistical_candidates_only', 'sample_status': stats['sample_status'],
-                  'items': pairs, 'notice': '仅同一正文中的字面共现。无共现不否定语义；共现不证明同义、衍生、因果或起源。'}
+                  'items': pairs, 'notice': '两个词条的词形出现在同一条正文中，按记录和讨论串分别计数。'}
         if left_id is not None:
             result['pair_summary'] = {key: pairs[0][key] for key in ('left_id', 'right_id', 'shared_records', 'supporting_threads', 'same_form_overlap', 'semantic_status')}
             result['examples'] = pairs[0]['examples']

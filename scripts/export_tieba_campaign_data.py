@@ -277,11 +277,11 @@ def export_data(*, database, state_path, catalog_path, directory):
         '- BLOB用sqlite_blob_base64对象加blob类型映射无损表示；非有限JSON数字拒绝，不静默改写。',
         '- CSV仅安全阅读视图：**所有字符串**前置一个单引号（包括本来有单引号的字符串、=,+,-,@、tab/CR、URL/正文及长ID）。读取时去掉恰好一个前置单引号可还原原字符串，JSONL完全未改。',
         '- CSV长source/post/parent ID必须按TEXT导入；空值、SQLite存储类型和日期精度以JSONL及其自身原发表证据为准。',
-        '- 年度语料包含相关帖子/上下文/context-only但无已保存字面hits的记录，不代表每条都正文命中；有/无原hits记录数在manifest独立列出。',
-        '- hits.jsonl保留这些dataset记录的全部原hits列及关系；不能将字面候选当语义确认、全网频次或总搜索量。',
+        '- 年度语料包含相关帖子和上下文；有/无原hits记录数在manifest独立列出。',
+        '- hits.jsonl保留这些dataset记录的全部原hits列及关系。',
         '- coverage.json / definitions.jsonl / queries.jsonl / source-gaps.jsonl及相应三个CSV与dataset使用同一SQL快照；CSV嵌套值为JSON字符串，再统一前置单引号。断点非SQL原子，观察计数仅插入时下界，不是ACK。',
         '- 全年完整性与完整楼中楼均false；源缺口/preview/done不能升级为真实完成或API28证明。不获取采集API、不停止/重启/打开浏览器。',
-        '- EXPORT-STARTED.json不是成功证明；仅最终manifest.json与manifest.sha256存在且全部文件SHA/数量吻合才是完整导出工件（不代表完整年度数据）。', ''])
+        '- 导出完整性校验：检查manifest.json与manifest.sha256，并核对各文件SHA和数量。', ''])
     table = ['## 查询概览（不同定义/查询计数不可直接相加）', '',
              '| queryID | 关键字 | 可见状态 | 候选线程 | 年度精确字面候选记录 |',
              '| --- | --- | --- | ---: | ---: |']

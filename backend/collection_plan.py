@@ -4,7 +4,7 @@ from . import store
 
 LIMITS = {'max_posts': 3, 'max_comments': 3, 'request_interval_seconds': 15,
           'min_job_gap_seconds': 60, 'max_daily_jobs': 30}
-WARNING = '自动化采集可能触发验证码、限流、登录限制或账号处罚。小规模和低频不保证账号安全；请遵守平台条款，重要主账号不建议用于试采。计划不会自动执行。'
+WARNING = '自动化采集可能触发验证码、限流、登录限制或账号处罚。请遵守平台条款，避免使用重要主账号试采。每次采集需手动启动。'
 # Narrow particularly ambiguous terms, explicitly disclose that query narrowing
 # changes the sampled population. This is not a claim to platform-wide frequency.
 AMBIGUOUS = {'出生', '飞舞', '公主', '小丑', '抽象', '人机', '逆天', '安卓', '预制', '唐', '米', '给'}
@@ -24,7 +24,7 @@ def build_plan(limit=30, platform='wb'):
             narrowed = keyword in AMBIGUOUS
             group = {'keyword': keyword + (' 梗' if narrowed else ''), 'meme_ids': [], 'source_rows': [],
                      'status': 'review' if narrowed else 'pending',
-                     'reason': '常见字面词，暂加“梗”缩小检索范围；需人工抽查，结果不代表该词总体频率。' if narrowed else '按原表顺序单关键词试采；每次手动确认，不自动续采。',
+                     'reason': '常见字面词，追加“梗”缩小检索范围，请抽查原句中的用义。' if narrowed else '按原表顺序单关键词试采；每次手动确认，不自动续采。',
                      '_aliases': alias_keys}
             groups.append(group)
         group['_aliases'].update(alias_keys)
@@ -37,6 +37,6 @@ def build_plan(limit=30, platform='wb'):
         group.pop('_aliases')
         if group['keyword'] in queries:
             group['status'] = 'covered'
-            group['reason'] = '已有此检索词的真实导入记录；不代表采集完整或样本中的每次出现都为梗义。'
+            group['reason'] = '已导入该检索词的微博样本。'
     return {'platform': platform, 'source_count': len(source), 'unique_keywords': len(groups),
             'items': groups, 'limits': dict(LIMITS), 'warning': WARNING}

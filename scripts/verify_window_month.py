@@ -220,7 +220,7 @@ def main():
             lines += [f"| {t['keyword']} | {t['sample_per_1000'] if t['sample_per_1000'] is not None else '未知'} |" for t in report['statistics']['per_term']]
             lines += ['', report['statistics']['methodology'], '', '## 逐词分页覆盖', '', '| 主词 | 已提交页 | 下页 | 当前状态 | 本查询窗内唯一帖 | 窗外候选（按词） | 未知日期 |', '|---|---:|---:|---|---:|---:|---:|']
             lines += [f"| {q['keyword']} | {q['pages_scanned']} | {q['next_page']} | {q['status']} | {q['observed_posts']} | {q['outside_window']} | {q['unknown_dates']} |" for q in report['queries']]
-            lines += ['', '## 候选日期诊断（UTC，不是整月覆盖范围）', '', '旧记录缺确切日期时保留缺口；不从帖子ID推算日期。—表示证据未知，不代表0。', '', '| 主词 | 最早可信候选UTC | 最晚可信候选UTC | 已留存日期数 | 缺日期诊断ID数 |', '|---|---|---|---:|---:|']
+            lines += ['', '## 候选日期诊断（UTC）', '', '旧记录缺确切日期时保留缺口，—表示证据未知。', '', '| 主词 | 最早可信候选UTC | 最晚可信候选UTC | 已留存日期数 | 缺日期诊断ID数 |', '|---|---|---|---:|---:|']
             lines += [f"| {q['keyword']} | {q.get('earliest_seen_at') or '—'} | {q.get('latest_seen_at') or '—'} | {q.get('dated_candidates_recorded') if q.get('dated_candidates_recorded') is not None else '—'} | {q.get('candidate_ids_without_date_diagnostics') if q.get('candidate_ids_without_date_diagnostics') is not None else '—'} |" for q in report['queries']]
             lines += ['', '## 公开帖子日期证据（仅来源和日期，不含账号或正文）', '']
             lines += [f"- [{s['source_id']}]({s['url']})：{s['published_at']}。" for s in audit.get('source_examples', [])]

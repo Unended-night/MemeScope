@@ -355,13 +355,13 @@ def _preflight(platform, purpose, risk_acknowledged):
     if purpose == 'login':
         return
     if not risk_acknowledged:
-        raise ValueError('请先确认账号风险；低频和小规模不能保证不受账号处罚。')
+        raise ValueError('请先确认账号风险：自动采集可能触发验证码、限流或账号处罚。')
     history = [j for j in _history() if j.get('platform') == platform]
     # Any risk signal persists across service restart. Login does not silently clear it.
     if any(not _reviewed_transport(j) for j in _risk_jobs(history)):
         raise ValueError('微博试采曾出现访问风险或未复核传输中断，已暂停后续采集。请先人工核验；本系统不会自动解封或重试。')
     if not any(j.get('purpose') == 'login' and j.get('status') == 'login_ready' for j in history):
-        raise ValueError('请先点击“登录微博”并完成独立登录验证；普通浏览器的登录不等于采集器已登录。')
+        raise ValueError('请先点击“登录微博”并完成独立登录验证。')
     now = datetime.now(timezone.utc)
     times = []
     for job in history:
@@ -373,7 +373,7 @@ def _preflight(platform, purpose, risk_acknowledged):
     if times and (now - max(t for _, t in times)).total_seconds() < LIMITS['min_job_gap_seconds']:
         raise ValueError('任务间至少间隔60秒；请稍后再人工确认，不会自动续采。')
     if sum(j.get('purpose') == 'crawl' and 0 <= (now - t).total_seconds() < 86400 for j, t in times) >= LIMITS['max_daily_jobs']:
-        raise ValueError('达到本地24小时30个试采任务上限，已暂停；这不是平台认可的安全配额。')
+        raise ValueError('达到本地24小时30个试采任务上限，已暂停。')
 
 
 def _kill_owned(proc):

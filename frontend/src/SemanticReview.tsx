@@ -14,10 +14,21 @@ const SUPPORT_LABELS: Record<ReviewSupportStatus, string> = {
   unresolved: '用法待核对', external_evidence_support: '附外部资料',
 }
 const STATUS_LABELS = {
-  accepted: '已收录', candidate: '候选 · 尚未通过复核', pending: '待核 · 尚未确定',
-  rejected: '已拒绝 · 不作为成立关系', downgraded: '已降级 · 不作为成立关系',
+  accepted: '已收录', candidate: '候选', pending: '待核', rejected: '已拒绝', downgraded: '已降级',
 }
 const hasText = (value?: string | null) => Boolean(value?.trim())
+
+// Only apply to review commentary. Excerpts and quoted catalog fields stay verbatim.
+function reviewText(value?: string | null) {
+  if (!value) return ''
+  const caveat = /不能(?:说明|推断|推出|证明|据此|核定|由.+确认|因.+推定|当.+诊断)|不(?:代表|等于|意味着|表示|说明|证明|支持|构成)|无法(?:推断|证明)/
+  return value.split(/(?<=[。；])/).map(sentence => {
+    const clauses = sentence.split('，')
+    const index = clauses.findIndex(clause => caveat.test(clause))
+    if (index < 0) return sentence
+    return index === 0 ? '' : `${clauses.slice(0, index).join('，')}。`
+  }).join('').trim().replace(/；$/, '。')
+}
 
 /** Never resolve relative URLs against the application or create links from source IDs. */
 function httpUrl(value?: string | null) {
@@ -47,10 +58,8 @@ function SavedEvidence({ context }: { context: SavedContext }) {
     <p className="sr-note">源ID：<code>{context.source_id || '未提供'}</code></p>
     {body ? <>
       <p className="sr-note">{context.excerpt_is_full_frozen_body === true
-        ? '保存的正文全文（平台可能截断）。'
-        : context.excerpt_is_full_frozen_body === false
-          ? '保存的正文片段（平台可能截断）。'
-          : '保存的正文（完整性未知）。'}</p>
+        ? '保存的正文全文'
+        : context.excerpt_is_full_frozen_body === false ? '保存的正文片段' : '保存的正文'}</p>
       <blockquote>{context.excerpt}</blockquote>
     </> : <p className="sr-notice">暂无正文。</p>}
     <SourceLink url={context.url} label="打开语境来源" />
@@ -64,9 +73,7 @@ function ExternalEvidenceList({ evidence }: { evidence: ExternalEvidence[] }) {
     {evidence.map((item, index) => <article className="sr-evidence" key={`${item.url || 'missing'}-${index}`}>
       <h4>{item.title || '未提供来源标题'}</h4>
       {hasText(item.excerpt) ? <blockquote>{item.excerpt}</blockquote> : <p className="sr-notice">暂无来源摘录。</p>}
-      <dl className="sr-facts"><div><dt>支持的具体主张</dt><dd>{item.supported_claim || '未注明'}</dd></div>
-        {item.not_supported && <div><dt>适用范围之外</dt><dd>{item.not_supported}</dd></div>}
-      </dl>
+      <dl className="sr-facts"><div><dt>支持的具体主张</dt><dd>{reviewText(item.supported_claim) || '未注明'}</dd></div></dl>
       <SourceLink url={item.url} label="打开外部来源" />
     </article>)}
   </Fold>
@@ -84,23 +91,21 @@ function CatalogEvidenceList({ evidence, mismatched }: { evidence: CatalogEviden
     </article>)}
   </Fold>
 }
-function SenseList({ senses, start = 1 }: { senses: WordSense[]; start?: number }) {
-  return <ol className="sr-senses" start={start}>{senses.map((sense, index) => <li key={`${sense.key}-${index}`}>
-    <p>{sense.meaning || '暂无释义。'}</p>
+function SenseList({ senses }: { senses: WordSense[] }) {
+  return <ol className="sr-senses">{senses.map((sense, index) => <li key={`${sense.key}-${index}`}>
+    <p>{reviewText(sense.meaning) || '暂无释义。'}</p>
   </li>)}</ol>
 }
 function WordDetails({ review }: { review: WordReview }) {
-  const boundaries = review.boundary_notes ?? []
   const evidence = review.evidence_reviews ?? [], external = review.external_evidence ?? []
   return <>
-    {boundaries.length > 0 && <Fold title="用法补充"><ul className="sr-list">{boundaries.map((note, index) => <li key={index}>{note}</li>)}</ul></Fold>}
     <Fold title={`原句与来源（${evidence.length} 条）`}>
       {evidence.length ? evidence.map((item, index) => <article className="sr-evidence" key={`${item.source_id}-${index}`}>
         {item.context && item.context.source_id === item.source_id ? <SavedEvidence context={item.context} />
           : <p className="sr-notice">{item.context ? '来源记录不匹配，正文暂不可用。' : '暂无已附正文。'}</p>}
-        <Fold title="例句解读"><p>{item.reading || '暂无解读。'}</p>{item.reason && <p>{item.reason}</p>}
+        <Fold title="例句解读"><p>{reviewText(item.reading) || '暂无解读。'}</p>{item.reason && <p>{reviewText(item.reason)}</p>}
           <p className="sr-note">来源编号：{item.source_id}</p>
-          <p className="sr-note">对应义项：{item.supports_sense_keys?.map(key => review.senses?.find(sense => sense.key === key)?.meaning || key).join('；') || '未注明'}</p>
+          <p className="sr-note">对应义项：{item.supports_sense_keys?.map(key => reviewText(review.senses?.find(sense => sense.key === key)?.meaning) || key).join('；') || '未注明'}</p>
         </Fold>
       </article>) : <p className="sr-note">暂无原句记录。</p>}
     </Fold>
@@ -108,20 +113,17 @@ function WordDetails({ review }: { review: WordReview }) {
   </>
 }
 
-export function WordReviewPanel({ review, compact = false }: { review: WordReview; compact?: boolean }) {
+export function WordReviewPanel({ review }: { review: WordReview }) {
   const senses = review.senses ?? [], evidence = review.evidence_reviews ?? [], external = review.external_evidence ?? []
   const hasBody = evidence.some(item => item.context?.source_id === item.source_id && hasText(item.context?.excerpt)) || external.some(item => hasText(item.excerpt))
-  return <section className={`semantic-review${compact ? ' sr-compact' : ''}`} aria-label={`${review.id} 的词义与用法`}>
+  return <section className="semantic-review" aria-label={`${review.id} 的词义与用法`}>
     <div className="sr-header"><h3>词义与用法</h3><span className="sr-badge">{review.support_status ? SUPPORT_LABELS[review.support_status] || '资料状态未知' : '资料状态未知'}</span></div>
-    <p className="sr-summary">{WORD_INTRODUCTIONS[review.id] || review.reading_summary || '暂无词义摘要。'}</p>
+    <p className="sr-summary">{WORD_INTRODUCTIONS[review.id] || reviewText(review.reading_summary) || '暂无词义摘要。'}</p>
     {senses.length > 0 && <Fold title={`详细用法（${senses.length} 项）`}><SenseList senses={senses} /></Fold>}
     {!hasBody && <p className="sr-note">暂无来源正文。</p>}
-    {compact ? <Fold title="原句与更多资料"><WordDetails review={review} /></Fold> : <WordDetails review={review} />}
+    <WordDetails review={review} />
     <Fold title="资料说明">
-      <p className="sr-note">资料含自动整理内容，尚未经独立人工核验。</p>
       <p className="sr-note">词条编号：{review.id}</p>
-      {review.reading_summary && <Fold title="原始整理摘要"><p>{review.reading_summary}</p></Fold>}
-      {review.evidence_count != null && <p className="sr-note">摘要记录数：{review.evidence_count}；已附来源记录：{evidence.length}。</p>}
     </Fold>
   </section>
 }
@@ -136,17 +138,14 @@ export function RelationEvidencePanel({ relation }: { relation: SemanticRelation
     { title: '来源词条 / 义项', id: relation.source, key: relation.source_sense, label: relation.source_sense_label },
     { title: '目标词条 / 义项', id: relation.target, key: relation.target_sense, label: relation.target_sense_label },
   ]
-  return <section className="semantic-review" aria-label={`${relation.source} 与 ${relation.target} 的逐边证据`}>
+  return <section className="semantic-review" aria-label={`${relation.source} 与 ${relation.target} 的关系依据`}>
     <div className="sr-header"><h3>{SEMANTIC_RELATION_LABELS[relation.type] || '未识别关系类型'}</h3><span className={`sr-badge${accepted ? '' : relation.status === 'rejected' ? ' sr-badge-rejected' : ' sr-badge-pending'}`}>{STATUS_LABELS[relation.status] || '状态未识别'}</span></div>
     {!accepted && <p className="sr-notice" role="note"><strong>关系尚未收录。</strong> 当前状态：{STATUS_LABELS[relation.status] || '未知'}。</p>}
     {relation.type === 'construction_extension' && <p className="sr-notice" role="note">核心称呼进入另一表达框架。</p>}
     {relation.type === 'evaluative_application' && <p className="sr-notice" role="note">评价表达 → 被套用标签，适用于所附语境。</p>}
-    <h4>关系说明</h4><p className="sr-summary">{relation.claim || '未提供主张。'}</p>
-    <dl className="sr-sides">{sides.map(side => <div key={side.title}><dt>{side.title}</dt><dd>{side.label || (duplicate ? '同词形记录' : '未注明义项')}</dd></div>)}</dl>
-    <Fold title="解释与适用范围"><p>{relation.rationale || '暂无解释。'}</p>
-      {relation.cross_review?.reason && <p>{relation.cross_review.reason}</p>}
-      {relation.counterexample_or_limit && <p>{relation.counterexample_or_limit}</p>}
-    </Fold>
+    <h4>关系说明</h4><p className="sr-summary">{reviewText(relation.claim) || '未提供主张。'}</p>
+    <dl className="sr-sides">{sides.map(side => <div key={side.title}><dt>{side.title}</dt><dd>{reviewText(side.label) || (duplicate ? '同词形记录' : '未注明义项')}</dd></div>)}</dl>
+    <Fold title="关系解读"><p>{reviewText(relation.rationale) || '暂无解释。'}</p></Fold>
     {!hasBody && (hasCatalogQuotation
       ? <p className="sr-note">已附原词表引用，暂无语料摘录。</p>
       : <p className="sr-notice" role="note">暂无来源正文。</p>)}
@@ -156,7 +155,6 @@ export function RelationEvidencePanel({ relation }: { relation: SemanticRelation
       <p className="sr-note">定性信心：{({ high: '高', medium: '中', low: '低' })[relation.confidence] || '未提供'}。</p>
       {relation.cross_review ? <dl className="sr-facts"><div><dt>记录来源</dt><dd>{relation.cross_review.reviewer || '未提供'}</dd></div><div><dt>记录决定</dt><dd>{relation.cross_review.decision || '未提供'}</dd></div></dl>
         : <p className="sr-notice">暂无复核记录。</p>}
-      <p className="sr-note">资料含自动整理内容，尚未经独立人工核验。</p>
       <CatalogEvidenceList evidence={relatedCatalog} mismatched={catalog.length - relatedCatalog.length} />
       <Fold title={`原句记录（${evidence.length} 条）`}>{evidence.length ? evidence.map((item, index) => <SavedEvidence key={`${item.source_id}-${index}`} context={item} />) : <p className="sr-note">暂无保存的语境正文。</p>}</Fold>
       <ExternalEvidenceList evidence={external} />

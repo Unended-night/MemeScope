@@ -6,6 +6,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import threading
 
 
@@ -47,6 +48,39 @@ def revision(namespace, signature):
     return 'read-v1-' + hashlib.sha256(encoded).hexdigest()
 
 
+def disk_projection(path, namespace, signature, compute):
+    """Reuse a JSON projection across restarts only for the same stable sources."""
+    before = signature()
+    if before is None:
+        return compute()
+    key = revision(namespace, before)
+
+    def digest(data):
+        return hashlib.sha256(json.dumps([key, data], sort_keys=True).encode()).hexdigest()
+
+    try:
+        cached = json.loads(path.read_bytes())
+        if cached['digest'] == digest(cached['data']) and before == signature():
+            return cached['data']
+    except (OSError, ValueError, KeyError, TypeError):
+        pass  # Missing or incomplete cache.
+
+    data = compute()
+    if before == signature():
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            out = NamedTemporaryFile(dir=path.parent, mode='w', encoding='utf-8', delete=False)
+            try:
+                with out:
+                    json.dump({'digest': digest(data), 'data': data}, out, ensure_ascii=False)
+                Path(out.name).replace(path)
+            finally:
+                Path(out.name).unlink(missing_ok=True)
+        except OSError:
+            pass  # Read-only installations still have the in-memory projection.
+    return data
+
+
 class ProjectionCache:
     """Coalesce a same-key miss without serializing unrelated computations."""
 
@@ -55,6 +89,12 @@ class ProjectionCache:
         self._entries = OrderedDict()
         self._inflight = {}
         self._lock = threading.Lock()
+
+    def peek(self, key, version):
+        """Read an already materialized projection for a pinned database snapshot."""
+        with self._lock:
+            entry = self._entries.get((key, version))
+        return deepcopy(entry)
 
     def get(self, key, signature, compute, *, mark_revision=None):
         while True:

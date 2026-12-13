@@ -1,14 +1,10 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useRef, useEffect, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AlertCircle, ArrowUpRight, Check, ChevronRight, LoaderCircle, X } from 'lucide-react'
-import * as echarts from 'echarts/core'
-import { LineChart, BarChart, PieChart, GraphChart } from 'echarts/charts'
-import { TooltipComponent, GridComponent, LegendComponent } from 'echarts/components'
-import { CanvasRenderer } from 'echarts/renderers'
-import type { EChartsCoreOption } from 'echarts/core'
+import type { ChartProps } from './ChartCanvas'
 import type { Label } from './types'
 
-echarts.use([LineChart, BarChart, PieChart, GraphChart, TooltipComponent, GridComponent, LegendComponent, CanvasRenderer])
+const ChartCanvas = lazy(() => import('./ChartCanvas'))
 export const LABELS: Record<Label, { title: string; short: string; description: string }> = {
   normal: { title: '普通表达', short: '普通', description: '词语的本义或普通用法。' },
   benign_meme: { title: '无害用梗', short: '无害', description: '玩笑、自嘲等非攻击性网络表达。' },
@@ -17,13 +13,6 @@ export const LABELS: Record<Label, { title: string; short: string; description: 
 }
 // Categorical chart colors retain meaning; the application accent is ink blue.
 export const COLORS = ['#2b5c80', '#326d68', '#805d18', '#874c39', '#526d43', '#486885', '#78614f', '#626b34']
-export const RELATIONS = {
-  duplicate_entry: { title: '同词形资料', color: '#697c8c' }, lexical_variant: { title: '词形变体', color: '#967025' },
-  shared_referent: { title: '同一指称', color: '#326d75' }, near_meaning: { title: '局部语义近似', color: '#245b85' },
-  contextual_contrast: { title: '语境对照', color: '#965741' }, derived_expression: { title: '衍生表达', color: '#627d53' },
-  shared_origin: { title: '共同来源', color: '#577896' }, paired_quotation: { title: '成组引用', color: '#756526' },
-  construction_extension: { title: '共时称呼构式', color: '#367563' }, evaluative_application: { title: '语境评价套用', color: '#985c44' },
-}
 export const PLATFORMS = { bili: '哔哩哔哩', wb: '微博', xhs: '小红书', dy: '抖音', ks: '快手', tieba: '百度贴吧', zhihu: '知乎' }
 export function ErrorState({ message, retry }: { message: string; retry?: () => void }) {
   return <div className="state error-state" role="alert"><AlertCircle size={24} /><strong>暂时无法读取数据</strong><p>{message}</p>{retry && <button className="button secondary" onClick={retry}>重新连接</button>}</div>
@@ -38,18 +27,8 @@ export function ModeBadge({ mode }: { mode: string }) {
   return <span className={`mode-badge ${mode === 'demo' ? 'demo' : ''}`}><i />{mode === 'demo' ? '演示语料' : '真实语料'}</span>
 }
 export function LabelBadge({ label }: { label: Label }) { return <span className={`label-badge ${label}`}><i />{LABELS[label]?.title || label}</span> }
-export function Chart({ option, height = 200, label, onClick }: { option: EChartsCoreOption; height?: number; label: string; onClick?: (value: Record<string, unknown>) => void }) {
-  const element = useRef<HTMLDivElement>(null)
-  const instance = useRef<echarts.ECharts | null>(null)
-  useEffect(() => {
-    if (!element.current) return
-    const chart = echarts.init(element.current, undefined, { renderer: 'canvas' }); instance.current = chart
-    const observer = new ResizeObserver(() => chart.resize()); observer.observe(element.current)
-    return () => { observer.disconnect(); chart.dispose(); instance.current = null }
-  }, [])
-  useEffect(() => { instance.current?.setOption(option, true) }, [option])
-  useEffect(() => { if (!onClick) return; instance.current?.on('click', onClick); return () => { instance.current?.off('click', onClick) } }, [onClick])
-  return <div ref={element} className="chart" style={{ height }} role="img" aria-label={label} />
+export function Chart(props: ChartProps) {
+  return <Suspense fallback={<div style={{ height: props.height ?? 200 }} aria-busy="true" />}><ChartCanvas {...props} /></Suspense>
 }
 export const chartBase = { backgroundColor: 'transparent', color: COLORS, textStyle: { color: '#566575', fontFamily: 'Segoe UI, Microsoft YaHei, sans-serif', fontSize: 12 }, tooltip: { trigger: 'axis', backgroundColor: '#ffffff', borderColor: '#d7dfe6', textStyle: { color: '#263441' }, confine: true } }
 export function Modal({ title, subtitle, children, onClose, wide = false, drawer = false }: { title: string; subtitle?: string; children: ReactNode; onClose: () => void; wide?: boolean; drawer?: boolean }) {

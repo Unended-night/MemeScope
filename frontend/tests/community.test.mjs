@@ -1,0 +1,74 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import ts from 'typescript'
+
+const read = path => fs.readFile(new URL(path, import.meta.url), 'utf8')
+const source = await read('../src/communityModel.ts')
+const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
+const { compareRelations, defaults, filteredGraph, matchingEntry, relationText } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+const html = await read('../../result/知识图谱.html')
+const graph = JSON.parse(html.split('id="dataset">')[1].split('</script>')[0])
+const features = await read('../../meme-knowledge-graph/assets/meme-data.js')
+const records = JSON.parse(features.slice(features.indexOf('=' ) + 1).trim().replace(/;$/, '')).records.map(r => ({ ...r, id: r.id.replace(/^R/, 'm') }))
+const data = { ...graph, records }
+const view = (filters, neighbor = null) => filteredGraph(data, { ...defaults, ...filters }, neighbor)
+
+test('edge explanations keep the claim without trailing caveats', () => {
+  const [co] = view({ kind: '共现' }).edges
+  assert.equal(relationText(co), '清洗样本中，两种词形出现在同一篇帖子里。')
+  for (const edge of view({ kind: '语义' }).edges) {
+    assert.match(relationText(edge), /.+。$/)
+    assert.doesNotMatch(relationText(edge), /不等于|不把|不是同义|仅确认|只建立/)
+  }
+})
+
+test('initial view includes exactly the original four edge types and fixed coordinates', () => {
+  assert.deepEqual(view({}), graph)
+  for (const [kind, count] of Object.entries({ '出处': 54, '语义': 8, '补录': 9, '共现': 400 })) {
+    const { edges } = view({ kind })
+    assert.equal(edges.length, count)
+    assert.ok(edges.every(e => e[2] === kind))
+  }
+  assert.deepEqual(view({ threshold: '60' }).edges, graph.edges.filter(e => e[2] !== '共现' || e[3] >= 60))
+})
+
+test('direct relations follow original priority and use weight only for co-occurrences', () => {
+  const edges = [
+    ['a','b','共现',100,'','',0.01], ['a','c','共现',8,'','',0.2],
+    ['a','d','补录',0], ['a','e','语义',0], ['a','f','出处',0]
+  ]
+  assert.deepEqual(edges.sort(compareRelations).map(e => e[1]), ['f','e','d','c','b'])
+})
+
+test('homonyms and records without graph nodes retain their own IDs', () => {
+  assert.equal(matchingEntry(data, ' 老六 ').id, 'm016')
+  assert.equal(matchingEntry(data, '老六 · m071').id, 'm071')
+  assert.equal(matchingEntry(data, 'M071').id, 'm071')
+  assert.equal(matchingEntry(data, 'm100').name, '给')
+  assert.equal(matchingEntry(data, '  '), undefined)
+  assert.equal(matchingEntry(data, '不存在的用语'), undefined)
+})
+
+test('community 0, nonconsecutive IDs, feature intersections and one-hop neighborhoods', () => {
+  assert.equal(view({ community: '0' }).nodes.length, 53)
+  assert.equal(view({ community: '10' }).nodes.length, 19)
+  const { nodes, edges } = view({ kind: '语义' }, 'm016')
+  assert.deepEqual(nodes.map(n => n.id).sort(), ['m016','m134'])
+  assert.equal(edges.length, 1)
+  const filtered = view({ year: '2025', source: '游戏/电竞' })
+  assert.ok(filtered.nodes.length)
+  assert.ok(filtered.nodes.every(n => records.some(r => r.id === n.id && r.years.includes(2025) && r.source === '游戏/电竞')))
+  const ids = new Set(filtered.nodes.map(n => n.id))
+  assert.ok(filtered.edges.every(([a,b]) => ids.has(a) && ids.has(b)))
+})
+
+test('app defaults to catalog, routes atlas to the community map, and exposes no data dialog', async () => {
+  const app = await read('../src/App.tsx')
+  assert.match(app, /value as Page : 'catalog'/)
+  assert.match(app, /import\('\.\/CommunityAtlas'\)/)
+  assert.match(app, /value === 'annotations'/)
+  assert.match(app, /page === 'annotations' \? 'catalog' : page/)
+  assert.match(app, /aria-label="查询内容"/)
+  assert.doesNotMatch(app, /DataDialog|onData=|成果导览|数据与采集|showcase/i)
+})

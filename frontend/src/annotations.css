@@ -30,5 +30,5 @@
 .ann .ann-note{font-size:12px;margin:14px 0 0}.ann-back{margin-top:12px;border:0;border-radius:6px;background:#e6f2ed;color:#205d51;padding:6px 10px;cursor:pointer}
 @media(max-width:1200px){.ann-layout{grid-template-columns:1fr}}
 @media(max-width:520px){.ann-rank-cols,.ann-rank-line{grid-template-columns:minmax(0,1fr) 45px 45px;gap:5px}.ann-rank-main{grid-template-columns:16px minmax(0,1fr)}}
-.ann-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.ann-layout>.ann-chart:last-child{grid-column:1/-1}.ann-filter{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#49635c;margin-top:12px}.ann-filter select{font:inherit;color:inherit;background:#f6faf8;border:1px solid #cbdcd4;border-radius:6px;padding:5px}
+.ann-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.ann-layout>.ann-chart:last-child{grid-column:1/-1}.ann-filter{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#49635c;margin-top:12px}.ann-filter .select-control{min-width:150px;max-width:50vw}.ann-filter .select-trigger{font:inherit;color:inherit;padding:8px 10px;min-height:38px}
 @media(max-width:1040px){.ann-layout{grid-template-columns:minmax(0,1fr)}}

@@ -5,17 +5,14 @@
 .select-trigger[aria-expanded=true]{border-color:var(--accent)}
 .select-trigger[aria-expanded=true]>svg{transform:rotate(180deg)}
 .select-trigger:hover:not(:disabled){border-color:var(--accent)}
-.select-popover{display:none;zoom:calc(1 / var(--ui-scale));position:fixed;inset:auto;margin:0;padding:5px;border:0;border-radius:10px;background:var(--panel);color:var(--text);box-shadow:0 8px 30px #18263330;overflow:hidden;font-family:inherit;font-size:13px}
+.select-popover{display:none;zoom:calc(1 / var(--ui-scale));position:fixed;inset:auto;margin:0;padding:5px;border:0;border-radius:10px;background:var(--panel);color:var(--text);box-shadow:0 8px 30px #18263330;overflow:hidden;font-family:inherit;font-size:13px;box-sizing:border-box;max-height:calc(100vh - 24px)}
 .select-popover:popover-open{display:flex;flex-direction:column}
-.select-search{display:flex;align-items:center;gap:8px;flex-shrink:0;padding:5px 8px 10px;border-bottom:1px solid var(--border);margin-bottom:4px;color:var(--muted)}
-.select-search input{min-width:0;width:100%;border:0;background:transparent;padding:6px 0;border-radius:0;font-size:13px}
-.select-options{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aab9c7 transparent}
+.select-options{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aab9c7 transparent}
 .select-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:9px 10px;width:100%;text-align:left;border-radius:5px;background:transparent;font-size:13px;line-height:1.5}
 .select-option>span{min-width:0;overflow-wrap:anywhere}
 .select-option[aria-selected=true]{color:var(--accent);font-weight:600}
 .select-option.highlighted{background:var(--accent-soft)}
 .select-option[aria-disabled=true]{opacity:.45;cursor:not-allowed}
-.select-empty{padding:20px 12px;color:var(--muted)}
 .select-field{padding-left:0;border:0;background:transparent;position:relative}
 .select-field>svg{position:absolute;left:12px;pointer-events:none;z-index:1}
 .select-field .select-trigger{padding-left:34px}
@@ -23,9 +20,5 @@
 .catalog-toolbar .sort-select{width:130px;padding:0;background:transparent}
 .engine-select .select-control{flex:1}
 .field>.select-control,.annual-controls label>.select-control,.ce-filters label>.select-control{width:100%}
-.graph-toolbar>.select-control{max-width:180px}
-.graph-access>.select-control{flex:1;min-width:0;margin-left:6px}
 .select-trigger:disabled{opacity:.5;cursor:not-allowed}
-.select-search input:focus-visible{outline-offset:0}
-@media(max-width:560px){.graph-toolbar>.select-control{width:100%;max-width:none}}
 @media(prefers-reduced-motion:reduce){.select-trigger>svg{transition:none}}

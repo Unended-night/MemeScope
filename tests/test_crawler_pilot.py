@@ -86,7 +86,7 @@ def test_first30_plan_uses_import_order_without_starting(isolated, monkeypatch):
     assert sorted(r for i in plan['items'] for r in i['source_rows']) == sorted(m['provenance']['row'] for m in catalog[:30])
     assert len({i['keyword'] for i in plan['items']}) == plan['unique_keywords']
     assert plan['items'][0]['keyword'] == '人机 梗'
-    assert '不保证账号安全' in plan['warning']
+    assert '验证码、限流、登录限制或账号处罚' in plan['warning']
     assert not crawler.JOBS.exists()
     with pytest.raises(ValueError):
         build_plan(31)

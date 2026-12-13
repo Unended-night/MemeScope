@@ -138,7 +138,7 @@ def pack(corpus_path, trace_path):
         f'对应数据包：{corpus_path.name}\n原包 SHA256：{corpus_sha}\n'
         f'快照时刻：{original["generated_at"]}\n本任务样本：{proof["campaign_posts"]}条。\n\n'
         '逐帖以源ID、上海发表日期、逐字符正文核对所附原始搜索回执；原始回执不改写。'
-        '只收录实际被证明索引引用的安全字段回执，不是全部搜索回执，不能据此计算完整检索覆盖。'
+        '收录证明索引实际引用的安全字段回执。'
         '额外真实来源样本不在本证明范围。没有重新访问源帖，不证明链接当前可打开，也不自动证明梗义。\n\n'
         '在原项目执行：\n```\npython scripts/package_weibo_year_evidence.py verify <原数据ZIP> <本证明ZIP>\n```\n'
         '验证器从两个ZIP重新检查校验和、样本集合、逐字正文、发表日期及观察时刻，不读取原回执目录、数据库或网络。\n').encode('utf-8')

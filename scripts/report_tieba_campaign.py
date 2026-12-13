@@ -220,7 +220,7 @@ def coverage_report(*, database, state_path, catalog_path, _snapshot=None, _inpu
             '逐查询/定义日期分布仅覆盖已筛选合格年度字面候选子集，其unknown/outside为0是筛选结果，不能证明对应全部候选没有坏日期；全局发表分布另计所有real/tieba记录。',
             'source_protections仅plan.source_blocks登记；effective_source_protections按原_blocked_source及runtime人工暂缓去重汇总来源级保护，不包含平台门禁或全局运行暂停。',
             '已观察未读尾部在JSON及缺口CSV保留preview_task_id/page/next_page/receipt关联，仅来自原状态汇总；本报告不重验该回执SHA，不猜测新页。',
-            '缺口automatic_retry_allowed=false表示当前自动采集策略不重试；非来源保护项可另经明确授权审查，不代表永久不可恢复，本报告不执行retry事件。',
+            '缺口automatic_retry_allowed=false表示当前自动采集策略不重试；非来源保护项可另经明确授权审查。',
             '断点与只读SQLite备份分别取样，允许运行中小幅领先/滞后；此报告不是旧库逐列保全审计。',
         ],
     }

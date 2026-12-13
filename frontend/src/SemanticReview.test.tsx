@@ -42,7 +42,7 @@ const relation: SemanticRelation = {
   counterexample_or_limit: '不能推出两词同源或完全同义。', confidence: 'medium', status: 'accepted',
   cross_review: { reviewer: 'AI fixture reviewer', decision: 'accepted', reason: '只接受上述限定主张。' }, evidence_details: [context],
 }
-const word = (patch: Partial<WordReview> = {}, compact = false) => renderToStaticMarkup(<WordReviewPanel review={{ ...review, ...patch }} compact={compact} />)
+const word = (patch: Partial<WordReview> = {}) => renderToStaticMarkup(<WordReviewPanel review={{ ...review, ...patch }} />)
 const edge = (patch: Partial<SemanticRelation> = {}) => renderToStaticMarkup(<RelationEvidencePanel relation={{ ...relation, ...patch }} />)
 const text = (html: string) => html.replace(/<[^>]*>/g, '')
 const links = (html: string) => html.match(/<a\b[^>]*>/g) ?? []
@@ -59,16 +59,21 @@ test('word summary and distinct senses remain without repeated keys or usage lab
   assert.match(output, /测试普通义/)
   assert.match(output, /测试引用义/)
   assert.doesNotMatch(output, /literal|quoted|语用功能：/)
-  assert.match(output, /资料含自动整理内容，尚未经独立人工核验/)
+  assert.doesNotMatch(output, /尚未经独立人工核验|未经人工核验/)
   assert.doesNotMatch(output, /不补造|不能据此|不代表整词/)
 })
 
-test('meaning supplements remain folded and editing proposals stay out of everyday lookup', () => {
-  const html = word(), output = text(html)
-  assert.match(output, /普通义不能自动判为网络义/)
-  assert.match(output, /引用攻击表达不等于作者在攻击他人/)
-  assert.doesNotMatch(output, /原表修订建议|建议字段|仅测试修订理由|建议区分普通义/)
-  assert.match(html, /<details[^>]*><summary tabindex="0">用法补充/)
+test('lookup omits review caveats and proposals, preserving the original quotations', () => {
+  const excerpt = '原话：不代表，不能说明。'
+  const html = word({
+    reading_summary: '词义摘要。不能推断起源。',
+    evidence_reviews: [{ source_id: context.source_id, reading: '引用', reason: '按原义使用；不能说明频率。', context: { ...context, excerpt } }],
+    external_evidence: [{ ...external, supported_claim: '词典记录。不能推断流行度。', excerpt }],
+  }), output = text(html)
+  assert.match(output, /词义摘要/); assert.match(output, /按原义使用/); assert.match(output, /词典记录/)
+  assert.equal(html.split(`<blockquote>${excerpt}</blockquote>`).length - 1, 2)
+  assert.doesNotMatch(output, /用法补充|普通义不能自动判为网络义|引用攻击表达不等于作者在攻击他人/)
+  assert.doesNotMatch(output, /不能推断|不能说明频率|原表修订建议|建议字段|仅测试修订理由|建议区分普通义/)
   assert.doesNotMatch(html, /<details[^>]*\bopen(?:=|>)/)
 })
 
@@ -81,15 +86,12 @@ test('minimal record and catalog-only state invent no senses or evidence', () =>
   assert.equal(links(html).length, 0)
 })
 
-test('compact overview count is not mistaken for attached or verified evidence', () => {
-  const html = word({ evidence_reviews: undefined, evidence_count: 6 }, true)
-  assert.match(text(html), /摘要记录数：6；已附来源记录：0/)
+test('all senses remain available even without examples', () => {
+  const html = word({ evidence_reviews: undefined })
   assert.match(text(html), /暂无来源正文/)
-  assert.match(html, /sr-compact/)
-  assert.match(html, /<ol class="sr-senses" start="1">/)
+  assert.match(html, /<ol class="sr-senses">/)
   assert.match(html, /<summary tabindex="0">详细用法（3 项）/)
   assert.match(text(html), /测试第三义项/)
-  assert.match(html, /<summary tabindex="0">原句与更多资料/)
 })
 
 test('source ID with reading and reason never becomes an invented link', () => {
@@ -103,7 +105,8 @@ test('source ID with reading and reason never becomes an invented link', () => {
 
 test('excerpt, frozen metadata and zero offset are shown without claiming full original text', () => {
   const html = word(), output = text(html)
-  assert.match(output, /保存的正文片段（平台可能截断）/)
+  assert.match(output, /保存的正文片段/)
+  assert.doesNotMatch(output, /平台可能截断/)
   assert.match(output, /abc-test-hash/)
   assert.match(output, /片段起始偏移（原记录）0/)
   assert.match(output, /片段结束偏移（原记录）22/)
@@ -111,11 +114,12 @@ test('excerpt, frozen metadata and zero offset are shown without claiming full o
   assert.match(output, /对应义项：测试普通义/)
 })
 
-test('full frozen body and unknown completeness retain distinct caveats', () => {
+test('source labels distinguish a full saved body from an unmarked one', () => {
   const full = edge({ evidence_details: [{ ...context, excerpt_is_full_frozen_body: true }] })
-  assert.match(text(full), /保存的正文全文（平台可能截断）/)
+  assert.match(text(full), /保存的正文全文/)
   const unknown = edge({ evidence_details: [{ ...context, excerpt_is_full_frozen_body: undefined }] })
-  assert.match(text(unknown), /保存的正文（完整性未知）/)
+  assert.match(text(unknown), /保存的正文/)
+  assert.doesNotMatch(text(unknown), /全文|片段（|完整性未知/)
 })
 
 test('mismatched source IDs suppress the accidentally attached context', () => {
@@ -146,7 +150,7 @@ test('external-only evidence is explicit, claim-scoped and not a full-page archi
   assert.match(output, /附外部资料/)
   assert.match(output, /以下为外部来源摘录/)
   assert.match(output, /只支持测试主张/)
-  assert.match(output, /不支持最早年份或全部语境/)
+  assert.doesNotMatch(output, /适用范围之外|不支持最早年份或全部语境/)
   assert.doesNotMatch(output, /暂无来源正文/)
 })
 
@@ -157,11 +161,12 @@ test('a URL without an excerpt cannot substitute for verified evidence', () => {
   assert.match(output, /支持的具体主张未注明/)
 })
 
-test('accepted edge shows claim, both senses, rationale, limits and AI reviewer', () => {
+test('accepted relation shows claim, both senses, rationale and reviewer without review caveats', () => {
   const html = edge(), output = text(html)
-  for (const expected of [/已收录/, /仅在测试义项下局部相近/, /left-key/, /right-key/, /左侧测试义项/, /右侧测试义项/, /测试理由/, /不能推出两词同源或完全同义/, /AI fixture reviewer/, /只接受上述限定主张/]) assert.match(output, expected)
+  for (const expected of [/已收录/, /仅在测试义项下局部相近/, /left-key/, /right-key/, /左侧测试义项/, /右侧测试义项/, /测试理由/, /AI fixture reviewer/]) assert.match(output, expected)
+  assert.doesNotMatch(output, /不能推出两词同源或完全同义|只接受上述限定主张/)
   assert.match(output, /记录来源/)
-  assert.match(output, /资料含自动整理内容，尚未经独立人工核验/)
+  assert.doesNotMatch(output, /尚未经独立人工核验|未经人工核验/)
   assert.doesNotMatch(output, /关系尚未收录/)
 })
 
@@ -286,7 +291,7 @@ test('catalog-only support label does not deny separately supplied external evid
   const output = text(word({ support_status: 'catalog_only', evidence_reviews: [], external_evidence: [external] }))
   assert.match(output, /待补用例/)
   assert.match(output, /测试外部来源/); assert.match(output, /只支持测试主张/)
-  assert.match(output, /资料含自动整理内容，尚未经独立人工核验/)
+  assert.doesNotMatch(output, /尚未经独立人工核验|未经人工核验/)
   assert.doesNotMatch(output, /仅原词表材料/)
 })
 
@@ -296,14 +301,26 @@ test('word presentation leads with meaning and keeps provenance in a closed disc
   assert.match(primary, /组件测试摘要/)
   assert.doesNotMatch(primary, /AI逐义研读|人类专家审核|已人工复核/)
   assert.match(html, /<summary tabindex="0">资料说明/)
-  assert.match(text(html), /资料含自动整理内容，尚未经独立人工核验/)
+  assert.doesNotMatch(text(html), /尚未经独立人工核验|未经人工核验/)
+})
+
+test('review explanations omit caveats without filtering source quotations', () => {
+  const html = edge({
+    claim: '两词同形；不能推断同源。', rationale: '资料同形，不代表同义。',
+    source_sense_label: '左侧义项；不能说明出现频率。',
+    catalog_evidence: [{ definition_id: relation.source, quoted_fields: { original_meaning: '原表：不代表同源。' } }],
+  })
+  const output = text(html)
+  assert.match(output, /两词同形。/); assert.match(output, /资料同形。/); assert.match(output, /左侧义项。/)
+  assert.match(output, /原表：不代表同源。/)
+  assert.doesNotMatch(output, /不能推断同源|不代表同义|不能说明出现频率/)
 })
 
 test('relationship explanation and provenance are separate closed disclosures', () => {
   const html = edge(), primary = text(html.split('<details')[0])
   for (const expected of [/已收录/, /仅在测试义项下局部相近/, /左侧测试义项/, /右侧测试义项/]) assert.match(primary, expected)
-  assert.match(html, /<summary tabindex="0">解释与适用范围/)
-  for (const expected of [/测试理由/, /只接受上述限定主张/, /不能推出两词同源或完全同义/]) assert.match(text(html), expected)
+  assert.match(html, /<summary tabindex="0">关系解读/)
+  assert.match(text(html), /测试理由/)
   assert.doesNotMatch(primary, /AI fixture reviewer|AI复核|已人工复核/)
   assert.match(html, /<summary tabindex="0">依据与来源/)
   assert.match(text(html), /AI fixture reviewer/)
@@ -332,7 +349,7 @@ test('display introductions cover every source row without changing the archived
     const primary = text(html.split('<details')[0])
     assert.doesNotMatch(primary, /本包|主包|逐源|逐条复读|不能据此|不补造/)
     assert.ok(primary.length < 180, `${id}: introduction stays brief`)
-    assert.match(html, /<summary tabindex="0">原始整理摘要/)
+    assert.doesNotMatch(text(html.replace(/<blockquote\b[^>]*>.*?<\/blockquote>/gs, '')), /原始整理摘要|不能说明|不能推断|不代表|不能据此|不能证明/)
     assert.equal(JSON.stringify(original), before)
   }
 })

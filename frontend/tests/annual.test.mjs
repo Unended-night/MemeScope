@@ -21,7 +21,7 @@ const makeReport = (count = 2, scope = 'all', available = true) => {
     items: [1, 2].map(index => ({ id: `m00${index}`, name: '绿茶', aliases: ['绿茶'], provenance: { file: 'catalog.xlsx', sheet: '梗', row: index + 2 }, original_meaning: '茶', current_meaning: `释义${index}`, matched_posts: count || null, occurrences: count ? count * 2 : null, per_1000: count ? 1000 : null,
       monthly: [{ month: '2025-10', sample_posts: 0, matched_posts: null, occurrences: null, per_1000: null }, { month: '2025-11', sample_posts: count, matched_posts: count ? 1 : null, occurrences: count ? 2 : null, per_1000: count ? 1000 / count : null }], daily_posts: [null, count ? 1 : null], daily_occurrences: [null, count ? 2 : null],
       examples: count ? [{ source_id: 'post', text: '真实例帖', text_truncated: false, url: index === 1 ? 'https://weibo.com/detail/post' : 'javascript:alert(1)', published_date_shanghai: '2025-11-01', published_at: null, published_precision: 'day', current_campaign: scope === 'campaign', query: '绿茶' }] : [] })),
-    coverage: [{ keyword: '绿茶', meme_ids: ['m001', 'm002'], months: [{ month: '2025-10', status: 'pending', visible_end: false, pages: 0, tasks: 0, requested: false }, { month: '2025-11', status: 'partial', visible_end: false, pages: 1, tasks: 1, requested: true }] }], warning: null, methodology: '样本不是全微博',
+    coverage: [{ keyword: '绿茶', meme_ids: ['m001', 'm002'], months: [{ month: '2025-10', status: 'pending', visible_end: false, pages: 0, tasks: 0, requested: false }, { month: '2025-11', status: 'partial', visible_end: false, pages: 1, tasks: 1, requested: true }] }], warning: null, methodology: '样本来自关键词检索',
   }
 }
 
@@ -246,7 +246,7 @@ test('tabs expose data notes on demand and preserve the trend workspace', async 
   const panel = id => h.all.find(node => node.props?.id === `annual-view-panel-${id}`)
   const tabs = h.all.find(node => node.type === 'workspace-tabs')
   assert.equal(panel('trend').props.hidden, false); assert.equal(panel('info').props.hidden, true)
-  assert.match(text(panel('info')), /每千帖指标.*关键词检索/)
+  assert.match(text(panel('info')), /关键词检索.*源帖子 ID 去重.*每千样本帖含词帖数 = 含词帖数 × 1000 ÷ 所选时段内的样本帖数/)
   tabs.props.onChange('info'); h.change('年度时间粒度', 'month')
   assert.equal(panel('info').props.hidden, false); assert.equal(panel('trend').props.hidden, true)
   assert.equal(chartOf(h), undefined, 'hidden charts do not initialize at zero width')
@@ -407,7 +407,7 @@ test('annual panel stays in the existing catalog and never uses demo mode', asyn
   assert.match(catalog, /mode === 'real' && <AnnualPanel/)
   assert.deepEqual(
     [...app.matchAll(/\{ id: '([^']+)', label:/g)].map(([, id]) => id),
-    ['catalog', 'atlas', 'annotations', 'analysis'],
+    ['catalog', 'atlas', 'analysis'],
   )
   assert.doesNotMatch(source, /post\(|\/crawler\/.*(?:start|resume)/)
 })

@@ -15,7 +15,7 @@ from typing import Any
 from ipaddress import ip_address
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from .read_cache import ProjectionCache, database_sources, source_signature
+from .read_cache import ProjectionCache, database_sources, disk_projection, source_signature
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -25,9 +25,9 @@ DB_PATH = DATA / 'memescope.sqlite3'
 # Share only this short read phase with annual._rows, never the aggregations.
 READ_MATERIALIZATION_LOCK = threading.RLock()
 PLATFORMS = {'bili': '哔哩哔哩', 'wb': '微博', 'xhs': '小红书', 'dy': '抖音', 'ks': '快手', 'tieba': '贴吧', 'zhihu': '知乎'}
-METHODOLOGY = ('统计仅表示已导入样本，不是全网热度。出现频率按可匹配词形统计，未必都是网络梗义；同名条目不累加。'
-               '热度=100×log(1+提及记录数)/log(1+本样本最高提及记录数)，不是平台官方指标。'
-               '时间曲线按发表日期汇总，缺失时间不插补；抓取时互动数为快照，不代表当时互动数。')
+METHODOLOGY = ('按导入样本中的词形位置统计出现次数，同名条目分别展示。'
+               '含词记录相对指数=100×log(1+含词记录数)/log(1+样本最高含词记录数)。'
+               '时间曲线按发表日期汇总，互动数取自采集时的记录。')
 
 
 def load_catalog():
@@ -390,6 +390,8 @@ def dataset(mode='real', *, statistics_only=False):
 
 
 _DETAIL_STATISTICS_CACHE = ProjectionCache(maxsize=2)
+_SELECTED_DETAILS = ProjectionCache(maxsize=32)
+_CARD_VERSION = 'catalog-cards-v2'
 
 
 def _detail_cache_key(mode, catalog):
@@ -419,6 +421,22 @@ def _detail_projection(con, catalog, mode):
     return _detail_plan(catalog, hits, compute_stats(catalog, records, hits, mode))
 
 
+def _selected_detail(con, mode, group, heat):
+    # Use the same two covering indexes as the homepage. Sorting by rowid in
+    # SQL would force a scan of the full record bodies on this schema.
+    marks = ','.join('?' for _ in group)
+    with READ_MATERIALIZATION_LOCK:
+        rows = con.execute(f'''SELECT r.rowid,r.id,r.platform,r.kind,r.published_at,r.likes,r.comments,r.shares,
+                h.meme_id,h.start,h.end FROM records r JOIN hits h ON h.record_id=r.id
+                WHERE r.data_mode=? AND h.meme_id IN ({marks}) ORDER BY r.id''', (mode, *group)).fetchall()
+    rows.sort(key=lambda row: (row[0], row[8], row[9], row[10]))
+    records = {row['id']: row for row in rows}
+    hits = [{'record_id': row['id'], 'start': row['start'], 'end': row['end']} for row in rows]
+    stats = _word_stats(records, hits, mode)
+    stats['heat_score'] = heat
+    return stats, list(records)[:12]
+
+
 def _detail_snapshot(mode, wanted, *, catalog):
     """Reuse compact statistics; read selected bodies in their own WAL snapshot.
 
@@ -433,11 +451,22 @@ def _detail_snapshot(mode, wanted, *, catalog):
             con.execute('SELECT id FROM records LIMIT 1').fetchone()
             after = _statistics_signature()
         snapshot = before if before == after else None
-        projection = _DETAIL_STATISTICS_CACHE.get(_detail_cache_key(mode, catalog), lambda: snapshot,
-            lambda: _detail_projection(con, catalog, mode))
-        ids = projection['example_ids'][tuple(sorted(wanted))]
+        group = tuple(sorted(wanted))
+        cards = _STATISTICS_CACHE.peek((_CARD_VERSION, mode), snapshot) if snapshot and group else None
+        if cards:
+            # Heat is normalized over all definitions. Reuse only a card from
+            # this exact snapshot; read the selected group's series on demand.
+            selected = [item['id'] for item in catalog if item['id'] in wanted and canonical_ids(item, catalog) == wanted]
+            heat = next(card['stats']['heat_score'] for card in cards[0] if card['id'] in selected)
+            stats, ids = _SELECTED_DETAILS.get((mode, group), lambda: snapshot,
+                lambda: _selected_detail(con, mode, group, heat))
+            detail_stats = dict.fromkeys(selected, stats)
+        else:
+            projection = _DETAIL_STATISTICS_CACHE.get(_detail_cache_key(mode, catalog), lambda: snapshot,
+                lambda: _detail_projection(con, catalog, mode))
+            detail_stats, ids = projection['stats'], projection['example_ids'][group]
         if not ids:
-            return projection['stats'], []
+            return detail_stats, []
         with READ_MATERIALIZATION_LOCK:
             placeholders = ','.join('?' for _ in ids)
             by_id = {r['id']: dict(r) for r in con.execute(
@@ -462,13 +491,28 @@ def _detail_snapshot(mode, wanted, *, catalog):
                          (row['parent_id'] and p['kind'] == 'comment' and p['source_id'] == row['parent_id'])))[:10000]
                 examples.append({'text': row['text'], 'context': context, 'platform': PLATFORMS.get(row['platform'], row['platform']),
                                  'published_at': row['published_at'], 'url': row['url'], 'kind': row['kind'], 'data_mode': mode})
-    return projection['stats'], examples
+    return detail_stats, examples
 
 
 def canonical_ids(item, catalog):
     aliases = {a.casefold() for a in item['aliases']}
     ids = {m['id'] for m in catalog if aliases.intersection(a.casefold() for a in m['aliases'])}
     return ids
+
+
+def _word_stats(records, item_hits, mode):
+    # Distinct spans, not duplicate definitions.
+    spans = {(h['record_id'], h['start'], h['end']) for h in item_hits}
+    rows = [records[rid] for rid in {h['record_id'] for h in item_hits}]
+    dates = Counter(records[rid]['published_at'][:10] for rid, _, _ in spans if records[rid]['published_at'])
+    plats = Counter(PLATFORMS.get(r['platform'], r['platform']) for r in rows)
+    return {'mentions': len(spans), 'matched_records': len(rows), 'posts': sum(r['kind'] == 'post' for r in rows),
+            'interactions': sum(r['likes'] + r['comments'] + r['shares'] for r in rows),
+            'heat_score': None, 'trend_pct': None,
+            'series': [{'date': d, 'count': c} for d, c in sorted(dates.items())],
+            'platforms': [{'name': n, 'count': c} for n, c in plats.items()],
+            'data_mode': mode, 'coverage_start': min(dates) if dates else None,
+            'coverage_end': max(dates) if dates else None}
 
 
 def compute_stats(catalog, records, hits, mode):
@@ -478,18 +522,7 @@ def compute_stats(catalog, records, hits, mode):
     base = {}
     for item in catalog:
         item_hits = [h for mid in canonical_ids(item, catalog) for h in by_meme[mid]]
-        # distinct span, not per duplicate definition
-        spans = {(h['record_id'], h['start'], h['end']) for h in item_hits}
-        rows = [records[rid] for rid in {h['record_id'] for h in item_hits}]
-        dates = Counter(records[rid]['published_at'][:10] for rid, _, _ in spans if records[rid]['published_at'])
-        plats = Counter(PLATFORMS.get(r['platform'], r['platform']) for r in rows)
-        base[item['id']] = {'mentions': len(spans), 'matched_records': len(rows), 'posts': sum(r['kind'] == 'post' for r in rows),
-                            'interactions': sum(r['likes'] + r['comments'] + r['shares'] for r in rows),
-                            'heat_score': None, 'trend_pct': None,
-                            'series': [{'date': d, 'count': c} for d, c in sorted(dates.items())],
-                            'platforms': [{'name': n, 'count': c} for n, c in plats.items()],
-                            'data_mode': mode, 'coverage_start': min(dates) if dates else None,
-                            'coverage_end': max(dates) if dates else None}
+        base[item['id']] = _word_stats(records, item_hits, mode)
     largest = max((s['matched_records'] for s in base.values()), default=0)
     for stats in base.values():
         if stats['matched_records'] and largest:
@@ -537,6 +570,74 @@ def catalog_with_overview(mode='real'):
                                  lambda: _catalog_projection(mode, True))
 
 
+def _card_projection(mode):
+    """Stream the two covering indexes. Only deduplicate spans within one record."""
+    catalog = load_catalog()
+    by_id = {item['id']: item for item in catalog}
+    owners = defaultdict(list)
+    for item in catalog:
+        for mid in canonical_ids(item, catalog):
+            owners[mid].append(item['id'])
+    mentions, matched, kinds, dates = Counter(), Counter(), Counter(), Counter()
+    platforms, counts = Counter(), Counter()
+    first_platform, first_hit = {}, {}
+    total, previous = 0, None
+    spans, seen, words = set(), set(), set()
+    with READ_MATERIALIZATION_LOCK, connect() as con:
+        con.row_factory = None
+        rows = con.execute('''SELECT r.rowid, r.platform, r.kind, r.published_at, h.meme_id, h.start, h.end
+            FROM records r LEFT JOIN hits h ON h.record_id=r.id
+            WHERE r.data_mode=? ORDER BY r.id''', (mode,))
+        for rid, platform, kind, published, mid, start, end in rows:
+            if rid != previous:
+                previous = rid
+                spans.clear(); seen.clear(); words.clear()
+                kinds[kind] += 1
+                name = PLATFORMS.get(platform, platform)
+                platforms[name] += 1
+                if name not in first_platform or rid < first_platform[name]:
+                    first_platform[name] = rid
+            if mid is None:
+                continue
+            if published:
+                dates[published[:10]] += 1
+            counts[mid] += 1
+            if mid not in first_hit or rid < first_hit[mid]:
+                first_hit[mid] = rid
+            if (start, end) not in spans:
+                spans.add((start, end))
+                total += 1
+            for owner in owners[mid]:
+                if owner not in words:
+                    matched[owner] += 1
+                    words.add(owner)
+                if (owner, start, end) not in seen:
+                    mentions[owner] += 1
+                    seen.add((owner, start, end))
+
+    # The full response breaks ties by record insertion order, then meme ID.
+    platforms = Counter({p: platforms[p] for p in sorted(platforms, key=first_platform.get)})
+    counts = Counter({m: counts[m] for m in sorted(counts, key=lambda m: (first_hit[m], m))})
+    cats = Counter()
+    for mid, n in counts.items():
+        cats[by_id[mid]['category']] += n
+    largest = max(matched.values(), default=0)
+    cards = []
+    for mid, item in by_id.items():
+        card = {key: item[key] for key in ('id', 'name', 'category', 'aliases', 'original_meaning', 'current_meaning')}
+        card['stats'] = {'mentions': mentions[mid], 'trend_pct': None,
+                         'heat_score': round(100 * math.log1p(matched[mid]) / math.log1p(largest), 1) if matched[mid] else None}
+        cards.append(card)
+    return [cards, _summary(mode, total, kinds['post'], kinds['comment'], dates, platforms, cats, counts, by_id)]
+
+
+def catalog_cards(mode):
+    path = ROOT / 'artifacts' / 'read-cache' / f'catalog-{mode}.json'
+    key = (_CARD_VERSION, mode)
+    return _STATISTICS_CACHE.get(key, _statistics_signature,
+                                 lambda: disk_projection(path, key, _statistics_signature, lambda: _card_projection(mode)))
+
+
 def overview(mode):
     def project():
         catalog = load_catalog()
@@ -546,26 +647,24 @@ def overview(mode):
 
 
 def _overview(catalog, records, hits, mode):
-    record_ids = {h['record_id'] for h in hits}
     dates = Counter(records[h['record_id']]['published_at'][:10] for h in hits if records[h['record_id']]['published_at'])
     platforms = Counter(PLATFORMS.get(r['platform'], r['platform']) for r in records.values())
     by_id = {m['id']: m for m in catalog}
     counts = Counter(h['meme_id'] for h in hits)
     cats = Counter(by_id[h['meme_id']]['category'] for h in hits)
-    return {'data_mode': mode, 'total_mentions': len({(h['record_id'], h['start'], h['end']) for h in hits}),
-            'total_posts': sum(r['kind'] == 'post' for r in records.values()),
-            'total_comments': sum(r['kind'] == 'comment' for r in records.values()),
+    kinds = Counter(r['kind'] for r in records.values())
+    total = len({(h['record_id'], h['start'], h['end']) for h in hits})
+    return _summary(mode, total, kinds['post'], kinds['comment'], dates, platforms, cats, counts, by_id)
+
+
+def _summary(mode, total, posts, comments, dates, platforms, cats, counts, by_id):
+    return {'data_mode': mode, 'total_mentions': total, 'total_posts': posts, 'total_comments': comments,
             'coverage_start': min(dates) if dates else None, 'coverage_end': max(dates) if dates else None,
             'series': [{'date': d, 'count': c} for d, c in sorted(dates.items())],
             'platforms': [{'name': n, 'count': c} for n, c in platforms.items()],
             'categories': [{'name': n, 'count': c} for n, c in cats.items()],
             'top': [{'id': mid, 'name': by_id[mid]['name'], 'count': c} for mid, c in counts.most_common(12)],
             'methodology': METHODOLOGY}
-
-
-def graph(mode):
-    from . import semantic_review
-    return semantic_review.build_graph(mode, catalog_path=CATALOG_PATH)
 
 
 def semantic_detail(mid, mode='real'):

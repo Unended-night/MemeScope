@@ -258,7 +258,7 @@ def test_evidenced_alias_preserves_all_original_definitions_and_exposes_evidence
         'reason': '已保存真实回执正文含完整“退！退！退！”，仅补充“退退退”的这一标点词形；不匹配单字“退”或推测其他变体。',
     }
     assert all('alias_evidence' not in row for row in result['items'] if row['id'] != 'm149')
-    assert '退！退！退！' in result['methodology'] and '不使用标点通配或单字扩展' in result['methodology']
+    assert '精确词形“退！退！退！”' in result['methodology'] and 'alias_evidence' in result['methodology']
     assert json.loads(json.dumps(item, ensure_ascii=False))['alias_evidence'] == [evidence]
     # Returned lists/metadata must not mutate either the original catalog or the registry.
     item['aliases'].append('退')

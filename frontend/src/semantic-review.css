@@ -24,9 +24,9 @@
 
 .semantic-review code{color:var(--text);font-size:12px;white-space:normal;overflow-wrap:anywhere}
 
-.semantic-review .sr-senses,.semantic-review .sr-list{margin:10px 0;padding-left:20px}
+.semantic-review .sr-senses{margin:10px 0;padding-left:20px}
 
-.semantic-review .sr-senses>li,.semantic-review .sr-list>li{margin:8px 0;padding-left:3px}
+.semantic-review .sr-senses>li{margin:8px 0;padding-left:3px}
 
 .semantic-review .sr-senses>li::marker{color:var(--text)}
 
@@ -68,12 +68,6 @@
 
 .semantic-review .sr-sides p{margin:3px 0}
 
-.semantic-review.sr-compact{padding:12px;font-size:12px}
-
-.semantic-review.sr-compact .sr-summary{font-size:12px}
-
-.semantic-review.sr-compact h3{font-size:14px}
-
 @media(max-width:600px){.semantic-review{padding:12px}
 .semantic-review .sr-sides{grid-template-columns:minmax(0,1fr)}
 .semantic-review .sr-header{align-items:flex-start}
@@ -107,7 +101,4 @@
 .semantic-review dd{font-size:14px;margin-top:4px}
 .semantic-review .sr-sides{gap:12px;margin:16px 0}
 .semantic-review .sr-sides>div{background:var(--panel-light);border:0;border-radius:4px;padding:14px}
-.semantic-review.sr-compact{font-size:13px;padding:0}
-.semantic-review.sr-compact h3{font-size:16px}
-.semantic-review.sr-compact .sr-summary{font-size:14px}
 @media(max-width:600px){.semantic-review .sr-header{gap:8px}.semantic-review .sr-sides{gap:8px}.semantic-review .sr-fold>summary{padding:12px 0}.semantic-review .sr-fold-body{padding:0 0 16px}}

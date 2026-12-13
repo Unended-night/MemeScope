@@ -21,9 +21,8 @@ from backend import semantic_review
 ROOT = Path(__file__).resolve().parents[1]
 PILOT_ROOT = ROOT / 'artifacts' / 'evidence-pilot'
 LABELS = ('normal', 'benign_meme', 'harmful', 'uncertain')
-METHOD = ('只检索已发布且完整正文/摘录核验一致的旧AI逐义研读；不是独立人类金标。'
-          '线程、重复与保守规范化近重复分组隔离参考/开发/测试；当前输入及上下文的规范化重复不作参考。'
-          '未标注候选不参与检索，不证明排除了未知模型预训练污染或测得准确率。')
+METHOD = ('参考片段来自已发布的 AI 逐义研读，正文与摘录经比对一致。'
+          '检索按讨论串和相似文本分组，排除与本次原句和上下文重复的片段。')
 BINDING_KEYS = ('snapshot_id', 'catalog_sha256', 'semantic_review_sha256', 'source_database_sha256')
 CASE_KEYS = ('case_id', 'meme_id', 'record_id', 'snapshot_id', 'platform', 'role',
              'source_id', 'thread_id', 'post_id', 'parent_id', 'published_at',

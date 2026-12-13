@@ -68,7 +68,7 @@ def test_unverifiable_campaign_never_falls_back_to_all(frozen_sources, campaign_
     selected = annual.monthly_examples('tea-first', '2026-01', 'campaign')
     assert selected['sample_posts'] == 0 and selected['matched_posts'] is None
     assert selected['cohort']['available'] is False
-    assert '未以全部样本替代' in selected['warning']
+    assert '缺少年度任务标识' in selected['warning']
     assert annual.monthly_examples('tea-first', '2026-01')['sample_posts'] == 1
 
 
@@ -149,7 +149,7 @@ def test_one_read_each_and_no_cached_snapshot(mixed_sources, monkeypatch):
     calls.clear()
     second = annual.monthly_examples('human', '2026-01')
     assert calls == ['state', 'rows'] and second['matched_posts'] == first['matched_posts'] + 1
-    assert '独立读取' in second['methodology'] and '并非随机' in second['methodology']
+    assert '独立读取' in second['methodology'] and '按上海发表日期及源ID降序' in second['methodology']
 
 
 def test_read_only_http_contract_without_lifecycle(mixed_sources, monkeypatch):

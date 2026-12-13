@@ -88,8 +88,8 @@ def main():
               'catalog_count':150,'monthly_comparison_rows':len(comparison),'sha256':hashes,
               'cohort':report['cohort'],'campaign_summary':campaign_report['summary'],'campaign_monthly_comparison_rows':1950,
               'window_complete':False,'global_frequency':None,
-              'note':'真实年度搜索样本快照，不含演示数据、账户凭据或作者资料；查询返回不等于目标词命中，统计按实际正文复核。页面采集到的正文保留在posts.jsonl，不保证包含被转发原文、媒体文字或全部长文。CSV公式前导字符加单引号保护；读取source_id列应使用文本类型，精确ID以JSONL为准。任务仍在采集时，后续数据不在本快照内。'}
-    manifest['note'] += ' annual-report.json与monthly-comparison.csv为全部年度真实样本；campaign-annual-report.json与campaign-monthly-comparison.csv仅含本任务已观察样本。两套比对使用同一冻结语料及同一单独读取的任务状态；范围筛选和千帖归一化均不能消除搜索采样偏差。'
+              'note':'真实年度搜索样本快照，不含演示数据、账户凭据或作者资料；统计按实际正文复核。页面采集到的正文保留在posts.jsonl。CSV公式前导字符加单引号保护；读取source_id列应使用文本类型，精确ID以JSONL为准。任务仍在采集时，后续数据不在本快照内。'}
+    manifest['note'] += ' annual-report.json与monthly-comparison.csv为全部年度真实样本；campaign-annual-report.json与campaign-monthly-comparison.csv仅含本任务已观察样本。两套比对使用同一冻结语料及同一单独读取的任务状态。'
     (output/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     bundle=output.parent/f'{stamp}-weibo-year.zip'
     with zipfile.ZipFile(bundle,'w',compression=zipfile.ZIP_DEFLATED) as archive:

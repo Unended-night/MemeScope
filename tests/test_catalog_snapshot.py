@@ -76,6 +76,59 @@ def client(isolated_catalog):
     client.close()
 
 
+def test_compact_cards_keep_order_and_unfiltered_statistics(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(store, 'ROOT', tmp_path)
+    params = {'include_overview': True, 'q': 'shared', 'sort': 'frequency'}
+    full = client.get('/api/memes', params=params).json()
+    params['cards'] = True
+    compact = client.get('/api/memes', params=params).json()
+    assert compact['catalog_count'] == 150 and compact['total'] == 2
+    assert compact['overview'] == full['overview']
+    assert compact['categories'] == full['categories']
+    assert [item['id'] for item in compact['items']] == [item['id'] for item in full['items']]
+    for item, original in zip(compact['items'], full['items']):
+        assert item['stats'] == {k: original['stats'][k] for k in ('mentions', 'trend_pct')}
+        assert 'aliases' not in item and 'provenance' not in item
+
+
+@pytest.mark.parametrize('mode', ['real', 'demo'])
+def test_cards_skip_detail_materialization(client, monkeypatch, tmp_path, mode):
+    monkeypatch.setattr(store, 'ROOT', tmp_path)
+    expected, overview = store.catalog_with_overview(mode)
+    monkeypatch.setattr(store, 'catalog_with_overview', lambda _: pytest.fail('unnecessary detail projection'))
+    cards, summary = store.catalog_cards(mode)
+    assert summary == overview
+    for item, card in zip(expected, cards, strict=True):
+        assert card['id'] == item['id']
+        assert card['stats'] == {k: item['stats'][k] for k in ('mentions', 'trend_pct', 'heat_score')}
+
+
+def test_card_cache_reuse_corruption_and_new_source(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(store, 'ROOT', tmp_path)
+    params = {'cards': True, 'include_overview': True}
+    first = client.get('/api/memes', params=params).json()
+    path = tmp_path / 'artifacts/read-cache/catalog-real.json'
+    assert path.is_file()
+    with monkeypatch.context() as patch:
+        patch.setattr(store, '_STATISTICS_CACHE', store.ProjectionCache(maxsize=6))
+        patch.setattr(store, 'connect', lambda: pytest.fail('expected a disk hit'))
+        assert client.get('/api/memes', params=params).json() == first
+    path.write_bytes(b'{')
+    monkeypatch.setattr(store, '_STATISTICS_CACHE', store.ProjectionCache(maxsize=6))
+    assert client.get('/api/memes', params=params).json() == first
+    assert json.loads(path.read_bytes())['data'][1] == first['overview']
+    commit_update('real')
+    updated = client.get('/api/memes', params=params).json()
+    assert updated['overview']['total_posts'] == first['overview']['total_posts'] + 1
+    assert updated['overview'] == client.get('/api/overview').json()
+    catalog = store.load_catalog()
+    catalog[0]['name'] = '更新后的名称'
+    store.CATALOG_PATH.write_text(json.dumps(catalog), encoding='utf-8')
+    result = client.get('/api/memes', params={'cards': True, 'q': '更新后的名称'}).json()
+    assert 'overview' not in result and result['total'] == 1
+    assert result['items'][0]['name'] == '更新后的名称'
+
+
 def legacy_catalog(catalog, records, hits, mode):
     by_meme = defaultdict(list)
     for hit in hits:

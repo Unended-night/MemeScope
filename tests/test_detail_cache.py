@@ -59,6 +59,20 @@ def test_catalog_list_prewarms_detail_without_another_dataset_read(isolated_deta
     assert len(result['examples']) == 12
 
 
+@pytest.mark.parametrize('mode', ['real', 'demo'])
+def test_card_click_reads_only_selected_group(isolated_detail, monkeypatch, tmp_path, mode):
+    monkeypatch.setattr(store, 'ROOT', tmp_path)
+    expected = {mid: legacy_detail(mid, mode) for mid in ('m001', 'm002', 'm003', 'm150')}
+    store.catalog_cards(mode)
+    monkeypatch.setattr(store, '_read_dataset', lambda *_: pytest.fail('unexpected full dataset read'))
+    for mid, original in expected.items():
+        assert store.detail(mid, mode) == original
+    with sqlite3.connect(store.DB_PATH) as writer:
+        writer.execute("UPDATE records SET likes=999 WHERE id=?", (mode + '-child',))
+    store.catalog_cards(mode)
+    assert store.detail('m001', mode)['meme']['stats']['interactions'] > expected['m001']['meme']['stats']['interactions']
+
+
 def test_cache_results_are_private_and_modes_are_separate(isolated_detail, monkeypatch):
     original, modes = store._read_dataset, []
 

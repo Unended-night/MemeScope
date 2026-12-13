@@ -21,6 +21,7 @@ def snapshot(scope='all', last_posts=1000):
     # Partial first/last months; thin counts include 1 and 5, but not 6/null.
     total = 12 + last_posts
     return {
+        'data_mode': 'real', 'platform': 'wb',
         'dates': ['2026-01-29', '2026-01-30', '2026-01-31', '2026-02-01', '2026-02-02', '2026-02-03'],
         'daily_sample_posts': [None, 1, 5, 6, None, last_posts],
         'months': [
@@ -92,7 +93,7 @@ def test_missing_end_is_null_not_last_sampled_day_or_zero():
     assert expected['month_slice_ends'][-1] == {
         'month': '2026-02', 'end_date': '2026-02-03', 'sample_posts': None, 'share_of_month': None}
     body['summary']['sampling_quality'] = expected
-    assert subject.quality_dom_text(body)['rows'][-1] == '2026-02 · 2026-02-03：无已入库样本（未知，不是零微博）'
+    assert subject.quality_dom_text(body)['rows'][-1] == '2026-02 · 2026-02-03：— 条，占当月 —'
     body['summary']['sampling_quality']['month_slice_ends'][-1]['sample_posts'] = 0
     with pytest.raises(AssertionError, match='sampling_quality.month_slice_ends'):
         subject.assert_sampling_quality(body)
@@ -112,7 +113,7 @@ def test_empty_scope_preserves_unknown_shares_and_excludes_thin_days():
     assert expected['month_slice_end_sample_share'] is None
     assert all(row['sample_posts'] is None and row['share_of_month'] is None for row in expected['month_slice_ends'])
     body['summary']['sampling_quality'] = expected
-    assert '占所选范围样本 未知' in subject.quality_dom_text(body)['lines'][1]
+    assert '占比 —' in subject.quality_dom_text(body)['lines'][1]
 
 
 @pytest.mark.parametrize('mutation', ['daily_length', 'duplicate_date', 'monthly_total', 'monthly_end', 'summary_total'])
@@ -145,13 +146,12 @@ def test_capture_response_accepts_independent_growing_scope_snapshots():
 
 def test_dom_format_uses_payload_scope_commas_and_two_decimal_percentages():
     expected = subject.quality_dom_text(snapshot('campaign'))
-    assert expected['heading'] == '当前范围采样质量 · 仅本任务已观察样本（同一报告快照）'
+    assert expected['heading'] == '采样分布'
     assert expected['lines'] == [
-        '缺样日期 2 / 6 天（无已入库样本，不是零微博）；仅有1–5帖日期 2 天（不含缺样日）。',
-        '2个月片段末日合计样本 1,005 条，占所选范围样本 99.31%（首尾按部分月片段末日）。',
-        '有字面证据条目 2 / 4（词形命中，不等于梗义或检索覆盖）。',
+        '仅本任务已观察样本 · 缺样日期 2 天 · 有1–5帖的日期 2 天 · 有词形匹配的词条 2 / 4。',
+        '月末样本合计 1,005 条，占比 99.31%。',
     ]
     assert expected['rows'] == [
-        '2026-01 · 2026-01-31：5 条样本 · 占该月片段 83.33%',
-        '2026-02 · 2026-02-03：1,000 条样本 · 占该月片段 99.40%',
+        '2026-01 · 2026-01-31：5 条，占当月 83.33%',
+        '2026-02 · 2026-02-03：1,000 条，占当月 99.40%',
     ]

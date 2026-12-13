@@ -56,7 +56,8 @@ def test_quality_recomputes_each_scope_after_dedup_and_eligibility(frozen_source
         assert ends[2] == {'month': '2025-12', 'end_date': '2025-12-31',
                            'sample_posts': None, 'share_of_month': None}
         assert result['daily_sample_posts'][result['dates'].index('2025-12-31')] is None
-        assert '按缺口定向补样并非随机抽样，不代表全微博趋势' in result['methodology']
+        assert '按缺口定向补样' in result['methodology']
+        assert '每千样本帖含词帖数' in result['methodology']
     assert (frozen_sources.rows, frozen_sources.catalog, frozen_sources.state) == before
 
 

@@ -25,7 +25,8 @@ MemeScope/
 │  ├─ src/                           页面、组件、接口类型与样式
 │  │  ├─ App.tsx、main.tsx            应用入口
 │  │  ├─ Catalog.tsx                 梗词典
-│  │  ├─ Atlas.tsx                   关系图谱
+│  │  ├─ CommunityAtlas.tsx          社区关系图谱
+│  │  ├─ Research.tsx                五项研究图表
 │  │  ├─ Analysis.tsx                文本分析
 │  │  ├─ Annual*.tsx                 年度统计与月度证据
 │  │  ├─ CorpusEvidence.tsx          原句与共现浏览

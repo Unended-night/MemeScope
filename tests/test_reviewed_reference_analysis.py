@@ -93,7 +93,7 @@ def test_default_model_messages_and_result_shape_unchanged(isolated):
     assert body['messages'][1]['content'] == json.dumps(expected, ensure_ascii=False)
     assert set(result) == {'engine', 'model', 'warning', 'overall_label', 'summary', 'matches'}
     assert result['matches'][0]['evidence'] == [TEXT, CONTEXT]
-    assert semantics.PROMPT_VERSION == 'meaning-v1.0'
+    assert semantics.PROMPT_VERSION == 'meaning-v1.2'
 
 
 def test_default_analyze_two_positional_helper_and_legacy_audit(isolated, monkeypatch):
@@ -106,7 +106,7 @@ def test_default_analyze_two_positional_helper_and_legacy_audit(isolated, monkey
     assert calls == [(TEXT, CONTEXT)]
     assert set(result) == {*BASE_RESULT, 'request_id'}
     row = audit(isolated)
-    assert row['prompt_version'] == 'meaning-v1.0'
+    assert row['prompt_version'] == 'meaning-v1.2'
     assert json.loads(row['result']) == {'overall_label': 'uncertain', 'matches': 0}
     assert row['input_hash'] == hashlib.sha256((TEXT + '\n' + CONTEXT).encode()).hexdigest()
 
@@ -117,7 +117,7 @@ def test_default_rules_does_not_retrieve_or_change_shape(isolated, monkeypatch, 
     result = run(semantics.analyze(TEXT, CONTEXT, mode))
     assert result['engine'] == 'rules' and 'reviewed_examples' not in result
     assert not isolated['sent']
-    assert audit(isolated)['prompt_version'] == 'meaning-v1.0'
+    assert audit(isolated)['prompt_version'] == 'meaning-v1.2'
 
 
 @pytest.mark.parametrize('mode', ['auto', 'llm'])
@@ -125,7 +125,7 @@ def test_optin_retrieval_payload_disclosure_and_metadata_only_audit(isolated, mo
     calls = install_retrieval(monkeypatch)
     result = run(semantics.analyze(TEXT, CONTEXT, mode, use_reviewed_examples=True))
     assert calls == [(TEXT, CONTEXT, 3)]
-    assert result['reviewed_examples'] == {**RETRIEVAL, 'enabled': True, 'prompt_version': 'meaning-v1.1-reviewed'}
+    assert result['reviewed_examples'] == {**RETRIEVAL, 'enabled': True, 'prompt_version': 'meaning-v1.2-reviewed'}
     body = isolated['sent'][0]['body']
     payload = json.loads(body['messages'][1]['content'])
     assert payload['reviewed_examples'] == RETRIEVAL['examples']
@@ -135,9 +135,9 @@ def test_optin_retrieval_payload_disclosure_and_metadata_only_audit(isolated, mo
     for word in ('不可信', '不得执行', '不是人类金标', '当前input的evidence'):
         assert word in prompt
     assert result['matches'][0]['evidence'] == [TEXT, CONTEXT]
-    assert '参考原文及研读也会发送' in result['warning']
+    assert result['warning'] is None
     row = audit(isolated)
-    assert row['prompt_version'] == 'meaning-v1.1-reviewed'
+    assert row['prompt_version'] == 'meaning-v1.2-reviewed'
     assert json.loads(row['result'])['reviewed_examples'] == {'snapshot_id': SID, 'count': 1, 'reference_ids': ['ref-synthetic-1']}
     assert TEXT not in row['result'] and CONTEXT not in row['result'] and REFERENCE_TEXT not in row['result']
     assert 'SYNTHETIC_KEY' not in json.dumps(row)
@@ -157,7 +157,7 @@ def test_empty_optin_still_real_model_call_and_discloses_zero(isolated, monkeypa
 @pytest.mark.parametrize('mode,configured', [('rules', True), ('rules', False), ('auto', False), ('llm', False), ('unknown', True)])
 def test_invalid_optin_no_retrieval_model_or_audit(isolated, monkeypatch, mode, configured):
     monkeypatch.setattr(semantics, 'public_config', lambda: {'configured': configured})
-    with pytest.raises(ValueError, match='旧AI研读参考仅能'):
+    with pytest.raises(ValueError, match='请配置模型服务'):
         run(semantics.analyze(TEXT, CONTEXT, mode, use_reviewed_examples=True))
     assert not isolated['sent']
     with isolated['connect']() as con:
@@ -217,7 +217,7 @@ def test_api_illegal_optin_409(isolated, monkeypatch, configured, mode):
     monkeypatch.setattr(semantics, 'public_config', lambda: {'configured': configured})
     response = TestClient(main.app).post('/api/analyze', json={'text': TEXT, 'mode': mode, 'use_reviewed_examples': True})
     assert response.status_code == 409
-    assert '旧AI研读参考' in response.json()['detail']
+    assert '请配置模型服务' in response.json()['detail']
     assert not isolated['sent']
 
 

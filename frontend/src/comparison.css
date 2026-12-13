@@ -1,0 +1,20 @@
+.comparison-panel{margin-top:24px;border-top:1px solid #e3e9ee;padding-top:24px}
+.comparison-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.comparison-heading h3{margin:0;font-size:17px}
+.comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.comparison-column{border:1px solid #dfe6eb;border-radius:8px;padding:16px;min-width:0}
+.comparison-column h4{font-size:13px;margin:0 0 12px}
+.comparison-column p{font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.comparison-column blockquote{margin:12px 0 0;padding:8px 10px;border-left:2px solid #b5c9d7;font-size:12px;color:#536c7c}
+.comparison-column .comparison-meta{font-size:11px;color:#7c8993}
+.comparison-input{background:#f7f9fb;padding:12px;font-size:12px;line-height:1.7;border-radius:6px}
+.analysis-comparison-action{display:flex;justify-content:flex-end;gap:12px;align-items:center;margin:12px 0}
+.analysis-comparison-action span{font-size:11px;color:#7a8994}
+.analysis-api-action{border:0;background:none;font-size:12px;color:#2b5c80;cursor:pointer}
+.comparison-feedback{font-size:12px;color:#637887;margin:12px 0}
+.comparison-column.error{border-color:#d5afa3}
+.comparison-input,.comparison-column,.comparison-heading{overflow-wrap:anywhere}
+.analysis-comparison-action .button{flex-shrink:0}
+@media(max-width:900px){.comparison-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.analysis-comparison-action,.comparison-heading{align-items:flex-start;flex-direction:column}.analysis-comparison-action .button{width:100%}}
+.config-test-result{font-size:12px;line-height:1.8;padding:12px;background:#f1f7f4;border-radius:6px;margin:12px 0}

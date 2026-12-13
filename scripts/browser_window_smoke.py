@@ -37,7 +37,7 @@ def main():
             expect(panel.get_by_label('时间窗结束日期')).to_have_value('2026-10-24')
             expect(panel.get_by_role('region', name='主词预览表，可横向滚动')).to_be_visible()
             expect(panel).to_contain_text('30')
-            expect(panel).to_contain_text('不代表')
+            expect(panel).not_to_contain_text('不代表')
             consent = panel.get_by_label('确认时间窗采集账号风险')
             expect(consent).not_to_be_checked()
             consent.check()

@@ -17,18 +17,12 @@ START, END = date(2025, 10, 26), date(2026, 10, 25)
 SHANGHAI = timezone(timedelta(hours=8), 'Asia/Shanghai')
 STATE_PATH = store.DATA / 'weibo_year' / 'state.json'
 METHODOLOGY = (
-    '仅统计2025-10-26至2026-10-25（上海时区）已入库真实微博帖子，不是全微博总量。'
-    '分母按源帖子ID去重，评论、演示记录、未知日期及窗外记录排除。'
-    '150条释义分别匹配别名，同一释义内最长词形优先且不重叠；同名释义共享词形证据，不能相加。'
-    '原目录及150条定义不变；年度匹配仅为m149“退退退”补充真实回执已证实的精确词形“退！退！退！”，'
-    '补充证据见该条alias_evidence；不使用标点通配或单字扩展，不新增检索关键词。'
-    '含词帖数与字面出现次数不等于梗义频率。每千帖比例仅以该时段已入库样本为分母。'
-    '无样本日期/月显示未知，不插值；有样本时的0仅指样本内未命中。'
-    '旧真实帖子可以进入年度样本，但不能证明本年度任务检索覆盖；可见列表结束也不等于全量采集。'
-    '可选择全部年度真实样本或仅本任务已观察样本，分母、时间序列与例帖随范围一致重算；检索覆盖不变。'
-    '按来源筛选和每千帖归一化都不能消除关键词检索、排序及不均匀采样偏差，也不能估计平台真实频率。'
-    '按缺口定向补样并非随机抽样，不代表全微博趋势。'
-    '首尾月份不足整月；搜索排序、删除、分页上限与采样量不同使月间变化不可直接解释为流行增速。'
+    '统计2025-10-26至2026-10-25（上海时区）已入库的真实微博帖子，首尾月按实际天数统计。'
+    '样本来自关键词检索及按缺口定向补样，按源帖子ID去重。'
+    '按150条释义分别匹配正文中的词形和别名，同一释义内最长词形优先且不重叠，同名释义共享词形证据。'
+    '年度匹配为m149“退退退”补充回执中的精确词形“退！退！退！”，来源见该条alias_evidence。'
+    '每千样本帖含词帖数＝1000×含词帖数÷该时段所选范围内的样本帖数。缺样时显示未知，0表示样本内未命中。'
+    '切换样本范围时重算分母、时间序列与例帖；检索覆盖按本年度任务记录统计。'
 )
 
 
@@ -80,12 +74,12 @@ def _state():
         if not isinstance(result, dict) or not isinstance(result.get('tasks', []), list):
             raise ValueError('invalid state')
         if result.get('start_date') != START.isoformat() or result.get('end_date') != END.isoformat():
-            return {}, '任务状态的日期范围与本年度不一致，未用作年度覆盖证据。'
+            return {}, '任务日期与年度统计范围不符。'
         return result, None
     except FileNotFoundError:
-        return {}, '尚无年度任务状态；已有真实样本不代表年度任务已覆盖。'
+        return {}, '尚无年度任务状态。'
     except (OSError, ValueError):
-        return {}, '年度任务状态暂不可读取；本次仅展示数据库样本，不推断采集覆盖。'
+        return {}, '年度任务状态暂不可读取。'
 
 
 def _count(value):
@@ -277,7 +271,7 @@ def _sample_rows(cohort='all'):
     if not isinstance(campaign_id, str) or not campaign_id.strip():
         campaign_id = None
     if cohort == 'campaign' and not campaign_id:
-        warning = ' '.join(part for part in (warning, '当前年度任务标识不可核实，无法提供本任务观察样本；未以全部样本替代。') if part)
+        warning = ' '.join(part for part in (warning, '缺少年度任务标识，请选择全部年度样本。') if part)
     rows, seen, excluded = [], set(), Counter()
     for source in sorted(_rows(), key=lambda item: str(item.get('collected_at') or ''), reverse=True):
         row = dict(source)
@@ -372,12 +366,9 @@ def monthly_examples(meme_id, month, cohort='all'):
             'per_1000': round(1000 * matched / n, 3) if n else None,
             'current_campaign_posts': current, 'other_real_posts': n - current,
             'limit': 10, 'examples': examples, 'warning': warning,
-            'methodology': '按上海发表日期及源ID降序展示最多10条已入库字面命中例帖，并非随机代表样本。'
-                '分母为当前选定范围该月片段的全部年度合格样本；零命中不等于平台无此用法，缺少分母时统计未知。'
-                '先按年度资格及源ID去重，再筛范围及月份；不凭查询词补计正文命中。'
-                '本次独立读取当前数据库和另行读取的任务状态，不保证与上方曲线是同一快照；采集增长可能导致数值不同。'
-                '正文最多展示前700字符，展示截断与采集时识别的正文截断分别标记；未重新核验源链接在线状态。'
-                '字面命中不等于目标梗义，也不代表全微博总体频率。'}
+            'methodology': '每次独立读取数据库和任务状态，按源帖子ID去重后筛选范围与月份。'
+                '分母为所选范围在该月片段内的样本帖数，按正文匹配词形，缺样时统计值为未知。'
+                '按上海发表日期及源ID降序展示最多10条例帖，每条最多展示前700字符，分别标记采集截断和展示节选。'}
 
 
 _REPORT_CACHE = ProjectionCache(maxsize=4)

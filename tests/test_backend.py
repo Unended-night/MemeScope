@@ -3,8 +3,9 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from backend import store, semantics
+from backend import semantic_review, store, semantics
 from backend.main import app
+from test_semantic_review import bundle
 
 
 @pytest.fixture()
@@ -49,7 +50,7 @@ def test_import_dedup_and_no_fake_dates(client):
     overview = client.get('/api/overview').json()
     assert overview['total_mentions'] == 3
     assert len(overview['series']) == 1
-    assert '不是全网' in overview['methodology']
+    assert '按导入样本中的词形位置统计出现次数' in overview['methodology']
     with store.connect() as con:
         post = con.execute("SELECT * FROM records WHERE kind='post'").fetchone()
         assert post['likes'] == 12000
@@ -73,18 +74,21 @@ def test_modes_are_isolated(client):
     assert all(m['stats']['heat_score'] is None for m in client.get('/api/memes').json()['items'])
 
 
-def test_graph_has_only_curated_edges_and_ignores_new_cooccurrences(client):
-    graph = client.get('/api/graph').json()
-    assert len(graph['nodes']) == 150
-    assert all(link['status'] == 'accepted' and link['evidence'] for link in graph['links'])
-    assert not any(link['type'] in {'cooccurrence', 'shared_mechanism', 'variant'} for link in graph['links'])
-    rows = [({'comment_id': f'g{i}', 'content': '牛马和绿茶'}, '') for i in range(2)]
+def test_detail_relations_ignore_new_cooccurrences(client, bundle, monkeypatch):
+    monkeypatch.setattr(store, 'CATALOG_PATH', bundle[2])
+    monkeypatch.setattr(semantic_review, 'REVIEW_PATH', bundle[3])
+    before = client.get('/api/memes/m001').json()
+    relation, = before['relations']
+    assert relation['status'] == 'accepted' and relation['claim'] == bundle[1]['relations'][0]['claim']
+    assert before['review'] == client.get('/api/semantic-review/m001').json()['review']
+    rows = [({'comment_id': f'g{i}', 'content': '甲和乙'}, '') for i in range(2)]
     store.import_records(rows, 'bili')
-    assert client.get('/api/graph').json() == graph
+    after = client.get('/api/memes/m001').json()
+    assert len(after['examples']) == 2
+    assert after['relations'] == before['relations']
 
 
 def test_semantic_endpoint_unavailable_unknown_and_demo(client, tmp_path, monkeypatch):
-    from backend import semantic_review
     monkeypatch.setattr(semantic_review, 'REVIEW_PATH', tmp_path / 'not-present.json')
     result = client.get('/api/semantic-review/m001')
     assert result.status_code == 200
@@ -94,9 +98,9 @@ def test_semantic_endpoint_unavailable_unknown_and_demo(client, tmp_path, monkey
     assert client.get('/api/semantic-review/m001?data_mode=fake').status_code == 422
     demo = client.get('/api/semantic-review/m001?data_mode=demo').json()
     assert demo['review'] is None and demo['review_meta']['status'] == 'real_only'
-    graph = client.get('/api/graph').json()
-    assert len(graph['nodes']) == 150 and not graph['links']
-    assert graph['review_meta']['status'] == 'unavailable'
+    detail = client.get('/api/memes/m001').json()
+    assert detail['review'] is None and detail['relations'] == []
+    assert detail['review_meta']['status'] == 'unavailable'
 
 
 @pytest.mark.parametrize('text,expected', [
@@ -110,7 +114,7 @@ def test_semantic_endpoint_unavailable_unknown_and_demo(client, tmp_path, monkey
 def test_rules_are_explicit_and_distinguish_usage(client, text, expected):
     result = client.post('/api/analyze', json={'text': text, 'mode': 'rules'}).json()
     assert result['engine'] == 'rules'
-    assert '不是大模型' in result['warning']
+    assert result['warning'] is None
     assert result['overall_label'] == expected
     assert result['matches']
     assert result['model'] is None

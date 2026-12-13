@@ -84,7 +84,7 @@ def main():
     remaining = sum(q['status'] == 'pending' and not q['pages_scanned'] for q in state['queries'])
     stop_description = (f"未确认请求：第{inflight['index']+1}词“{state['queries'][inflight['index']]['keyword']}”第{inflight['page']}页；另有{remaining}词未请求。" if inflight else '')
     errors = '、'.join(b['transport_error_class'] for b in batches if b['transport_error_class'])
-    stop_description += f" 状态{report['status']}；原因：{report.get('last_job_message') or '无'}；传输错误类：{errors or '未记录'}。网络中断不等于已确认封号或限流；未确认页不重试、不清除风险暂停。"
+    stop_description += f" 状态{report['status']}；原因：{report.get('last_job_message') or '无'}；传输错误类：{errors or '未记录'}。未确认页不重试、不清除风险暂停。"
     value = lambda v: '未知' if v is None else str(v)
     lines = ['# MemeScope · 前30条微博时间窗首轮测试', '',
              f"- 窗口：{report['start_date']}—{report['end_date']}（Asia/Shanghai，含首尾整日）",
@@ -108,7 +108,7 @@ def main():
     lines.extend(['', '## 实际窗外返回候选（未导入窗口、未访问来源页）', '',
                   '以下ID来自实际搜索返回且被可信日期判定为窗口外；具体发表日期没有随排除项持久化，因此不猜测是今天还是更早日期。可在普通微博客户端人工核对。'])
     lines += [f"- 查询{r['keyword']}：[微博候选 {r['source_id']}]({r['url']}) · 窗外" for r in outside_candidate_examples]
-    lines.extend(['', '## 覆盖限制', '', '未检索别名、未知日期、短文本截断、登录可见性、排序/召回、删帖和首轮分页截尾均有偏差。没有平台原生日期过滤保证。正常预算暂停可手动继续；风险或未确认页不重试。每词不按20/50条截齐，不等于允许无限请求。', ''])
+    lines.extend(['', '## 覆盖限制', '', '未检索别名、未知日期、短文本截断、登录可见性、排序/召回、删帖和首轮分页截尾均有偏差。没有平台原生日期过滤保证。正常预算暂停可手动继续；风险或未确认页不重试。每词请求受本轮预算限制。', ''])
     markdown = ROOT / 'artifacts' / 'window-first30-report.md'
     if markdown.exists():
         markdown.read_text(encoding='utf-8')
