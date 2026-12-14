@@ -63,11 +63,18 @@ test('atlas only requests the community graph and has no research panel or globa
 test('overview has no permanent sidebar and community buttons focus the map', () => {
   const page = mount(null)
   assert.ok(!page.all().some(n => n.type === 'aside'))
+  assert.doesNotMatch(text(page.get('form').children), /全部社区/)
   const panel = graph.panels[0]
   page.click(panel.name)
+  assert.equal(page.get('button', panel.name)['aria-pressed'], true)
   assert.equal(page.get('canvas').nodes.length, panel.count)
   page.click(panel.name)
+  assert.equal(page.get('button', panel.name)['aria-pressed'], false)
   assert.equal(page.get('canvas').nodes.length, graph.nodes.length)
+  page.click(panel.name)
+  page.click('重置')
+  assert.equal(page.get('button', panel.name)['aria-pressed'], false)
+  assert.equal(page.get('canvas').edges.length, graph.edges.length)
 })
 
 test('filters use the available years and only show endpoints for a chosen relationship', () => {
@@ -78,7 +85,7 @@ test('filters use the available years and only show endpoints for a chosen relat
   assert.equal(nodes.length, 15)
   assert.equal(edges.length, 8)
   assert.ok(nodes.every(node => edges.some(([a,b]) => [a,b].includes(node.id))))
-  filter('社区', '10')
+  page.click(graph.panels.find(panel => panel.group === 10).name)
   assert.ok(!page.all().some(n => n.type === 'canvas'))
   page.click('清除筛选')
   assert.equal(page.get('canvas').nodes.length, 183)

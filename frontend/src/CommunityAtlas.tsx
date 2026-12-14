@@ -125,7 +125,6 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
         <button className="button primary" disabled={!query.trim()}>定位</button>
       </div>
       <Select aria-label="关系类型" value={filters.kind} onChange={e => change('kind', e.target.value)}><option value="">全部关系</option>{options(Object.keys(edgeColor))}</Select>
-      <Select aria-label="社区" value={filters.community} onChange={e => change('community', e.target.value)}><option value="">全部社区</option>{data.panels.map(p => <option key={p.group} value={p.group}>{p.name} · {p.count}</option>)}</Select>
       <Select aria-label="共现下限" disabled={!!filters.kind && filters.kind !== '共现'} value={filters.threshold} onChange={e => change('threshold', e.target.value)}>{[5,15,30,60].map(v => <option key={v} value={v}>共现 ≥ {v} 帖</option>)}</Select>
       <button className="button secondary" type="button" aria-expanded={expanded} aria-controls="community-extra" onClick={() => setExpanded(!expanded)}>{expanded ? '收起筛选' : '更多筛选'}{extraCount > 0 && ` (${extraCount})`}</button>
       <button className="text-link" type="button" onClick={reset}>重置</button>
