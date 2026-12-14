@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { safeUrl, useApi } from './api'
 import { ErrorState, Loading } from './ui'
-import CommunityCanvas, { communityColor, edgeColor, type GraphEdge, type GraphNode } from './CommunityCanvas'
+import CommunityCanvas, { communityColor, edgeColor, type GraphEdge } from './CommunityCanvas'
 import { adjacent, compareRelations, defaults, filteredGraph, matchingEntries, nestedForms, relationText, type Dataset } from './communityModel'
 import Select from './Select'
 import './community.css'
@@ -38,12 +38,9 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
   const [relation, setRelation] = useState<GraphEdge | null>(null)
   const detail = useRef<HTMLElement>(null)
   const map = useRef<HTMLDivElement>(null)
-  const [target, setTarget] = useState<{node?: GraphNode}>({ node: byId.get(focusId || '') })
+  const [overviewId, setOverviewId] = useState(0)
   useEffect(() => {
-    const aside = detail.current
-    if (!aside) return
-    aside.focus({ preventScroll: true })
-    aside.scrollIntoView({ block: 'nearest' })
+    detail.current?.focus({ preventScroll: true })
   }, [selected, relation])
   const node = byId.get(selected || '')
   const entry = entries.get(selected ?? '')
@@ -52,11 +49,13 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
   const related = node ? edges.filter(e => adjacent(e, node.id)).sort(compareRelations) : []
   const select = (id: string | null) => {
     setSelected(id); setRelation(null); setSuggesting(false); setNeighbors(false)
-    setTarget({ node: byId.get(id || '') })
+  }
+  const closeDetail = () => {
+    select(null)
+    map.current?.querySelector('canvas')?.focus({ preventScroll: true })
   }
   const overview = () => {
-    select(null)
-    map.current?.querySelector('canvas')?.focus()
+    closeDetail(); setOverviewId(n => n + 1)
   }
   const change = (key: keyof typeof defaults, value: string) => {
     setFilters({ ...filters, [key]: value }); select(null)
@@ -65,7 +64,7 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
     if (!nodes.some(n => n.id === id)) setFilters(defaults)
     select(id)
   }
-  const reset = () => { setFilters(defaults); select(null); setQuery(''); setExpanded(false) }
+  const reset = () => { setFilters(defaults); select(null); setQuery(''); setExpanded(false); setOverviewId(n => n + 1) }
   const years = [...new Set(data.records.flatMap(r => r.years))].sort((a,b) => b-a)
   const search = (index: number) => {
     const match = suggestions[index]
@@ -139,17 +138,18 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
         <Select aria-label="记录年份" value={filters.year} onChange={e => change('year', e.target.value)}><option value="">全部年份</option>{years.map(year => <option key={year} value={year}>{year} 年</option>)}</Select>
     </div>
     <div className="community-key"><strong aria-live="polite">{nodes.length} 个节点 · {edges.length} 条关系</strong>
+      <span>节点越大，直接关系越多</span>
       {Object.entries(edgeColor).map(([kind,color]) => <span key={kind}><i style={{ background: color }} />{kind} {edges.filter(e => e[2] === kind).length}</span>)}<span><i className="gold-node" />补录节点</span><span><i className="risk-node" />负面义项候选</span>
     </div>
     {nodes.length > 0 && !edges.length && <p className="community-notice" role="status">当前范围内没有关系，可查看单个节点或调整筛选。</p>}
     <div ref={map} className={`community-body ${relation || node || entry ? 'inspecting' : ''}`} onKeyDown={event => {
-      if (!event.defaultPrevented && event.key === 'Escape' && (relation || node || entry)) { event.preventDefault(); overview() }
+      if (!event.defaultPrevented && event.key === 'Escape' && (relation || node || entry)) { event.preventDefault(); closeDetail() }
     }}>
-      {nodes.length ? <CommunityCanvas {...{ nodes, edges, panels, target }} selectedNodeId={selected} selectedRelation={relation} onSelectNode={select} onSelectRelation={setRelation} onOverview={overview} /> : <div className="community-empty" role="status">
+      {nodes.length ? <CommunityCanvas {...{ nodes, edges, panels, overviewId }} selectedNodeId={selected} selectedRelation={relation} onSelectNode={select} onSelectRelation={setRelation} onOverview={overview} /> : <div className="community-empty" role="status">
         {data.nodes.length ? <><p>没有符合条件的节点或关系，请调整筛选。</p><button className="button secondary" onClick={reset}>清除筛选</button></> : <p>暂无可展示的图谱节点。</p>}
       </div>}
       {(relation || node || entry) && <aside ref={detail} tabIndex={-1} aria-label={relation ? '关系详情' : '节点详情'} className="community-detail" key={relation ? relation.join('|') : selected}>
-        <button className="community-close" aria-label="关闭详情" onClick={overview}>×</button>
+        <button className="community-close" aria-label="关闭详情" onClick={closeDetail}>×</button>
         {relation ? <>
           {selected && <button className="community-link" onClick={() => select(selected)}>返回词条</button>}
           <h2>{nodeLink(relation[0])} · {relation[2]} · {nodeLink(relation[1])}</h2>
@@ -168,7 +168,7 @@ function MapView({ data, focusId, onMeme }: Props & { data: Dataset }) {
             <summary>并列词条 · {g.name} · {g.id}</summary><p>{g.description}</p>
             <button className="community-link" onClick={() => onMeme(g.id)}>查看词条 ↗</button>
           </details>)}
-          {related.length > 0 && <button className="button secondary" aria-pressed={neighbors} onClick={() => { setNeighbors(!neighbors); setTarget({}) }}>{neighbors ? '恢复当前范围' : '只看邻居'}</button>}
+          {related.length > 0 && <button className="button secondary" aria-pressed={neighbors} onClick={() => setNeighbors(!neighbors)}>{neighbors ? '恢复当前范围' : '只看邻居'}</button>}
           <h3>直接关系 · {related.length}</h3>
           {!related.length && <p>该节点在当前筛选下没有直接关系。</p>}
           {related.map(e => <button className="community-row" key={e.join('|')} onClick={() => setRelation(e)}>{byId.get(e[0] === node.id ? e[1] : e[0])?.name}{supportLabel(e)}</button>)}

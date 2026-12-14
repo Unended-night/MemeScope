@@ -230,7 +230,7 @@ def semantic_review_detail(mid: str, data_mode: Mode = 'real'):
 class AnalysisInput(BaseModel):
     text: str = Field(min_length=1, max_length=3000)
     context: str = Field(default='', max_length=10000)
-    mode: Literal['auto', 'llm', 'rules'] = 'auto'
+    mode: Literal['auto', 'llm', 'rules'] = 'llm'
     use_reviewed_examples: bool = False
 
 

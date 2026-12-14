@@ -61,7 +61,8 @@ def test_compare_is_same_config_and_candidates_only_context_changes(isolated, mo
     response = isolated.post('/api/analyze/compare', json={'text': '你真是个人才', 'context': '他刚刚修好了电脑，朋友真诚称赞。'})
     assert response.status_code == 200
     data = response.json()
-    assert [row['id'] for row in data['columns']] == ['rules', 'sentence', 'context']
+    assert [row['id'] for row in data['columns']] == ['sentence', 'context']
+    assert all(row['result']['engine'] == 'llm' for row in data['columns'])
     assert all(row['status'] == 'ok' and row['elapsed_ms'] >= 0 for row in data['columns'])
     assert len(sent) == 2
     assert sent[0][0] == sent[1][0] == 'https://provider.invalid/v1/chat/completions'
@@ -79,8 +80,8 @@ def test_compare_retains_partial_failure_without_rules_substitution(isolated, mo
     provider(monkeypatch, fail_context=True)
     response = isolated.post('/api/analyze/compare', json={'text': '人才', 'context': '反话'})
     columns = response.json()['columns']
-    assert [row['status'] for row in columns] == ['ok', 'ok', 'error']
-    assert 'result' not in columns[2]
+    assert [row['status'] for row in columns] == ['ok', 'error']
+    assert 'result' not in columns[1]
     assert 'SECRET-PROVIDER-BODY' not in response.text
 
 

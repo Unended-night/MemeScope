@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import ts from 'typescript'
 
-const files = ['word-introductions.ts', 'api.ts', 'ui.tsx', 'SemanticReview.tsx', 'SemanticReviewIntegration.tsx', 'Catalog.tsx', 'AnalysisComparison.tsx', 'Analysis.tsx']
+const files = ['word-introductions.ts', 'api.ts', 'ui.tsx', 'SemanticReview.tsx', 'SemanticReviewIntegration.tsx', 'Catalog.tsx', 'Analysis.tsx']
 const sources = Object.fromEntries(await Promise.all(files.map(async name => [name, await fs.readFile(new URL(`../src/${name}`, import.meta.url), 'utf8')])))
 const compiled = Object.fromEntries(files.map(name => [name, ts.transpileModule(sources[name], { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText]))
 const nodes = value => value == null || typeof value !== 'object' ? [] : Array.isArray(value) ? value.flatMap(nodes) : [value, ...nodes(value.props?.children)]
@@ -30,7 +30,7 @@ function mount(entry, exportName, initialProps = {}) {
   const jsx = (type, props, key) => ({ type, props, key })
   const markers = new Proxy({}, { get: (_, key) => `marker-${String(key)}` })
   const modules = {
-    './comparison.css': {}, './Select': { default: 'select' }, './WorkspaceTabs': { default: 'workspace-tabs' }, './AnnotationPage': { default: 'annotation-page' }, './ZhihuAnnual': { default: 'zhihu-annual' }, './TiebaAnnual': { default: 'tieba-annual' }, './catalog-workspace.css': {},
+    './analysis.css': {}, './Select': { default: 'select' }, './WorkspaceTabs': { default: 'workspace-tabs' }, './AnnotationPage': { default: 'annotation-page' }, './ZhihuAnnual': { default: 'zhihu-annual' }, './TiebaAnnual': { default: 'tieba-annual' }, './catalog-workspace.css': {},
     react: { ...hooks, lazy: () => 'chart-canvas', Suspense: 'suspense' }, 'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' }, 'react-dom': { createPortal: value => value }, 'lucide-react': markers,
     './semantic-review.css': {}, './semantic-integration.css': {}, './CorpusEvidence': { CorpusEvidencePanel: 'corpus-evidence', CorpusWordEvidence: 'corpus-word-evidence', CorpusRelationCandidates: 'corpus-pair-evidence' },
     './Annual': { default: 'annual' }, './useCatalogReads': { useCatalogReads: () => ({ catalog: { data: null, loading: true, error: '' }, overview: { data: null }, onAnnualUpdated() {} }) },
@@ -42,7 +42,6 @@ function mount(entry, exportName, initialProps = {}) {
   }
   modules['./word-introductions'] = load('word-introductions.ts')
   modules['./api'] = load('api.ts'); modules['./ui'] = load('ui.tsx'); modules['./SemanticReview'] = load('SemanticReview.tsx'); modules['./SemanticReviewIntegration'] = load('SemanticReviewIntegration.tsx')
-  modules['./AnalysisComparison'] = load('AnalysisComparison.tsx')
   const exports = entry === 'SemanticReviewIntegration.tsx' ? modules['./SemanticReviewIntegration'] : load(entry)
   function flush() {
     if (!alive) return
@@ -135,18 +134,12 @@ test('dictionary drawer omits worksheet proposals and statistics even when suppl
   h.unmount()
 })
 
-test('analysis starts with compact options and no empty history or scanning decoration', () => {
+test('analysis keeps only the sentence/context workflow and has no engine or reference controls', () => {
   const h = mount('Analysis.tsx', 'default', { initialText: '', llmConfigured: false })
-  assert.equal(h.query('details').length, 1)
+  assert.equal(h.query('select').length, 0)
+  assert.equal(h.query('details').length, 0)
   assert.equal(h.query('input').some(item => item.props.type === 'checkbox'), false)
-  assert.doesNotMatch(text(h.tree), /用法分类|运行同句对比|配置 API 后|请求编号/)
-  assert.ok(!text(h.tree).includes('本次记录'))
-  assert.ok(!text(h.tree).includes('什么上下文有帮助'))
-  assert.match(text(h.tree), /语境分析可以提供什么/)
-  assert.match(text(h.tree), /整体判断、命中表达及其词义、判断依据和原句证据/)
-  assert.equal(h.query('details').length, 1)
-  assert.match(text(h.tree), /查看输出示例.*命中表达 · 牛马.*仅作输出格式示例/)
-  assert.deepEqual(h.query('option').map(text), ['自动选择', '模型分析', '规则匹配'])
+  assert.doesNotMatch(text(h.tree), /语境分析可以提供什么|查看输出示例|运行同句对比|规则匹配|自动选择|参考片段|本次记录|什么上下文有帮助/)
   assert.equal(h.requests.length, 0)
   h.unmount()
 })
@@ -206,62 +199,31 @@ test('catalog analysis forwards the saved context without an extra request', asy
   h.find(h.modules['./CorpusEvidence'].CorpusWordEvidence).props.onAnalyze('你真是人才', '朋友真诚夸奖修好的设备')
   assert.deepEqual(calls, [['你真是人才', '朋友真诚夸奖修好的设备']]); assert.equal(h.requests.length, 1); h.unmount()
 })
-test('analysis exposes imported context and submits it only after explicit action', () => {
+test('analysis blocks requests until model configuration is ready, then sends the sentence and context for model analysis', () => {
   const h = mount('Analysis.tsx', 'default', { initialText: '你真是人才', initialContext: '朋友真诚夸奖修好的设备', llmConfigured: false })
   assert.equal(h.requests.length, 0)
   assert.equal(h.query('textarea')[1].props.value, '朋友真诚夸奖修好的设备')
-  h.query('select')[0].props.onChange({ target: { value: 'rules' } }); h.flush(); h.click('识别句子含义')
+  assert.equal(h.query('button').find(item => text(item).includes('识别句子含义')).props.disabled, true)
+  h.click('识别句子含义')
+  assert.equal(h.requests.length, 0)
+  assert.match(text(h.tree), /请先配置模型服务/)
+  h.update({ llmConfigured: true })
+  h.click('识别句子含义')
   assert.equal(h.requests.length, 1)
-  assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '你真是人才', context: '朋友真诚夸奖修好的设备', mode: 'rules' }); h.unmount()
+  assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '你真是人才', context: '朋友真诚夸奖修好的设备' })
+  h.unmount()
 })
-test('reviewed examples default off and the original analyze request is unchanged', () => {
-  const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })
-  const checkbox = h.query('input').find(node => node.props.type === 'checkbox')
-  assert.equal(checkbox.props.checked, false); assert.equal(checkbox.props.disabled, false)
-  h.click('识别句子含义'); assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '人才', mode: 'auto' }); h.unmount()
-})
-test('only explicit opt-in sends true and a valid empty reference result stays visibly empty', async () => {
-  const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })
-  h.query('input').find(node => node.props.type === 'checkbox').props.onChange({ target: { checked: true } }); h.flush()
-  h.click('识别句子含义'); assert.equal(JSON.parse(h.requests[0].options.body).use_reviewed_examples, true)
-  await h.resolve(0, { engine: 'llm', model: 'mock-only', warning: '测试渲染夹具', overall_label: 'normal', summary: '仅测试界面，不是真实模型结果', matches: [], request_id: 'mock', reviewed_examples: { enabled: true, snapshot_id: 'ev1-synthetic', status: 'empty', reviewer_kind: 'ai_semantic_reading', examples: [], methodology: '非人工金标', prompt_version: 'meaning-v1.1-reviewed' } })
-  assert.ok(h.query('summary').some(node => text(node).includes('本次参考资料 · 0 条')))
-  assert.ok(text(h.tree).includes('暂无适用的参考片段')); h.unmount()
-})
-test('rule mode never sends a previously checked reference authorization', () => {
-  const h = mount('Analysis.tsx', 'default', { initialText: '人才', llmConfigured: true })
-  h.query('input').find(node => node.props.type === 'checkbox').props.onChange({ target: { checked: true } }); h.flush()
-  h.query('select')[0].props.onChange({ target: { value: 'rules' } }); h.flush()
-  assert.equal(h.query('input').some(node => node.props.type === 'checkbox'), false)
-  h.click('识别句子含义'); assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '人才', mode: 'rules' }); h.unmount()
-})
+
 test('analysis replaces context with each selected input including a text-only one', () => {
   const h = mount('Analysis.tsx', 'default', { initialText: '甲', initialContext: '旧语境' })
   h.update({ initialText: '乙', initialContext: '新语境' }); assert.equal(h.query('textarea')[1].props.value, '新语境')
   h.update({ initialText: '乙', initialContext: '' }); assert.equal(h.query('textarea').length, 1)
   h.click('补充上下文'); assert.equal(h.query('textarea')[1].props.value, ''); assert.equal(h.requests.length, 0); h.unmount()
 })
-test('choosing a standalone sample clears imported context instead of contaminating it', () => {
-  const h = mount('Analysis.tsx', 'default', { initialText: '原帖', initialContext: '旧语境' })
-  h.click('本义场景'); h.click('补充上下文'); assert.equal(h.query('textarea')[1].props.value, '')
-  assert.equal(h.requests.length, 0); h.unmount()
-})
+
 test('oversize source context is preserved visibly and never silently truncated or posted', () => {
-  const context = '甲'.repeat(3001), h = mount('Analysis.tsx', 'default', { initialText: '人才', initialContext: context })
+  const context = '甲'.repeat(3001), h = mount('Analysis.tsx', 'default', { initialText: '人才', initialContext: context, llmConfigured: true })
   assert.equal(h.query('textarea')[1].props.value, context)
   assert.equal(h.query('button').find(item => text(item).includes('识别句子含义')).props.disabled, true)
   h.click('识别句子含义'); assert.equal(h.requests.length, 0); assert.ok(text(h.tree).includes('请编辑后再提交')); h.unmount()
-})
-
-test('comparison is explicit and previous output clears after editing', async () => {
-  const h = mount('Analysis.tsx', 'default', { initialText: '人才', initialContext: '反话', llmConfigured: true })
-  assert.equal(h.requests.length, 0)
-  h.click('运行同句对比')
-  assert.equal(h.requests[0].url, '/api/analyze/compare')
-  assert.deepEqual(JSON.parse(h.requests[0].options.body), { text: '人才', context: '反话' })
-  await h.resolve(0, { text: '人才', context: '反话', columns: [] })
-  assert.equal(h.query(h.modules['./AnalysisComparison'].default).length, 1)
-  h.query('textarea')[0].props.onChange({target: { value: '新原句' }}); h.flush()
-  assert.equal(h.query(h.modules['./AnalysisComparison'].default).length, 0)
-  h.unmount()
 })

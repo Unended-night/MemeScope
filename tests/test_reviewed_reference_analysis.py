@@ -111,13 +111,14 @@ def test_default_analyze_two_positional_helper_and_legacy_audit(isolated, monkey
     assert row['input_hash'] == hashlib.sha256((TEXT + '\n' + CONTEXT).encode()).hexdigest()
 
 
-@pytest.mark.parametrize('mode', ['auto', 'rules'])
-def test_default_rules_does_not_retrieve_or_change_shape(isolated, monkeypatch, mode):
-    monkeypatch.setattr(semantics, 'public_config', lambda: {'configured': False})
-    result = run(semantics.analyze(TEXT, CONTEXT, mode))
-    assert result['engine'] == 'rules' and 'reviewed_examples' not in result
+@pytest.mark.parametrize('mode,configured', [('auto', False), ('llm', False), ('rules', True)])
+def test_no_model_or_legacy_local_request_never_transmits_or_records(isolated, monkeypatch, mode, configured):
+    monkeypatch.setattr(semantics, 'public_config', lambda: {'configured': configured})
+    with pytest.raises(ValueError, match='仅支持模型调用' if configured else '尚未配置'):
+        run(semantics.analyze(TEXT, CONTEXT, mode))
     assert not isolated['sent']
-    assert audit(isolated)['prompt_version'] == 'meaning-v1.2'
+    with isolated['connect']() as con:
+        assert con.execute('SELECT count(*) FROM analysis_runs').fetchone()[0] == 0
 
 
 @pytest.mark.parametrize('mode', ['auto', 'llm'])
@@ -157,7 +158,7 @@ def test_empty_optin_still_real_model_call_and_discloses_zero(isolated, monkeypa
 @pytest.mark.parametrize('mode,configured', [('rules', True), ('rules', False), ('auto', False), ('llm', False), ('unknown', True)])
 def test_invalid_optin_no_retrieval_model_or_audit(isolated, monkeypatch, mode, configured):
     monkeypatch.setattr(semantics, 'public_config', lambda: {'configured': configured})
-    with pytest.raises(ValueError, match='请配置模型服务'):
+    with pytest.raises(ValueError, match='仅支持模型调用' if configured else '尚未配置'):
         run(semantics.analyze(TEXT, CONTEXT, mode, use_reviewed_examples=True))
     assert not isolated['sent']
     with isolated['connect']() as con:
@@ -217,7 +218,7 @@ def test_api_illegal_optin_409(isolated, monkeypatch, configured, mode):
     monkeypatch.setattr(semantics, 'public_config', lambda: {'configured': configured})
     response = TestClient(main.app).post('/api/analyze', json={'text': TEXT, 'mode': mode, 'use_reviewed_examples': True})
     assert response.status_code == 409
-    assert '请配置模型服务' in response.json()['detail']
+    assert ('仅支持模型调用' if configured else '尚未配置') in response.json()['detail']
     assert not isolated['sent']
 
 

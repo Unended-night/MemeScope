@@ -117,7 +117,7 @@ export default function App() {
         </header>
         {route.page === 'catalog' && <CatalogPage mode="real" revision={revision} route={route} onNavigate={navigate} onWord={selectWord} onAtlas={viewAtlas} onAnalyze={analyze} />}
         {route.page === 'atlas' && <Suspense fallback={<Loading text="正在加载关系图谱" />}><AtlasPage focusId={route.node} onMeme={selectWord} /></Suspense>}
-        {route.page === 'analysis' && <AnalysisPage initialText={input.text} initialContext={input.context} onMeme={selectWord} onSettings={() => setSettingsOpen(true)} llmConfigured={!config.loading && !config.error && config.data?.configured === true} />}
+        {route.page === 'analysis' && <AnalysisPage initialText={input.text} initialContext={input.context} onMeme={selectWord} onSettings={() => setSettingsOpen(true)} llmConfigured={config.loading || config.error ? undefined : config.data?.configured} />}
       </div>
     </main>
     {route.page !== 'catalog' && route.word && <MemeDrawer id={route.word} mode="real" revision={revision} onClose={() => selectWord(null)} onAtlas={viewAtlas} onAnalyze={analyze} />}

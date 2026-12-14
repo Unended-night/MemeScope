@@ -157,11 +157,12 @@ const canvasCode = ts.transpileModule(await read('../src/CommunityCanvas.tsx'), 
 // Exercise real pointer handlers against the positions actually painted, not a
 // second copy of the canvas projection. Include page offset and a high DPR.
 function mountCanvas(dataset = graph) {
-  const labels = new Map(), clicks = [], effects = [], dots = []
+  const labels = new Map(), clicks = [], effects = [], dots = [], refs = []
+  let cursor = 0
   const context = new Proxy({
     measureText: s => ({ width: s.length * 12 }),
     fillText: (s,x,y) => labels.set(s, [x,y]), clearRect: () => {labels.clear(); dots.length = 0},
-    arc: (x,y,r) => { if (r < 10) dots.push([x,y]) },
+    arc: (x,y,r) => { if (r < 10) dots.push([x,y,r]) },
   }, {get: (obj,key) => obj[key] ?? (() => {})})
   const surface = {
     style: {}, getContext: () => context, setPointerCapture() {}, addEventListener() {},
@@ -169,19 +170,55 @@ function mountCanvas(dataset = graph) {
   }
   const jsx = (type, props) => { if (type === 'canvas') props.ref.current = surface; return { type, props } }
   const modules = {
-    react: { useMemo: f => f(), useRef: current => ({current}), useEffect: f => effects.push(f), useState: x => [x, () => {}] },
+    react: { useMemo: f => f(), useRef: current => refs[cursor++] ||= {current}, useEffect: f => effects.push(f), useState: x => [x, () => {}] },
     'react/jsx-runtime': {jsx, jsxs: jsx}, './communityModel': {relationText: () => '', adjacent: (e,id) => e[0] === id || e[1] === id},
   }
   const exports = {}
   new Function('require','exports','window','ResizeObserver',canvasCode)(key => modules[key],exports,{devicePixelRatio:2},class { observe() {} })
-  const tree = exports.default({ ...dataset, target:{}, selectedNodeId:null, selectedRelation:null,
-    onSelectNode: id => clicks.push(id), onSelectRelation: e => clicks.push(e), onOverview: () => clicks.push('overview') })
-  effects.forEach(f => f())
-  const props = nodes(tree).find(el => el.type === 'canvas').props
+  const render = patch => {
+    cursor = 0; effects.length = 0
+    const tree = exports.default({ ...dataset, overviewId:0, selectedNodeId:null, selectedRelation:null, ...patch,
+      onSelectNode: id => clicks.push(id), onSelectRelation: e => clicks.push(e), onOverview: () => clicks.push('overview') })
+    effects.forEach(f => f())
+    return nodes(tree).find(el => el.type === 'canvas').props
+  }
+  const props = render()
   const pointer = (event, [x,y], pointerType = 'mouse') => props[event]({ currentTarget:surface,
     pointerType, pointerId:1, button:0, isPrimary:true, clientX:110+x, clientY:40+y })
-  return {labels,clicks,props,pointer,dots}
+  return {labels,clicks,props,pointer,dots,render}
 }
+
+test('selecting a node or relationship and closing it preserve manual zoom, pan and dot sizes', () => {
+  const { props, pointer, dots, render } = mountCanvas()
+  const original = dots.slice()
+  props.onKeyDown({key:'+', currentTarget:props.ref.current, preventDefault() {}})
+  pointer('onPointerDown',[10,10]); pointer('onPointerMove',[50,25]); pointer('onPointerUp',[50,25])
+  const manual = dots.slice()
+  render({selectedNodeId:graph.nodes[0].id})
+  assert.deepEqual(dots, manual)
+  render({selectedRelation:graph.edges[0]})
+  assert.deepEqual(dots, manual)
+  render()
+  assert.deepEqual(dots, manual)
+  assert.notDeepEqual(dots, original)
+  render({overviewId:1})
+  assert.deepEqual(dots, original)
+})
+
+test('dot size counts visible links at both endpoints, not post totals, and shrinks after filtering', () => {
+  const nodes = graph.nodes.slice(0, 4)
+  const [a,b,c,d] = nodes.map(n => n.id)
+  const edges = [[a,b,'共现',1000], [c,a,'共现',5], [a,d,'语义',1]]
+  const { dots, render } = mountCanvas({ nodes, edges, panels: [] })
+  const radius = i => dots[i][2]
+  assert.ok(radius(0) > radius(1))
+  assert.equal(radius(1), radius(2))
+  const largest = radius(0)
+  render({edges:edges.slice(0,1)})
+  assert.ok(radius(0) < largest)
+  assert.equal(radius(0), radius(1))
+  assert.ok(radius(1) > radius(2) && radius(2) > 0)
+})
 
 test('touch picks a painted node and a mouse click on the connecting line opens its relation', () => {
   const edge = graph.edges.find(([a,b]) => a === 'm037' && b === 'm142')

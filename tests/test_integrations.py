@@ -46,6 +46,67 @@ def response(body):
     return httpx.Response(200, json={'choices': [{'message': {'content': json.dumps(body, ensure_ascii=False)}}]})
 
 
+def test_volcengine_responses_endpoint_uses_responses_payload_and_parses_output(client, monkeypatch):
+    import json as jsonlib
+    endpoint = 'https://ark.cn-beijing.volces.com/api/v3/responses'
+    model = 'deepseek-v4-1-flash-261017'
+    configured = client.post('/api/config', json={'base_url': endpoint, 'model': model, 'api_key': 'ark-test-key'})
+    assert configured.status_code == 200
+    sent = []
+    class ResponsesClient:
+        def __init__(self, **kwargs): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): pass
+        async def post(self, url, json, headers):
+            sent.append((url, json, headers))
+            assert [item['role'] for item in json['input']] == ['user']
+            user = json['input'][0]
+            assert user['content'][0]['type'] == 'input_text'
+            payload = jsonlib.loads(user['content'][0]['text'])
+            result = {'overall_label': 'normal', 'summary': '模拟 Responses API 返回。', 'matches': [
+                {'index': item['index'], 'label': 'normal', 'meaning': '正常用法。', 'reason': '模拟依据。', 'evidence': [item['term']]}
+                for item in payload['candidates']
+            ]}
+            return httpx.Response(200, json={'status': 'completed', 'output': [{'type': 'reasoning'}, {
+                'type': 'message', 'role': 'assistant', 'content': [{'type': 'output_text', 'text': jsonlib.dumps(result, ensure_ascii=False)}]
+            }]})
+    monkeypatch.setattr(semantics.httpx, 'AsyncClient', ResponsesClient)
+    response = client.post('/api/analyze', json={'text': '你就是个伞兵。', 'context': '这次是游戏语境。'})
+    assert response.status_code == 200, response.text
+    assert len(sent) == 1
+    url, body, headers = sent[0]
+    assert url == endpoint
+    assert headers['Authorization'] == 'Bearer ark-test-key'
+    assert body['model'] == model
+    assert body['instructions'] == semantics.SYSTEM_PROMPT
+    assert 'messages' not in body and body['max_output_tokens'] == 3000
+    assert body['store'] is False
+    payload = jsonlib.loads(body['input'][0]['content'][0]['text'])
+    assert payload['text'] == '你就是个伞兵。' and payload['context'] == '这次是游戏语境。'
+    assert response.json()['model'] == model and response.json()['engine'] == 'llm'
+    assert response.json()['summary'] == '模拟 Responses API 返回。'
+    assert 'ark-test-key' not in response.text
+    test = client.post('/api/config/test', json={'base_url': endpoint, 'model': model})
+    assert test.status_code == 200 and test.json()['model'] == model
+    assert len(sent) == 2 and sent[1][0] == endpoint
+
+
+@pytest.mark.parametrize('reply', [
+    {'status': 'incomplete', 'output': [{'type': 'message', 'role': 'assistant', 'content': [
+        {'type': 'output_text', 'text': json.dumps(output([]))}]}]},
+    {'status': 'completed', 'output': [{'type': 'reasoning'}]},
+    {'status': 'failed', 'error': {'message': 'PRIVATE-PROVIDER-ERROR'}},
+])
+def test_ark_invalid_response_is_not_a_result(client, monkeypatch, reply):
+    client.post('/api/config', json={'base_url': 'https://ark.cn-beijing.volces.com/api/v3', 'model': 'test', 'api_key': 'fixture'})
+    async def respond(self, url, **kwargs):
+        assert url == 'https://ark.cn-beijing.volces.com/api/v3/responses'
+        return httpx.Response(200, json=reply)
+    monkeypatch.setattr(httpx.AsyncClient, 'post', respond)
+    result = client.post('/api/analyze', json={'text': '早上好'})
+    assert result.status_code == 502 and 'PRIVATE-PROVIDER-ERROR' not in result.text
+
+
 def test_valid_structured_output_positions_and_evidence(client, monkeypatch):
     fake_provider(monkeypatch, response(output([match(0), match(1)])))
     result = client.post('/api/analyze', json={'text': '😀我出生于2001年，出生地在安徽。', 'mode': 'llm'})

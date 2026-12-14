@@ -10,15 +10,15 @@ export type GraphNode = {
 export type GraphEdge = [string, string, '出处' | '补录' | '语义' | '共现', number, string, string?, number?]
 export type GraphPanel = { group: number; name: string; count: number; x: number; y: number; radius: number }
 type LabelBounds = { left: number; right: number; top: number; bottom: number }
-type Point = { x: number; y: number; node: GraphNode; label?: LabelBounds }
+type Point = { x: number; y: number; radius: number; node: GraphNode; label?: LabelBounds }
 type Segment = { a: Point; b: Point; edge: GraphEdge }
 type Hit = GraphNode | GraphEdge | null
 type Props = {
   nodes: GraphNode[]; edges: GraphEdge[]; panels: GraphPanel[]
   selectedNodeId: string | null; selectedRelation: GraphEdge | null
-  target: { node?: GraphNode }
+  overviewId: number
   onSelectNode: (id: string) => void; onSelectRelation: (relation: GraphEdge) => void
-  onOverview?: () => void
+  onOverview: () => void
 }
 
 const colors = ['#995165', '#396eab', '#7260a1', '#217b80', '#95642c', '#537743', '#407b99', '#5d6e84', '#a17838', '#526096', '#91527d', '#5b734a']
@@ -49,8 +49,7 @@ function hitTest(points: Point[], segments: Segment[], x: number, y: number, tou
   return nearest
 }
 
-// The camera uses original graph coordinates. Only the projection changes on
-// resize, so a portrait screen doesn't crop the focused relationship.
+// Fit the visible graph only on first display or an explicit overview request.
 function frame(items: {x: number; y: number; radius?: number}[], width: number, height: number, padding: number) {
   const left = Math.min(...items.map(p => p.x - (p.radius ?? 0)))
   const right = Math.max(...items.map(p => p.x + (p.radius ?? 0)))
@@ -60,8 +59,11 @@ function frame(items: {x: number; y: number; radius?: number}[], width: number, 
   return { x: (left + right) / 2, y: (top + bottom) / 2, scale: Math.max(.01, scale) }
 }
 
-export default function CommunityCanvas({ nodes, edges, panels, target, selectedNodeId, selectedRelation, onSelectNode, onSelectRelation, onOverview }: Props) {
+export default function CommunityCanvas({ nodes, edges, panels, overviewId, selectedNodeId, selectedRelation, onSelectNode, onSelectRelation, onOverview }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const fitted = useRef<{ id: number; width: number; height: number } | null>(null)
+  const manual = useRef(false)
+  const [detailLeft, setDetailLeft] = useState(false)
   const camera = useRef({ x: 0, y: 0, scale: 1 })
   const scene = useRef<{ points: Point[]; segments: Segment[] }>({ points: [], segments: [] })
   const drag = useRef<{ id: number; x: number; y: number; start: typeof camera.current; moved: boolean; hit: Hit } | null>(null)
@@ -70,6 +72,14 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
   const [lowerTooltip, setLowerTooltip] = useState(false)
   const highlight = useRef<Hit>(null)
   const nodeById = useMemo(() => new Map(nodes.map(node => [node.id, node])), [nodes])
+  const degree = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const [a, b] of edges) {
+      counts.set(a, (counts.get(a) ?? 0) + 1)
+      if (b !== a) counts.set(b, (counts.get(b) ?? 0) + 1)
+    }
+    return counts
+  }, [edges])
   const setHighlight = (hit: Hit) => {
     if (highlight.current === hit) return
     highlight.current = hit; setHover(hit); draw.current()
@@ -89,8 +99,14 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
       if (width < 32 || height < 32) return
       const view = camera.current, { scale } = view
       const project = (p: {x: number; y: number}) => ({ x: width / 2 + (p.x - view.x) * scale, y: height / 2 + (p.y - view.y) * scale })
-      const points: Point[] = nodes.map(node => ({node, ...project(node)}))
+      // A fixed log scale keeps hubs legible and lets the same node shrink as links disappear.
+      const base = Math.max(2.4, Math.min(4.5, 7 * scale))
+      const points: Point[] = nodes.map(node => ({node, ...project(node),
+        radius: base * (1 + .25 * Math.log1p(degree.get(node.id) ?? 0))}))
       const positions = new Map(points.map(p => [p.node.id, p]))
+      const anchors = points.filter(p => selected.has(p.node.id))
+      const left = anchors.some(p => p.x > width * .7) && !anchors.some(p => p.x < width * .3)
+      setDetailLeft(left)
       const segments: Segment[] = []
       const hit = highlight.current
       const active = hit && !Array.isArray(hit) ? hit.id : selectedRelation ? null : selectedNodeId
@@ -114,7 +130,7 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
       }
       context.globalAlpha = 1
       context.textAlign = 'center'; context.textBaseline = 'middle'; context.lineJoin = 'round'
-      const occupied = points.map(({x,y}) => ({left:x-6, right:x+6, top:y-6, bottom:y+6}))
+      const occupied = points.map(({x,y,radius:r}) => ({left:x-r-1, right:x+r+1, top:y-r-1, bottom:y+r+1}))
       const free = (box: LabelBounds) => !occupied.some(b => box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top)
       for (const panel of panels) {
         const {x,y} = project(panel)
@@ -127,17 +143,17 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
         context.strokeStyle = '#ffffff'; context.lineWidth = 5; context.strokeText(panel.name, x, top)
         context.fillStyle = communityColor(panel.group); context.fillText(panel.name, x, top)
       }
-      for (const { node, x, y } of points) {
+      for (const { node, x, y, radius } of points) {
         const main = selected.has(node.id) || hit === node
         context.globalAlpha = selected.size && !main && !neighbors.has(node.id) ? .42 : 1
-        context.beginPath(); context.arc(x, y, main ? 6 : Math.max(2.6, Math.min(5, 8 * scale)), 0, Math.PI * 2)
+        context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2)
         context.fillStyle = node.external ? '#c28b24' : communityColor(node.community); context.fill()
         context.strokeStyle = node.candidate ? '#aa2b46' : main ? '#203649' : '#fff'
         context.lineWidth = node.candidate || main ? 2 : 1; context.stroke()
       }
       context.globalAlpha = 1
       // Only a selection, never a hover, may change label positions/hit areas.
-      points.sort((a,b) => Number(selected.has(b.node.id)) - Number(selected.has(a.node.id)))
+      points.sort((a,b) => Number(selected.has(b.node.id)) - Number(selected.has(a.node.id)) || b.radius - a.radius)
       for (const point of points) {
         const { node, x, y } = point, main = selected.has(node.id)
         if (!main && (scale < .38 || (selected.size && !neighbors.has(node.id)))) continue
@@ -147,7 +163,7 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
         const half = context.measureText(node.name).width / 2 + 3
         const cx = Math.max(half, Math.min(width - half, x))
         const choices = [1,-1].map(side => {
-          const cy = y + side * (size + 4)
+          const cy = y + side * (size / 2 + point.radius + 5)
           return {left:cx-half, right:cx+half, top:cy-size/2-2, bottom:cy+size/2+2}
         }).filter(box => box.top > 0 && box.bottom < height)
         const box = choices.find(free) ?? (main ? choices[0] : undefined)
@@ -165,16 +181,20 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
       width = rect.width; height = rect.height
       canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio)
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      const endpoints = selectedRelation && nodes.filter(n => adjacent(selectedRelation,n.id))
-      if (endpoints?.length) camera.current = frame(endpoints, width, height, 90)
-      else if (target.node) camera.current = { x: target.node.x, y: target.node.y, scale: Math.min(width,height) / 290 }
-      else camera.current = frame(panels.length ? panels : nodes, width, height, 36)
+      const last = fitted.current
+      const reset = !last || last.id !== overviewId
+      const resized = last && (last.width !== width || last.height !== height)
+      if (width >= 32 && height >= 32 && (reset || (resized && !manual.current))) {
+        camera.current = frame(panels.length ? panels : nodes, width, height, 36)
+        fitted.current = { id: overviewId, width, height }
+        manual.current = false
+      }
       drag.current = null; highlight.current = null; setHover(null); canvas.style.cursor = 'grab'; render()
     }
     const observer = new ResizeObserver(resize)
     observer.observe(canvas); resize()
     return () => { observer.disconnect(); draw.current = () => {} }
-  }, [edges, nodes, panels, selectedNodeId, selectedRelation, target])
+  }, [edges, nodes, panels, selectedNodeId, selectedRelation, overviewId, degree])
 
   const pointerPosition = (event: PointerEvent<HTMLCanvasElement>) => {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -200,6 +220,7 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
       setHighlight(null)
       if (event.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) return
       const start = gesture.start
+      manual.current = true
       camera.current = {x:start.x-dx/start.scale, y:start.y-dy/start.scale, scale:start.scale}
       draw.current()
       return
@@ -228,6 +249,7 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
     const view = camera.current
     const scale = Math.min(8, Math.max(.08, view.scale * factor))
     const delta = 1 / view.scale - 1 / scale
+    manual.current = true
     camera.current = { x:view.x+offsetX*delta, y:view.y+offsetY*delta, scale }
     setHighlight(null); draw.current()
   }
@@ -243,12 +265,6 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
     return () => canvas.removeEventListener('wheel', wheel)
   }, [])
 
-  const overview = () => {
-    if (onOverview) { onOverview(); return }
-    const rect = canvasRef.current!.getBoundingClientRect()
-    camera.current = frame(panels.length ? panels : nodes, rect.width, rect.height, 36)
-    setHighlight(null); draw.current()
-  }
   const keyboard = (event: KeyboardEvent<HTMLCanvasElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     const hit = highlight.current
@@ -260,33 +276,31 @@ export default function CommunityCanvas({ nodes, edges, panels, target, selected
         const node = nodes[index]
         const point = scene.current.points.find(p => p.node === node)
         const rect = event.currentTarget.getBoundingClientRect()
-        if (point && (point.x < 20 || point.y < 20 || point.x > rect.width-20 || point.y > rect.height-20)) {
-          camera.current = { ...camera.current, x:node.x, y:node.y }
-        }
         setLowerTooltip(Boolean(point && point.y < rect.height / 2))
         setHighlight(node); break
       }
       case 'Enter': case ' ': onSelectNode(nodes[Math.max(current,0)].id); break
       case '+': case '=': zoomAt(1.4); break
       case '-': zoomAt(1/1.4); break
-      case 'Escape': case 'Home': overview(); break
+      case 'Escape': setHighlight(null); return
+      case 'Home': onOverview(); break
       default: return
     }
     event.preventDefault()
   }
   const tooltip = !hover ? '' : Array.isArray(hover)
     ? `${nodeById.get(hover[0])?.name} · ${hover[2]} · ${nodeById.get(hover[1])?.name}\n${hover[2] === '共现' ? `${hover[3]} 篇帖子同时出现` : relationText(hover)}`
-    : `${hover.name} · ${panels.find(p => p.group === hover.community)?.name}${hover.external ? ' · 补录' : ''}\n${hover.description}`
-  return <div className="community-viewport">
+    : `${hover.name} · ${degree.get(hover.id) ?? 0} 条关系 · ${panels.find(p => p.group === hover.community)?.name}${hover.external ? ' · 补录' : ''}\n${hover.description}`
+  return <div className={`community-viewport${detailLeft ? ' detail-left' : ''}`}>
     <canvas ref={canvasRef} className="community-canvas" tabIndex={0} aria-label="网络梗成因社区关系图" aria-describedby="community-help"
       onKeyDown={keyboard} onBlur={() => setHighlight(null)} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
       onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onLostPointerCapture={onPointerCancel}
       onPointerLeave={event => { if (!drag.current) onPointerCancel(event) }} />
     <div className="community-zoom">
-      <span id="community-help">方向键选点，回车查看详情</span>
+      <span id="community-help">方向键选点，回车查看</span>
       <button aria-label="放大" onClick={() => zoomAt(1.4)}>＋</button>
       <button aria-label="缩小" onClick={() => zoomAt(1 / 1.4)}>−</button>
-      <button onClick={overview}>全景</button>
+      <button onClick={onOverview}>全景</button>
     </div>
     <div className={`community-tooltip${lowerTooltip ? ' lower' : ''}`} role="status">{tooltip}</div>
   </div>

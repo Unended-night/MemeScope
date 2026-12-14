@@ -44,13 +44,6 @@
 .ce-error{color:var(--danger);font-size:12px;line-height:1.7}
 .ce-error p{margin:6px 0}
 .ce-browser summary:focus-visible,.ce-context summary:focus-visible,.ce-integrity summary:focus-visible,.ce-pilot summary:focus-visible,.ce-pair summary:focus-visible,.ce-body:focus-visible,.ce-table-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.ce-review-optin{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.8;margin:18px 0;cursor:pointer}
-.ce-review-optin input{margin-top:5px;min-width:16px;min-height:16px;accent-color:var(--accent)}
-.ce-review-optin strong{font-size:14px;font-weight:600;color:var(--text)}
-.ce-review-results{margin:14px 0;padding:12px 0;border-top:1px solid var(--border);font-size:12px;line-height:1.8}
-.ce-review-results blockquote{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}
-.ce-review-results code{overflow-wrap:anywhere;font-size:11px}
-.ce-review-results summary{cursor:pointer}
 .ce-pair-list{max-height:360px;overflow:auto;margin:14px 0;padding:0;list-style:none;font-size:13px;line-height:1.7;scrollbar-width:thin}
 .ce-pair-list li{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;padding:6px 12px;border-bottom:1px solid var(--border);justify-content:space-between}
 .ce-pair-list li span{font-variant-numeric:tabular-nums;color:var(--muted)}

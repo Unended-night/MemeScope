@@ -114,7 +114,7 @@ artifacts/
 
 ## 配置模型与采集
 
-本地规则模式可直接使用。模型分析通过页面设置配置服务地址、模型名称和API密钥，也可参考[环境模板](<.env.example>)。
+语境分析需要配置模型服务。在「模型设置」中填写火山方舟 Responses API 地址、模型或推理接入点 ID 和 API 密钥，测试连接后保存。也可参考[环境模板](<.env.example>)。
 
 采集工具采用独立环境，安装和操作见[MediaCrawler说明](<docs/MEDIACRAWLER.md>)、[微博采集说明](<docs/WEIBO_YEAR.md>)和[贴吧采集说明](<docs/TIEBA_YEAR.md>)。
 

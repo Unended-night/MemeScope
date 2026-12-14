@@ -36,10 +36,13 @@ test('select menus cap height, scroll long lists, and stay within the viewport',
 
 test('model settings omits the two redundant cards while analysis retains the send destination notice', async () => {
   const settings = await fs.readFile(new URL('../src/Dialogs.tsx', import.meta.url), 'utf8')
-  const analysis = await fs.readFile(new URL('../src/Analysis.tsx', import.meta.url), 'utf8')
   assert.ok(!settings.includes('尚未配置模型服务'))
   assert.ok(!settings.includes('分析文本在 LLM 模式下会由后端发送至此服务'))
-  assert.ok(analysis.includes('调用模型时，原句、上下文和候选词义会发送至配置的服务。'))
+  const h = await mount('Analysis', { initialText: '测试', initialContext: '上下文', llmConfigured: true })
+  assert.match(h.content, /原句、上下文和候选词义将发送至模型服务/)
+  h.click('收起上下文')
+  assert.match(h.content, /原句和候选词义将发送至模型服务/)
+  assert.doesNotMatch(h.content, /原句、上下文/)
 })
 
 // Render the component handlers against deferred, in-memory requests. A response
@@ -70,7 +73,7 @@ async function mount(file, props = {}, saved = config) {
   const jsx = (type, props) => ({ type, props })
   const markers = new Proxy({}, { get: (_, key) => String(key) })
   const post = (path, body) => new Promise((resolve, reject) => requests.push({ path, body: JSON.parse(JSON.stringify(body)), resolve, reject }))
-  const deps = { react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx }, 'lucide-react': markers, './ui': markers, './Select': { default: 'select' }, './comparison.css': {}, './AnalysisComparison': { default: 'comparison' },
+  const deps = { react: hooks, 'react/jsx-runtime': { jsx, jsxs: jsx }, 'lucide-react': markers, './ui': markers, './analysis.css': {},
     './api': { post, api: (path, options) => post(path, JSON.parse(options.body)), useApi: () => ({ data: saved, loading: false, error: '' }) } }
   const exports = {}
   new Function('require', 'exports', code)(name => deps[name], exports)
@@ -92,44 +95,41 @@ async function mount(file, props = {}, saved = config) {
     async settle() { await new Promise(resolve => setImmediate(resolve)); render() } }
 }
 
-test('unconfirmed model configuration forces auto to rules, and blocks explicit model calls including shortcuts', async () => {
+test('missing configuration blocks clicks and shortcuts', async () => {
   const h = await mount('Analysis', { initialText: '原句', initialContext: '背景', llmConfigured: false })
-  h.change(h.all('select')[0], 'llm')
+  assert.equal(h.all('select').length, 0)
   assert.equal(h.button('识别句子含义').disabled, true)
   h.all('textarea')[0].props.onKeyDown({ ctrlKey: true, key: 'Enter', preventDefault() {}, nativeEvent: {} })
   assert.equal(h.requests.length, 0)
-  h.change(h.all('select')[0], 'auto')
   h.click('识别句子含义')
-  assert.deepEqual(h.requests[0].body, { text: '原句', context: '背景', mode: 'rules' })
+  assert.equal(h.requests.length, 0)
 })
 
-const result = { request_id: 'test-only', engine: 'rules', matches: [], overall_label: 'normal', summary: '新结果', warning: '仅供测试' }
-test('changing source while a request is pending discards late analysis, comparison and errors without unlocking a later run', async () => {
+const result = { request_id: 'test-only', engine: 'llm', matches: [], overall_label: 'normal', summary: '新结果', warning: '仅供测试' }
+test('changing source while a request is pending discards late analysis and errors without unlocking a later run', async () => {
   const h = await mount('Analysis', { initialText: '旧', initialContext: '甲', llmConfigured: true })
   h.click('识别句子含义')
   h.render({ initialText: '新' })
-  assert.equal(h.button('运行同句对比').disabled, false)
-  h.click('运行同句对比')
+  assert.equal(h.button('识别句子含义').disabled, false)
+  h.click('识别句子含义')
   h.requests[0].resolve({ ...result, summary: '过期分析' }); await h.settle()
   assert.doesNotMatch(h.content, /过期分析|本次记录/)
-  assert.equal(h.button('识别句子含义').disabled, true)
+  assert.equal(h.button('正在分析').disabled, true)
   h.render({ initialContext: '乙' })
   h.click('识别句子含义')
   h.render({ initialContext: '丙' })
-  h.requests[1].resolve({ text: '新', context: '甲', columns: [] })
+  h.requests[1].resolve(result)
   h.requests[2].reject(new Error('过期错误')); await h.settle()
-  assert.equal(h.all('comparison').length, 0)
-  assert.doesNotMatch(h.content, /过期错误/)
+  assert.doesNotMatch(h.content, /新结果|过期错误/)
 })
 
-test('changing the sentence detaches the previous context and clears the reference opt-in; reattaching is explicit', async () => {
+test('changing the sentence detaches the previous context and reattaching is explicit', async () => {
   const h = await mount('Analysis', { initialText: '甲', initialContext: '语境', llmConfigured: true })
-  h.change(h.all('input')[0], true)
   h.change(h.all('textarea')[0], '乙')
-  assert.equal(h.all('input')[0].props.checked, false)
+  assert.equal(h.all('input').length, 0)
   assert.doesNotMatch(h.content, /运行同句对比/)
   h.click('识别句子含义')
-  assert.deepEqual(h.requests[0].body, { text: '乙', mode: 'auto' })
+  assert.deepEqual(h.requests[0].body, { text: '乙' })
   h.requests[0].resolve(result); await h.settle()
   assert.match(h.content, /仅供测试/)
   h.click('查看上下文')
@@ -139,50 +139,33 @@ test('changing the sentence detaches the previous context and clears the referen
   assert.equal(h.requests[1].body.context, undefined)
 })
 
-test('history restores the analyzed sentence and context without resending examples or making a call', async () => {
-  const h = await mount('Analysis', { initialText: '示例甲', initialContext: '甲背景', llmConfigured: true })
-  h.change(h.all('input')[0], true)
-  h.click('识别句子含义')
-  assert.equal(h.requests[0].body.use_reviewed_examples, true)
-  h.requests[0].resolve({ ...result, engine: 'llm', reviewed_examples: { examples: [] } }); await h.settle()
-  assert.equal(h.all('input')[0].props.checked, false)
-  h.render({ initialText: '示例乙', initialContext: '' })
-  h.change(h.all('input')[0], true)
-  h.click('示例甲')
-  assert.deepEqual(h.all('textarea').map(node => node.props.value), ['示例甲', '甲背景'])
+test('analysis submits once, ignores old rule results and permits retry after a provider error', async () => {
+  const h = await mount('Analysis', { initialText: '原句', initialContext: '背景', llmConfigured: true })
+  h.click('识别句子含义'); h.click('正在分析')
   assert.equal(h.requests.length, 1)
-  assert.equal(h.all('input')[0].props.checked, false)
+  assert.deepEqual(h.requests[0].body, { text: '原句', context: '背景' })
+  h.requests[0].resolve({ ...result, engine: 'rules' }); await h.settle()
+  assert.doesNotMatch(h.content, /新结果/)
+  assert.match(h.content, /未收到模型分析结果/)
   h.click('识别句子含义')
-  assert.equal(h.requests[1].body.use_reviewed_examples, undefined)
+  h.requests[1].reject(new Error('服务不可用')); await h.settle()
+  assert.match(h.content, /服务不可用/)
+  h.click('识别句子含义')
+  h.requests[2].resolve(result); await h.settle()
+  assert.match(h.content, /新结果/)
+  assert.doesNotMatch(h.content, /服务不可用|本次记录/)
+  h.change(h.all('textarea')[0], '另一句')
+  assert.doesNotMatch(h.content, /新结果/)
 })
 
-test('same-sentence comparison hides mismatched replies and preserves partial results alongside errors', async () => {
-  const h = await mount('Analysis', { initialText: '原句', initialContext: '背景', llmConfigured: true })
-  h.click('运行同句对比')
-  h.requests[0].resolve({ text: '不同', context: '背景', columns: [] }); await h.settle()
-  assert.equal(h.all('comparison').length, 0)
-  assert.match(h.content, /不一致/)
-  const comparison = { text: '原句', context: '背景', model: 'fixture', columns: [
-    { id: 'rules', title: '规则', elapsed_ms: 20, status: 'ok', result },
-    { id: 'context', title: '模型', elapsed_ms: 300, status: 'error', error: '模拟错误' },
-  ] }
-  const panel = await mount('AnalysisComparison', { comparison })
-  assert.match(panel.content, /新结果/)
-  assert.match(panel.content, /模拟错误/)
-  assert.match(panel.content, /暂无匹配词条/)
-})
-
-test('a prior opt-in does not survive engine or configuration changes and no comparison is offered in rule mode', async () => {
-  const h = await mount('Analysis', { initialText: '原句', initialContext: '背景', llmConfigured: true })
-  h.change(h.all('input')[0], true)
-  h.change(h.all('select')[0], 'rules')
-  assert.doesNotMatch(h.content, /运行同句对比/)
-  h.change(h.all('select')[0], 'auto')
-  assert.equal(h.all('input')[0].props.checked, false)
-  h.change(h.all('input')[0], true)
-  h.render({ llmConfigured: false }); h.render({ llmConfigured: true })
-  assert.equal(h.all('input')[0].props.checked, false)
+test('configuration refresh blocks sending until readiness is confirmed again', async () => {
+  const h = await mount('Analysis', { initialText: '原句', llmConfigured: true })
+  h.render({ llmConfigured: undefined })
+  assert.doesNotMatch(h.content, /请先配置/)
+  h.click('识别句子含义')
   assert.equal(h.requests.length, 0)
+  h.render({ llmConfigured: true })
+  assert.equal(h.button('识别句子含义').disabled, false)
 })
 
 test('settings can save incomplete defaults without claiming the model is ready or allowing a connection test', async () => {

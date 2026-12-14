@@ -103,21 +103,13 @@ def test_semantic_endpoint_unavailable_unknown_and_demo(client, tmp_path, monkey
     assert detail['review_meta']['status'] == 'unavailable'
 
 
-@pytest.mark.parametrize('text,expected', [
-    ('我出生于2001年，出生地在安徽。', 'normal'),
-    ('伞兵部队正在进行跳伞训练。', 'normal'),
-    ('我今天又当牛马了，下班只想休息。', 'benign_meme'),
-    ('你就是个伞兵，没脑子还乱喷。', 'harmful'),
-    ('唐', 'uncertain'),
-    ('别用唐这个词辱骂他人。', 'normal'),
-])
-def test_rules_are_explicit_and_distinguish_usage(client, text, expected):
-    result = client.post('/api/analyze', json={'text': text, 'mode': 'rules'}).json()
-    assert result['engine'] == 'rules'
-    assert result['warning'] is None
-    assert result['overall_label'] == expected
-    assert result['matches']
-    assert result['model'] is None
+@pytest.mark.parametrize('payload', [{}, {'mode': 'rules'}, {'mode': 'auto'}, {'mode': 'llm'}])
+def test_analysis_requires_model_configuration_and_never_falls_back(client, payload):
+    response = client.post('/api/analyze', json={'text': '我今天又当牛马了。', **payload})
+    assert response.status_code == 409
+    assert '配置' in response.json()['detail']
+    with store.connect() as con:
+        assert con.execute('SELECT count(*) FROM analysis_runs').fetchone()[0] == 0
 
 
 def test_unicode_offsets_and_overlap():
@@ -152,9 +144,15 @@ def test_security_and_limits(client):
     assert store.normalize({'text': '<script>alert(1)</script>', 'url': 'javascript:alert(1)'}, 'bili')['url'] == ''
 
 
-def test_audit_does_not_store_sentence(client):
+def test_audit_does_not_store_sentence(client, monkeypatch):
     sentence = '我出生于2001年，出生地在安徽。'
-    client.post('/api/analyze', json={'text': sentence, 'mode': 'rules'})
+    client.post('/api/config', json={'base_url': 'https://example.com/v1', 'model': 'test-model', 'api_key': 'test-key'})
+    async def fake_analysis(text, context, **kwargs):
+        return {'engine': 'llm', 'model': 'test-model', 'warning': None, 'overall_label': 'normal',
+                'summary': '模拟结果', 'matches': []}
+    monkeypatch.setattr(semantics, 'model_analysis', fake_analysis)
+    response = client.post('/api/analyze', json={'text': sentence})
+    assert response.status_code == 200
     with store.connect() as con:
         row = con.execute('SELECT * FROM analysis_runs').fetchone()
         assert sentence not in str(dict(row))

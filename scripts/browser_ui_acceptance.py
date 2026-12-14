@@ -87,16 +87,9 @@ def run(browser):
             if path == '/api/config':
                 config.update(configured=True, has_key=True, model=body['model'])
                 return route.fulfill(json=config)
-            if path == '/api/analyze/compare':
-                columns = [dict(id='rules', status='ok', title='规则', elapsed_ms=15,
-                                result=dict(overall_label='uncertain', summary='测试', matches=[])),
-                           dict(id='text', status='error', title='仅原句', elapsed_ms=100, error='测试失败'),
-                           dict(id='context', status='ok', title='补充上下文', elapsed_ms=80,
-                                result=dict(overall_label='normal', summary='普通用法', matches=[]))]
-                return route.fulfill(json={**body, 'model': 'fixture', 'columns': columns})
             if path == '/api/analyze':
                 match = dict(meme_id='m001', term='人机', start=0, end=2, label='uncertain', meaning='演示释义', reason='模拟判断', evidence=[])
-                return route.fulfill(json=dict(engine='rules', overall_label='uncertain', summary='模拟结果',
+                return route.fulfill(json=dict(engine='llm', model='fixture', overall_label='uncertain', summary='模拟结果',
                                                matches=[match], request_id=str(len(posts))))
         if request.method != 'GET':
             errors.append('Unexpected write: ' + path); return route.abort()
@@ -196,21 +189,34 @@ def run(browser):
     assert not posts and page.url.endswith('#analysis')
     page.go_back(); expect(find('.ce-summary')).to_be_visible()
     page.go_forward(); expect(find('#analysis-text')).to_have_value(sentence)
-    find('#analysis-text').fill('人机'); button('识别句子含义').click()
-    expect(find('.analysis-results')).to_be_visible(); assert posts[-1][1] == {'text': '人机', 'mode': 'rules'}
-    check('result'); click('.match-top button'); expect(find('.drawer')).to_be_visible(); close_dialog()
-    expect(find('.analysis-results')).to_be_visible(); button('清空记录').click()
-    button('模型设置').click(); expect(find('.model-settings')).to_be_visible()
+    find('#analysis-text').fill('人机'); expect(button('识别句子含义')).to_be_disabled()
+    find('#analysis-text').press('Control+Enter'); assert not posts
+    button('请先配置模型服务').click(); expect(find('.model-settings')).to_be_visible()
     find('.model-settings input[type=url]').fill('bad'); expect(button('保存配置')).to_be_disabled()
     find('.model-settings input[type=url]').fill(config['base_url']); find('input[type=password]').fill('fixture-only')
     button('测试连接').click(); expect(find('.config-test-result')).to_be_visible(); check('settings')
     button('保存配置').click(); expect(page.get_by_text('配置已保存。')).to_be_visible(); close_dialog()
-    expect(find('.ce-review-optin')).to_be_visible(); button('清空分析文本').click(); button('语境对照').click()
-    button('运行同句对比').click(); expect(find('.comparison-panel')).to_be_visible()
-    expect(find('.comparison-column.ok')).to_have_count(2); expect(find('.comparison-column.error')).to_have_count(1)
-    check('comparison')
+    expect(button('识别句子含义')).to_be_enabled()
+    expect(find('.analysis-workbench [role=combobox], .analysis-workbench input, .analysis-workbench details')).to_have_count(0)
+    button('识别句子含义').click()
+    expect(find('.analysis-results')).to_be_visible(); assert posts[-1] == ('/api/analyze', {'text': '人机'})
+    check('result'); click('.match-top button'); expect(find('.drawer')).to_be_visible(); close_dialog()
+    expect(find('.analysis-results')).to_be_visible(); button('查看上下文并附加').click()
+    find('#analysis-context').fill('练习赛'); find('#analysis-text').press('Control+Enter')
+    expect(find('.analysis-results')).to_be_visible()
+    assert posts[-1] == ('/api/analyze', {'text': '人机', 'context': '练习赛'})
+    assert len(posts) == 4
     button('图谱与研究').click(); expect(find('.community-key strong')).to_contain_text('183 个节点 · 471 条关系')
-    check('atlas'); click('.community-groups button'); expect(find('.community-members')).to_be_visible()
+    check('atlas')
+    canvas = find('.community-canvas')
+    button('放大').click(); canvas.focus(); page.keyboard.press('ArrowRight')
+    bounds = canvas.bounding_box(); scroll = page.evaluate('scrollY')
+    page.keyboard.press('Enter'); expect(find('.community-detail')).to_be_visible()
+    assert canvas.bounding_box() == bounds and page.evaluate('scrollY') == scroll
+    page.keyboard.press('Escape'); expect(find('.community-detail')).to_have_count(0)
+    assert canvas.bounding_box() == bounds and page.evaluate('scrollY') == scroll
+    button('全景').click()
+    click('.community-groups button'); expect(find('.community-members')).to_be_visible()
     click('.community-members button'); expect(find('.community-detail')).to_be_visible()
     button('关闭详情').click(); button('重置').click()
     page.get_by_label('搜索图谱').fill('m001'); button('定位').click(); button('只看邻居').click()
@@ -231,8 +237,9 @@ def run(browser):
         button('重试读取' if api == 'evidence' else '重新连接').click(); expect(find(selector).first).to_be_visible()
         print('Retry OK', api, flush=True)
     failures.add('/api/config'); page.goto(BASE + '?config#analysis')
-    expect(find('.api-status')).to_be_visible(); expect(find('.ce-review-optin')).to_have_count(0)
-    failures.clear(); button('重试').click(); expect(find('.ce-review-optin')).to_be_visible()
+    expect(find('.api-status')).to_be_visible(); find('#analysis-text').fill('人机')
+    expect(button('识别句子含义')).to_be_disabled()
+    failures.clear(); button('重试').click(); expect(button('识别句子含义')).to_be_enabled()
     page.goto(BASE + '?word#catalog?word=m001'); expect(find('.drawer .sr-summary').first).to_be_visible()
     click('#word-detail-examples'); expect(find('.drawer .ce-examples h4')).to_be_visible()
     page.get_by_role('combobox', name='原句平台').click(); page.keyboard.press('Escape')

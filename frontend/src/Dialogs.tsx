@@ -61,10 +61,10 @@ export function SettingsDialog({ onClose, onSaved }: { onClose: () => void; onSa
             const next = event.target.value
             if (serviceAddress(next) !== serviceAddress(baseUrl)) setKey('')
             setBaseUrl(next); resetFeedback()
-          }} placeholder="https://api.openai.com/v1" autoComplete="url" spellCheck={false} />
-          <p className={invalidAddress ? 'invalid-address' : ''}>{invalidAddress ? '请填写 HTTP(S) 地址，不含用户信息、查询参数或片段。' : '填写 OpenAI 兼容服务的 API 根地址。'}</p>
+          }} placeholder="https://ark.cn-beijing.volces.com/api/v3/responses" autoComplete="url" spellCheck={false} />
+          <p className={invalidAddress ? 'invalid-address' : ''}>{invalidAddress ? '请填写 HTTP(S) 地址，不含用户信息、查询参数或片段。' : '填写火山方舟 Responses API 地址。'}</p>
         </label>
-        <label className="field"><span>模型名称 <small>MODEL</small></span><input required disabled={busy} value={model} onChange={event => { setModel(event.target.value); resetFeedback() }} placeholder="填写模型 ID" autoComplete="off" spellCheck={false} /></label>
+        <label className="field"><span>模型名称 <small>MODEL</small></span><input required disabled={busy} value={model} onChange={event => { setModel(event.target.value); resetFeedback() }} placeholder="模型 ID 或推理接入点 ID" autoComplete="off" spellCheck={false} /></label>
         <label className="field"><span><KeyRound size={14} />API 密钥 <small>{addressChanged ? '地址已更改，请重新填写' : reuseKey ? '已保存 · 留空保持不变' : 'API KEY'}</small></span><input type="password" disabled={busy} required={addressChanged} value={key} onChange={event => { setKey(event.target.value); resetFeedback() }} placeholder={reuseKey ? '••••••••' : '输入 API 密钥'} autoComplete="new-password" /></label>
         <p className="config-hint"><ShieldCheck size={15} /><span>{!reuseKey && !key.trim() ? addressChanged ? '新地址不能沿用已保存的密钥。' : '未填写密钥时只能保存地址和模型，无法测试或调用模型。' : '测试连接会向上方服务发送固定例句，不会保存配置。'}</span></p>
         {success && <Success>{savedConfig?.configured ? '配置已保存。' : '已保存地址和模型，仍需填写 API 密钥。'}</Success>}
