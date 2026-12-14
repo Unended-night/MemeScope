@@ -137,11 +137,15 @@ test('dictionary drawer omits worksheet proposals and statistics even when suppl
 
 test('analysis starts with compact options and no empty history or scanning decoration', () => {
   const h = mount('Analysis.tsx', 'default', { initialText: '', llmConfigured: false })
-  assert.equal(h.query('details').length, 0)
+  assert.equal(h.query('details').length, 1)
   assert.equal(h.query('input').some(item => item.props.type === 'checkbox'), false)
   assert.doesNotMatch(text(h.tree), /用法分类|运行同句对比|配置 API 后|请求编号/)
   assert.ok(!text(h.tree).includes('本次记录'))
   assert.ok(!text(h.tree).includes('什么上下文有帮助'))
+  assert.match(text(h.tree), /语境分析可以提供什么/)
+  assert.match(text(h.tree), /整体判断、命中表达及其词义、判断依据和原句证据/)
+  assert.equal(h.query('details').length, 1)
+  assert.match(text(h.tree), /查看输出示例.*命中表达 · 牛马.*仅作输出格式示例/)
   assert.deepEqual(h.query('option').map(text), ['自动选择', '模型分析', '规则匹配'])
   assert.equal(h.requests.length, 0)
   h.unmount()

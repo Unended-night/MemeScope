@@ -5,6 +5,15 @@ import { api, number, post, useApi } from './api'
 import type { Config, CrawlerPlan, CrawlerStatus, ImportResult, Job, Platform, Status, WindowBatchResult, WindowPlan, WindowReport } from './types'
 import { ErrorState, Loading, Modal, PLATFORMS, Success } from './ui'
 
+const serviceAddress = (value: string) => value.trim().replace(/\/+$/, '')
+function validServiceAddress(value: string) {
+  if (!/^https?:\/\//i.test(value) || /[\s\\?#]/.test(value)) return false
+  try {
+    const url = new URL(value)
+    return Boolean(url.hostname && !url.username && !url.password)
+  } catch { return false }
+}
+
 export function SettingsDialog({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
   const [retry, setRetry] = useState(0); const config = useApi<Config>('/config', retry)
   const [baseUrl, setBaseUrl] = useState(''); const [model, setModel] = useState(''); const [key, setKey] = useState('')
@@ -12,37 +21,61 @@ export function SettingsDialog({ onClose, onSaved }: { onClose: () => void; onSa
   const [testing, setTesting] = useState(false)
   const [testResult, setTestResult] = useState<{ model: string; elapsed_ms: number; summary: string } | null>(null)
   const [saving, setSaving] = useState(false); const [error, setError] = useState(''); const [success, setSuccess] = useState(false)
-  const active = useRef(true)
+  const active = useRef(true), inFlight = useRef(false)
   useEffect(() => { active.current = true; return () => { active.current = false } }, [])
   useEffect(() => { if (config.data) { setBaseUrl(config.data.base_url); setModel(config.data.model); setSavedConfig(config.data) } }, [config.data])
-  const addressChanged = savedConfig?.has_key && savedConfig.base_url.replace(/\/+$/, '') !== baseUrl.trim().replace(/\/+$/, '')
+  const address = baseUrl.trim()
+  const invalidAddress = Boolean(address && !validServiceAddress(address))
+  const addressChanged = Boolean(savedConfig?.has_key && serviceAddress(savedConfig.base_url) !== serviceAddress(address))
+  const reuseKey = Boolean(savedConfig?.has_key && !addressChanged)
+  const busy = testing || saving
+  const canSave = !busy && !config.loading && !config.error && Boolean(savedConfig && address && !invalidAddress && model.trim() && (!addressChanged || key.trim()))
+  const canTest = canSave && Boolean(key.trim() || reuseKey)
+  const payload = { base_url: address, model: model.trim(), ...(key.trim() ? { api_key: key.trim() } : {}) }
   const resetFeedback = () => { setSuccess(false); setTestResult(null); setError('') }
   const testConnection = async () => {
-    if (saving || testing) return
-    setTesting(true); resetFeedback()
+    if (!canTest || inFlight.current) return
+    inFlight.current = true; setTesting(true); resetFeedback()
     try {
-      const response = await post<{ model: string; elapsed_ms: number; summary: string }>('/config/test', { base_url: baseUrl.trim(), model: model.trim(), api_key: key.trim() })
+      const response = await post<{ model: string; elapsed_ms: number; summary: string }>('/config/test', payload)
       if (active.current) setTestResult(response)
     } catch (cause) { if (active.current) setError(cause instanceof Error ? cause.message : '连接测试失败') }
-    finally { if (active.current) setTesting(false) }
+    finally { inFlight.current = false; if (active.current) setTesting(false) }
   }
   const save = async () => {
-    if (saving || testing) return
-    setTestResult(null)
-    setSaving(true); setError(''); setSuccess(false)
+    if (!canSave || inFlight.current) return
+    inFlight.current = true; setSaving(true); resetFeedback()
     try {
-      const response = await post<Config>('/config', { base_url: baseUrl.trim(), model: model.trim(), ...(key.trim() ? { api_key: key.trim() } : {}) })
-      if (active.current) { setKey(''); setSavedConfig(response); setSuccess(true); onSaved() }
-    } catch (err) { if (active.current) setError(err instanceof Error ? err.message : '保存失败') } finally { if (active.current) setSaving(false) }
+      const response = await post<Config>('/config', payload)
+      if (active.current) {
+        setBaseUrl(response.base_url); setModel(response.model); setKey(''); setSavedConfig(response); setSuccess(true); onSaved()
+      }
+    } catch (err) { if (active.current) setError(err instanceof Error ? err.message : '保存失败') }
+    finally { inFlight.current = false; if (active.current) setSaving(false) }
   }
-  return <Modal title="模型与 API 设置" subtitle="配置用于语境分析的模型服务。" onClose={onClose}>
-    <div className="modal-body">{config.loading ? <Loading /> : config.error ? <ErrorState message={config.error} retry={() => setRetry(retry + 1)} /> : <>
+  return <Modal title="模型与 API 设置" subtitle="配置用于语境分析的模型服务。" onClose={() => { if (!inFlight.current || testing) onClose() }}>
+    <div className="modal-body model-settings-body">{config.loading ? <Loading /> : config.error || !config.data ? <ErrorState message={config.error || '未读取到配置，请重新连接。'} retry={() => setRetry(retry + 1)} /> : <>
       <form className="model-settings" onSubmit={event => { event.preventDefault(); void save() }}>
-        <label className="field"><span>服务地址 <small>BASE URL</small></span><input type="url" required disabled={saving || testing} value={baseUrl} onChange={event => { setBaseUrl(event.target.value); resetFeedback() }} placeholder="https://api.openai.com/v1" autoComplete="url" /><p>填写 OpenAI 兼容服务的 API 根地址。</p></label>
-        <label className="field"><span>模型名称 <small>MODEL</small></span><input required disabled={saving || testing} value={model} onChange={event => { setModel(event.target.value); resetFeedback() }} placeholder="填写模型 ID" autoComplete="off" /></label>
-        <label className="field"><span><KeyRound size={14} />API 密钥 <small>{addressChanged ? '地址已更改，请重新填写' : savedConfig?.has_key ? '已保存 · 留空保持不变' : 'API KEY'}</small></span><input type="password" disabled={saving || testing} required={!!addressChanged} value={key} onChange={event => { setKey(event.target.value); resetFeedback() }} placeholder={savedConfig?.has_key && !addressChanged ? '••••••••' : '输入 API 密钥'} autoComplete="new-password" /></label>
-      {success && <Success>配置已保存。</Success>}{testResult && <div className="config-test-result" role="status"><strong>调用成功 · {testResult.model} · {(testResult.elapsed_ms / 1000).toFixed(2)} 秒</strong><p>固定例句：伞兵部队正在进行跳伞训练。</p><p>{testResult.summary}</p></div>}{error && <div className="notice error-notice" role="alert"><TriangleAlert size={17} />{error}</div>}
-      <div className="modal-footer"><button type="button" className="button secondary" onClick={onClose}>关闭</button><button type="button" className="button secondary" disabled={saving || testing || !baseUrl.trim() || !model.trim() || (!key.trim() && (!savedConfig?.has_key || addressChanged))} onClick={() => void testConnection()}>{testing ? '测试中…' : '测试连接'}</button><button type="submit" className="button primary" disabled={saving || testing || !baseUrl.trim() || !model.trim()}>{saving ? <LoaderCircle size={16} className="spin" /> : <Check size={16} />}{saving ? '保存中…' : '保存配置'}</button></div></form>
+        <label className="field"><span>服务地址 <small>BASE URL</small></span>
+          <input type="url" required disabled={busy} value={baseUrl} aria-invalid={invalidAddress} onChange={event => {
+            const next = event.target.value
+            if (serviceAddress(next) !== serviceAddress(baseUrl)) setKey('')
+            setBaseUrl(next); resetFeedback()
+          }} placeholder="https://api.openai.com/v1" autoComplete="url" spellCheck={false} />
+          <p className={invalidAddress ? 'invalid-address' : ''}>{invalidAddress ? '请填写 HTTP(S) 地址，不含用户信息、查询参数或片段。' : '填写 OpenAI 兼容服务的 API 根地址。'}</p>
+        </label>
+        <label className="field"><span>模型名称 <small>MODEL</small></span><input required disabled={busy} value={model} onChange={event => { setModel(event.target.value); resetFeedback() }} placeholder="填写模型 ID" autoComplete="off" spellCheck={false} /></label>
+        <label className="field"><span><KeyRound size={14} />API 密钥 <small>{addressChanged ? '地址已更改，请重新填写' : reuseKey ? '已保存 · 留空保持不变' : 'API KEY'}</small></span><input type="password" disabled={busy} required={addressChanged} value={key} onChange={event => { setKey(event.target.value); resetFeedback() }} placeholder={reuseKey ? '••••••••' : '输入 API 密钥'} autoComplete="new-password" /></label>
+        <p className="config-hint"><ShieldCheck size={15} /><span>{!reuseKey && !key.trim() ? addressChanged ? '新地址不能沿用已保存的密钥。' : '未填写密钥时只能保存地址和模型，无法测试或调用模型。' : '测试连接会向上方服务发送固定例句，不会保存配置。'}</span></p>
+        {success && <Success>{savedConfig?.configured ? '配置已保存。' : '已保存地址和模型，仍需填写 API 密钥。'}</Success>}
+        {testResult && <div className="config-test-result" role="status"><strong>调用成功 · {testResult.model} · {(testResult.elapsed_ms / 1000).toFixed(2)} 秒</strong><p>固定例句：伞兵部队正在进行跳伞训练。</p><p>{testResult.summary}</p></div>}
+        {error && <div className="notice error-notice" role="alert"><TriangleAlert size={17} /><span>{error}</span></div>}
+        <div className="modal-footer">
+          <button type="button" className="button secondary" disabled={saving} onClick={onClose}>关闭</button>
+          <button type="button" className="button secondary" disabled={!canTest} onClick={() => void testConnection()}>{testing ? '测试中…' : '测试连接'}</button>
+          <button type="submit" className="button primary" disabled={!canSave}>{saving ? <LoaderCircle size={16} className="spin" /> : <Check size={16} />}{saving ? '保存中…' : '保存配置'}</button>
+        </div>
+      </form>
     </>}</div>
   </Modal>
 }

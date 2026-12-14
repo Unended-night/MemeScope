@@ -36,7 +36,7 @@ function mount(initialReport = makeReport()) {
     useEffect(run, deps) { const i = cursor++, previous = effects[i]; if (!previous || deps.some((value, j) => !Object.is(value, previous.deps[j]))) effects[i] = { run, deps, pending: true, cleanup: previous?.cleanup } },
     useMemo(fn) { cursor++; return fn() },
   }
-  const jsx = (type, props) => ({ type, props })
+  const jsx = (type, props) => typeof type === 'function' ? type(props) : { type, props }
   const exports = {}
   const api = {
     async api(path, options) { requests.push({ path, options }); if (failure) throw new Error(failure); if (deferred) return new Promise((resolve, reject) => pending.push({ resolve, reject })); return response },
@@ -64,7 +64,8 @@ function mount(initialReport = makeReport()) {
     async tick() { const entry = [...timers.entries()][0]; assert.ok(entry); timers.delete(entry[0]); const promise = entry[1].fn(); await h.settle(); return promise },
     click(label) { const button = nodes(tree).find(node => node.type === 'button' && text(node) === label); assert.ok(button, label); button.props.onClick(); flush() },
     change(label, value) { const control = nodes(tree).find(node => node.props?.['aria-label'] === label); assert.ok(control, label); control.props.onChange({ target: { value } }); flush() },
-    toggle(index) { const checkbox = nodes(tree).filter(node => node.type === 'input' && node.props.type === 'checkbox')[index]; assert.ok(checkbox); if (!checkbox.props.disabled) checkbox.props.onChange(); flush() },
+    view(value) { nodes(tree).find(node => node.type === 'workspace-tabs').props.onChange(value); flush() },
+    toggle(index) { const choice = nodes(tree).filter(node => node.props?.className === 'annual-choice')[index]; assert.ok(choice); if (!choice.props.disabled) choice.props.onClick(); flush() },
     unmount() { alive = false; for (const effect of effects) effect?.cleanup?.() },
   }
   return h
@@ -82,8 +83,11 @@ test('annual report defaults to all, preserves duplicate definitions, and polls 
   assert.ok(h.requests.every(request => !request.options.method))
   assert.equal(h.timers.size, 1); assert.equal([...h.timers.values()][0].delay, 15000)
   assert.match(text(h.tree), /原表行3/); assert.match(text(h.tree), /原表行4/)
-  assert.match(text(h.tree), /有样本的日期1 \/ 365 天/); assert.match(text(h.tree), /143/)
-  assert.match(text(h.tree), /主队列请求1/); assert.doesNotMatch(text(h.tree), /累计请求/)
+  assert.match(text(h.tree), /有样本的日期1 \/ 365 天/)
+  h.click('导出当前报告')
+  assert.equal(h.downloads[0].report.campaign.query_count, 143)
+  assert.equal(h.downloads[0].report.campaign.request_count, 1)
+  assert.doesNotMatch(text(h.tree), /累计请求/)
   h.setResponse(makeReport(37)); await h.tick(); await h.settle()
   assert.equal(h.requests.length, 2); assert.equal(h.updates, 2); assert.match(text(h.tree), /37/)
   assert.equal(h.timers.size, 1); h.unmount(); assert.equal(h.timers.size, 0)
@@ -93,6 +97,7 @@ test('poll failures keep the last real snapshot and disclose staleness only with
   const h = mount(); await h.settle(); h.fail('离线测试'); await h.tick(); await h.settle()
   assert.match(text(h.tree), /保留上次成功快照：离线测试/)
   assert.equal(h.updates, 1)
+  assert.equal(h.all.find(node => node.type === 'button' && text(node) === '导出当前报告').props.disabled, true)
   assert.ok(h.all.some(node => node.props?.role === 'alert'))
   assert.ok(chartOf(h))
   assert.equal(h.timers.size, 1); h.unmount()
@@ -175,6 +180,15 @@ test('a response with the wrong cohort is never displayed or exported', async ()
   h.unmount()
 })
 
+test('rejects non-Weibo and demo snapshots before chart or export', async () => {
+  for (const invalid of [{ platform: 'zhihu' }, { data_mode: 'demo' }]) {
+    const h = mount({ ...makeReport(), ...invalid }); await h.settle()
+    assert.ok(h.all.some(n => n.type === 'error' && n.props.retry))
+    assert.ok(!chartOf(h)); assert.doesNotMatch(text(h.tree), /帖子总数|导出当前报告/)
+    assert.equal(h.updates, 0); h.unmount()
+  }
+})
+
 test('normalization is the default while all three metrics and both grains remain available', async () => {
   const h = mount(); await h.settle()
   const metricSelect = h.all.find(node => node.props?.['aria-label'] === '年度对比指标')
@@ -208,24 +222,28 @@ test('chart retains null gaps, zero requires a positive denominator, and source 
   assert.ok(chart.props.option.series.every(series => !series.connectNulls && !series.smooth))
   assert.notEqual(chart.props.option.series[0].name, chart.props.option.series[1].name)
   assert.equal(chart.props.option.series[0].data[0], null)
-  assert.ok(h.all.filter(node => node.type === 'a').every(node => node.props.href.startsWith('https://weibo.com/')))
+  h.view('table')
+  assert.equal(h.all.filter(node => node.type === 'a').length, 0, 'the comparison table does not expose raw source URLs')
+  assert.doesNotMatch(text(h.tree), /javascript:|真实例帖/)
+  h.view('trend')
   const count = h.requests.length; h.click('清空选择'); assert.equal(h.requests.length, count)
   assert.ok(h.all.some(node => node.type === 'empty')); h.unmount()
 })
 
-test('monthly denominators and source composition are accessible beside the chart and follow scope', async () => {
-  const h = mount(); await h.settle()
-  const summary = () => h.all.find(node => node.props?.['aria-label'] === '所选范围月度样本分母与来源构成')
-  const months = () => nodes(summary()).filter(node => node.type === 'li')
-  assert.match(text(months()[0]), /2025-10.*样本分母 N=—.*本次采集 0 · 其他来源 0/)
-  assert.match(text(months()[1]), /2025-11.*样本分母 N=2.*本次采集 1 · 其他来源 1/)
-  assert.ok(nodes(h.all.find(node => node.props?.id === 'annual-view-panel-info')).includes(summary()))
+test('monthly denominators in details and exported source composition follow scope', async () => {
+  const h = mount(); await h.settle(); h.view('table')
+  const denominators = () => nodes(h.all.find(n => n.props?.className === 'annual-denominator')).filter(n => n.type === 'td').map(text)
+  assert.deepEqual(denominators(), ['2', '—', '2'])
+  h.click('导出当前报告')
+  assert.deepEqual(h.downloads[0].report.months.map(m => [m.sample_posts, m.current_campaign_posts, m.other_real_posts]), [[null, 0, 0], [2, 1, 1]])
   const report = makeReport(3, 'campaign')
   report.months[0].sample_posts = 0
   h.setResponse(report); h.change('年度样本范围', 'campaign'); await h.settle()
-  assert.match(text(months()[0]), /样本分母 N=0/)
-  assert.match(text(months()[1]), /样本分母 N=3.*本次采集 3 · 其他来源 0/)
-  assert.match(text(h.tree), /样本来源全部年度样本 8 帖 · 本次采集 3 帖 · 其他来源 5 帖/)
+  assert.deepEqual(denominators(), ['3', '0', '3'])
+  h.click('导出当前报告')
+  const { cohort, months } = h.downloads[1].report
+  assert.deepEqual([cohort.all_sample_posts, cohort.current_campaign_posts, cohort.other_real_posts], [8, 3, 5])
+  assert.deepEqual(months.map(m => [m.sample_posts, m.current_campaign_posts, m.other_real_posts]), [[0, 0, 0], [3, 3, 0]])
   h.unmount()
 })
 
@@ -234,24 +252,32 @@ test('missing campaign ID produces an explicitly empty campaign view without fal
   h.setResponse(makeReport(0, 'campaign', false)); h.change('年度样本范围', 'campaign'); await h.settle()
   assert.match(text(h.tree), /尚未关联采集任务，请选择全部年度样本/)
   assert.match(text(h.tree), /帖子总数0/)
-  assert.deepEqual(chartOf(h).props.option.series[0].data, [null, null])
+  assert.equal(chartOf(h), undefined)
+  assert.ok(h.all.some(n => n.type === 'empty' && n.props.title.includes('暂无样本')))
   assert.ok(!h.all.some(node => node.type === 'a'))
-  assert.match(text(h.tree), /主队列请求1/)
+  h.view('table')
+  assert.deepEqual(h.all.filter(n => n.type === 'td').map(text), ['0', '—', '—', '—', '—', '—', '—', '—', '—'])
+  h.click('导出当前报告'); assert.equal(h.downloads[0].report.campaign.request_count, 1)
   assert.equal(h.requests.at(-1).path, '/annual?cohort=campaign')
   h.unmount()
 })
 
-test('tabs expose data notes on demand and preserve the trend workspace', async () => {
+test('filters are editable in both tabs, independent of selection and trend grain', async () => {
   const h = mount(); await h.settle()
   const panel = id => h.all.find(node => node.props?.id === `annual-view-panel-${id}`)
-  const tabs = h.all.find(node => node.type === 'workspace-tabs')
-  assert.equal(panel('trend').props.hidden, false); assert.equal(panel('info').props.hidden, true)
-  assert.match(text(panel('info')), /关键词检索.*源帖子 ID 去重.*每千样本帖含词帖数 = 含词帖数 × 1000 ÷ 所选时段内的样本帖数/)
-  tabs.props.onChange('info'); h.change('年度时间粒度', 'month')
-  assert.equal(panel('info').props.hidden, false); assert.equal(panel('trend').props.hidden, true)
+  assert.equal(panel('trend').props.hidden, false); assert.equal(panel('table').props.hidden, true)
+  h.change('年度时间粒度', 'day'); h.change('筛选年度释义', '  M002 ')
+  assert.equal(chartOf(h).props.option.series.length, 2)
+  h.view('table')
+  assert.equal(panel('table').props.hidden, false); assert.equal(panel('trend').props.hidden, true)
   assert.equal(chartOf(h), undefined, 'hidden charts do not initialize at zero width')
-  tabs.props.onChange('trend'); h.change('年度时间粒度', 'month')
-  assert.ok(chartOf(h)); assert.equal(h.requests.length, 1); h.unmount()
+  assert.equal(h.all.filter(n => n.type === 'tr').length, 3)
+  assert.deepEqual(h.all.filter(n => n.type === 'td').map(text), ['2', '—', '2', '1000', '—', '500'])
+  assert.ok(!h.all.some(n => n.props?.['aria-label'] === '年度时间粒度'))
+  h.change('筛选年度释义', '不存在'); assert.match(text(h.tree), /没有匹配/)
+  h.click('清除筛选'); assert.equal(h.all.filter(n => n.type === 'tr').length, 4)
+  h.view('trend'); assert.deepEqual(chartOf(h).props.option.xAxis.data, makeReport().dates)
+  assert.equal(h.requests.length, 1); h.unmount()
 })
 
 test('exports retain complete cohort metadata and use distinct scope filenames', async () => {
@@ -271,21 +297,23 @@ test('all 150 definitions remain available and comparison selection is capped at
   const report = makeReport()
   report.items = Array.from({ length: 150 }, (_, index) => ({ ...report.items[0], id: `m${String(index + 1).padStart(3, '0')}`, provenance: { ...report.items[0].provenance, row: index + 3 } }))
   h.setResponse(report); await h.tick(); await h.settle()
-  const checkboxes = () => h.all.filter(node => node.type === 'input' && node.props.type === 'checkbox')
-  assert.equal(checkboxes().length, 150)
+  const choices = () => h.all.filter(node => node.props?.className === 'annual-choice')
+  assert.equal(choices().length, 150)
   h.toggle(3); h.toggle(4); h.toggle(5)
-  assert.equal(checkboxes().filter(node => node.props.checked).length, 6)
-  assert.ok(checkboxes()[6].props.disabled); h.toggle(6)
+  assert.equal(choices().filter(node => node.props['aria-pressed']).length, 6)
+  assert.ok(choices()[6].props.disabled); h.toggle(6)
   assert.equal(chartOf(h).props.option.series.length, 6)
-  const evidence = h.all.find(node => node.type === 'monthly-evidence')
-  assert.equal(evidence.props.items.length, 150)
-  assert.deepEqual(evidence.props.months, report.months)
-  assert.equal(evidence.props.scope, 'all')
-  h.click('清空选择'); assert.ok(checkboxes().every(node => !node.props.checked && !node.props.disabled))
+  h.click('导出当前报告')
+  const evidence = h.downloads[0].report
+  assert.equal(evidence.items.length, 150)
+  assert.deepEqual(evidence.months, report.months)
+  assert.equal(evidence.cohort.scope, 'all')
+  h.click('清空选择'); assert.ok(choices().every(node => !node.props['aria-pressed'] && !node.props.disabled))
+  h.toggle(149); assert.match(chartOf(h).props.option.series[0].name, /原表行152/)
   h.unmount()
 })
 
-test('sampling quality shows snapshot-derived counts and monthly end shares, never a missing-day zero', async () => {
+test('export retains counts and monthly end shares, never a missing-day zero', async () => {
   const h = mount(); await h.settle()
   const report = makeReport(12)
   report.summary.sampling_quality = {
@@ -298,20 +326,15 @@ test('sampling quality shows snapshot-derived counts and monthly end shares, nev
     items_with_literal_evidence: 2,
   }
   h.setResponse(report); await h.tick(); await h.settle()
-  const info = h.all.find(node => node.props?.id === 'annual-view-panel-info')
-  const quality = nodes(info).find(node => node.props?.['aria-label'] === '当前范围采样质量')
-  assert.match(text(quality), /全部年度真实样本/)
-  assert.match(text(quality), /缺样日期 360 天/)
-  assert.match(text(quality), /有1–5帖的日期 4 天/)
-  assert.match(text(quality), /月末样本合计 7 条，占比 58\.33%/)
-  assert.match(text(quality), /有词形匹配的词条 2 \/ 150/)
-  const ends = nodes(quality).filter(node => node.type === 'li')
-  assert.match(text(ends[0]), /2025-10-31：— 条，占当月 —/)
-  assert.doesNotMatch(text(ends[0]), /0 条|0\.00%/)
-  assert.match(text(ends[1]), /2026-10-25：7 条，占当月 87\.50%/)
-  assert.match(text(info), /样本来自关键词检索/)
   h.click('导出当前报告')
-  assert.deepEqual(h.downloads[0].report.summary.sampling_quality, report.summary.sampling_quality)
+  const { cohort, methodology, summary } = h.downloads[0].report
+  assert.equal(cohort.scope, 'all')
+  assert.match(methodology, /样本来自关键词检索/)
+  assert.deepEqual(summary.sampling_quality, report.summary.sampling_quality)
+  const ends = summary.sampling_quality.month_slice_ends
+  assert.equal(ends[0].sample_posts, null)
+  assert.equal(ends[0].share_of_month, null)
+  assert.equal(ends[1].share_of_month, 0.875)
   h.unmount()
 })
 
@@ -325,12 +348,14 @@ test('sampling quality switches and refreshes only with its own scope snapshot',
     items_with_literal_evidence: 2,
   }
   h.setResponse(all); await h.tick(); await h.settle()
+  h.click('导出当前报告')
+  assert.equal(h.downloads[0].report.summary.sampling_quality.days_without_samples, 359)
   h.defer()
   const renderIndex = h.renders.length
   h.change('年度样本范围', 'campaign')
   for (const render of h.renders.slice(renderIndex)) {
-    assert.doesNotMatch(text(render), /缺样日期 359|合计样本 7|58\.33%/)
-    assert.ok(!nodes(render).some(node => node.props?.['aria-label'] === '当前范围采样质量'))
+    assert.doesNotMatch(text(render), /帖子总数12|导出当前报告/)
+    assert.ok(!nodes(render).some(node => node.type === 'chart'))
   }
   const campaign = makeReport(3, 'campaign')
   campaign.summary.sampling_quality = {
@@ -340,27 +365,28 @@ test('sampling quality switches and refreshes only with its own scope snapshot',
     items_with_literal_evidence: 1,
   }
   h.release(campaign); await h.settle(); h.defer(false)
-  const qualityText = () => text(h.all.find(node => node.props?.['aria-label'] === '当前范围采样质量'))
-  assert.match(qualityText(), /仅本任务已观察样本/)
-  assert.match(qualityText(), /缺样日期 363/)
-  assert.match(qualityText(), /月末样本合计 2 条，占比 66\.67%/)
-  assert.match(qualityText(), /有词形匹配的词条 1 \/ 150/)
+  h.click('导出当前报告')
+  assert.equal(h.downloads[1].report.cohort.scope, 'campaign')
+  assert.deepEqual(h.downloads[1].report.summary.sampling_quality, campaign.summary.sampling_quality)
   h.fail('采样质量离线'); await h.tick(); await h.settle()
-  assert.match(qualityText(), /缺样日期 363/)
+  assert.match(text(h.tree), /帖子总数3/)
+  assert.equal(h.all.find(n => n.type === 'button' && text(n) === '导出当前报告').props.disabled, true)
   assert.match(text(h.tree), /保留上次成功快照：采样质量离线/)
   h.fail('')
   const refreshed = structuredClone(campaign)
   refreshed.summary.sampling_quality.days_without_samples = 362
   refreshed.summary.sampling_quality.days_with_1_to_5_posts = 3
   h.setResponse(refreshed); await h.tick(); await h.settle()
-  assert.match(qualityText(), /缺样日期 362/)
-  assert.match(qualityText(), /有1–5帖的日期 3/)
+  h.click('导出当前报告')
+  assert.equal(h.downloads[2].report.summary.sampling_quality.days_without_samples, 362)
+  assert.equal(h.downloads[2].report.summary.sampling_quality.days_with_1_to_5_posts, 3)
   h.unmount()
 })
 
 test('old snapshots omit optional quality safely and empty scopes keep unknown percentages', async () => {
   const h = mount(); await h.settle()
-  assert.match(text(h.tree), /此报告暂无采样分布统计/)
+  assert.ok(chartOf(h)); h.click('导出当前报告')
+  assert.equal(h.downloads[0].report.summary.sampling_quality, undefined)
   const report = makeReport(0, 'campaign', false)
   report.summary.sampling_quality = {
     days_without_samples: 365, days_with_1_to_5_posts: 0,
@@ -369,13 +395,15 @@ test('old snapshots omit optional quality safely and empty scopes keep unknown p
     items_with_literal_evidence: 0,
   }
   h.setResponse(report); h.change('年度样本范围', 'campaign'); await h.settle()
-  const quality = h.all.find(node => node.props?.['aria-label'] === '当前范围采样质量')
-  assert.match(text(quality), /缺样日期 365 天/)
-  assert.match(text(quality), /有1–5帖的日期 0 天/)
-  assert.match(text(quality), /占比 —/)
-  assert.match(text(quality), /— 条，占当月 —/)
-  assert.doesNotMatch(text(quality), /NaN|Infinity|0\.00%/)
-  assert.deepEqual(chartOf(h).props.option.series[0].data, [null, null])
+  h.click('导出当前报告')
+  const quality = h.downloads[1].report.summary.sampling_quality
+  assert.equal(quality.days_without_samples, 365)
+  assert.equal(quality.days_with_1_to_5_posts, 0)
+  assert.equal(quality.month_slice_end_sample_share, null)
+  assert.equal(quality.month_slice_ends[0].share_of_month, null)
+  assert.doesNotMatch(text(h.tree), /NaN|Infinity|0\.00%/)
+  assert.equal(chartOf(h), undefined)
+  assert.deepEqual(h.exports.annualValues(report.items[0], report, 'month', 'per_1000'), [null, null])
   h.unmount()
 })
 
@@ -383,7 +411,7 @@ for (const status of ['paused', 'completed', 'not_started', 'ready', 'interrupte
   const report = makeReport(); report.campaign.status = status; report.data_revision = 'stable-source'
   const h = mount(report); await h.settle()
   assert.equal(h.requests.length, 1); assert.equal(h.timers.size, 0)
-  assert.match(text(h.tree), /按需刷新/)
+  assert.equal(h.all.find(node => node.type === 'button' && text(node) === '刷新样本').props.disabled, false)
   h.click('刷新样本'); await h.settle()
   assert.equal(h.requests.length, 2); assert.equal(h.timers.size, 0); assert.ok(chartOf(h))
   h.unmount()

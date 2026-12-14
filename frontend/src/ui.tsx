@@ -37,17 +37,27 @@ export function Modal({ title, subtitle, children, onClose, wide = false, drawer
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
     const oldOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'
+    const root = document.getElementById('root')
+    const wasInert = root?.inert ?? false
+    if (root) root.inert = true
     const frame = requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>('button, input, textarea, select, [tabindex="0"]')?.focus())
     function keyboard(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.isComposing) return
       if (event.key === 'Escape') { event.preventDefault(); close.current() }
       if (event.key !== 'Tab' || !ref.current) return
-      const all = [...ref.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')].filter(el => el.offsetParent !== null)
+      const all = [...ref.current.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex="0"]')].filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0)
       const first = all[0], last = all[all.length - 1]
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
+      if (!ref.current.contains(document.activeElement)) { event.preventDefault(); first?.focus() }
+      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
     }
     document.addEventListener('keydown', keyboard)
-    return () => { cancelAnimationFrame(frame); document.body.style.overflow = oldOverflow; document.removeEventListener('keydown', keyboard); previous?.focus() }
+    return () => {
+      cancelAnimationFrame(frame); document.body.style.overflow = oldOverflow
+      document.removeEventListener('keydown', keyboard)
+      if (root) root.inert = wasInert
+      previous?.focus({ preventScroll: true })
+    }
   }, [])
   return createPortal(<div className={`modal-backdrop ${drawer ? 'drawer-backdrop' : ''}`} onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}><div ref={ref} className={`modal ${wide ? 'wide' : ''} ${drawer ? 'drawer' : ''}`} role="dialog" aria-modal="true" aria-labelledby="modal-title"><div className="modal-header"><div><h2 id="modal-title">{title}</h2>{subtitle && <p>{subtitle}</p>}</div><button className="icon-button" onClick={onClose} aria-label="关闭对话框"><X size={20} /></button></div>{children}</div></div>, document.body)
 }

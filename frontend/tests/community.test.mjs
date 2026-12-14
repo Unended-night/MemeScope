@@ -6,7 +6,7 @@ import ts from 'typescript'
 const read = path => fs.readFile(new URL(path, import.meta.url), 'utf8')
 const source = await read('../src/communityModel.ts')
 const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
-const { compareRelations, defaults, filteredGraph, matchingEntry, nestedForms, relationText } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+const { compareRelations, defaults, filteredGraph, matchingEntry, matchingEntries, nestedForms, relationText } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 const graph = JSON.parse(await read('../../data/research/community-graph.json'))
 const records = JSON.parse(await read('../../data/research/meme-features.json'))
 const data = { ...graph, records }
@@ -54,6 +54,10 @@ test('homonyms and records without graph nodes retain their own IDs', () => {
   assert.equal(matchingEntry(data, 'm100').name, '给')
   assert.equal(matchingEntry(data, '  '), undefined)
   assert.equal(matchingEntry(data, '不存在的用语'), undefined)
+  assert.deepEqual(matchingEntries(data, '老六').slice(0, 2).map(item => item.id), ['m016', 'm071'])
+  assert.equal(matchingEntries(data, '老六').length, 3)
+  assert.equal(matchingEntries(data, '未知词条').length, 0)
+  assert.equal(matchingEntry(data, 'ext-上头').name, '上头')
 })
 
 test('community 0, nonconsecutive IDs, feature intersections and one-hop neighborhoods', () => {
@@ -71,10 +75,16 @@ test('community 0, nonconsecutive IDs, feature intersections and one-hop neighbo
 
 test('app defaults to catalog, routes atlas to the community map, and exposes no data dialog', async () => {
   const app = await read('../src/App.tsx')
-  assert.match(app, /value as Page : 'catalog'/)
+  const source = await read('../src/navigation.ts')
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
+  const { parseRoute, routeHash, home } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+  for (const hash of ['', '#invalid', '#catalog/annual/bad', '#catalog?word=../bad']) assert.deepEqual(parseRoute(hash), home)
+  for (const hash of ['#catalog', '#catalog/evidence', '#annotations', '#atlas', '#analysis', '#catalog?word=m001', '#atlas?node=m016&word=m071', '#analysis?word=m003', ...['wb','tieba','zhihu'].map(p => `#catalog/annual/${p}?word=m002`)]) {
+    assert.equal(routeHash(parseRoute(hash)), hash)
+  }
+  assert.equal(parseRoute('#annotations').section, 'annotations')
+  assert.equal(parseRoute('#atlas').page, 'atlas')
   assert.match(app, /import\('\.\/CommunityAtlas'\)/)
-  assert.match(app, /value === 'annotations'/)
-  assert.match(app, /page === 'annotations' \? 'catalog' : page/)
-  assert.match(app, /aria-label="查询内容"/)
+  assert.match(await read('../src/Catalog.tsx'), /aria-label="搜索梗词条"/)
   assert.doesNotMatch(app, /DataDialog|onData=|成果导览|数据与采集|showcase/i)
 })
