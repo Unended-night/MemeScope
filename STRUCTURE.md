@@ -17,7 +17,7 @@
 | `scripts/` | 按用途选取自编的数据处理、采集和验证脚本，保留其导入的本地模块及所需输入。逐项核实后再确定名单 |
 | `tests/` | 保留后端测试及随源码提供的测试输入，排除缓存。裁剪脚本前检查测试的导入依赖 |
 | `150个梗.xlsx` | 原始词表，`scripts/build_catalog.py` 按此根目录路径读取。重建词表时需要，日常启动使用 JSON |
-| 根目录说明 | 课程提交包保留 `README.md` 和 `DEPLOYMENT.md`。`STRUCTURE.md` 和 `docs/` 仅供开发维护使用 |
+| 根目录说明 | 课程提交包保留 `README.md` 和 `DEPLOYMENT.md`。`STRUCTURE.md` 仅供开发维护使用 |
 
 不带 `.git/`、`.venv/`、`external/`、真实 `.env`、浏览器登录资料、`__pycache__/`、`.pytest_cache/`、日志及本机恢复文件。第三方采集工具无需随包安装。首次运行由接收方安装依赖并构建前端。
 
